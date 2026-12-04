@@ -1,0 +1,26 @@
+// Prints the test routes over the corridor data plus the zone graph. Run: node tools/zone_routes.js
+// It takes findRoute and zoneEdges straight out of index.html, so the page and this check cannot drift apart.
+const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
+const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const code = page.slice(page.indexOf('// Shortest route over the edges'), page.indexOf('// One instruction per landmark'));
+const { findRoute, zoneEdges, STEP_FREE_BAN } = new Function(code + '; return { findRoute, zoneEdges, STEP_FREE_BAN };')();
+const read = f => JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8'));
+const data = read('umeda-underground.json'), zones = read('umeda-zones.json'), anchors = read('umeda-zone-anchors.json');
+const nameOf = Object.fromEntries(zones.zones.map(z => [z.id, `${z.facility} ${z.floor}`]));
+const TESTS = [  // from, to, step-free only
+  ['ground', 'whity-b1'], ['kitashinchi-b1', 'hanshin-east-b2'], ['ground', 'diamor-b1', true],
+  ['diamor-b1', 'ekimae1-b1'], ['ekimae4-b2', 'ekimae3-b2'], ['whity-b1', 'ekimae3-b2'],
+];
+for (const [from, to, stepFree] of TESTS) {
+  const steps = findRoute([...data.edges, ...zoneEdges(zones, anchors, from, to)], from, to, stepFree ? STEP_FREE_BAN : []);
+  console.log(`\n${nameOf[from]} → ${nameOf[to]}${stepFree ? '（完全無階梯）' : ''}`);
+  if (!steps) { console.log('  沒有路線'); continue; }
+  const parts = []; let m = 0;
+  for (const { edge } of steps) {
+    if (!edge.link) { m += edge.length_m; continue; }
+    if (m) parts.push(`通道 ${m} m`); m = 0;
+    parts.push(`[${edge.link.id} ${edge.link.type} ${edge.link.name}${edge.link.verified === 'none' ? '・未核對' : ''}]`);
+  }
+  if (m) parts.push(`通道 ${m} m`);
+  console.log('  ' + parts.join(' → '));
+}

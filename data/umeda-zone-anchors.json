@@ -1,0 +1,67 @@
+{
+ "licence": "ODbL: this file refers to OpenStreetMap node ids. © OpenStreetMap contributors",
+ "note": "Hand-made on 2026-12-03 by comparing the OSM corridor network with the Osaka city barrier-free map. Not checked on site.",
+ "zone_nodes": {
+  "kitashinchi-b1": [
+   "osm-9320740012",
+   "osm-12241180638",
+   "osm-12241180642",
+   "osm-9320740011",
+   "osm-12241180641"
+  ],
+  "diamor-b1": [
+   "osm-9320739992",
+   "osm-9320747517",
+   "osm-9320740015",
+   "osm-9320740016",
+   "osm-9320747519"
+  ],
+  "whity-b1": [
+   "osm-9320747525",
+   "osm-9320747534",
+   "osm-9320747533",
+   "osm-9320747528"
+  ],
+  "midosuji-south-b1": [
+   "midosuji-umeda-south",
+   "osm-9320747521"
+  ],
+  "tanimachi-gates-b1": [
+   "higashi-umeda"
+  ],
+  "nishi-umeda-b1": [
+   "osm-12215302936"
+  ]
+ },
+ "connector_nodes": {
+  "c08": {
+   "kitashinchi-b1": "osm-9320740012"
+  },
+  "c09": {
+   "kitashinchi-b1": "osm-12241180641"
+  },
+  "c13": {
+   "whity-b1": "osm-9320747533"
+  },
+  "c15": {
+   "midosuji-south-b1": "midosuji-umeda-south"
+  },
+  "c16": {
+   "midosuji-south-b1": "midosuji-umeda-south"
+  },
+  "c20": {
+   "nishi-umeda-b1": "osm-12215302936"
+  }
+ },
+ "in_osm": [
+  "c01",
+  "c02",
+  "c03",
+  "c04",
+  "c05",
+  "c06",
+  "c10",
+  "c11",
+  "c12"
+ ]
+}

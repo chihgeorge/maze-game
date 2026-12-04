@@ -56,7 +56,8 @@
   {
    "id": "ground",
    "facility": "地上",
-   "floor": "1F"
+   "floor": "1F",
+   "through": false
   },
   {
    "id": "hanshin-east-b2",

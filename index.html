@@ -148,6 +148,43 @@ function findRoute(edges, from, to, ban = []) {
   return steps;
 }
 
+// Extra one-way edges that join the zone graph (data/umeda-zones.json) to the corridor edges, for findRoute.
+// A zone is two graph nodes: "z|in" is reached from a corridor node and can only leave by a connector;
+// "z|out" is reached by a connector. So a zone is never a shortcut between two of its own corridor nodes.
+// from and to may be zone ids: only those two get free links to their own corridor nodes.
+// shortcut: lengths are estimates (20 m a connector, 40 m for each end that sits on a zone), only for comparing routes; replace when measured.
+const LINK_M = 20, ZONE_END_M = 40, LINK_TYPE = { 樓梯: 'stairs', 電扶梯: 'escalator', 電梯: 'elevator', 坡道: 'ramp', 通道: 'flat' };
+const STEP_FREE_BAN = ['stairs', 'escalator', 'unsure'];
+function zoneEdges(zones, anchors, from, to) {
+  const out = [], zoneById = Object.fromEntries(zones.zones.map(z => [z.id, z]));
+  const add = (a, b, m, more) => out.push({ from: a, to: b, direction: 'one_way', type: 'zone', length_m: m, ...more });
+  const nodesOf = Object.fromEntries(zones.zones.map(z => [z.id, new Set(anchors.zone_nodes[z.id] ?? [])]));
+  const links = zones.connectors.filter(c => !c.conflict && !anchors.in_osm.includes(c.id));
+  const outs = Object.fromEntries(zones.zones.map(z => [z.id, []]));  // one "out" node per connector, so a route cannot bounce back through the connector it came by
+  for (const c of links) for (const z of [c.from, c.to]) if (!anchors.connector_nodes[c.id]?.[z]) outs[z].push(c.id);
+  for (const c of links) {
+    const kind = LINK_TYPE[c.type] ?? 'unsure';
+    const type = kind === 'stairs' || kind === 'escalator' ? kind : c.step_free === 'yes' ? kind : 'unsure';
+    for (const [a, b] of [[c.from, c.to], [c.to, c.from]]) {
+      const na = anchors.connector_nodes[c.id]?.[a], nb = anchors.connector_nodes[c.id]?.[b];
+      if (na) nodesOf[a].add(na);
+      const through = zoneById[a].through === false ? [] : outs[a].filter(id => id !== c.id).map(id => `${a}|out|${id}`);
+      for (const s of na ? [na] : [`${a}|in`, ...through]) add(s, nb ?? `${b}|out|${c.id}`, LINK_M + (na ? 0 : ZONE_END_M) + (nb ? 0 : ZONE_END_M), { type, link: c, zoneFrom: a, zoneTo: b });
+    }
+  }
+  for (const [z, nodes] of Object.entries(nodesOf)) {
+    for (const n of nodes) {
+      add(n, `${z}|in`, 0);
+      for (const id of outs[z]) add(`${z}|out|${id}`, n, 0);
+      if (z === from) add(z, n, 0);
+      if (z === to) add(n, z, 0);
+    }
+    if (z === from) add(z, `${z}|in`, 0);
+    if (z === to) for (const id of outs[z]) add(`${z}|out|${id}`, z, 0);
+  }
+  return out;
+}
+
 // One instruction per landmark: flat stretches are joined until a node the traveller can recognise.
 function describe(steps, nodeById) {
   const lines = [];
@@ -312,6 +349,22 @@ function selfCheck() {
   check(findRoute(edges, 'd', 'a', ['stairs']) === null, 'a one-way escalator must not be ridden backwards');
   check(findRoute(edges, 'a', 'd', ['stairs'])[1].edge.type === 'escalator', 'avoid stairs uses the escalator');
   check(findRoute(edges, 'a', 'd', ['stairs', 'escalator']) === null, 'step-free has no route here');
+
+  const zs = { zones: ['A', 'B', 'C', 'D', 'G'].map(id => ({ id, through: id !== 'G' })), connectors: [
+    { id: 'k1', from: 'A', to: 'B', type: '通道', step_free: 'unknown' }, { id: 'k2', from: 'B', to: 'C', type: '電梯', step_free: 'yes' },
+    { id: 'k3', from: 'A', to: 'G', type: '電梯', step_free: 'yes' }, { id: 'k4', from: 'G', to: 'C', type: '電梯', step_free: 'yes' },
+    { id: 'k5', from: 'A', to: 'D', type: '通道', step_free: 'yes', conflict: true }, { id: 'k6', from: 'A', to: 'D', type: '通道', step_free: 'yes' }] };
+  const an = { zone_nodes: { A: ['a1', 'a2'] }, connector_nodes: { k3: { A: 'a1' } }, in_osm: ['k6'] };
+  const walkway = [{ from: 'a1', to: 'a2', direction: 'both', type: 'flat', length_m: 500 }];
+  const zr = (from, to, ban) => findRoute([...walkway, ...zoneEdges(zs, an, from, to)], from, to, ban);
+  const total = steps => steps.reduce((m, s) => m + s.edge.length_m, 0);
+  check(zr('a1', 'a2').length === 1, 'a zone must not be a shortcut between two of its own corridor nodes');
+  check(total(zr('a2', 'C')) === 200 && zr('a2', 'C').filter(s => s.edge.link).map(s => s.edge.link.id).join() === 'k1,k2', 'corridor node to a zone goes through zone B');
+  check(total(zr('C', 'a2')) === 200, 'the way back costs the same');
+  check(zr('a2', 'C', STEP_FREE_BAN) === null, 'step-free must not use an unknown connector, nor pass through the ground zone');
+  check(total(zr('a1', 'G')) === 60, 'a connector end on a corridor node starts from that node');
+  check(zr('a1', 'D') === null, 'a conflict connector and one already in the corridor data are not used');
+  check(total(zr('A', 'a2')) === 0, 'a route that starts at a zone reaches its corridor nodes for free');
 
   // The prompt text must stay what it was before nextMove returned fields.
   const n = mark => ({ landmark: { ja: mark }, height_order: -1 });
