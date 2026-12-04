@@ -750,7 +750,7 @@ function paintRows(box, list, chip, text, onPick) {
 
 function paintPlan() {
   for (const b of $('chips').children) b.setAttribute('aria-pressed', String(b.chip === ui.chip));
-  paintRows($('rows'), world.places, ui.chip, ui.to && !ui.chip ? '' : ui.text, pickTo);
+  paintRows($('rows'), world.places, ui.chip, ui.to ? '' : ui.text, pickTo);  // with a destination chosen the box shows its label, which must not filter the chip's list
   paintRows($('fromRows'), world.starts, null, ui.from ? '' : ui.fromText, pickFrom);
   $('fromNote').textContent = ui.from?.name === START_NAME ? '（估計位置）' : '';
   const corridor = ui.parts.flatMap(p => p.steps ?? []), links = ui.parts.filter(p => p.link);
@@ -1012,6 +1012,7 @@ function credit(extra = '') {
 }
 
 selfCheck();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(err => console.error(err));  // offline copy; needs https or localhost
 const readData = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
 const optional = name => readData(name).catch(err => { console.error(err); return null; });  // without the zone graph the page still routes over the corridors
 Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('umeda-zone-anchors')])

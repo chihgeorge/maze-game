@@ -1,0 +1,15 @@
+// Keeps the page and its data usable underground with no signal.
+// The network is tried first for 3 seconds so a fresh copy wins when there is one; otherwise the saved copy is used.
+const CACHE = 'umeda-v1', FILES = ['./', 'index.html', 'data/umeda-underground.json', 'data/umeda-zones.json', 'data/umeda-zone-anchors.json'];
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  const saved = () => caches.match(e.request, { ignoreSearch: true });
+  const fresh = fetch(e.request).then(r => {
+    if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+    return r;
+  });
+  const slow = new Promise(done => setTimeout(done, 3000)).then(saved);
+  e.respondWith(Promise.race([fresh, slow.then(r => r ?? fresh)]).catch(() => saved().then(r => r ?? Response.error())));
+});
