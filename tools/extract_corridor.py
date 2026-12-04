@@ -97,18 +97,33 @@ def main(src, dst):
     def node_id(n):
         return START[0] if n == s else END[0] if n == t else f"osm-{n}"
 
-    edges, seen = [], set()
+    def metres(p):  # flat metres east and north of the start; good to a few centimetres over this area
+        return ((p[1] - origin[1]) * 111320 * math.cos(lat0), (p[0] - origin[0]) * 111320)
+
+    def seg_dist(p, a, b):  # metres from p to the segment a-b
+        (px, py), (ax, ay), (bx, by) = metres(p), metres(a), metres(b)
+        vx, vy = bx - ax, by - ay
+        k = max(0, min(1, ((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy or 1)))
+        return math.hypot(ax + vx * k - px, ay + vy * k - py)
+
+    mid = (origin[0], origin[1] + 0.0005)
+    assert seg_dist((origin[0] + 0.0001, mid[1]), origin, (origin[0], origin[1] + 0.001)) < 11.2, "a point beside the middle of a segment is near it"
+
+    edges, seen, pieces = [], set(), []  # pieces: every stretch of a corridor with the two kept nodes of its edge
     for start in sorted(kept):
         for nxt, w in adjacency[start]:
             first, prev_n, cur, length = nxt, start, nxt, dist(pos[start], pos[nxt])
+            walked = [start, nxt]
             while cur not in kept:
                 step = next(x for x in adjacency[cur] if x[0] != prev_n)
                 length += dist(pos[cur], pos[step[0]])
                 prev_n, cur = cur, step[0]
+                walked.append(cur)
             key = (min(start, cur), max(start, cur), w["id"], round(length))
             if key in seen or start == cur:
                 continue
             seen.add(key)
+            pieces += [(pos[u], pos[v], start, cur) for u, v in zip(walked, walked[1:])]
             tags, kind = w["tags"], edge_type(w["tags"])
             a, b = start, cur
             one_way = kind == "escalator" and tags.get("conveying") != "reversible"
@@ -150,8 +165,13 @@ def main(src, dst):
                    and ("shop" in tags or tags.get("amenity") in AMENITIES))
         if not (is_exit or is_shop):
             continue
-        near = min(kept, key=lambda n: dist(pos[n], where))
-        gap = dist(pos[near], where)
+        if is_exit:  # an exit hangs on the nearest kept node, as before
+            near = min(kept, key=lambda n: dist(pos[n], where))
+            gap = dist(pos[near], where)
+        else:  # a shop is measured to the corridor itself, then hangs on the nearer end of that edge: a shop beside
+            # the middle of a long straight corridor used to count as far, because the corridor has no node there
+            gap, _, _, end_a, end_b = min((seg_dist(where, a, b), i, 0, u, v) for i, (a, b, u, v) in enumerate(pieces))
+            near = min((end_a, end_b), key=lambda n: dist(pos[n], where))
         if gap > (PLACE_RADIUS_M if is_exit else SHOP_RADIUS_M):
             continue
         common = {"nearest_node": node_id(near), "lat": where[0], "lon": where[1], "draw": draw_at(where),

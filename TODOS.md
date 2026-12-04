@@ -21,3 +21,7 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 ## Skipped on purpose
 
 - E11 Vibration at each turn. iOS Safari has no vibration API, so half the phones would get nothing.
+
+## Route end is far from the shop (found 2026-12-03)
+
+After shops were measured to the corridor itself, 186 shops count as reachable, but for 115 of them the route ends at a corridor node more than 40 m from the shop, because a route can only end at the two ends of a corridor stretch. Fix: cut a node into the corridor opposite the shop in `tools/extract_corridor.py`. Set aside by the owner in favour of the connectivity graph (`docs/designs/umeda-connectivity-graph.md`). `PLAN.md` still says 79 reachable shops in several places.
