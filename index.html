@@ -328,6 +328,22 @@ function saveRecord(st, key, id, answer, now = new Date()) {  // reads again fir
   Object.defineProperty(all, id, { value: { answer, date: localDate(now) }, enumerable: true, configurable: true, writable: true });
   try { st.setItem(key, JSON.stringify(all)); return true; } catch { return false; }
 }
+// Shares connector answers with other players. An answer given with no signal stays unsent and goes out on the next load or when the phone is back online.
+let sending = false;
+async function sendLinks(st = store, post = (id, answer) => fetch('api/answers', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, answer }) })) {
+  if (!st || sending) return;
+  sending = true;
+  try {
+    for (const id of Object.keys(loadRecords(st, LINK_KEY))) {
+      const r = validRecord(loadRecords(st, LINK_KEY), id);
+      if (!r || r.sent === r.answer) continue;
+      const res = await post(id, r.answer).catch(() => null);
+      if (!res?.ok) return;  // no signal or no server: try again later
+      const all = loadRecords(st, LINK_KEY);
+      if (validRecord(all, id)?.answer === r.answer) { all[id].sent = r.answer; try { st.setItem(LINK_KEY, JSON.stringify(all)); } catch {} }
+    }
+  } finally { sending = false; }
+}
 const countYes = (all, ids) => [...ids].filter(id => validRecord(all, id)?.answer === 'yes').length;
 function loadWalked(st, key) {
   const v = st ? readJson(st, key) : null;
@@ -529,7 +545,7 @@ function tokenImage([color, icon]) {
 const FLOOR_H = 4, HALF = 3, NEAR = 0.4, SEE = 90, TOP_NEAR = 45, SPEED = 7, SIGN_M = 3, LOOK_MAX = Math.PI / 3;
 const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, steps: [], marked: 0 };
 const ui = { layout: 'plan', view: 'first', chip: null, text: '', fromText: '', from: null, to: null, picked: false, route: 'none', panel: null, lastSpoken: '', parts: [] };
-const world = { zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
+const world = { counts: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
 const store = probeStorage((() => { try { return window.localStorage; } catch { return null; } })());
 const mem = { links: loadRecords(store, LINK_KEY), records: loadRecords(store, CONFIRM_KEY), walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -782,13 +798,15 @@ function paintSteps() {
     add(words.text, floor);
     const li = ol.lastChild, old = validRecord(mem.links, c.id);
     li.append(el('span', { className: 'tags', textContent: ' ' + words.tags.join('・') }));
+    const n = world.counts[c.id];
+    if (n) li.append(el('span', { className: 'tags', textContent: ` 其他玩家：對 ${Number(n.yes) || 0}・不對 ${Number(n.no) || 0}` }));
     if (!store) continue;
-    // Anyone on site can confirm or deny a connector; the answer stays on this device for now.
+    // Anyone on site can confirm or deny a connector; the answer is kept on this device and shared with other players.
     const answers = el('span', { className: 'verify' });
     for (const [text, answer] of [['對', 'yes'], ['不對', 'no']]) {
       const b = el('button', { type: 'button', textContent: text });
       b.setAttribute('aria-pressed', String(old?.answer === answer));
-      b.addEventListener('click', () => { if (saveRecord(store, LINK_KEY, c.id, answer)) mem.links = loadRecords(store, LINK_KEY); paintSteps(); say('已記下。'); });
+      b.addEventListener('click', () => { if (saveRecord(store, LINK_KEY, c.id, answer)) mem.links = loadRecords(store, LINK_KEY); paintSteps(); say('已記下。'); sendLinks(); });
       answers.append(b);
     }
     li.append(el('span', { className: 'note', textContent: ' 你在現場嗎？這一段：' }), answers);
@@ -1008,10 +1026,19 @@ function begin(data, zones, anchors) {
 }
 
 function credit(extra = '') {
-  $('credit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''} 店的圖示是依商品類別畫的，不是商標或照片。桌面驗證中，尚未實地校對。` : ''}`;
+  $('credit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''} 你按的「對／不對」會匿名送出，和其他玩家共用。 店的圖示是依商品類別畫的，不是商標或照片。桌面驗證中，尚未實地校對。` : ''}`;
 }
 
 selfCheck();
+{  // an answer given with no signal is sent once the signal is back, and never twice
+  const st = fakeStorage(), sent = [];
+  let up = false;
+  const post = async (id, answer) => { if (up) sent.push(id + answer); return { ok: up }; };
+  saveRecord(st, LINK_KEY, 'c01', 'yes');
+  sendLinks(st, post).then(() => { up = true; return sendLinks(st, post); }).then(() => sendLinks(st, post))
+    .then(() => check(sent.join() === 'c01yes' && loadRecords(st, LINK_KEY).c01.sent === 'yes', 'an unsent answer is sent once, after the signal is back'));
+}
+addEventListener('online', () => sendLinks());
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(err => console.error(err));  // offline copy; needs https or localhost
 const readData = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
 const optional = name => readData(name).catch(err => { console.error(err); return null; });  // without the zone graph the page still routes over the corridors
@@ -1019,6 +1046,8 @@ Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('u
   .then(([data, zones, anchors]) => {
     try { begin(data, zones, anchors); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
     credit();
+    sendLinks();
+    fetch('api/answers').then(r => r.ok ? r.json() : null).then(c => { if (c && typeof c === 'object') { world.counts = c; paintSteps(); } }).catch(() => {});  // other players' answers; the page works without them
   }, err => {
     console.error(err);
     $('hudText').textContent = '資料檔讀不到。';
