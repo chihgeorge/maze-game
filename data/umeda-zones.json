@@ -20,7 +20,16 @@
   "fukoku-press-2010": "富国生命 ニュースリリース (2010-11-18, fukoku-life.co.jp)。2026-12-04 閲覧。事実のみ記録",
   "osakametro-t20": "Osaka Metro 東梅田駅 駅構内図・バリアフリー経路 (subway.osakametro.co.jp/station_guide/T/t20)。2026-12-04 閲覧。事実のみ記録",
   "hankyu-sun-hiroba": "阪急阪神ビルマネジメント 阪急サン広場 (hhbm-space.hankyu-hanshin.co.jp)。2026-12-04 閲覧。事実のみ記録",
-  "impress-links-2019": "Impress Watch 記事 (2019-06, watch.impress.co.jp/docs/news/1188037.html)。事業者発表の報道。2026-12-04 閲覧。事実のみ記録"
+  "impress-links-2019": "Impress Watch 記事 (2019-06, watch.impress.co.jp/docs/news/1188037.html)。事業者発表の報道。2026-12-04 閲覧。事実のみ記録",
+  "osaka-bf-umeda04": "大阪市 梅田地区バリアフリーマップ 乗換経路 (umeda04-1/04-3, 2026-06 版, city.osaka.lg.jp)。CC BY 4.0。2026-12-04 閲覧",
+  "apir-access": "アジア太平洋研究所 大阪駅アクセス経路案内 PDF (apir.or.jp)。第三者の案内。2026-12-04 閲覧。事実のみ記録",
+  "tanigaku-access": "谷岡学園 梅田サテライト アクセス案内 PDF (tanigaku.ac.jp)。第三者の案内。2026-12-04 閲覧。事実のみ記録",
+  "kiddyland-michi": "キデイランド 大阪梅田店 道案内ページ (kiddyland.co.jp/etc/midosujiumeda_michi)。2026-12-04 閲覧。事実のみ記録",
+  "osakametro-m16": "Osaka Metro 御堂筋線梅田駅 駅構内図・バリアフリー経路 (subway.osakametro.co.jp/station_guide/M/m16)。2026-12-04 閲覧。事実のみ記録",
+  "osakametro-y11": "Osaka Metro 西梅田駅 出入口・周辺地図 (subway.osakametro.co.jp/station_guide/Y/y11)。2026-12-04 閲覧。事実のみ記録",
+  "osaka-news-ekimae4": "osaka-news.jp 道案内記事「東梅田駅から大阪駅前第4ビル」。2026-12-04 閲覧。事実のみ記録",
+  "osaka-city-taisaku": "大阪市「大阪駅周辺地区 浸水対策計画 (ver.2)」参考1 接続ビル一覧 (city.osaka.lg.jp)。2026-12-04 閲覧。事実のみ記録",
+  "wikipedia-ja-sanbangai": "Wikipedia 日本語版「阪急三番街」「阪急グランドビル」。二次資料。2026-12-04 閲覧"
  },
  "zones": [
   {
@@ -178,6 +187,41 @@
   {
    "id": "hep5-b1",
    "facility": "HEP FIVE",
+   "floor": "B1"
+  },
+  {
+   "id": "gfo-north-2f",
+   "facility": "グランフロント大阪 北館",
+   "floor": "2F"
+  },
+  {
+   "id": "gfo-south-b1",
+   "facility": "グランフロント大阪 南館",
+   "floor": "B1"
+  },
+  {
+   "id": "northgate-b1",
+   "facility": "ノースゲートビルディング",
+   "floor": "B1"
+  },
+  {
+   "id": "midosuji-north-b1",
+   "facility": "御堂筋線梅田駅 北改札前",
+   "floor": "B1"
+  },
+  {
+   "id": "hankyu-st-b1",
+   "facility": "大阪梅田",
+   "floor": "B1"
+  },
+  {
+   "id": "hankyu-st-3f",
+   "facility": "大阪梅田",
+   "floor": "3F"
+  },
+  {
+   "id": "yodobashi-b1",
+   "facility": "ヨドバシ梅田タワー",
    "floor": "B1"
   }
  ],
@@ -683,12 +727,12 @@
    "from": "tanimachi-gates-b1",
    "to": "ekimae4-b1",
    "type": "通道",
-   "name": "東梅田駅から第4ビル地下1階へ",
+   "name": "東梅田駅 南改札から第4ビル地下1階の入口へ（階段・エスカレーターを上がる）",
    "direction": "both",
-   "step_free": "unknown",
+   "step_free": "no",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "desk",
    "sources": [
     {
      "source": "ekimae4-official",
@@ -699,6 +743,11 @@
      "source": "osaka-annai-ekimae",
      "date": "2026-12-04",
      "claim": "谷町線（東梅田駅）や阪急方面から来ると地下1階の連絡通路からビルに入ると書かれている（ビル名なし）。第4ビルの地下1階というのは二つの来源を合わせた推測"
+    },
+    {
+     "source": "osaka-news-ekimae4",
+     "date": "2026-12-04",
+     "claim": "東梅田駅 南改札から階段・エスカレーターを上がり、地下通路を進むと第4ビル地下1階の入口に着くと書かれている"
     }
    ]
   },
@@ -1040,12 +1089,17 @@
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "none",
+   "verified": "desk",
    "sources": [
     {
      "source": "kc-space-access",
      "date": "2026-12-04",
      "claim": "JR大阪駅から広場を渡った先が南館の2Fだと書かれている。手段は書かれていない"
+    },
+    {
+     "source": "apir-access",
+     "date": "2026-12-04",
+     "claim": "JR大阪駅 中央北口（2階）から連絡デッキで南館2階へ行けると書かれている"
     }
    ]
   },
@@ -1108,6 +1162,144 @@
      "source": "whity-evac-plan-2025",
      "date": "2026-12-04",
      "claim": "HEPファイブとの接続口は1か所と書かれている。ビル側の階は書かれていない（B1 は推測）"
+    }
+   ]
+  },
+  {
+   "id": "c31",
+   "from": "gfo-south-2f",
+   "to": "gfo-north-2f",
+   "type": "通道",
+   "name": "南館と北館を結ぶ2階の連絡デッキ",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "apir-access",
+     "date": "2026-12-04",
+     "claim": "南館2階を通り抜け、連絡デッキで北館2階へ行けると書かれている"
+    }
+   ]
+  },
+  {
+   "id": "c32",
+   "from": "gfo-south-b1",
+   "to": "northgate-b1",
+   "type": "通道",
+   "name": "南館 地下1階とノースゲートビルの地下通路",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "tanigaku-access",
+     "date": "2026-12-04",
+     "claim": "南館（タワーA）の地下1階は JR大阪駅ノースゲートビルと地下通路で直結と書かれている"
+    }
+   ]
+  },
+  {
+   "id": "c33",
+   "from": "midosuji-north-b1",
+   "to": "hankyu-st-b1",
+   "type": "坡道",
+   "name": "北改札を出て右のスロープから阪急三番街 南館へ",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "kiddyland-michi",
+     "date": "2026-12-04",
+     "claim": "北改札（地下1階）を出て右手のスロープへ進み、まっすぐ行くと阪急三番街 南館に入ると書かれている。OSM の建物「大阪梅田」が三番街 南館を含むというのは当データの推測"
+    },
+    {
+     "source": "osakametro-m16",
+     "date": "2026-12-04",
+     "claim": "北改札からスロープを経て阪急三番街方面へ行けると書かれている。階は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "c34",
+   "from": "midosuji-north-b1",
+   "to": "hankyu-st-3f",
+   "type": "電梯",
+   "name": "阪急ターミナルビルのエレベーター⑤（3階改札口〜地下1階）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-umeda04",
+     "date": "2026-12-04",
+     "claim": "阪急大阪梅田駅3階改札口から阪急ターミナルビルのエレベーター⑤で地下1階へ下り、御堂筋線梅田駅 北改札へ行くと書かれている。接続部にスロープあり"
+    }
+   ]
+  },
+  {
+   "id": "c35",
+   "from": "midosuji-north-b1",
+   "to": "ground",
+   "type": "電梯",
+   "name": "ヨドバシ梅田ビルのエレベーター",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osakametro-m16",
+     "date": "2026-12-04",
+     "claim": "北改札からヨドバシカメラ梅田ビルのエレベーターで地上へ出ると書かれている"
+    }
+   ]
+  },
+  {
+   "id": "c36",
+   "from": "tanimachi-gates-b1",
+   "to": "ekimae4-b2",
+   "type": "樓梯",
+   "name": "東梅田駅から第4ビル地下2階への下り階段",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-news-ekimae4",
+     "date": "2026-12-04",
+     "claim": "第4ビル方面の地下通路の先に下り階段があり、地下2階へはそこを下りると書かれている"
+    }
+   ]
+  },
+  {
+   "id": "g09",
+   "from": "midosuji-north-b1",
+   "to": "yodobashi-b1",
+   "type": "通道",
+   "name": "北改札前からヨドバシ梅田タワー地下1階へ",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "impress-links-2019",
+     "date": "2026-12-04",
+     "claim": "ヨドバシ梅田タワーは地下1階レベルで周辺と行き来できると書かれている。相手が北改札前だとは書かれていない（推測）"
     }
    ]
   }
@@ -1209,6 +1401,78 @@
    ],
    "claim": "歩行者デッキでつながり、地下1階・1階・2階レベルで移動できると書かれている。地下1階の相手は書かれていない",
    "source": "impress-links-2019",
+   "date": "2026-12-04"
+  },
+  {
+   "between": [
+    "ハービスENT",
+    "西梅田地下道・西梅田駅"
+   ],
+   "claim": "ハービスENT は西梅田地下道と西梅田駅に接続、ハービスOSAKA は西梅田地下道に接続と書かれている。階は書かれていない",
+   "source": "osaka-city-taisaku",
+   "date": "2026-12-04"
+  },
+  {
+   "between": [
+    "ハービスENT",
+    "四つ橋線西梅田駅 出口4-A"
+   ],
+   "claim": "出口4-A はハービスENT連絡口・ヒルトンプラザウエスト連絡口と書かれている",
+   "source": "osakametro-y11",
+   "date": "2026-12-04"
+  },
+  {
+   "between": [
+    "阪急グランドビル B1",
+    "阪急サン広場地下通り"
+   ],
+   "claim": "地下1階に阪急サン広場地下通りがあると書かれている。何とつながるかは書かれていない",
+   "source": "wikipedia-ja-sanbangai",
+   "date": "2026-12-04"
+  },
+  {
+   "between": [
+    "HEPナビオ",
+    "ホワイティうめだ"
+   ],
+   "claim": "接続口は4か所と書かれている。階は書かれていない",
+   "source": "whity-evac-plan-2025",
+   "date": "2026-12-04"
+  },
+  {
+   "between": [
+    "HEP FIVE",
+    "ホワイティうめだ"
+   ],
+   "claim": "市の地図は HEPファイブ前のホワイティを B1F と記す。ビル側の資料が B2 と呼ぶという未確認情報があり、g08 の階は未確定",
+   "source": "osaka-bf-umeda04",
+   "date": "2026-12-04"
+  },
+  {
+   "between": [
+    "阪急三番街 北館",
+    "阪急三番街 南館"
+   ],
+   "claim": "北館と南館は地下2階の連絡通路2本で結ばれ、地下1階にはないと書かれている。OSM の建物との対応が不明",
+   "source": "wikipedia-ja-sanbangai",
+   "date": "2026-12-04"
+  },
+  {
+   "between": [
+    "大阪駅前第4ビル",
+    "ディアモール大阪・東梅田駅"
+   ],
+   "claim": "第4ビルは両方の接続ビルに挙がっている。階は書かれていない",
+   "source": "osaka-city-taisaku",
+   "date": "2026-12-04"
+  },
+  {
+   "between": [
+    "NU茶屋町・ギャザ阪急・梅田楽天地ビル・堂島アーバンライフ・EXCEL UMEDA・ACTⅢ・GUILDビル・阪急芝田町ビル",
+    "梅田の地下街・駅"
+   ],
+   "claim": "市の接続ビル一覧（55棟）にもホワイティの接続施設（19）にも載っていない。「つながっていない」と書いた資料はない",
+   "source": "osaka-city-taisaku",
    "date": "2026-12-04"
   }
  ]
