@@ -1,0 +1,375 @@
+{
+ "attribution": "大阪市 梅田地区バリアフリーマップ、CC BY 4.0、加工あり",
+ "note": "Facts only: which zones connect and by what. No OSM node ids here (see docs/designs/umeda-connectivity-graph.md).",
+ "sources": {
+  "osaka-bf-transfer-2": "大阪市 交通バリアフリーマップ 梅田 各鉄道駅間の乗り換え経路 2 (umeda04-2, 2026-06)",
+  "osaka-bf-transfer-3": "大阪市 交通バリアフリーマップ 梅田 各鉄道駅間の乗り換え経路 3 (umeda04-3, 2026-06)",
+  "osaka-bf-area-2": "大阪市 梅田地区バリアフリーマップ 駅周辺 2 (umeda02-2, 2026-06)",
+  "osaka-bf-route-1": "大阪市 交通バリアフリーマップ 梅田 地下ルート及び歩道橋の詳細情報 1 (umeda05-1, 2026-06)",
+  "osaka-bf-route-3": "大阪市 交通バリアフリーマップ 梅田 地下ルート及び歩道橋の詳細情報 3 (umeda05-3, 2026-07)"
+ },
+ "zones": [
+  {
+   "id": "whity-b1",
+   "facility": "ホワイティうめだ",
+   "floor": "B1"
+  },
+  {
+   "id": "diamor-b1",
+   "facility": "ディアモール大阪",
+   "floor": "B1"
+  },
+  {
+   "id": "kitashinchi-b1",
+   "facility": "JR北新地駅",
+   "floor": "B1",
+   "part": "改札外コンコース"
+  },
+  {
+   "id": "midosuji-south-b1",
+   "facility": "御堂筋線梅田駅 南改札付近の通路",
+   "floor": "B1"
+  },
+  {
+   "id": "tanimachi-gates-b1",
+   "facility": "谷町線東梅田駅 各改札への通路",
+   "floor": "B1"
+  },
+  {
+   "id": "hanshin-east-passage-b1",
+   "facility": "阪神百貨店東側の通路",
+   "floor": "B1"
+  },
+  {
+   "id": "nishi-umeda-b1",
+   "facility": "四つ橋線西梅田駅 南改札前",
+   "floor": "B1"
+  },
+  {
+   "id": "hankyu-dept-passage-b1",
+   "facility": "阪急百貨店への通路",
+   "floor": "B1"
+  },
+  {
+   "id": "ground",
+   "facility": "地上",
+   "floor": "1F"
+  },
+  {
+   "id": "hanshin-east-b2",
+   "facility": "阪神大阪梅田駅 東口",
+   "floor": "B2"
+  },
+  {
+   "id": "daimaru-front-passage-b1",
+   "facility": "大丸梅田前の地下通路（JR大阪駅コンコース方面）",
+   "floor": "B1"
+  }
+ ],
+ "connectors": [
+  {
+   "id": "c01",
+   "from": "midosuji-south-b1",
+   "to": "whity-b1",
+   "type": "坡道",
+   "name": "御堂筋線南改札付近の通路とホワイティうめだの接続部",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-transfer-2",
+     "date": "2026-12-03",
+     "claim": "D 路線: 接続部⑨にスロープあり"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "from": "whity-b1",
+   "to": "tanimachi-gates-b1",
+   "type": "坡道",
+   "name": "ホワイティうめだと谷町線各改札への通路の接続部",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-transfer-2",
+     "date": "2026-12-03",
+     "claim": "D 路線: 接続部⑩にスロープあり"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "from": "midosuji-south-b1",
+   "to": "hanshin-east-passage-b1",
+   "type": "通道",
+   "name": "御堂筋線南改札前から阪神百貨店東側の通路⑭へ",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-transfer-2",
+     "date": "2026-12-03",
+     "claim": "F 路線: 南改札前から阪神百貨店東側の通路⑭を通る"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "from": "hanshin-east-passage-b1",
+   "to": "diamor-b1",
+   "type": "坡道",
+   "name": "通路⑭とディアモール大阪の接続部",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-transfer-2",
+     "date": "2026-12-03",
+     "claim": "F 路線: 接続部⑮にスロープあり"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "from": "diamor-b1",
+   "to": "kitashinchi-b1",
+   "type": "坡道",
+   "name": "ディアモール大阪とJR北新地駅の接続部（西改札口側）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-transfer-2",
+     "date": "2026-12-03",
+     "claim": "F 路線: 接続部⑰にスロープあり"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "from": "kitashinchi-b1",
+   "to": "nishi-umeda-b1",
+   "type": "坡道",
+   "name": "JR北新地駅と四つ橋線西梅田駅の接続部",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-transfer-3",
+     "date": "2026-12-03",
+     "claim": "G 路線: 接続部⑲⑳にスロープあり"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "from": "whity-b1",
+   "to": "hankyu-dept-passage-b1",
+   "type": "通道",
+   "name": "ホワイティうめだと阪急百貨店への通路の接続部",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-transfer-3",
+     "date": "2026-12-03",
+     "claim": "I 路線: 接続部㉒を経由"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "from": "ground",
+   "to": "kitashinchi-b1",
+   "type": "電梯",
+   "name": "エレベーター19（第1ビルと第2ビルの間の南側）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-area-2",
+     "date": "2026-12-03",
+     "claim": "19: 地上⇔北新地駅西改札口(B1F)、改札外"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "from": "ground",
+   "to": "kitashinchi-b1",
+   "type": "電梯",
+   "name": "エレベーター20（第3ビル南東）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-area-2",
+     "date": "2026-12-03",
+     "claim": "20: 地上⇔北新地駅西改札口(B1F)、改札外"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "from": "diamor-b1",
+   "to": "kitashinchi-b1",
+   "type": "通道",
+   "name": "第2ビルと第3ビルの間の通路",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-route-3",
+     "date": "2026-12-03",
+     "claim": "ディアモール東側から北新地駅コンコースへ誘導ブロックの線が続く。南端にスロープ記号あり"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "from": "diamor-b1",
+   "to": "whity-b1",
+   "type": "通道",
+   "name": "ホワイティうめだ（ミッケ）・阪神百貨店への通路との交差部",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-route-3",
+     "date": "2026-12-03",
+     "claim": "写真⑤の交差部。近くに「段差あり」の表示とスロープ記号"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "from": "diamor-b1",
+   "to": "daimaru-front-passage-b1",
+   "type": "通道",
+   "name": "梅田クロスト付近",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-route-3",
+     "date": "2026-12-03",
+     "claim": "写真①②: JR大阪駅コンコースにつながる大丸梅田前の地下通路がディアモールに続く。スロープ記号あり"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "from": "ground",
+   "to": "whity-b1",
+   "type": "電梯",
+   "name": "泉の広場付近のエレベーター",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-route-1",
+     "date": "2026-12-03",
+     "claim": "泉の広場付近: 地上につながるエレベーター（駅構外）"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "from": "ground",
+   "to": "tanimachi-gates-b1",
+   "type": "電梯",
+   "name": "エレベーター14",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-area-2",
+     "date": "2026-12-03",
+     "claim": "14: 地上⇔東梅田駅 中西改札・中東改札・南改札(B1F)"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "from": "ground",
+   "to": "midosuji-south-b1",
+   "type": "電梯",
+   "name": "エレベーター8・9",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-area-2",
+     "date": "2026-12-03",
+     "claim": "8・9 の位置。駅周辺1の表: 地上・上空デッキ(2F)⇔御堂筋線南改札(B1F)"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "from": "midosuji-south-b1",
+   "to": "hanshin-east-b2",
+   "type": "電梯",
+   "name": "エレベーター21",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-bf-area-2",
+     "date": "2026-12-03",
+     "claim": "21: 地上・上空デッキ(2F)⇔阪神東口(B2F)。乗り換え経路2 の写真⑫: 地下1階⇔地下2階"
+    }
+   ]
+  }
+ ]
+}
