@@ -2,7 +2,9 @@
 
 OSM has no corridors inside most buildings, so the page shows a building floor as a card with its shops.
 Run:
-  python3 tools/extract_buildings.py osm.json data/umeda-buildings.json
+  python3 tools/extract_buildings.py osm.json data/umeda-buildings.json data/umeda-underground.json
+The third file is the output of extract_corridor.py: its corridor nodes that lie inside a building's outline are listed
+with the building, so the page can join that floor of the building to the drawn corridors.
 """
 import collections, datetime, json, sys
 from extract_corridor import AMENITIES, clean
@@ -20,8 +22,9 @@ def inside(pt, ring):  # ray casting; pt and ring are (lat, lon)
     return hit
 
 
-def main(src, dst):
+def main(src, dst, corridors="data/umeda-underground.json"):
     dump = json.load(open(src))
+    corridor_nodes = json.load(open(corridors))["nodes"]
     pos = {e["id"]: (e["lat"], e["lon"]) for e in dump["elements"] if e["type"] == "node"}
     ways = {e["id"]: e for e in dump["elements"] if e["type"] == "way"}
     ring = lambda w: [pos[n] for n in w["nodes"] if n in pos]
@@ -73,9 +76,15 @@ def main(src, dst):
     for i, by_level in floors.items():
         if sum(len(v) for v in by_level.values()) < MIN_SHOPS:
             continue
-        name, source, _ = buildings[i]
+        name, source, rings = buildings[i]
+        under = collections.defaultdict(list)  # floor -> corridor nodes inside the outline
+        for n in corridor_nodes:
+            if any(inside((n["lat"], n["lon"]), r) for r in rings):
+                under[n["height_order"]].append(n["id"])
+                by_level[n["height_order"]] += []  # the floor exists even when OSM has no shop on it
         out.append({"name": name, "source": source,
-                    "floors": {str(level): sorted(shops, key=lambda s: s["name"]["ja"]) for level, shops in sorted(by_level.items())}})
+                    "floors": {str(level): sorted(shops, key=lambda s: s["name"]["ja"]) for level, shops in sorted(by_level.items())},
+                    "corridor_nodes": {str(level): ids for level, ids in sorted(under.items())}})
     out.sort(key=lambda b: -sum(len(v) for v in b["floors"].values()))
     assert len({b["name"] for b in out}) == len(out), "two buildings share a name"
     assert any(b["name"] == "大阪駅前第1ビル" and "-2" in b["floors"] for b in out), "大阪駅前第1ビル B2 is missing"
@@ -84,7 +93,8 @@ def main(src, dst):
         "licence": "ODbL 1.0 (derived from OpenStreetMap). © OpenStreetMap contributors. https://www.openstreetmap.org/copyright",
         "note": "Shops by building and floor. level is the OSM level: 0 is the ground floor (1F), -1 is B1. "
                 "inside_below lists every underground shop that sits inside a named building, so the page can tell "
-                "a shop in a building from a shop on a public passage.",
+                "a shop in a building from a shop on a public passage. corridor_nodes: nodes of umeda-underground.json that lie "
+                "inside the building's outline, by floor; this comes from the shapes in OSM, not from a statement that the floor and the corridor are joined.",
         "source_date": datetime.date.today().isoformat(),
         "buildings": out,
         "inside_below": sorted(below),
@@ -96,4 +106,4 @@ def main(src, dst):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

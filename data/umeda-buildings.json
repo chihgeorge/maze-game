@@ -1,6 +1,6 @@
 {
  "licence": "ODbL 1.0 (derived from OpenStreetMap). © OpenStreetMap contributors. https://www.openstreetmap.org/copyright",
- "note": "Shops by building and floor. level is the OSM level: 0 is the ground floor (1F), -1 is B1. inside_below lists every underground shop that sits inside a named building, so the page can tell a shop in a building from a shop on a public passage.",
+ "note": "Shops by building and floor. level is the OSM level: 0 is the ground floor (1F), -1 is B1. inside_below lists every underground shop that sits inside a named building, so the page can tell a shop in a building from a shop on a public passage. corridor_nodes: nodes of umeda-underground.json that lie inside the building's outline, by floor; this comes from the shapes in OSM, not from a statement that the floor and the corridor are joined.",
  "source_date": "2026-12-04",
  "buildings": [
   {
@@ -977,6 +977,11 @@
       "source": "OpenStreetMap node 14091699558"
      }
     ]
+   },
+   "corridor_nodes": {
+    "-1": [
+     "osm-9320739997"
+    ]
    }
   },
   {
@@ -1593,7 +1598,8 @@
       "source": "OpenStreetMap node 3204227061"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "大阪駅前第1ビル",
@@ -2181,7 +2187,8 @@
       "source": "OpenStreetMap node 14141872364"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "大阪駅",
@@ -2709,6 +2716,15 @@
       "source": "OpenStreetMap node 5230319788"
      }
     ]
+   },
+   "corridor_nodes": {
+    "-1": [
+     "osm-9320740006",
+     "osm-3448863958",
+     "osm-9320740008",
+     "osm-12378689954",
+     "osm-8836160773"
+    ]
    }
   },
   {
@@ -3215,6 +3231,18 @@
       "source": "OpenStreetMap node 4927025027"
      }
     ]
+   },
+   "corridor_nodes": {
+    "-1": [
+     "osm-9014035680",
+     "osm-12215503505",
+     "osm-9014035681",
+     "osm-11738095778"
+    ],
+    "0": [
+     "osm-9014035679",
+     "osm-8987123750"
+    ]
    }
   },
   {
@@ -3581,7 +3609,8 @@
       "source": "OpenStreetMap node 4959785376"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "大阪駅前第2ビル",
@@ -3923,7 +3952,8 @@
       "source": "OpenStreetMap node 6417441522"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "大阪駅前第3ビル",
@@ -4249,7 +4279,8 @@
       "source": "OpenStreetMap node 11046323489"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "グランフロント大阪 南館",
@@ -4537,7 +4568,8 @@
       "source": "OpenStreetMap node 4919245158"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "JPタワー大阪",
@@ -4751,12 +4783,14 @@
       "source": "OpenStreetMap node 14252516545"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "大阪梅田ツインタワーズ・サウス",
    "source": "OpenStreetMap relation 8477476",
    "floors": {
+    "-1": [],
     "0": [
      {
       "name": {
@@ -4891,6 +4925,20 @@
       "source": "OpenStreetMap node 9355260804"
      }
     ]
+   },
+   "corridor_nodes": {
+    "-1": [
+     "osm-5865318058",
+     "osm-12300527178",
+     "osm-12300527177",
+     "osm-12183308980",
+     "osm-12215302955",
+     "osm-12241180681",
+     "osm-12300557403",
+     "osm-12215302969",
+     "osm-12378689948",
+     "osm-12241180680"
+    ]
    }
   },
   {
@@ -5009,7 +5057,8 @@
       "source": "OpenStreetMap node 10297713928"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "サウスゲートビルディング",
@@ -5109,7 +5158,8 @@
       "source": "OpenStreetMap node 6163703511"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "梅田楽天地ビル",
@@ -5193,7 +5243,8 @@
       "source": "OpenStreetMap node 6883894385"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "HEP FIVE",
@@ -5283,7 +5334,8 @@
       "source": "OpenStreetMap node 5634080297"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "大阪梅田ツインタワーズ・ノース",
@@ -5365,6 +5417,17 @@
       "source": "OpenStreetMap node 13027624939"
      }
     ]
+   },
+   "corridor_nodes": {
+    "-1": [
+     "osm-12241180686",
+     "osm-4883607418",
+     "osm-12241180687",
+     "osm-9320747524",
+     "osm-10159437170",
+     "osm-12215302976",
+     "osm-12215302979"
+    ]
    }
   },
   {
@@ -5435,7 +5498,8 @@
       "source": "OpenStreetMap node 5370502688"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "ACTⅢ",
@@ -5493,7 +5557,8 @@
       "source": "OpenStreetMap node 5942818036"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "堂島アーバンライフ",
@@ -5551,7 +5616,8 @@
       "source": "OpenStreetMap node 5811028955"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "ギャザ阪急",
@@ -5617,7 +5683,8 @@
       "source": "OpenStreetMap node 4412477989"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "NU茶屋町",
@@ -5671,7 +5738,8 @@
       "source": "OpenStreetMap node 2293363396"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "大阪富国生命ビル",
@@ -5721,7 +5789,8 @@
       "source": "OpenStreetMap node 8882848619"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "EXCEL UMEDA",
@@ -5775,7 +5844,8 @@
       "source": "OpenStreetMap node 13516918782"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "阪急グランドビル",
@@ -5825,7 +5895,8 @@
       "source": "OpenStreetMap node 5995683227"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "GUILDビル",
@@ -5881,7 +5952,8 @@
       "source": "OpenStreetMap node 13531564871"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   },
   {
    "name": "阪急芝田町ビル",
@@ -5935,7 +6007,8 @@
       "source": "OpenStreetMap node 14367120507"
      }
     ]
-   }
+   },
+   "corridor_nodes": {}
   }
  ],
  "inside_below": [
