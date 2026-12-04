@@ -25,3 +25,12 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 ## Route end is far from the shop (found 2026-12-03)
 
 After shops were measured to the corridor itself, 186 shops count as reachable, but for 115 of them the route ends at a corridor node more than 40 m from the shop, because a route can only end at the two ends of a corridor stretch. Fix: cut a node into the corridor opposite the shop in `tools/extract_corridor.py`. Set aside by the owner in favour of the connectivity graph (`docs/designs/umeda-connectivity-graph.md`). `PLAN.md` still says 79 reachable shops in several places.
+
+## Route over the 1F and 2F corridors (found 2026-12-04, eng review)
+
+- What: let routing use the 1F and 2F corridors (`upper` in `data/umeda-underground.json`), and take in the 11 stairs tagged level "0;1" that join the 1F and 2F pieces.
+- Why: 6 pieces span two or more buildings (for example one 2F piece joins ノースゲートビルディング, ヨドバシ梅田タワー and グランフロント大阪 南館). These are sourced walks between buildings; today routes use guessed 館內上下 connectors there.
+- Pros: cross-building routes get a real path and a distance; the Hankyu side no longer depends only on `g09`.
+- Cons: routes would pass corridors nobody has confirmed, so the step list must mark them; street-level paths once pulled underground routes up (see the comment at `tools/extract_corridor.py:49`), so a rule must stop that.
+- Context: in this round `upper.edges` is for free walking only (`docs/designs/pre-check-indoor-corridors.md`, step 2). Start at `plan()` in `index.html`, which gives only `world.data.edges` to `findRoute`.
+- Depends on: the on-site walk of 2026-12-19, to learn whether the OSM level tags can be trusted.
