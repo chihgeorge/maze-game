@@ -6,7 +6,10 @@
   "osaka-bf-transfer-3": "大阪市 交通バリアフリーマップ 梅田 各鉄道駅間の乗り換え経路 3 (umeda04-3, 2026-06)",
   "osaka-bf-area-2": "大阪市 梅田地区バリアフリーマップ 駅周辺 2 (umeda02-2, 2026-06)",
   "osaka-bf-route-1": "大阪市 交通バリアフリーマップ 梅田 地下ルート及び歩道橋の詳細情報 1 (umeda05-1, 2026-06)",
-  "osaka-bf-route-3": "大阪市 交通バリアフリーマップ 梅田 地下ルート及び歩道橋の詳細情報 3 (umeda05-3, 2026-07)"
+  "osaka-bf-route-3": "大阪市 交通バリアフリーマップ 梅田 地下ルート及び歩道橋の詳細情報 3 (umeda05-3, 2026-07)",
+  "osaka-city-585427": "大阪市 都市整備局「大阪駅前第3・第4ビル間地下連絡通路への広告掲載者を募集します」ページ本文 (ページ番号 585427, 2026-12-02, CC BY 4.0)",
+  "ekimae4-official": "大阪駅前第4ビル 公式サイト トップページ・アクセス (ekimae4.jp)。利用規約のページは見つからず。事実のみ記録",
+  "wikipedia-ja-ekimae": "Wikipedia 日本語版「大阪駅前ビル」(CC BY-SA)。事実のみ、自分の言葉で記録。出典の弱い二次情報"
  },
  "zones": [
   {
@@ -64,6 +67,46 @@
    "id": "daimaru-front-passage-b1",
    "facility": "大丸梅田前の地下通路（JR大阪駅コンコース方面）",
    "floor": "B1"
+  },
+  {
+   "id": "ekimae1-b1",
+   "facility": "大阪駅前第1ビル",
+   "floor": "B1"
+  },
+  {
+   "id": "ekimae1-b2",
+   "facility": "大阪駅前第1ビル",
+   "floor": "B2"
+  },
+  {
+   "id": "ekimae2-b1",
+   "facility": "大阪駅前第2ビル",
+   "floor": "B1"
+  },
+  {
+   "id": "ekimae2-b2",
+   "facility": "大阪駅前第2ビル",
+   "floor": "B2"
+  },
+  {
+   "id": "ekimae3-b1",
+   "facility": "大阪駅前第3ビル",
+   "floor": "B1"
+  },
+  {
+   "id": "ekimae3-b2",
+   "facility": "大阪駅前第3ビル",
+   "floor": "B2"
+  },
+  {
+   "id": "ekimae4-b1",
+   "facility": "大阪駅前第4ビル",
+   "floor": "B1"
+  },
+  {
+   "id": "ekimae4-b2",
+   "facility": "大阪駅前第4ビル",
+   "floor": "B2"
   }
  ],
  "connectors": [
@@ -370,6 +413,128 @@
      "claim": "21: 地上・上空デッキ(2F)⇔阪神東口(B2F)。乗り換え経路2 の写真⑫: 地下1階⇔地下2階"
     }
    ]
+  },
+  {
+   "id": "c17",
+   "from": "ekimae3-b1",
+   "to": "ekimae4-b1",
+   "type": "通道",
+   "name": "大阪駅前第3・第4ビル間地下連絡通路（地下1階）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-city-585427",
+     "date": "2026-12-03",
+     "claim": "名称: 大阪駅前第3・第4ビル間地下連絡通路（地下1階、地下2階）"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "from": "ekimae3-b2",
+   "to": "ekimae4-b2",
+   "type": "通道",
+   "name": "大阪駅前第3・第4ビル間地下連絡通路（地下2階）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-city-585427",
+     "date": "2026-12-03",
+     "claim": "名称: 大阪駅前第3・第4ビル間地下連絡通路（地下1階、地下2階）"
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "from": "ekimae2-b1",
+   "to": "ekimae3-b1",
+   "type": "通道",
+   "name": "第2ビルと第3ビル間の地下1階北側の連絡通路",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "wikipedia-ja-ekimae",
+     "date": "2026-12-03",
+     "claim": "以前は階段があったが、北新地駅の工事に合わせて段差のない動線に改修されたと書かれている"
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "from": "nishi-umeda-b1",
+   "to": "ekimae1-b1",
+   "type": "樓梯",
+   "name": "西梅田駅との連絡通路から第1ビル地下1階へ",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "wikipedia-ja-ekimae",
+     "date": "2026-12-03",
+     "claim": "階段と上りエスカレーター1基。西梅田駅南改札口は第1ビルの地下1階と地下2階の中間の高さと書かれている"
+    }
+   ]
+  }
+ ],
+ "unplaced": [
+  {
+   "between": [
+    "大阪駅前第4ビル",
+    "谷町線東梅田駅"
+   ],
+   "claim": "地下鉄東梅田とはビルと直結。南改札口より徒歩約1分。階は書かれていない",
+   "source": "ekimae4-official",
+   "date": "2026-12-03"
+  },
+  {
+   "between": [
+    "大阪駅前ビル（第1〜第4）",
+    "地下通路（ディアモール大阪など）"
+   ],
+   "claim": "駅前ビルは地下通路と各ビルの地下2階で直結と書かれている。どのビルのどの位置かは書かれていない",
+   "source": "wikipedia-ja-ekimae",
+   "date": "2026-12-03"
+  },
+  {
+   "between": [
+    "大阪駅前第4ビル",
+    "ディアモール大阪"
+   ],
+   "claim": "第4ビルとディアモール大阪は通じていると書かれている。階は書かれていない",
+   "source": "wikipedia-ja-ekimae",
+   "date": "2026-12-03"
+  },
+  {
+   "between": [
+    "大阪駅前第1ビル",
+    "四つ橋線西梅田駅"
+   ],
+   "claim": "階段だけだと人の流れは第1ビル地下2階へ向かうと書かれている。地下2階側の接続の形は書かれていない",
+   "source": "wikipedia-ja-ekimae",
+   "date": "2026-12-03"
+  },
+  {
+   "between": [
+    "大阪駅前ビル（第1〜第4）"
+   ],
+   "claim": "毎日0時から7時と正月三が日はビルが閉鎖されると書かれている",
+   "source": "wikipedia-ja-ekimae",
+   "date": "2026-12-03"
   }
  ]
 }
