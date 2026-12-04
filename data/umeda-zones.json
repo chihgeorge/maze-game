@@ -11,7 +11,16 @@
   "ekimae4-official": "大阪駅前第4ビル 公式サイト トップページ・アクセス (ekimae4.jp)。利用規約のページは見つからず。事実のみ記録",
   "wikipedia-ja-ekimae": "Wikipedia 日本語版「大阪駅前ビル」(CC BY-SA)。事実のみ、自分の言葉で記録。出典の弱い二次情報",
   "osaka-annai-ekimae": "オオサカ案内所「大阪駅前ビル第1〜第4ビルの行き方」(osaka-annai.com/osaka-ekimae-building/)。記事に 2026-09 現地確認とある。2026-12-04 閲覧。個人運営の案内サイト。事実のみ、自分の言葉で記録",
-  "ekimae2-shinkokai": "大阪駅前第2ビル振興会 アクセスページ (osaka-ekimae2biru.jimdofree.com)。2026-12-04 閲覧。事実のみ記録"
+  "ekimae2-shinkokai": "大阪駅前第2ビル振興会 アクセスページ (osaka-ekimae2biru.jimdofree.com)。2026-12-04 閲覧。事実のみ記録",
+  "jptower-press-2024": "JR西日本ほか プレスリリース「JPタワー大阪」(2024-04-03, westjr.co.jp)。2026-12-04 閲覧。事実のみ記録",
+  "daimaru-umeda-access": "大丸梅田店 アクセスページ (daimaru.co.jp/umedamise/access.html)。2026-12-04 閲覧。事実のみ記録",
+  "daimaru-umeda-b1f": "大丸梅田店 B1F フロアガイド (daimaru.co.jp/umedamise/floor/b1f.html)。2026-12-04 閲覧。事実のみ記録",
+  "kc-space-access": "グランフロント大阪 ナレッジキャピタル 貸会議室 アクセスマップ (kc-space.jp/accessmap)。2026-12-04 閲覧。事実のみ記録",
+  "whity-evac-plan-2025": "大阪地下街「東梅田地下空間避難確保・浸水防止計画」(2025-10-01 改定, whity.osaka-chikagai.jp)。2026-12-04 閲覧。事実のみ記録",
+  "fukoku-press-2010": "富国生命 ニュースリリース (2010-11-18, fukoku-life.co.jp)。2026-12-04 閲覧。事実のみ記録",
+  "osakametro-t20": "Osaka Metro 東梅田駅 駅構内図・バリアフリー経路 (subway.osakametro.co.jp/station_guide/T/t20)。2026-12-04 閲覧。事実のみ記録",
+  "hankyu-sun-hiroba": "阪急阪神ビルマネジメント 阪急サン広場 (hhbm-space.hankyu-hanshin.co.jp)。2026-12-04 閲覧。事実のみ記録",
+  "impress-links-2019": "Impress Watch 記事 (2019-06, watch.impress.co.jp/docs/news/1188037.html)。事業者発表の報道。2026-12-04 閲覧。事実のみ記録"
  },
  "zones": [
   {
@@ -110,6 +119,66 @@
    "id": "ekimae4-b2",
    "facility": "大阪駅前第4ビル",
    "floor": "B2"
+  },
+  {
+   "id": "osaka-st-b1",
+   "facility": "大阪駅",
+   "floor": "B1"
+  },
+  {
+   "id": "osaka-st-1f",
+   "facility": "大阪駅",
+   "floor": "1F"
+  },
+  {
+   "id": "osaka-st-2f",
+   "facility": "大阪駅",
+   "floor": "2F"
+  },
+  {
+   "id": "osaka-st-3f",
+   "facility": "大阪駅",
+   "floor": "3F"
+  },
+  {
+   "id": "jptower-1f",
+   "facility": "JPタワー大阪",
+   "floor": "1F"
+  },
+  {
+   "id": "jptower-2f",
+   "facility": "JPタワー大阪",
+   "floor": "2F"
+  },
+  {
+   "id": "southgate-b1",
+   "facility": "サウスゲートビルディング",
+   "floor": "B1"
+  },
+  {
+   "id": "southgate-2f",
+   "facility": "サウスゲートビルディング",
+   "floor": "2F"
+  },
+  {
+   "id": "southgate-3f",
+   "facility": "サウスゲートビルディング",
+   "floor": "3F"
+  },
+  {
+   "id": "gfo-south-2f",
+   "facility": "グランフロント大阪 南館",
+   "floor": "2F"
+  },
+  {
+   "id": "fukoku-b2",
+   "facility": "大阪富国生命ビル",
+   "floor": "B2"
+  },
+  {
+   "id": "hep5-b1",
+   "facility": "HEP FIVE",
+   "floor": "B1"
   }
  ],
  "connectors": [
@@ -865,6 +934,182 @@
      "claim": "どのビルでも、ビルの中で1階に上がれば地上に出られると書かれている。上下の手段と位置は書かれていない"
     }
    ]
+  },
+  {
+   "id": "c24",
+   "from": "osaka-st-1f",
+   "to": "jptower-1f",
+   "type": "通道",
+   "name": "JR大阪駅 西口に直結する1階の貫通通路",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "jptower-press-2024",
+     "date": "2026-12-04",
+     "claim": "JR大阪駅西口に直結し、建物を南北に貫通する1階の通路があると書かれている"
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "from": "southgate-2f",
+   "to": "jptower-2f",
+   "type": "通道",
+   "name": "サウスゲートビルディング経由の歩行者デッキ（2階）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "jptower-press-2024",
+     "date": "2026-12-04",
+     "claim": "JR大阪駅からサウスゲートビルディングを経由してつながる2階の歩行者デッキがあると書かれている"
+    }
+   ]
+  },
+  {
+   "id": "c26",
+   "from": "daimaru-front-passage-b1",
+   "to": "southgate-b1",
+   "type": "通道",
+   "name": "阪神百貨店側の地下道から大丸梅田店 B1F",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "daimaru-umeda-access",
+     "date": "2026-12-04",
+     "claim": "階段や段差が難しい人向けに、地下鉄各駅・JR北新地駅方面からは阪神百貨店側の地下道から B1F に入るよう書かれている。この地下道が当ゾーンと同じ通路かは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "c27",
+   "from": "osaka-st-b1",
+   "to": "southgate-b1",
+   "type": "通道",
+   "name": "大丸梅田店 B1F の JR大阪駅連絡口",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "daimaru-umeda-b1f",
+     "date": "2026-12-04",
+     "claim": "B1F のフロアガイドに「JR大阪駅連絡口」が載っている。手段は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "c28",
+   "from": "osaka-st-3f",
+   "to": "southgate-3f",
+   "type": "電梯",
+   "name": "大阪駅3F 南北連絡橋 南側のエレベーター",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "daimaru-umeda-access",
+     "date": "2026-12-04",
+     "claim": "大阪駅3F南北連絡橋南側のエレベーターから大丸梅田店3Fに入れると書かれている"
+    }
+   ]
+  },
+  {
+   "id": "c29",
+   "from": "osaka-st-2f",
+   "to": "gfo-south-2f",
+   "type": "通道",
+   "name": "JR大阪駅からグランフロント大阪 南館 2F へ",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "kc-space-access",
+     "date": "2026-12-04",
+     "claim": "JR大阪駅から広場を渡った先が南館の2Fだと書かれている。手段は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "c30",
+   "from": "whity-b1",
+   "to": "ground",
+   "type": "電梯",
+   "name": "富国生命ビル内エレベーター",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osakametro-t20",
+     "date": "2026-12-04",
+     "claim": "東梅田駅のバリアフリー経路として、梅田地下街から富国生命ビル内エレベーターで地上へ出ると書かれている"
+    }
+   ]
+  },
+  {
+   "id": "g07",
+   "from": "whity-b1",
+   "to": "fukoku-b2",
+   "type": "通道",
+   "name": "ホワイティうめだと大阪富国生命ビルの接続口",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "fukoku-press-2010",
+     "date": "2026-12-04",
+     "claim": "ビルはホワイティうめだと直結と書かれている。ビル側の階は書かれていない（B2 は推測）"
+    },
+    {
+     "source": "whity-evac-plan-2025",
+     "date": "2026-12-04",
+     "claim": "大阪富国生命ビルとの接続口は3か所と書かれている。階は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "g08",
+   "from": "whity-b1",
+   "to": "hep5-b1",
+   "type": "通道",
+   "name": "ホワイティうめだと HEP FIVE の接続口",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "whity-evac-plan-2025",
+     "date": "2026-12-04",
+     "claim": "HEPファイブとの接続口は1か所と書かれている。ビル側の階は書かれていない（B1 は推測）"
+    }
+   ]
   }
  ],
  "unplaced": [
@@ -911,6 +1156,60 @@
    "claim": "毎日0時から7時と正月三が日はビルが閉鎖されると書かれている",
    "source": "wikipedia-ja-ekimae",
    "date": "2026-12-03"
+  },
+  {
+   "between": [
+    "JPタワー大阪 B1",
+    "西梅田地下歩行者道路 ガーデンアベニュー"
+   ],
+   "claim": "地下1階でガーデンアベニューと接続と書かれている。ガーデンアベニューは当データにゾーンがない",
+   "source": "jptower-press-2024",
+   "date": "2026-12-04"
+  },
+  {
+   "between": [
+    "阪急グランドビル",
+    "ホワイティうめだ"
+   ],
+   "claim": "接続口は2か所と書かれている。階と手段は書かれていない",
+   "source": "whity-evac-plan-2025",
+   "date": "2026-12-04"
+  },
+  {
+   "between": [
+    "阪急三番街",
+    "ホワイティうめだ"
+   ],
+   "claim": "接続口は3か所と書かれている。階は書かれていない",
+   "source": "whity-evac-plan-2025",
+   "date": "2026-12-04"
+  },
+  {
+   "between": [
+    "大阪梅田ツインタワーズ・ノース / サウス",
+    "ホワイティうめだ"
+   ],
+   "claim": "接続口はそれぞれ1か所と書かれている。階は書かれていない",
+   "source": "whity-evac-plan-2025",
+   "date": "2026-12-04"
+  },
+  {
+   "between": [
+    "阪急サン広場地下通り",
+    "御堂筋線梅田駅・ホワイティうめだ"
+   ],
+   "claim": "阪急うめだ本店 地下1階の北側にあり、御堂筋線梅田駅とホワイティうめだをつなぐと書かれている",
+   "source": "hankyu-sun-hiroba",
+   "date": "2026-12-04"
+  },
+  {
+   "between": [
+    "ヨドバシ梅田タワー",
+    "大阪駅・グランフロント大阪"
+   ],
+   "claim": "歩行者デッキでつながり、地下1階・1階・2階レベルで移動できると書かれている。地下1階の相手は書かれていない",
+   "source": "impress-links-2019",
+   "date": "2026-12-04"
   }
  ]
 }

@@ -277,10 +277,11 @@ const LINK_VERB = { 通道: '走通道', 樓梯: '走樓梯', 電扶梯: '搭電
 function buildingZones(zones, buildings) {
   const added = [], connectors = [], shops = {}, nodes = {};
   for (const b of buildings) {
-    const ids = Object.keys(b.floors).map(Number).sort((x, y) => x - y).map(level => {
+    // floors the zone graph names for this building count too, even when OSM has no shop on them
+    const ids = [...new Set([...Object.keys(b.floors).map(Number), ...zones.zones.filter(z => z.facility === b.name).map(z => floorNum(z.floor))])].sort((x, y) => x - y).map(level => {
       const old = zones.zones.find(z => z.facility === b.name && z.floor === floorLabel(level)), id = old?.id ?? `bld:${b.name}:${level}`;
       if (!old) added.push({ id, facility: b.name, floor: floorLabel(level), generated: true });
-      shops[id] = b.floors[level].map(x => ({ ...x, floor: level }));
+      shops[id] = (b.floors[level] ?? []).map(x => ({ ...x, floor: level }));
       if (b.corridor_nodes?.[level]) nodes[id] = b.corridor_nodes[level];  // drawn corridor nodes inside the building's outline on this floor
       return id;
     });
@@ -521,10 +522,10 @@ function selfCheck() {
   check(landing(an, zs.connectors[2], 'A') === 'a1' && landing(an, zs.connectors[0], 'A') === 'a1' && landing(an, zs.connectors[0], 'B') === null, 'landing: the connector node, else the first zone node, else none');
   check([...linkedZones(zs, an)].sort().join() === 'A,B,C,G', 'linked zones: connectors lead on from the corridors, but not through the ground and not by a conflicting connector');
   check(['B2', 'B1', '1F', '3F', '?'].map(floorNum).join() === '-2,-1,0,2,0' && [-2, 0, 2].map(floorLabel).join() === 'B2,1F,3F', 'floor labels and height orders');
-  const bz = buildingZones({ zones: [{ id: 'e1', facility: 'X', floor: 'B1' }], connectors: [{ from: 'e1', to: 'bld:X:-2' }] },
+  const bz = buildingZones({ zones: [{ id: 'e1', facility: 'X', floor: 'B1' }, { id: 'e3', facility: 'X', floor: '3F' }], connectors: [{ from: 'e1', to: 'bld:X:-2' }] },
     [{ name: 'X', floors: { 1: [{ source: 'n3' }], '-2': [{ source: 'n1' }], '-1': [{ source: 'n2' }] }, corridor_nodes: { '-1': ['n9'] } }]);
-  check(bz.nodes.e1.join() === 'n9' && bz.zones.map(z => z.id).join() === 'bld:X:-2,bld:X:1' && bz.connectors.map(c => c.from + '>' + c.to).join() === 'e1>bld:X:1' && bz.shops.e1[0].floor === -1,
-    'building floors: a known floor keeps its zone, neighbours are joined once');
+  check(bz.nodes.e1.join() === 'n9' && bz.zones.map(z => z.id).join() === 'bld:X:-2,bld:X:1' && bz.connectors.map(c => c.from + '>' + c.to).join() === 'e1>bld:X:1,bld:X:1>e3' && bz.shops.e1[0].floor === -1 && bz.shops.e3.length === 0,
+    'building floors: a known floor keeps its zone, a floor without shops still joins, neighbours are joined once');
   const walkway = [{ from: 'a1', to: 'a2', direction: 'both', type: 'flat', length_m: 500 }];
   const zr = (from, to, ban) => findRoute([...walkway, ...zoneEdges(zs, an, from, to)], from, to, ban);
   const total = steps => steps.reduce((m, s) => m + s.edge.length_m, 0);
