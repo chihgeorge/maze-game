@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>梅田地下街導航（原型）</title>
+<style>
+  :root {
+    --page: #fffdf7; --ink: #33402c; --small: #5f6857; --line: #dcd8c9; --card: #ffffff;
+    --main: #2e7d32; --exit: #ffd23f; --error: #ffe1dc;
+    --b1: #8a6d1d; --b2: #2f5d9b; --g0: #2f7d43;
+  }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.5 ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif; margin: 0 auto; max-width: 860px; padding: 12px; color: var(--ink); background: var(--page); }
+  h1 { font-size: 18px; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 0 0 4px; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  button, input { font: inherit; color: inherit; }
+  button { min-height: 44px; border: 1.5px solid var(--line); border-radius: 24px; background: var(--card); padding: 6px 14px; font-weight: 700; cursor: pointer; }
+  button:disabled, input:disabled { opacity: .5; cursor: default; }
+  button.main, button[aria-pressed="true"] { background: var(--main); border-color: var(--main); color: #fff; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ask { display: block; font-size: 20px; font-weight: 700; margin: 12px 0 4px; }
+  .ask small { font-size: 13px; font-weight: 400; color: var(--small); }
+  input[type=search] { width: 100%; min-height: 48px; padding: 8px 16px; border: 1.5px solid var(--line); border-radius: 24px; background: var(--card); }
+  #chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .rows { display: grid; gap: 6px; margin-top: 8px; }
+  .rows button { display: flex; align-items: center; gap: 8px; text-align: left; border-radius: 14px; font-weight: 600; width: 100%; }
+  .rows canvas { width: 32px; height: 32px; flex: none; }
+  .rows .why { font-size: 13px; font-weight: 400; color: var(--small); margin-left: auto; }
+  .toggles label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+  .toggles input { width: 22px; height: 22px; flex: none; }
+  .floor { font-size: 13px; font-weight: 700; color: #fff; background: #555; padding: 1px 8px; border-radius: 12px; flex: none; }
+  .floor.f-1 { background: var(--b1); } .floor.f-2 { background: var(--b2); } .floor.f0 { background: var(--g0); }
+  .none { background: var(--error); padding: 12px; border-radius: 12px; }
+  .note { font-size: 13px; color: var(--small); margin: 6px 0; }
+  ol { padding-left: 24px; } li { margin-bottom: 8px; }
+  #stage { position: relative; }
+  #view { width: 100%; height: 38vh; height: 38dvh; min-height: 220px; display: block; background: #f8f6ef; touch-action: pan-y; cursor: grab; border-radius: 14px; }
+  body.walk #view { height: 56vh; height: 56dvh; min-height: 280px; }
+  #hud { position: absolute; left: 8px; right: 8px; bottom: 8px; background: var(--card); padding: 8px 14px; border-radius: 24px; font-size: 18px; font-weight: 700; display: flex; gap: 8px; align-items: center; pointer-events: none; box-shadow: 0 3px 10px rgba(51,64,44,.22); }
+  #hud .arrow { font-size: 24px; line-height: 1; }
+  #viewMode { position: absolute; right: 8px; top: 8px; box-shadow: 0 3px 10px rgba(51,64,44,.22); }
+  #fps { position: absolute; left: 8px; top: 8px; background: var(--card); padding: 2px 8px; border-radius: 8px; font-size: 13px; }
+  #start { width: 100%; min-height: 48px; font-size: 19px; margin-top: 4px; }
+  #dest { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-weight: 700; }
+  #dest span { flex: 1; }
+  #walkbar { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 8px; }
+  #walkbar button, #lookbar button { min-height: 48px; padding: 4px; }
+  #lookbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  #pos { width: 100%; margin: 12px 0 0; min-height: 44px; }
+  #panel { border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); padding: 12px; margin-top: 8px; }
+  #panel canvas { width: 96px; height: 96px; display: block; }
+  #panel .answers { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 8px 0; }
+  #panel .answers button { padding: 4px; }
+  #panel p { margin: 6px 0; }
+  details { margin-top: 12px; } summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+  textarea { width: 100%; height: 96px; font: 13px/1.4 ui-monospace, monospace; }
+  footer { font-size: 13px; color: var(--small); margin-top: 16px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>梅田地下街導航（原型）</h1>
+<div id="stage">
+  <canvas id="view" role="img" aria-label="走廊畫面：路線的文字說明在下方"></canvas>
+  <div id="fps" hidden></div>
+  <button type="button" id="viewMode">俯視</button>
+  <div id="hud"><span class="arrow" id="hudArrow"></span><span class="floor" id="hudFloor" hidden></span><span id="hudText">載入地圖中…</span></div>
+</div>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<section id="planUi">
+  <label class="ask" for="q">你想去哪？</label>
+  <input type="search" id="q" placeholder="店名（照招牌上的字）" autocomplete="off" disabled>
+  <div id="chips"></div>
+  <div id="rows" class="rows"></div>
+  <label class="ask" for="fromQ">從哪裡出發？ <small id="fromNote"></small></label>
+  <input type="search" id="fromQ" autocomplete="off" disabled>
+  <div id="fromRows" class="rows"></div>
+  <div class="toggles">
+    <label><input type="checkbox" id="noStairs" disabled> 避開樓梯（拖行李箱：電扶梯可以走）</label>
+    <label><input type="checkbox" id="stepFree" disabled> 完全無階梯（輪椅、嬰兒車：只走電梯、坡道、平路）</label>
+  </div>
+  <p class="note">路線、樓梯和店的左右位置都依 OpenStreetMap，尚未現場確認。</p>
+  <p id="summary"></p>
+  <button type="button" id="start" class="main" disabled>開始走</button>
+</section>
+
+<section id="walkUi" hidden>
+  <p id="dest"><span id="destText"></span><button type="button" id="change">改</button></p>
+  <div id="walkbar">
+    <button type="button" id="prev">◀ 上一段</button>
+    <button type="button" id="play" class="main">繼續走</button>
+    <button type="button" id="next">下一段 ▶</button>
+  </div>
+  <div id="lookbar">
+    <button type="button" id="lookL">◀ 看左邊</button>
+    <button type="button" id="lookR">看右邊 ▶</button>
+  </div>
+  <input type="range" id="pos" min="0" max="1000" value="0" aria-label="路線上的位置">
+  <div id="panel" hidden></div>
+</section>
+
+<div id="result"></div>
+<p id="counter" hidden></p>
+<details id="records">
+  <summary>測試用：我的確認紀錄</summary>
+  <p class="note">紀錄只存在這台裝置，不會送到網路上。</p>
+  <button type="button" id="copy">複製我的確認紀錄</button>
+  <textarea id="copyText" readonly hidden aria-label="我的確認紀錄"></textarea>
+</details>
+<footer id="credit"></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const TYPE_TEXT = { stairs: '走樓梯', escalator: '搭電扶梯', elevator: '搭電梯', ramp: '走坡道' };
+const FLOOR_NAME = { 0: '地面', '-1': 'B1', '-2': 'B2' };
+const floorName = f => FLOOR_NAME[f] ?? (f < 0 ? `B${-f}` : `${f + 1}F`);
+const FONT = "ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif";
+const START_NAME = '梅田駅 南改札付近', DEFAULT_TO = '青山フラワーマーケット', FALLBACK_TO = '東梅田駅';
+const CONFIRM_KEY = 'umeda.confirm.v1', WALKED_KEY = 'umeda.walked.v1', NEAR_M = 40, MAX_ROWS = 30;
+
+// ---- Logic with no page access. Every function here has a case in selfCheck(). ----
+
+// Shortest route over the edges. ban lists edge types that must not be used.
+function findRoute(edges, from, to, ban = []) {
+  const next = {};
+  for (const e of edges) {
+    if (ban.includes(e.type)) continue;
+    (next[e.from] ??= []).push({ node: e.to, edge: e, forward: true });
+    if (e.direction === 'both') (next[e.to] ??= []).push({ node: e.from, edge: e, forward: false });
+  }
+  const best = { [from]: 0 }, prev = {}, todo = new Set([from]);
+  while (todo.size) {
+    const u = [...todo].reduce((a, b) => best[a] <= best[b] ? a : b);
+    todo.delete(u);
+    if (u === to) break;
+    for (const step of next[u] ?? []) {
+      const d = best[u] + step.edge.length_m;
+      if (d < (best[step.node] ?? Infinity)) { best[step.node] = d; prev[step.node] = { ...step, from: u }; todo.add(step.node); }
+    }
+  }
+  if (!(to in best)) return null;
+  const steps = [];
+  for (let n = to; n !== from; n = prev[n].from) steps.unshift(prev[n]);
+  return steps;
+}
+
+// One instruction per landmark: flat stretches are joined until a node the traveller can recognise.
+function describe(steps, nodeById) {
+  const lines = [];
+  let metres = 0;
+  steps.forEach((s, i) => {
+    const written = (s.forward ? s.edge.instruction_forward : s.edge.instruction_back)?.ja;
+    const node = nodeById[s.node], before = nodeById[s.from];
+    const mark = node.landmark.ja || node.name.ja;
+    const floor = node.height_order;
+    if (s.edge.type === 'flat' && !written) {
+      metres += s.edge.length_m;
+      if (!mark && i < steps.length - 1 && steps[i + 1].edge.type === 'flat') return;
+      // Two junctions in a row can share the same nearest landmark: say it once.
+      const last = lines.at(-1);
+      if (mark && last?.mark === mark) metres += lines.pop().metres;
+      lines.push({ text: `直走約 ${metres} 公尺，到${mark ? `「${mark}」` : '下一個路口'}`, floor, hours: s.edge.hours, mark, metres });
+      metres = 0;
+    } else {
+      const change = before.height_order === floor ? '' : `，從 ${floorName(before.height_order)} ${floor > before.height_order ? '往上' : '往下'}到 ${floorName(floor)}`;
+      lines.push({ text: written || `${TYPE_TEXT[s.edge.type] ?? s.edge.type}${change}${mark ? `，到「${mark}」` : ''}`, floor, hours: s.edge.hours });
+    }
+  });
+  return lines;
+}
+
+const turnOf = d => Math.atan2(Math.sin(d), Math.cos(d));  // an angle difference folded into -180..180 degrees
+
+// Route points get the distance walked so far (d) and the heading of the segment that starts there (ang).
+function pathOf(pts) {
+  let d = 0, ang = 0;
+  pts.forEach((p, i) => {
+    const q = pts[i + 1];
+    if (q && Math.hypot(q.x - p.x, q.y - p.y) > 0.01) ang = Math.atan2(q.y - p.y, q.x - p.x);
+    p.ang = ang;  // a zero-length segment keeps the last heading
+    if (i) d += Math.max(0.01, Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y));
+    p.d = d;
+  });
+  return pts;
+}
+
+// The next thing the traveller has to do: a turn, a stair, or arriving. P is a pathOf() list; steps[j] leaves P[j].
+function nextMove(P, steps, t, i) {
+  const last = P.length - 1;
+  for (let j = i + 1; j <= last; j++) {
+    const dist = Math.max(0, Math.round(P[j].d - t)), mark = P[j].node.landmark.ja;
+    if (j === last) return { arrow: '⚑', arrive: true, dist };
+    const edge = steps[j].edge, turn = turnOf(P[j].ang - P[j - 1].ang) * 180 / Math.PI;
+    if (edge.type !== 'flat') {
+      const up = P[j + 1].h > P[j].h, level = P[j + 1].h === P[j].h ? '' : `${up ? '往上' : '往下'}到 ${floorName(P[j + 1].node.height_order)}`;
+      return { arrow: up ? '⤴' : '⤵', dist, now: !dist, action: `${TYPE_TEXT[edge.type] ?? edge.type}${level}`, mark: '' };
+    }
+    if (Math.abs(turn) > 30) {
+      const back = Math.abs(turn) > 150;
+      return { arrow: back ? '↩' : turn > 0 ? '➡' : '⬅', dist, now: dist <= 4, action: back ? '回頭' : turn > 0 ? '右轉' : '左轉', mark };
+    }
+  }
+  return { arrow: '⚑', arrive: true, dist: 0 };
+}
+const withMark = m => `${m.action}${m.mark ? `（${m.mark}）` : ''}`;
+const promptText = m => m.arrive ? (m.dist ? `直走 ${m.dist} 公尺到達` : '到了') : `${m.now ? '現在' : `${m.dist} 公尺後`}${withMark(m)}`;
+const spokenText = m => m.arrive ? '到達' : withMark(m);  // for screen readers: no metres, so it changes only with the instruction
+
+const isShop = s => s.kind !== 'toilets';
+// A shop the page can lead to the door of. nodeFloor is the height_order of the shop's nearest_node.
+const isReachable = (s, nodeFloor) => isShop(s) && s.off_path_m <= NEAR_M && s.floor === nodeFloor;
+const reachNote = (s, nodeFloor) => s.off_path_m > NEAR_M ? `只到附近・還差 ${s.off_path_m} 公尺` : s.floor !== nodeFloor ? `只到附近・店在 ${floorName(s.floor)}` : '';
+// How a shop is drawn: 'grey' is not confirmed yet, 'bloom' is confirmed on this device, 'plain' cannot be confirmed.
+const shopLook = (s, reachable, confirmed, isDest) => !reachable ? 'plain' : confirmed ? 'bloom' : isDest ? 'plain' : 'grey';
+
+// Same-named places get the nearest landmark, then a number, so every label in a list is different.
+function setLabels(list, useMark) {
+  const count = key => list.reduce((m, p) => (m[p[key]] = (m[p[key]] ?? 0) + 1, m), {});
+  let c = count('base');
+  for (const p of list) p.label = useMark && c[p.base] > 1 && p.mark ? `${p.base}・${p.mark}` : p.base;
+  c = count('label');
+  const seen = {};
+  for (const p of list) if (c[p.label] > 1) p.numbered = `${p.label}（${seen[p.label] = (seen[p.label] ?? 0) + 1}）`;
+  for (const p of list) if (p.numbered) { p.label = p.numbered; delete p.numbered; }
+  return list;
+}
+
+const norm = s => s.normalize('NFKC').toLowerCase();
+const byName = (a, b) => a.label.localeCompare(b.label, 'ja', { numeric: true });
+const CHIPS = [
+  { label: '出口', test: p => p.type === 'exit' },
+  { label: '廁所', test: p => p.type === 'toilet' },
+  { label: '吃的', test: p => p.type === 'shop' && /^(restaurant|fast_food|pub|bar)$/.test(p.shop.kind) },
+  { label: '咖啡', test: p => p.type === 'shop' && p.shop.kind === 'cafe' },
+  { label: '藥妝', test: p => p.type === 'shop' && /^(pharmacy|chemist|cosmetics)$/.test(p.shop.kind) },
+  { label: '找店', test: p => p.type === 'shop' },
+];
+// Places a walker can reach to the door come first, then name order. At most MAX_ROWS rows.
+function matchRows(list, chip, text) {
+  const t = norm(text.trim());
+  const hit = list.filter(p => (!chip || chip.test(p)) && (!t || norm(p.label).includes(t)))
+    .sort((a, b) => (b.first - a.first) || byName(a, b));
+  return { rows: hit.slice(0, MAX_ROWS), more: Math.max(0, hit.length - MAX_ROWS) };
+}
+
+const playLabel = (t, total, playing) => playing ? '停' : t <= 0 ? '開始走' : t >= total - 0.05 ? '從頭再走' : '繼續走';
+
+// ---- Records on this device only. st is a Storage or null; every function takes the key, so checks never touch real records. ----
+const probeStorage = st => { try { st.setItem('umeda.probe', '1'); st.removeItem('umeda.probe'); return st; } catch { return null; } };
+const readJson = (st, key) => { try { return JSON.parse(st.getItem(key)); } catch { return null; } };
+function loadRecords(st, key) {  // anything that is not a plain object counts as empty
+  const v = st ? readJson(st, key) : null;
+  return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+}
+const validRecord = (all, id) => {
+  const r = Object.hasOwn(all, id) ? all[id] : null;
+  return r && typeof r === 'object' && !Array.isArray(r) && (r.answer === 'yes' || r.answer === 'no') ? r : null;
+};
+const localDate = now => `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+function saveRecord(st, key, id, answer, now = new Date()) {  // reads again first, so an answer from another tab is kept
+  if (!st) return false;
+  const all = loadRecords(st, key);
+  Object.defineProperty(all, id, { value: { answer, date: localDate(now) }, enumerable: true, configurable: true, writable: true });
+  try { st.setItem(key, JSON.stringify(all)); return true; } catch { return false; }
+}
+const countYes = (all, ids) => [...ids].filter(id => validRecord(all, id)?.answer === 'yes').length;
+function loadWalked(st, key) {
+  const v = st ? readJson(st, key) : null;
+  return new Set(Array.isArray(v) ? v.filter(x => typeof x === 'string') : []);
+}
+function saveWalked(st, key, ids) {
+  if (!st) return false;
+  const all = loadWalked(st, key);
+  for (const id of ids) all.add(id);
+  try { st.setItem(key, JSON.stringify([...all])); return true; } catch { return false; }
+}
+const edgeId = e => `${e.from}>${e.to}>${e.source}`;
+
+// A few flowers per walked edge, placed by a fixed rule from the edge id: the same every time, no stored state.
+function flowersOf(id, lengthM) {
+  let h = 2166136261;
+  for (const ch of id) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
+  const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; };
+  return Array.from({ length: Math.min(6, 1 + Math.floor(lengthM / 6)) }, () =>
+    ({ along: rnd(), side: (rnd() < 0.5 ? -1 : 1) * (1 + rnd() * 1.6), color: ['#ff8fb1', '#ffd95a', '#ffffff'][Math.floor(rnd() * 3)] }));
+}
+
+// The eye and the projection for both views. Returns toCam(p) -> [metres right, metres above the eye, metres ahead].
+// From above, the eye sits behind and over the walker and looks down, so the travel direction points up the screen.
+const EYE = 1.6, TOP_UP = 40, TOP_BACK = 20, TOP_PITCH = 0.95;
+function cameraOf(at, ang, top) {
+  const dx = Math.cos(ang), dy = Math.sin(ang), cp = top ? Math.cos(TOP_PITCH) : 1, sp = top ? Math.sin(TOP_PITCH) : 0;
+  const ex = at.x - (top ? dx * TOP_BACK : 0), ey = at.y - (top ? dy * TOP_BACK : 0), eh = at.h + (top ? TOP_UP : EYE);
+  return p => { const x = p.x - ex, y = p.y - ey, u = p.h - eh, f = x * dx + y * dy; return [y * dx - x * dy, u * cp + f * sp, f * cp - u * sp]; };
+}
+
+let checkFailed = false;
+function check(condition, message) { if (!condition) { checkFailed = true; console.error('自我檢查沒過：' + message); } }
+function fakeStorage(fail) {
+  const m = new Map();
+  return { getItem: k => m.get(k) ?? null, removeItem: k => m.delete(k), setItem: (k, v) => { if (fail?.()) throw new Error('full'); m.set(k, String(v)); } };
+}
+
+function selfCheck() {
+  const e = (from, to, type, direction = 'both') => ({ from, to, type, direction, length_m: 10 });
+  const edges = [e('a', 'b', 'flat'), e('b', 'c', 'escalator', 'one_way'), e('b', 'c', 'stairs'), e('c', 'd', 'flat')];
+  check(findRoute(edges, 'a', 'd').length === 3, 'route a to d');
+  check(findRoute(edges, 'd', 'a', ['stairs']) === null, 'a one-way escalator must not be ridden backwards');
+  check(findRoute(edges, 'a', 'd', ['stairs'])[1].edge.type === 'escalator', 'avoid stairs uses the escalator');
+  check(findRoute(edges, 'a', 'd', ['stairs', 'escalator']) === null, 'step-free has no route here');
+
+  // The prompt text must stay what it was before nextMove returned fields.
+  const n = mark => ({ landmark: { ja: mark }, height_order: -1 });
+  const P = pathOf([{ x: 0, y: 0, h: 0, node: n('') }, { x: 20, y: 0, h: 0, node: n('mark') }, { x: 20, y: -30, h: 0, node: n('') }]);
+  const steps = [{ edge: { type: 'flat' } }, { edge: { type: 'flat' } }];
+  check(promptText(nextMove(P, steps, 0, 0)) === '20 公尺後左轉（mark）', 'prompt before a left turn');
+  check(promptText(nextMove(P, steps, 17, 0)) === '現在左轉（mark）', 'prompt within 4 metres of the turn');
+  check(promptText(nextMove(P, steps, 25, 1)) === '直走 25 公尺到達', 'prompt on the last stretch');
+  check(promptText(nextMove(P, steps, 50, 1)) === '到了', 'prompt at the end');
+  check(spokenText(nextMove(P, steps, 0, 0)) === '左轉（mark）' && spokenText(nextMove(P, steps, 17, 0)) === '左轉（mark）', 'the spoken text has no metres');
+
+  const shop = (over = {}) => ({ kind: 'cafe', off_path_m: 10, floor: -1, ...over });
+  check(isShop(shop()) && !isShop(shop({ kind: 'toilets' })), 'a toilet is not a shop');
+  check(isReachable(shop(), -1) && !isReachable(shop({ off_path_m: 41 }), -1) && !isReachable(shop({ floor: -2 }), -1) && !isReachable(shop({ kind: 'toilets' }), -1), 'reachable: near, same floor, not a toilet');
+  check(reachNote(shop({ off_path_m: 55 }), -1) === '只到附近・還差 55 公尺', 'note for a far shop');
+  check(reachNote(shop({ floor: -2 }), -1) === '只到附近・店在 B2' && reachNote(shop(), -1) === '', 'note for another floor, and none');
+  // Two shops of the same kind share one cached picture; only the confirmed one may look confirmed.
+  check(shopLook(shop(), true, true, false) === 'bloom' && shopLook(shop(), true, false, false) === 'grey', 'only the confirmed shop blooms');
+  check(shopLook(shop(), true, false, true) === 'plain' && shopLook(shop(), false, false, false) === 'plain', 'the destination and far shops are never grey');
+
+  const pl = (base, over = {}) => ({ base, first: false, type: 'shop', shop: shop(), ...over });
+  const labelled = setLabels([pl('A（B1）', { mark: 'x' }), pl('A（B1）', { mark: 'y' }), pl('B（B1）', { mark: 'z' }), pl('C', { mark: 'm' }), pl('C', { mark: 'm' })], true);
+  check(labelled.map(p => p.label).join('|') === 'A（B1）・x|A（B1）・y|B（B1）|C・m（1）|C・m（2）', 'same-named places get a landmark, then a number');
+  const list = setLabels([pl('遠い店'), pl('近い店', { first: true }), pl('出口６－７１'.normalize('NFKC'), { type: 'exit', first: true }), pl('ABC Mart', { first: true })], false);
+  const m = matchRows(list, null, '');
+  check(m.rows.findIndex(p => p.label === '遠い店') === 3, 'reachable rows come before far rows');
+  check(matchRows(list, null, '６').rows[0]?.type === 'exit', 'a full-width digit matches a half-width one');
+  check(matchRows(list, null, 'abc').rows[0]?.label === 'ABC Mart', 'a lower-case query matches an upper-case name');
+  check(matchRows(list, CHIPS[0], '').rows.length === 1, 'the exit chip lists exits only');
+  const many = setLabels(Array.from({ length: 35 }, (_, i) => pl(`店${i}`)), false);
+  check(matchRows(many, null, '店').rows.length === MAX_ROWS && matchRows(many, null, '店').more === 5, 'at most 30 rows, and the rest are counted');
+
+  check(playLabel(0, 100, false) === '開始走' && playLabel(40, 100, true) === '停' && playLabel(40, 100, false) === '繼續走' && playLabel(100, 100, false) === '從頭再走', 'the four play labels');
+
+  const K = 'umeda.confirm.selfcheck';
+  let st = fakeStorage();
+  check(saveRecord(st, K, 'shop 1', 'yes', new Date(2026, 0, 5)) && loadRecords(st, K)['shop 1'].date === '2026-01-05', 'record round trip with the local date');
+  saveRecord(st, K, 'shop 2', 'no');
+  check(countYes(loadRecords(st, K), new Set(['shop 1', 'shop 2'])) === 1, 'a no answer is not counted');
+  check(countYes(loadRecords(st, K), new Set(['shop 2'])) === 0, 'a record for a shop that is not in the data is not counted');
+  for (const bad of ['{oops', 'null', '[1]', '"x"', '7']) { st.setItem(K, bad); check(Object.keys(loadRecords(st, K)).length === 0, `stored ${bad} is treated as empty`); }
+  st.setItem(K, '{"a":"yes","b":{"answer":"maybe"},"c":{"answer":"yes"}}');
+  check(countYes(loadRecords(st, K), new Set(['a', 'b', 'c', 'toString'])) === 1, 'only a well-formed entry counts');
+  check(saveRecord(st, K, 'd', 'no') && 'a' in loadRecords(st, K), 'entries that do not count are kept');
+  check(saveRecord(fakeStorage(() => true), K, 'x', 'yes') === false && saveRecord(null, K, 'x', 'yes') === false, 'a write that throws is reported');
+  check(probeStorage(fakeStorage(() => true)) === null, 'storage that cannot be written is unavailable');
+  st = fakeStorage();
+  saveWalked(st, K, ['e1']); saveWalked(st, K, ['e1', 'e2']);
+  check(loadWalked(st, K).size === 2 && st.getItem(K) === '["e1","e2"]', 'a walked edge is stored once');
+  st.setItem(K, '{"e1":1}');
+  check(loadWalked(st, K).size === 0, 'a corrupt walked list is treated as empty');
+  check(JSON.stringify(flowersOf('a>b>w', 20)) === JSON.stringify(flowersOf('a>b>w', 20)) && flowersOf('a>b>w', 20).length === 4, 'flowers are the same for the same edge');
+  {  // the view from above: the walker is below the centre, ahead is higher on the screen, and right stays right
+    const me = { x: 5, y: 7, h: -4 }, up = c => c[1] / c[2], topCam = cameraOf(me, 0, true), eyeCam = cameraOf(me, 0, false);
+    const self = topCam(me), ahead = topCam({ x: 25, y: 7, h: -4 }), side = { x: 15, y: 10, h: -4 };
+    check(Math.abs(self[0]) < 1e-9 && self[2] > 0 && up(self) < 0, 'from above the walker is centred and below the middle');
+    check(ahead[2] > 0 && up(ahead) > up(self), 'from above the travel direction points up');
+    check(Math.sign(topCam(side)[0]) === Math.sign(eyeCam(side)[0]) && topCam(side)[0] !== 0, 'both views agree on left and right');
+    check(Math.abs(eyeCam({ x: 15, y: 7, h: -4 + EYE })[1]) < 1e-9, 'the first-person eye looks level');
+  }
+  if (store) {  // one round trip on the real storage, under a key of its own
+    saveRecord(store, K, 'x', 'yes');
+    check(validRecord(loadRecords(store, K), 'x')?.answer === 'yes', 'real storage round trip');
+    store.removeItem(K);
+  }
+}
+
+// ---- Signs: a white disc with a ring in the colour of the shop's kind and a flat icon of what it sells.
+// Drawn from shapes only: no logos, no brand colours, no photos. ----
+const ICON = (() => {
+  const R = (g, x, y, w, h, r = 0) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); g.fill(); };
+  const C = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  const P = (g, ...p) => { g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.closePath(); g.fill(); };
+  const A = (g, x, y, r, a, b, w = 4) => { g.lineWidth = w; g.beginPath(); g.arc(x, y, r, a, b); g.stroke(); };
+  const white = (g, f) => { const c = g.fillStyle; g.fillStyle = g.strokeStyle = '#fff'; f(); g.fillStyle = g.strokeStyle = c; };
+  return {
+    cup: g => { R(g, 11, 15, 21, 19, 4); A(g, 33, 24, 6, -1.4, 1.4); R(g, 8, 37, 29, 3, 1.5); },
+    bowl: g => { g.beginPath(); g.arc(24, 23, 16, 0, Math.PI); g.fill(); R(g, 15, 38, 18, 3, 1.5); P(g, 12, 9, 14, 8, 30, 19, 29, 21); P(g, 19, 6, 21, 5, 33, 18, 32, 20); },
+    beer: g => { R(g, 12, 16, 19, 24, 3); A(g, 33, 27, 6, -1.4, 1.4); C(g, 15, 15, 4); C(g, 21.5, 13, 5); C(g, 28, 15, 4); },
+    burger: g => { g.beginPath(); g.arc(24, 21, 14, Math.PI, 0); g.fill(); R(g, 9, 24, 30, 4, 2); R(g, 10, 31, 28, 8, 4); },
+    bread: g => { g.beginPath(); g.ellipse(24, 25, 17, 11, 0, 0, 7); g.fill(); white(g, () => { for (const x of [16, 24, 32]) P(g, x - 3, 18, x - 1, 18, x + 3, 30, x + 1, 30); }); },
+    shirt: g => P(g, 17, 10, 31, 10, 41, 18, 36, 24, 32, 21, 32, 39, 16, 39, 16, 21, 12, 24, 7, 18),
+    pill: g => { g.save(); g.translate(24, 24); g.rotate(-0.6); R(g, -17, -7, 34, 14, 7); white(g, () => R(g, -1, -7, 2, 14)); g.restore(); },
+    basket: g => { P(g, 9, 22, 39, 22, 35, 39, 13, 39); A(g, 24, 22, 10, Math.PI, 0); white(g, () => { for (const x of [18, 24, 30]) R(g, x - 1, 26, 2, 9); }); },
+    comb: g => { R(g, 9, 13, 30, 7, 3); for (let x = 11; x < 38; x += 5) R(g, x, 19, 3, 15, 1.5); },
+    coin: g => { C(g, 24, 24, 16); white(g, () => C(g, 24, 24, 10)); C(g, 24, 24, 5); },
+    toilets: g => { C(g, 15, 12, 4.5); R(g, 10.5, 18, 9, 21, 3); C(g, 33, 12, 4.5); P(g, 33, 18, 41, 33, 25, 33); R(g, 30, 33, 6, 6, 1); },
+    bag: g => { R(g, 11, 19, 26, 20, 4); A(g, 24, 19, 7, Math.PI, 0); },
+    donut: g => { C(g, 24, 24, 16); white(g, () => C(g, 24, 24, 5.5)); },
+    togo: g => { P(g, 14, 15, 34, 15, 31, 41, 17, 41); R(g, 12, 10, 24, 5, 2); R(g, 23, 3, 3, 8, 1); },
+    bottle: g => { R(g, 14, 18, 20, 23, 4); R(g, 19, 9, 10, 7, 2); white(g, () => { R(g, 22, 23, 4, 13); R(g, 17.5, 27.5, 13, 4); }); },
+    lipstick: g => { R(g, 17, 25, 14, 16, 2); R(g, 20, 17, 8, 8); P(g, 20, 17, 28, 17, 28, 8); },
+    pencil: g => { g.save(); g.translate(24, 24); g.rotate(0.7); R(g, -4, -19, 8, 28, 1); P(g, -4, 11, 4, 11, 0, 20); g.restore(); },
+    flower: g => { for (let k = 0; k < 5; k++) C(g, 24 + Math.cos(k * 1.2566) * 8, 19 + Math.sin(k * 1.2566) * 8, 6.5); white(g, () => C(g, 24, 19, 4)); R(g, 22.5, 30, 3, 12, 1.5); },
+    cake: g => { P(g, 7, 30, 41, 30, 41, 16); R(g, 7, 32, 34, 8, 2); C(g, 37, 11, 3.5); },
+    camera: g => { R(g, 7, 15, 34, 24, 5); R(g, 16, 10, 12, 7, 2); white(g, () => C(g, 24, 27, 8)); C(g, 24, 27, 4.5); },
+  };
+})();
+const KIND = [
+  [/restaurant|pasta/, '#e2553d', 'bowl'], [/pub|bar|beverages/, '#d68a12', 'beer'], [/cafe|tea/, '#b5651d', 'cup'],
+  [/fast_food/, '#f08a3c', 'burger'], [/bakery|pastry|confectionery/, '#c98a3c', 'bread'],
+  [/clothes|shoes|bag|second_hand/, '#3b7dd8', 'shirt'], [/pharmacy|chemist|cosmetics|optician/, '#2a9d8f', 'pill'],
+  [/convenience|supermarket|variety_store|department_store/, '#6a8f3c', 'basket'],
+  [/massage|hairdresser|beauty/, '#d6589f', 'comb'], [/bank|atm|post_office|ticket/, '#6b7280', 'coin'], [/toilets/, '#4a7fb5', 'toilets'],
+];
+// Ten shops keep an icon of what they mainly sell (a generic object, not their mark). Every branch of a chain shares it.
+const OWN_ICON = {
+  'ミスタードーナツ': ['#ef7fa6', 'donut'], 'ドトールコーヒーショップ': ['#8a5a3c', 'cup'], 'スターバックス': ['#3f8f5b', 'togo'],
+  'オーエスドラッグ': ['#e67e22', 'bottle'], 'ココカラファイン': ['#e0457b', 'lipstick'], 'Tools': ['#d9a514', 'pencil'],
+  '青山フラワーマーケット': ['#ef5d8f', 'flower'], 'ハーブス': ['#d9534f', 'cake'], 'ダイソー': ['#e2553d', 'basket'], 'ヨドバシカメラ': ['#1f6fc2', 'camera'],
+};
+const EXIT_STYLE = ['#b8860b', 'exit'], STATION_STYLE = ['#2e7d32', 'station'];
+const styleOf = shop => OWN_ICON[shop.name.ja] ?? (KIND.find(([re]) => re.test(shop.kind)) ?? [null, '#8a7fbd', 'bag']).slice(-2);
+const placeStyle = p => p.shop ? styleOf(p.shop) : p.type === 'exit' ? EXIT_STYLE : STATION_STYLE;
+
+// Each token is painted once into a small off-screen canvas; a frame then costs one drawImage per shop.
+// Confirmed state is never painted here: several shops share one picture, so state is drawn over it per shop.
+const tokenCache = new Map();
+function tokenImage([color, icon]) {
+  const key = color + icon;
+  if (tokenCache.has(key)) return tokenCache.get(key);
+  const c = el('canvas', { width: 96, height: 96 }), g = c.getContext('2d');
+  g.scale(2, 2);
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(24, 24, 21, 0, 7); g.fill();
+  g.strokeStyle = color; g.lineWidth = 4; g.stroke();
+  g.fillStyle = g.strokeStyle = color;
+  if (ICON[icon]) { g.translate(24, 24); g.scale(0.6, 0.6); g.translate(-24, -24); ICON[icon](g); }
+  else { g.font = `700 ${icon === 'exit' ? 15 : 17}px ${FONT}`; g.textAlign = 'center'; g.fillText(icon === 'exit' ? '出口' : '駅', 24, 30); }
+  tokenCache.set(key, c);
+  return c;
+}
+
+// ---- State. The page is painted from these objects; no decision reads a value back from the page. ----
+const FLOOR_H = 4, HALF = 3, NEAR = 0.4, SEE = 90, TOP_NEAR = 45, SPEED = 7, SIGN_M = 3, LOOK_MAX = Math.PI / 3;
+const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, steps: [], marked: 0 };
+const ui = { layout: 'plan', view: 'first', chip: null, text: '', fromText: '', from: null, to: null, picked: false, route: 'none', panel: null, lastSpoken: '' };
+const world = { data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
+const store = probeStorage((() => { try { return window.localStorage; } catch { return null; } })());
+const mem = { records: loadRecords(store, CONFIRM_KEY), walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const showFps = new URLSearchParams(location.search).has('fps'), frames = [];
+const atEnd = () => walk.total > 0 && walk.t >= walk.total - 0.05;
+const confirmed = shop => validRecord(mem.records, shop.source)?.answer === 'yes';
+const say = text => { $('live').textContent = text; };
+
+function setRoute(steps) {
+  const ids = steps?.length ? [steps[0].from, ...steps.map(s => s.node)] : [];
+  walk.pts = pathOf(ids.map(id => ({ ...world.N[id], node: world.nodeById[id] })));
+  Object.assign(walk, { total: walk.pts.at(-1)?.d ?? 0, t: 0, target: 0, look: 0, playing: false, steps: steps ?? [], marked: 0 });
+}
+
+// Where the camera is after walking t metres. The heading eases through each corner over 5 m.
+function pose(t) {
+  const P = walk.pts;
+  let i = 0;
+  while (i < P.length - 2 && P[i + 1].d <= t) i++;
+  const a = P[i], b = P[i + 1], span = b.d - a.d, into = t - a.d, left = b.d - t, f = Math.min(1, Math.max(0, into / span));
+  let ang = a.ang;
+  if (left < 5 && i < P.length - 2) ang += turnOf(b.ang - a.ang) * 0.5 * (1 - left / 5);
+  else if (into < 5 && i > 0) ang += turnOf(P[i - 1].ang - a.ang) * 0.5 * (1 - into / 5);
+  return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, h: a.h + (b.h - a.h) * f, ang, i };
+}
+
+// ---- Drawing ----
+function render() {
+  const cv = $('view'), ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (walk.pts.length < 2) { ctx.fillStyle = '#f8f6ef'; ctx.fillRect(0, 0, W, H); return paintHud(null); }
+  const cam = pose(walk.t);
+  drawScene(ctx, W, H, cam, ui.view === 'top');
+  paintHud(cam);
+  $('pos').value = Math.round(walk.t / walk.total * 1000);
+}
+
+function label(ctx, text, x, y, size, color = '#33402c', back = '#fff') {
+  ctx.font = `700 ${size}px ${FONT}`; ctx.textAlign = 'center';
+  ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = back; ctx.strokeText(text, x, y); ctx.fillStyle = color; ctx.fillText(text, x, y);
+}
+
+// One sign. look is 'plain', 'grey' or 'bloom'; d is the disc's diameter in pixels.
+function drawToken(ctx, style, x, cy, d, look) {
+  if (look === 'bloom') { ctx.fillStyle = style[0]; for (let k = 0; k < 8; k++) { ctx.beginPath(); ctx.arc(x + Math.cos(k * 0.7854) * d * 0.5, cy + Math.sin(k * 0.7854) * d * 0.5, d * 0.17, 0, 7); ctx.fill(); } }
+  ctx.drawImage(tokenImage(style), x - d / 2, cy - d / 2, d, d);
+  if (look === 'grey') {
+    ctx.fillStyle = 'rgba(238,240,242,.82)'; ctx.strokeStyle = '#c9cdd2'; ctx.lineWidth = d * 0.09;
+    ctx.beginPath(); ctx.arc(x, cy, d * 0.44, 0, 7); ctx.fill(); ctx.stroke();
+    const bx = x + d * 0.36, by = cy - d * 0.36, br = Math.max(5, d * 0.19);
+    ctx.fillStyle = '#737b84'; ctx.beginPath(); ctx.arc(bx, by, br, 0, 7); ctx.fill();
+    ctx.font = `800 ${br * 1.5}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText('?', bx, by + br * 0.52);
+  }
+}
+
+// First-person view: a hand-rolled perspective projection on a 2D canvas. No library, and it only
+// redraws while the camera moves, so a phone stays cool and the page stays one small file.
+// With top set, the same scene is seen from above (see cameraOf): no walls or ceiling, bigger marks, a walker marker.
+function drawScene(ctx, W, H, cam, top) {
+  const HZ = H * 0.45, F = Math.min(W, H * 1.4) * 0.9, BIG = top ? 1.6 : 1;
+  const sky = ctx.createLinearGradient(0, 0, 0, HZ);
+  sky.addColorStop(0, '#fffdf7'); sky.addColorStop(1, '#fff6d9');
+  ctx.fillStyle = top ? '#f8f6ef' : sky; ctx.fillRect(0, 0, W, HZ);
+  ctx.fillStyle = top ? '#f8f6ef' : '#e6e1d3'; ctx.fillRect(0, HZ, W, H - HZ);
+
+  const toCam = cameraOf(cam, cam.ang + walk.look, top);
+  const px = c => [W / 2 + c[0] / c[2] * F, HZ - c[1] / c[2] * F];
+  const fillPoly = (points, fill) => {
+    const c = points.map(toCam), out = [];
+    c.forEach((a, i) => {  // cut the shape off at the near plane, or points behind the eye would flip
+      const b = c[(i + 1) % c.length], ain = a[2] >= NEAR;
+      if (ain) out.push(a);
+      if (ain !== (b[2] >= NEAR)) { const k = (NEAR - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, NEAR]); }
+    });
+    if (out.length < 3) return;
+    ctx.beginPath(); out.forEach((p, i) => { const [x, y] = px(p); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+  };
+  const strip = (a, b, half, lift, fill) => {  // a band along a to b, with square ends so joints have no gaps
+    let ux = b.x - a.x, uy = b.y - a.y; const len = Math.hypot(ux, uy) || 1; ux = ux / len * half; uy = uy / len * half;
+    const P = (p, side, end) => ({ x: p.x - side * uy + end * ux, y: p.y + side * ux + end * uy, h: p.h + lift });
+    fillPoly([P(a, 1, -1), P(b, 1, 1), P(b, -1, 1), P(a, -1, -1)], fill);
+  };
+  const segDist = (a, b) => {  // metres from the camera to the segment a-b
+    const vx = b.x - a.x, vy = b.y - a.y, k = Math.max(0, Math.min(1, ((cam.x - a.x) * vx + (cam.y - a.y) * vy) / (vx * vx + vy * vy || 1)));
+    return Math.hypot(a.x + vx * k - cam.x, a.y + vy * k - cam.y);
+  };
+  const sameFloor = h => Math.abs(h - cam.h) < 2.5;
+
+  const N = world.N, near = world.data.edges.map(e => [e, N[e.from], N[e.to]])
+    .filter(([, a, b]) => (sameFloor(a.h) || sameFloor(b.h)) && segDist(a, b) < SEE);
+  for (const [, a, b] of near) strip(a, b, HALF + 0.25, 0, '#d9d4c5');
+  for (const [e, a, b] of near) strip(a, b, HALF, 0.01, e.type !== 'flat' ? '#ddd6f3' : mem.walked.has(edgeId(e)) ? '#bfe6a6' : '#efece3');
+  for (const [e, a, b] of near) {
+    const id = edgeId(e);
+    if (e.type !== 'flat' || !mem.walked.has(id) || segDist(a, b) > 35) continue;
+    if (!world.flowers.has(id)) world.flowers.set(id, flowersOf(id, e.length_m));
+    const len = Math.hypot(b.x - a.x, b.y - a.y) || 1, ux = (b.x - a.x) / len, uy = (b.y - a.y) / len;
+    for (const f of world.flowers.get(id)) {
+      const c = toCam({ x: a.x + (b.x - a.x) * f.along - uy * f.side, y: a.y + (b.y - a.y) * f.along + ux * f.side, h: a.h + 0.05 });
+      const r = 0.2 * BIG * BIG / c[2] * F;
+      if (c[2] < 1.5 || c[2] > (top ? SEE : 35) || r < 1.2) continue;
+      const [x, y] = px(c);
+      ctx.fillStyle = f.color;
+      for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.ellipse(x + Math.cos(k * 1.2566) * r, y + Math.sin(k * 1.2566) * r * 0.45, r * 0.7, r * 0.35, 0, 0, 7); ctx.fill(); }
+      ctx.fillStyle = '#f6a400'; ctx.beginPath(); ctx.ellipse(x, y, r * 0.5, r * 0.25, 0, 0, 7); ctx.fill();
+    }
+  }
+  // Route arrows on the floor, every 3 m for the next 45 m. Drawn after the floor colours, so they always show.
+  for (let d = Math.ceil((walk.t + 1.5) / 3) * 3; d < Math.min(walk.total, walk.t + 45); d += 3) {
+    const p = pose(d), fx = Math.cos(p.ang), fy = Math.sin(p.ang);
+    const at = (f, s) => ({ x: p.x + fx * f - fy * s, y: p.y + fy * f + fx * s, h: p.h + 0.03 });
+    fillPoly([at(0.9, 0), at(0, 0.9), at(-0.35, 0.9), at(0.55, 0), at(-0.35, -0.9), at(0, -0.9)].map(q => ({ x: p.x + (q.x - p.x) * BIG, y: p.y + (q.y - p.y) * BIG, h: q.h })), '#2e7d32');
+  }
+  // Walls, far ones first. They stop short of a junction so side corridors stay open.
+  // shortcut: every corridor is drawn 6 m wide and walls do not hide signs; real widths and shopfronts come with on-site data
+  const walls = top ? [] : near.filter(([e, a, b]) => e.type === 'flat' && segDist(a, b) < 50).map(([e, a, b]) => [segDist(a, b), e, a, b]).sort((x, y) => y[0] - x[0]);
+  for (const [, e, a, b] of walls) {
+    const len = Math.hypot(b.x - a.x, b.y - a.y) || 1, ux = (b.x - a.x) / len, uy = (b.y - a.y) / len;
+    const t0 = world.degree[e.from] > 2 ? HALF : 0, t1 = len - (world.degree[e.to] > 2 ? HALF : 0);
+    if (t1 - t0 < 0.5) continue;
+    for (const side of [1, -1]) {
+      const at = (t, h) => ({ x: a.x + ux * t - uy * side * HALF, y: a.y + uy * t + ux * side * HALF, h: a.h + h });
+      const band = (lo, hi, fill) => fillPoly([at(t0, lo), at(t1, lo), at(t1, hi), at(t0, hi)], fill);
+      band(0, 3.2, side > 0 ? '#f8f6ef' : '#f1eee6'); band(0, 0.3, '#d9d4c5'); band(3.05, 3.2, '#e4dfd0');
+    }
+  }
+  if (!top) for (const [e, a, b] of near) if (e.type === 'flat') strip(a, b, 0.25, 3.2, 'rgba(255,240,200,.9)');  // ceiling lights
+
+  // Shop tokens, exit signs and the destination pin stand upright and face the camera.
+  const things = [];
+  const stand = (pos, h, kind, item) => {
+    const c = toCam({ x: pos.x, y: pos.y, h });
+    if (c[2] < 1.5 || c[2] > SEE || !sameFloor(h)) return;
+    if (top && Math.hypot(pos.x - cam.x, pos.y - cam.y) > TOP_NEAR) return;
+    // shortcut: a sign that would stand in the middle of the corridor is pushed to the wall; real shopfront positions come with on-site data
+    if (!top && Math.abs(c[0]) < HALF - 0.7) c[0] = (c[0] < 0 ? -1 : 1) * (HALF - 0.7);
+    things.push({ c, kind, item });
+  };
+  for (const s of world.data.shops) stand(s.draw, s.floor * FLOOR_H, 'shop', s);
+  for (const x of world.data.exits) stand(x.draw, N[x.nearest_node].h, 'exit', x);
+  things.sort((a, b) => b.c[2] - a.c[2]);
+  for (const { c, kind, item } of things) {
+    const [x, base] = px(c), size = SIGN_M * BIG / c[2] * F;
+    if (size < 5) continue;
+    ctx.globalAlpha = Math.min(1, 1.6 - c[2] / SEE * 1.2);
+    if (kind === 'exit') {
+      const w = size * 1.2, h = size * 0.36, y = base - size * 1.05;
+      ctx.fillStyle = '#b9b3a0'; ctx.fillRect(x - size * 0.02, y, size * 0.04, size * 1.05);
+      ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y, w, h, h / 2) : ctx.rect(x - w / 2, y, w, h); ctx.fill();
+      if (h > 11) { ctx.font = `800 ${Math.min(20, h * 0.58)}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#3b2f00'; ctx.fillText(`${item.name.ja} ↑`, x, y + h * 0.72); }
+    } else {
+      const chosen = item === ui.to?.shop, style = styleOf(item), d = size * 0.8, cy = base - size * 0.62;
+      const look = shopLook(item, world.reach.has(item), confirmed(item), chosen);
+      ctx.fillStyle = look === 'grey' ? '#c9cdd2' : style[0]; ctx.fillRect(x - size * 0.02, cy, size * 0.04, size * 0.62);
+      drawToken(ctx, style, x, cy, d, look);
+      if ((size >= 34 && !top) || chosen) label(ctx, item.name.ja, x, cy - d * 0.5 - (look === 'bloom' ? d * 0.2 : 0) - 5, Math.max(11, Math.min(18, size * 0.2)));
+    }
+    ctx.globalAlpha = 1;
+  }
+  if (top) {
+    for (const [e, a, b] of near) {  // stairs, escalators and lifts are named
+      const c = toCam({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, h: (a.h + b.h) / 2 });
+      if (e.type !== 'flat' && c[2] > 1.5 && segDist(a, b) < TOP_NEAR) label(ctx, TYPE_TEXT[e.type]?.slice(1) ?? e.type, ...px(c), 12, '#4b3f8f');
+    }
+    const [x, y] = px(toCam({ ...cam, h: cam.h + 0.1 })), [hx, hy] = px(toCam({ x: cam.x + Math.cos(cam.ang) * 3, y: cam.y + Math.sin(cam.ang) * 3, h: cam.h + 0.1 }));
+    const a = Math.atan2(hy - y, hx - x);  // the walker: a disc with a point toward the travel direction
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.fill();
+    ctx.fillStyle = '#2e7d32'; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * 19, y + Math.sin(a) * 19); ctx.lineTo(x + Math.cos(a + 1.1) * 10, y + Math.sin(a + 1.1) * 10); ctx.lineTo(x + Math.cos(a - 1.1) * 10, y + Math.sin(a - 1.1) * 10); ctx.fill();
+  }
+  // The destination pin is drawn last, so it is never hidden.
+  const end = ui.to?.at ? { x: ui.to.at.x, y: ui.to.at.y } : walk.pts.at(-1), ec = toCam({ ...end, h: cam.h + 2.6 });
+  if (ec[2] > 1.5) {
+    const [x, y] = px(ec), r = Math.max(10, Math.min(24, 1.2 / ec[2] * F));
+    ctx.fillStyle = '#2e7d32'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    ctx.font = `800 ${r * 1.05}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText('終', x, y + r * 0.38);
+  }
+}
+
+// ---- Painting the page from state ----
+function paintHud(cam) {
+  const floor = $('hudFloor'), here = cam ? Math.round(cam.h / FLOOR_H) : null;
+  floor.hidden = here === null;
+  if (here !== null) { floor.className = `floor f${here}`; floor.textContent = floorName(here); }
+  let arrow = '', text;
+  if (!world.data) text = '載入地圖中…';
+  else if (ui.route === 'pick') text = '選一個目的地';
+  else if (ui.route === 'same') text = '起點和目的地在同一個通道點。';
+  else if (ui.route === 'none') text = '沒有符合條件的路線。';
+  else if (ui.layout === 'plan') text = ui.picked ? `到 ${ui.to.name}` : '示範路線';
+  else {
+    const move = nextMove(walk.pts, walk.steps, walk.t, cam.i), spoken = spokenText(move);
+    arrow = move.arrow; text = promptText(move);
+    if (spoken !== ui.lastSpoken) say(ui.lastSpoken = spoken);
+  }
+  $('hudArrow').textContent = arrow; $('hudText').textContent = text;
+}
+
+function paintRows(box, list, chip, text, onPick) {
+  box.textContent = '';
+  if (!chip && !text.trim()) return;
+  const { rows, more } = matchRows(list, chip, text);
+  for (const p of rows) {
+    const pic = el('canvas', { width: 64, height: 64 });
+    pic.getContext('2d').drawImage(tokenImage(placeStyle(p)), 0, 0, 64, 64);
+    const row = el('button', { type: 'button' }, pic, el('span', { textContent: p.label }));
+    if (p.type !== 'shop' && p.type !== 'toilet') row.append(el('span', { className: `floor f${p.floor}`, textContent: floorName(p.floor) }));
+    if (p.note) row.append(el('span', { className: 'why', textContent: p.note }));
+    row.addEventListener('click', () => onPick(p));
+    box.append(row);
+  }
+  if (more) box.append(el('p', { className: 'note', textContent: `還有 ${more} 個，再打幾個字` }));
+  if (!rows.length) { const none = '找不到。店名是招牌上的字（日文）；也可以點上面的分類。'; box.append(el('p', { className: 'none', textContent: none })); say(none); }
+}
+
+function paintPlan() {
+  for (const b of $('chips').children) b.setAttribute('aria-pressed', String(b.chip === ui.chip));
+  paintRows($('rows'), world.places, ui.chip, ui.to && !ui.chip ? '' : ui.text, pickTo);
+  paintRows($('fromRows'), world.starts, null, ui.from ? '' : ui.fromText, pickFrom);
+  $('fromNote').textContent = ui.from?.name === START_NAME ? '（估計位置）' : '';
+  const total = walk.steps.reduce((m, s) => m + s.edge.length_m, 0), stairs = walk.steps.some(s => s.edge.type === 'stairs');
+  $('summary').textContent = ui.route !== 'ok' ? '' :
+    `從 ${ui.from.name} 出發・約 ${total} 公尺${stairs ? '' : '・無樓梯'}${ui.to.note ? '・' + ui.to.note : ''}`;
+  $('start').disabled = ui.route !== 'ok';
+}
+
+function paintWalk() {
+  $('destText').textContent = ui.to ? `→ ${ui.to.label}` : '';
+  const quiet = calm();
+  $('play').hidden = quiet; $('play').textContent = playLabel(walk.t, walk.total, walk.playing);
+  $('next').classList.toggle('main', quiet);
+}
+
+function paintSteps() {
+  const out = $('result');
+  out.textContent = '';
+  if (ui.route === 'none') { out.append(el('p', { className: 'none', textContent: '沒有符合條件的路線。' })); return; }
+  if (ui.route !== 'ok') return;
+  const ol = el('ol');
+  const add = (text, floor) => ol.append(el('li', {}, el('span', { className: `floor f${floor}`, textContent: floorName(floor) }), ' ' + text));
+  for (const line of describe(walk.steps, world.nodeById)) add(line.text + (line.hours ? `（這段 ${line.hours} 才通）` : ''), line.floor);
+  const endFloor = world.nodeById[ui.to.node].height_order;
+  if (ui.to.near) add(ui.to.near(endFloor), ui.to.at.floor);
+  out.append(ol, el('p', { className: 'note', textContent: '每一段的通行時間都還沒確認。' }));
+}
+
+function paintCounter() {
+  const n = countYes(mem.records, world.reachIds), box = $('counter');
+  box.hidden = n < 1; box.textContent = `店家圖鑑 ${n} / ${world.reachIds.size}`;
+  return n;
+}
+
+function paintPanel() {
+  const box = $('panel'), to = ui.to;
+  box.hidden = !ui.panel; box.textContent = '';
+  if (!ui.panel) return;
+  const head = el('h2', { tabIndex: -1, textContent: `到了：${to.name}` });
+  const close = el('button', { type: 'button', textContent: '關閉' });
+  close.addEventListener('click', leave);
+  box.append(head);
+  if (to.reach) {
+    const pic = el('canvas', { width: 192, height: 192 });
+    drawToken(pic.getContext('2d'), styleOf(to.shop), 96, 96, 150, confirmed(to.shop) ? 'bloom' : 'plain');
+    box.append(pic);
+  }
+  if (ui.panel === 'ask') {
+    const old = validRecord(mem.records, to.shop.source);
+    if (old) box.append(el('p', { className: 'note', textContent: `你上次答：${old.answer === 'yes' ? '店在這裡' : '店不在這裡'}` }));
+    const answers = el('div', { className: 'answers' });
+    for (const [text, answer] of [['在', 'yes'], ['不在', 'no'], ['我不在現場', null]]) {
+      const b = el('button', { type: 'button', textContent: text });
+      b.addEventListener('click', () => answer ? record(answer) : leave());
+      answers.append(b);
+    }
+    box.append(el('p', { textContent: '店在這裡嗎？' }), answers);
+  } else if (ui.panel === 'yes') box.append(el('p', { textContent: `已記下。店家圖鑑 ${paintCounter()} / ${world.reachIds.size}` }));
+  else if (ui.panel === 'no') {
+    const other = el('button', { type: 'button', textContent: '換個目的地' });
+    other.addEventListener('click', () => toPlan(true));
+    box.append(el('p', { textContent: '已記下，謝謝。' }), other);
+  } else if (ui.panel === 'nostore') box.append(el('p', { textContent: '這台裝置存不了紀錄' }));
+  else if (to.near) box.append(el('p', { textContent: to.near(world.nodeById[to.node].height_order) }));
+  box.append(close);
+  return head;
+}
+
+function setLayout(layout) {
+  ui.layout = layout;
+  document.body.classList.toggle('walk', layout === 'walk');
+  $('planUi').hidden = layout !== 'plan'; $('walkUi').hidden = layout !== 'walk';
+  if (layout === 'plan') paintPlan(); else paintWalk();
+  render();
+}
+
+// ---- Actions ----
+// Works out the route from the chosen start, destination and switches, and shows it from 0 metres in the plan layout.
+function plan() {
+  leave();
+  const ban = $('stepFree').checked ? ['stairs', 'escalator'] : $('noStairs').checked ? ['stairs'] : [];
+  const steps = !ui.from || !ui.to ? null : ui.from.node === ui.to.node ? [] : findRoute(world.data.edges, ui.from.node, ui.to.node, ban);
+  ui.route = !ui.from || !ui.to ? 'pick' : !steps ? 'none' : steps.length ? 'ok' : 'same';
+  setRoute(steps);
+  ui.lastSpoken = '';
+  paintSteps();
+  setLayout('plan');
+}
+function pickTo(p) { ui.to = p; ui.picked = true; ui.chip = null; ui.text = $('q').value = p.label; plan(); }
+function pickFrom(p) { ui.from = p; ui.fromText = $('fromQ').value = p.label; plan(); }
+function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('plan'); if (focus) $('q').focus(); }
+
+// Arrival has one way in and one way out.
+function arrive() {
+  if (ui.panel || !atEnd()) return;
+  ui.panel = !ui.to.reach ? 'info' : store ? 'ask' : 'nostore';
+  paintPanel().focus();
+}
+function leave() { if (ui.panel) { ui.panel = null; paintPanel(); } }
+function record(answer) {
+  const ok = saveRecord(store, CONFIRM_KEY, ui.to.shop.source, answer);
+  if (ok) mem.records = loadRecords(store, CONFIRM_KEY);
+  ui.panel = ok ? answer : 'nostore';
+  paintPanel().focus(); paintCounter(); render();
+  say(ok ? '已記下。' : '這台裝置存不了紀錄');
+}
+
+// Edges passed with the play button or 下一段 count as walked; a jump with the slider does not.
+function markWalked() {
+  const ids = [];
+  while (walk.marked < walk.pts.length - 1 && walk.pts[walk.marked + 1].d <= walk.t + 0.01) ids.push(edgeId(walk.steps[walk.marked++].edge));
+  if (ids.length) { for (const id of ids) mem.walked.add(id); saveWalked(store, WALKED_KEY, ids); }
+}
+function jumpTo(t) {
+  walk.t = walk.target = t; walk.look = 0; walk.playing = false;
+  walk.marked = Math.max(0, walk.pts.findLastIndex(p => p.d <= t + 0.01));
+}
+
+let lastTick = 0;
+function tick(now) {
+  const ms = now - lastTick; lastTick = now;
+  if (showFps && ms > 0) frames.push(ms);
+  walk.t = Math.min(walk.target, walk.t + SPEED * Math.min(ms / 1000, 0.1));
+  markWalked();
+  render();
+  if (walk.playing && walk.t < walk.target) return requestAnimationFrame(tick);
+  walk.playing = false;
+  paintWalk(); paintFps();
+  arrive();  // the end of the walk animation
+}
+function walkTo(target) {
+  if (walk.total <= 0) return;
+  walk.target = target; walk.look = 0;
+  if (calm()) { walk.t = target; walk.playing = false; markWalked(); render(); paintWalk(); return arrive(); }  // 下一段 reaching the end without animation
+  if (!walk.playing) { walk.playing = true; frames.length = 0; lastTick = performance.now(); requestAnimationFrame(tick); }
+  paintWalk();
+}
+function paintFps() {
+  if (!showFps || frames.length < 2) return;
+  const sorted = [...frames].sort((a, b) => a - b), avg = frames.reduce((a, b) => a + b, 0) / frames.length;
+  $('fps').hidden = false;
+  $('fps').textContent = `平均 ${(1000 / avg).toFixed(0)} fps・最慢 ${sorted.at(-1).toFixed(0)} ms・95% ${sorted[Math.floor(sorted.length * 0.95)].toFixed(0)} ms`;
+}
+const corner = step => {  // the next or previous route point from where the camera is
+  const ds = walk.pts.map(p => p.d);
+  return step > 0 ? ds.find(d => d > walk.t + 0.5) ?? walk.total : ds.findLast(d => d < walk.t - 0.5) ?? 0;
+};
+function lookBy(rad) { walk.look = Math.max(-LOOK_MAX, Math.min(LOOK_MAX, walk.look + rad)); if (!walk.playing) render(); }
+
+function buildPlaces(data) {
+  const floorOf = id => world.nodeById[id].height_order;
+  // OSM has no corridors inside most malls, so say where the mapped path stops and which floor the shop is on.
+  const shopNear = s => here => {
+    const level = s.floor === here ? '' : `它在 ${floorName(s.floor)}，比這裡${s.floor < here ? '低' : '高'}一層，上下樓的路還沒收錄。`;
+    return s.off_path_m > NEAR_M ? `通道只畫到這裡。「${s.name.ja}」還在約 ${s.off_path_m} 公尺外。${level}` : `到了，「${s.name.ja}」在這附近。${level}`;
+  };
+  const stations = setLabels(data.nodes.filter(n => n.name.ja).map(n => ({ type: 'station', node: n.id, name: n.name.ja, base: n.name.ja, floor: n.height_order, first: true })), false);
+  const exits = setLabels(data.exits.map(x => ({ type: 'exit', node: x.nearest_node, name: x.name.ja, base: x.name.ja, floor: 0, exit: x, first: true,
+    at: { ...x.draw, floor: 0 }, near: () => `從這裡往上走，就是「${x.name.ja}」，出去是地面。` })), false);
+  const shops = setLabels(data.shops.map(s => {
+    const nf = floorOf(s.nearest_node), reach = isReachable(s, nf);
+    return { type: isShop(s) ? 'shop' : 'toilet', node: s.nearest_node, name: s.name.ja, base: `${s.name.ja}（${floorName(s.floor)}）`, mark: world.nodeById[s.nearest_node].landmark.ja,
+      floor: s.floor, shop: s, reach, note: reachNote(s, nf), first: reach || !isShop(s), at: { ...s.draw, floor: s.floor }, near: shopNear(s) };
+  }), true);
+  world.starts = [...stations, ...exits];
+  world.places = [...stations, ...exits, ...shops];
+  world.reach = new Set(shops.filter(p => p.reach).map(p => p.shop));
+  world.reachIds = new Set([...world.reach].map(s => s.source));
+}
+
+function begin(data) {
+  world.data = data;
+  world.nodeById = Object.fromEntries(data.nodes.map(n => [n.id, n]));
+  world.N = Object.fromEntries(data.nodes.map(n => [n.id, { x: n.draw.x, y: n.draw.y, h: n.height_order * FLOOR_H }]));
+  for (const e of data.edges) for (const id of [e.from, e.to]) world.degree[id] = (world.degree[id] ?? 0) + 1;
+  buildPlaces(data);
+  check(world.reach.size > 0 && world.reach.size === data.checks.reachable_shops, `reachable shops: the page counts ${world.reach.size}, the data file says ${data.checks.reachable_shops}`);
+  for (const list of [world.places, world.starts]) check(new Set(list.map(p => p.label)).size === list.length, 'two places in one list share a label');
+  ui.from = world.starts.find(p => p.name === START_NAME) ?? world.starts[0];
+  ui.to = world.places.find(p => p.name === DEFAULT_TO);
+  check(!!ui.to, `the default destination ${DEFAULT_TO} is not in the data`);
+  ui.to ??= world.places.find(p => p.name === FALLBACK_TO);
+  ui.fromText = $('fromQ').value = ui.from.label;
+
+  for (const chip of CHIPS.filter(c => world.places.some(c.test))) {
+    const b = el('button', { type: 'button', textContent: chip.label, chip });
+    b.addEventListener('click', () => { ui.chip = ui.chip === chip ? null : chip; paintPlan(); });
+    $('chips').append(b);
+  }
+  const typed = (input, set) => {
+    const run = () => { set(input.value); paintPlan(); };
+    input.addEventListener('input', e => { if (!e.isComposing) run(); });  // an input method is left alone until it has finished
+    input.addEventListener('compositionend', run);
+    input.addEventListener('focus', () => input.scrollIntoView({ block: 'start' }));
+  };
+  // Editing the text drops the choice until a row is chosen again; the text itself is display only.
+  typed($('q'), v => { ui.text = v; if (ui.to && v !== ui.to.label) { ui.to = null; plan(); } });
+  typed($('fromQ'), v => { ui.fromText = v; if (ui.from && v !== ui.from.label) { ui.from = null; plan(); } });
+  for (const id of ['noStairs', 'stepFree']) $(id).addEventListener('change', plan);
+  $('start').addEventListener('click', () => { setLayout('walk'); if (!calm()) walkTo(walk.total); });
+  $('change').addEventListener('click', () => toPlan(true));
+  $('next').addEventListener('click', () => walkTo(corner(1)));
+  $('prev').addEventListener('click', () => { if (walk.total <= 0) return; jumpTo(corner(-1)); leave(); render(); paintWalk(); });
+  $('play').addEventListener('click', () => {
+    if (walk.playing) { walk.playing = false; return paintWalk(); }
+    if (atEnd()) { leave(); jumpTo(0); }
+    walkTo(walk.total);
+  });
+  $('viewMode').addEventListener('click', () => { ui.view = ui.view === 'top' ? 'first' : 'top'; $('viewMode').textContent = ui.view === 'top' ? '第一人稱' : '俯視'; render(); });
+  $('lookL').addEventListener('click', () => lookBy(-Math.PI / 6));
+  $('lookR').addEventListener('click', () => lookBy(Math.PI / 6));
+  $('pos').addEventListener('input', e => { if (walk.total <= 0) return; jumpTo(e.target.value / 1000 * walk.total); if (!atEnd()) leave(); render(); paintWalk(); });
+  $('pos').addEventListener('change', arrive);  // the slider let go at the end
+  let dragX = null;
+  const view = $('view');
+  view.addEventListener('pointerdown', e => { dragX = e.clientX; view.setPointerCapture(e.pointerId); });
+  view.addEventListener('pointermove', e => { if (dragX === null) return; lookBy(-(e.clientX - dragX) * 0.006); dragX = e.clientX; });
+  view.addEventListener('pointerup', () => { dragX = null; });
+  view.addEventListener('pointercancel', () => { dragX = null; });
+  window.addEventListener('resize', render);
+  $('copy').addEventListener('click', async () => {
+    const text = JSON.stringify({ [CONFIRM_KEY]: loadRecords(store, CONFIRM_KEY), [WALKED_KEY]: [...loadWalked(store, WALKED_KEY)] });
+    try { await navigator.clipboard.writeText(text); $('copy').textContent = '已複製'; say('已複製'); }
+    catch { const box = $('copyText'); box.hidden = false; box.value = text; box.focus(); box.select(); }  // plain http, or the write was refused
+  });
+  $('records').addEventListener('toggle', e => { if (!e.target.open) $('copy').textContent = '複製我的確認紀錄'; });
+  for (const id of ['q', 'fromQ', 'noStairs', 'stepFree']) $(id).disabled = false;
+  paintCounter();
+  plan();
+}
+
+function credit(extra = '') {
+  $('credit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap} 店的圖示是依商品類別畫的，不是商標或照片。桌面驗證中，尚未實地校對。` : ''}`;
+}
+
+selfCheck();
+fetch('data/umeda-underground.json', { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+  .then(data => {
+    try { begin(data); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
+    credit();
+  }, err => {
+    console.error(err);
+    $('hudText').textContent = '資料檔讀不到。';
+    const retry = el('button', { type: 'button', textContent: '重試' });
+    retry.addEventListener('click', () => location.reload());
+    $('result').append(el('p', { className: 'none', textContent: '資料檔讀不到。' }), retry);
+    credit();
+  });
+</script>
+</body>
+</html>

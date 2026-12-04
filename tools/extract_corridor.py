@@ -1,0 +1,257 @@
+"""Extract the connected underground walking network around Umeda from an OSM dump.
+
+Get the dump (public data, ODbL):
+  curl "https://api.openstreetmap.org/api/0.6/map.json?bbox=135.4890,34.6960,135.5065,34.7070" -o osm.json
+Run:
+  python3 tools/extract_corridor.py osm.json data/umeda-underground.json
+"""
+import collections, datetime, heapq, json, math, sys, unicodedata
+
+# shortcut: OSM has no ticket gates here, so the start is the underground node nearest this
+# estimated position of the Midosuji Line south gate; replace with the gate node once it is mapped or checked on site
+START = ("midosuji-umeda-south", "梅田駅 南改札付近", (34.7021, 135.4981))
+END = ("higashi-umeda", "東梅田駅", (34.7005975, 135.4998423))  # OSM stop node 536381581
+PED = {"footway", "corridor", "steps", "pedestrian", "path"}
+PLACE_RADIUS_M = 40   # an exit further than this from the network is left out
+SHOP_RADIUS_M = 100   # shops up to here are kept: OSM has no corridors inside most malls, so off_path_m tells the page how far the mapped path stops short
+LANDMARK_RADIUS_M = 25
+EXPECT_TEST_ROUTE_M = 276  # with the dump of 2026-12-03; change it together with the dump
+AMENITIES = {"restaurant", "cafe", "fast_food", "bar", "pub", "bank", "pharmacy", "post_office", "toilets", "atm"}
+
+
+def negative(value):
+    try:
+        return any(float(x) < 0 for x in str(value).replace(",", ";").split(";") if x.strip())
+    except ValueError:
+        return False
+
+
+def dist(a, b):
+    lat = math.radians((a[0] + b[0]) / 2)
+    return math.hypot((a[0] - b[0]) * 111320, (a[1] - b[1]) * 111320 * math.cos(lat))
+
+
+def clean(name):  # OSM names are third-party text: drop control and text-direction characters, cap the length
+    return "".join(ch for ch in name if unicodedata.category(ch) not in ("Cc", "Cf")).strip()[:60]
+
+
+def edge_type(tags):
+    if tags["highway"] != "steps":
+        return "flat"  # ramps are not distinguishable in OSM here; fill by hand
+    return "escalator" if tags.get("conveying") in ("yes", "forward", "backward", "reversible") else "stairs"
+
+
+def main(src, dst):
+    dump = json.load(open(src))
+    pos = {e["id"]: (e["lat"], e["lon"]) for e in dump["elements"] if e["type"] == "node"}
+    node_tags = {e["id"]: e["tags"] for e in dump["elements"] if e["type"] == "node" and "tags" in e}
+
+    # Only ways tagged below ground: indoor=yes at level 0 pulled routes up through street-level shops.
+    ways = [e for e in dump["elements"]
+            if e["type"] == "way" and e.get("tags", {}).get("highway") in PED
+            and (negative(e["tags"].get("level", "")) or negative(e["tags"].get("layer", "")))
+            and all(n in pos for n in e["nodes"])]
+
+    adjacency = collections.defaultdict(list)
+    for w in ways:
+        for a, b in zip(w["nodes"], w["nodes"][1:]):
+            adjacency[a].append((b, w))
+            adjacency[b].append((a, w))
+
+    # Keep the connected piece that holds the end station.
+    t = min(adjacency, key=lambda n: dist(pos[n], END[2]))
+    network, todo = {t}, [t]
+    while todo:
+        for v, _ in adjacency[todo.pop()]:
+            if v not in network:
+                network.add(v)
+                todo.append(v)
+    s = min(network, key=lambda n: dist(pos[n], START[2]))
+
+    def keep(n):  # a junction, a dead end, a change of way, or an elevator
+        return (n in (s, t) or len(adjacency[n]) != 2 or adjacency[n][0][1]["id"] != adjacency[n][1][1]["id"]
+                or node_tags.get(n, {}).get("highway") == "elevator")
+
+    kept = {n for n in network if keep(n)}
+    today = datetime.date.today().isoformat()
+    origin = pos[s]
+    lat0 = math.radians(origin[0])
+
+    # shortcut: draw position is metres east/south of the start, from OSM coordinates; hand-adjust when the plan view is drawn
+    def draw_at(p):
+        return {"x": round((p[1] - origin[1]) * 111320 * math.cos(lat0)), "y": round((origin[0] - p[0]) * 111320)}
+
+    def levels(value):
+        try:
+            return [float(x) for x in str(value or "").replace(",", ";").split(";") if x.strip()]
+        except ValueError:
+            return []
+
+    def node_floor(n):  # the floor of the level corridors that meet here; a stair top with none takes the stair's upper level
+        flat = [levels(w["tags"].get("level")) for _, w in adjacency[n]]
+        single = [lv[0] for lv in flat if len(lv) == 1]
+        if single:
+            return int(collections.Counter(single).most_common(1)[0][0])
+        return int(max((max(lv) for lv in flat if lv), default=-1))
+
+    def node_id(n):
+        return START[0] if n == s else END[0] if n == t else f"osm-{n}"
+
+    edges, seen = [], set()
+    for start in sorted(kept):
+        for nxt, w in adjacency[start]:
+            first, prev_n, cur, length = nxt, start, nxt, dist(pos[start], pos[nxt])
+            while cur not in kept:
+                step = next(x for x in adjacency[cur] if x[0] != prev_n)
+                length += dist(pos[cur], pos[step[0]])
+                prev_n, cur = cur, step[0]
+            key = (min(start, cur), max(start, cur), w["id"], round(length))
+            if key in seen or start == cur:
+                continue
+            seen.add(key)
+            tags, kind = w["tags"], edge_type(w["tags"])
+            a, b = start, cur
+            one_way = kind == "escalator" and tags.get("conveying") != "reversible"
+            index = {n: i for i, n in enumerate(w["nodes"])}
+            along = index[start] < index[first]  # do we walk in the way's own direction
+            if one_way and along != (tags.get("conveying") != "backward"):
+                a, b, along = b, a, not along  # store from -> to in the direction people are carried
+            incline = tags.get("incline")
+            if incline in ("up", "down") and not along:
+                incline = "down" if incline == "up" else "up"
+            edges.append({
+                "from": node_id(a), "to": node_id(b),
+                "direction": "one_way" if one_way else "both",
+                "type": kind,
+                "incline": incline if incline in ("up", "down") else None,  # along from -> to
+                "length_m": max(1, round(length)),
+                "hours": None,
+                "instruction_forward": {"ja": "", "zh-Hant": ""},
+                "instruction_back": None if one_way else {"ja": "", "zh-Hant": ""},
+                "hints": [],
+                "level_osm": tags.get("level"),
+                "source": f"OpenStreetMap way {w['id']}", "source_date": today,
+            })
+
+    # Underground shop names and exit numbers a traveller can read on site.
+    shops, exits = [], []
+    for e in dump["elements"]:
+        tags = e.get("tags", {})
+        if e["type"] == "node":
+            where = (e["lat"], e["lon"])
+        elif e["type"] == "way" and e["nodes"] and all(n in pos for n in e["nodes"]):
+            pts = [pos[n] for n in e["nodes"]]
+            where = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+        else:
+            continue
+        is_exit = tags.get("railway") == "subway_entrance" and tags.get("ref")
+        is_toilet = tags.get("amenity") == "toilets"  # kept without a name: a traveller looks for the room, not its name
+        is_shop = (("name" in tags or is_toilet) and negative(tags.get("level", "")) and tags.get("shop") != "mall"
+                   and ("shop" in tags or tags.get("amenity") in AMENITIES))
+        if not (is_exit or is_shop):
+            continue
+        near = min(kept, key=lambda n: dist(pos[n], where))
+        gap = dist(pos[near], where)
+        if gap > (PLACE_RADIUS_M if is_exit else SHOP_RADIUS_M):
+            continue
+        common = {"nearest_node": node_id(near), "lat": where[0], "lon": where[1], "draw": draw_at(where),
+                  "source": f"OpenStreetMap {e['type']} {e['id']}", "source_date": today}
+        if is_exit:
+            exits.append({"name": {"ja": clean("出口" + tags["ref"]), "zh-Hant": ""}, "floor": 0, **common})
+        else:
+            shops.append({"name": {"ja": clean(tags.get("name", "")) or "トイレ", "zh-Hant": ""},
+                          "kind": tags.get("shop") or tags["amenity"], "level_osm": tags["level"], "off_path_m": round(gap),
+                          # a shop tagged on several levels is shown on its highest basement floor
+                          "floor": int(max(x for x in levels(tags["level"]) if x < 0)),
+                          "last_confirmed": None, "confirmations": 0, **common})
+
+    named = [(p["name"]["ja"], (p["lat"], p["lon"])) for p in shops + exits]
+    print("shops further than 40 m from a mapped path:", sum(p["off_path_m"] > PLACE_RADIUS_M for p in shops))
+
+    def landmark(n):
+        near = sorted((dist(pos[n], p), name) for name, p in named if dist(pos[n], p) <= LANDMARK_RADIUS_M)
+        return "・".join(dict.fromkeys(name for _, name in near[:2]))
+
+    nodes = []
+    for n in sorted(kept, key=lambda n: dist(pos[n], origin)):
+        fixed = START if n == s else END if n == t else None
+        nodes.append({
+            "id": node_id(n),
+            "name": {"ja": fixed[1] if fixed else "", "zh-Hant": ""},
+            "landmark": {"ja": landmark(n), "zh-Hant": ""},  # auto: nearest OSM names within 25 m
+            "facility": "", "level_label": "", "height_order": node_floor(n),
+            "draw": draw_at(pos[n]),
+            "lat": pos[n][0], "lon": pos[n][1],
+            "elevator": node_tags.get(n, {}).get("highway") == "elevator",
+            "source": f"OpenStreetMap node {n}", "source_date": today,
+        })
+
+    def route_length(ban=(), a=START[0], b=END[0]):
+        graph = collections.defaultdict(list)
+        for e in edges:
+            if e["type"] in ban:
+                continue
+            graph[e["from"]].append((e["to"], e["length_m"]))
+            if e["direction"] == "both":
+                graph[e["to"]].append((e["from"], e["length_m"]))
+        best, heap = {a: 0}, [(0, a)]
+        while heap:
+            d, u = heapq.heappop(heap)
+            if u == b:
+                return d
+            for v, length in graph[u]:
+                if d + length < best.get(v, math.inf):
+                    best[v] = d + length
+                    heapq.heappush(heap, (d + length, v))
+        return None
+
+    ids = {n["id"] for n in nodes}
+    assert all(e["from"] in ids and e["to"] in ids for e in edges), "edge points at a missing node"
+    assert all(p["nearest_node"] in ids for p in shops + exits), "place points at a missing node"
+    assert route_length() is not None, "no route between the two test stations"
+    checks = {
+        "test_route_m": route_length(),
+        "test_route_no_stairs_m": route_length(("stairs",)),
+        "test_route_step_free_m": route_length(("stairs", "escalator")),
+    }
+    assert set(checks.values()) == {EXPECT_TEST_ROUTE_M}, f"test route changed: {checks}"
+    # The test route has no stairs on it, so the three numbers above cannot show that the stairs ban works. This does.
+    stairs = next((e for e in edges if e["type"] == "stairs"), None)
+    if stairs:
+        probe = {"from": stairs["from"], "to": stairs["to"],
+                 "any_m": route_length((), stairs["from"], stairs["to"]),
+                 "no_stairs_m": route_length(("stairs",), stairs["from"], stairs["to"])}
+        assert probe["any_m"] != probe["no_stairs_m"], f"banning stairs changed nothing: {probe}"
+        checks["stairs_probe"] = probe
+    # A shop the page can lead to the door of: near a mapped path, on the path's own floor, and not a toilet.
+    floor_of = {n["id"]: n["height_order"] for n in nodes}
+    checks["reachable_shops"] = sum(p["off_path_m"] <= PLACE_RADIUS_M and p["kind"] != "toilets"
+                                    and p["floor"] == floor_of[p["nearest_node"]] for p in shops)
+    assert checks["reachable_shops"] > 0, "no shop is reachable"
+    assert any(p["kind"] == "toilets" for p in shops), "no toilet was exported"
+
+    out = {
+        "area": "梅田 地下ネットワーク",
+        "licence": {
+            "data": "ODbL 1.0 (derived from OpenStreetMap)",
+            "openstreetmap": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+            "osaka_city": "Not used in this file yet. When added: 「CC-BY4.0で提供いたします」 (https://www.city.osaka.lg.jp/toshikeikaku/page/0000369380.html); credit as 出典：大阪市ホームページ and state edits.",
+        },
+        "checks": checks,
+        "nodes": nodes, "edges": edges, "shops": shops, "exits": exits,
+    }
+    json.dump(out, open(dst, "w"), ensure_ascii=False, separators=(",", ":"))  # compact: phones download this file
+    print(f"nodes {len(nodes)}, edges {len(edges)}, shops {len(shops)}, exits {len(exits)}")
+    print("edge types:", dict(collections.Counter(e["type"] for e in edges)),
+          "| one-way:", sum(e["direction"] == "one_way" for e in edges),
+          "| network m:", sum(e["length_m"] for e in edges))
+    print("shop kinds:", collections.Counter(p["kind"] for p in shops).most_common(8))
+    print("nodes with a landmark:", sum(bool(n["landmark"]["ja"]) for n in nodes),
+          "| elevators:", sum(n["elevator"] for n in nodes))
+    print("node floors:", dict(collections.Counter(n["height_order"] for n in nodes)),
+          "| shop floors:", dict(collections.Counter(p["floor"] for p in shops)))
+    print("checks:", out["checks"])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

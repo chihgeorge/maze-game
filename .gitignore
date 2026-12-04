@@ -1,0 +1,4 @@
+.gstack/
+.claude/
+__pycache__/
+osm.json
