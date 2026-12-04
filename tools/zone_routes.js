@@ -9,7 +9,7 @@ const data = read('umeda-underground.json'), zones = read('umeda-zones.json'), a
 const nameOf = Object.fromEntries(zones.zones.map(z => [z.id, `${z.facility} ${z.floor}`]));
 const TESTS = [  // from, to, step-free only
   ['ground', 'whity-b1'], ['kitashinchi-b1', 'hanshin-east-b2'], ['ground', 'diamor-b1', true],
-  ['diamor-b1', 'ekimae1-b1'], ['ekimae4-b2', 'ekimae3-b2'], ['whity-b1', 'ekimae3-b2'],
+  ['diamor-b1', 'ekimae1-b1'], ['ekimae4-b2', 'ekimae3-b2'], ['whity-b1', 'ekimae3-b2'], ['kitashinchi-b1', 'ekimae2-b2', true],
 ];
 for (const [from, to, stepFree] of TESTS) {
   const steps = findRoute([...data.edges, ...zoneEdges(zones, anchors, from, to)], from, to, stepFree ? STEP_FREE_BAN : []);
@@ -19,7 +19,7 @@ for (const [from, to, stepFree] of TESTS) {
   for (const { edge } of steps) {
     if (!edge.link) { m += edge.length_m; continue; }
     if (m) parts.push(`通道 ${m} m`); m = 0;
-    parts.push(`[${edge.link.id} ${edge.link.type} ${edge.link.name}${edge.link.verified === 'none' ? '・未核對' : ''}]`);
+    parts.push(`[${edge.link.id} ${edge.link.type} ${edge.link.name}${{ none: '・未核對', guess: '・推測' }[edge.link.verified] ?? ''}]`);
   }
   if (m) parts.push(`通道 ${m} m`);
   console.log('  ' + parts.join(' → '));

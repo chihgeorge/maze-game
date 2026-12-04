@@ -1,6 +1,6 @@
 {
  "attribution": "大阪市 梅田地区バリアフリーマップ、CC BY 4.0、加工あり",
- "note": "Facts only: which zones connect and by what. No OSM node ids here (see docs/designs/umeda-connectivity-graph.md).",
+ "note": "Facts only: which zones connect and by what. No OSM node ids here (see docs/designs/umeda-connectivity-graph.md). verified 'guess' = no source states this connector; it is inferred and waits for a player to confirm or deny it on site.",
  "sources": {
   "osaka-bf-transfer-2": "大阪市 交通バリアフリーマップ 梅田 各鉄道駅間の乗り換え経路 2 (umeda04-2, 2026-06)",
   "osaka-bf-transfer-3": "大阪市 交通バリアフリーマップ 梅田 各鉄道駅間の乗り換え経路 3 (umeda04-3, 2026-06)",
@@ -488,6 +488,120 @@
      "source": "wikipedia-ja-ekimae",
      "date": "2026-12-03",
      "claim": "階段と上りエスカレーター1基。西梅田駅南改札口は第1ビルの地下1階と地下2階の中間の高さと書かれている"
+    }
+   ]
+  },
+  {
+   "id": "g01",
+   "from": "diamor-b1",
+   "to": "ekimae1-b2",
+   "type": "通道",
+   "name": "第1ビルと第2ビルの間の通路から第1ビル地下2階へ",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "wikipedia-ja-ekimae",
+     "date": "2026-12-03",
+     "claim": "各ビルは地下通路と地下2階で直結と書かれている（ビル名なし）。このビルのこの位置で接続するというのは、大阪市地図の通路の位置からの推測"
+    }
+   ]
+  },
+  {
+   "id": "g02",
+   "from": "diamor-b1",
+   "to": "ekimae2-b2",
+   "type": "通道",
+   "name": "第1ビルと第2ビルの間の通路から第2ビル地下2階へ",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "wikipedia-ja-ekimae",
+     "date": "2026-12-03",
+     "claim": "各ビルは地下通路と地下2階で直結と書かれている（ビル名なし）。このビルのこの位置で接続するというのは、大阪市地図の通路の位置からの推測"
+    }
+   ]
+  },
+  {
+   "id": "g03",
+   "from": "diamor-b1",
+   "to": "ekimae3-b2",
+   "type": "通道",
+   "name": "第2ビルと第3ビルの間の通路から第3ビル地下2階へ",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "wikipedia-ja-ekimae",
+     "date": "2026-12-03",
+     "claim": "各ビルは地下通路と地下2階で直結と書かれている（ビル名なし）。このビルのこの位置で接続するというのは、大阪市地図の通路の位置からの推測"
+    }
+   ]
+  },
+  {
+   "id": "g04",
+   "from": "diamor-b1",
+   "to": "ekimae4-b2",
+   "type": "通道",
+   "name": "ディアモール東側から第4ビル地下2階へ",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "wikipedia-ja-ekimae",
+     "date": "2026-12-03",
+     "claim": "第4ビルとディアモール大阪は通じていると書かれている。階と位置は推測"
+    }
+   ]
+  },
+  {
+   "id": "g05",
+   "from": "tanimachi-gates-b1",
+   "to": "ekimae4-b2",
+   "type": "通道",
+   "name": "東梅田駅から第4ビルへ",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "ekimae4-official",
+     "date": "2026-12-03",
+     "claim": "地下鉄東梅田とはビルと直結と書かれている。階は推測"
+    }
+   ]
+  },
+  {
+   "id": "g06",
+   "from": "nishi-umeda-b1",
+   "to": "ekimae1-b2",
+   "type": "通道",
+   "name": "西梅田駅との連絡通路から第1ビル地下2階へ",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "wikipedia-ja-ekimae",
+     "date": "2026-12-03",
+     "claim": "階段だけだと人の流れは第1ビル地下2階へ向かうと書かれている。接続の形と段差の有無は推測"
     }
    ]
   }
