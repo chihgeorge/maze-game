@@ -950,6 +950,25 @@ finding above. Run with Claude Code or Codex; checkbox as you ship.
 - Parallelization: 2 lanes, 1 parallel / 1 sequential
 - Lake Score: 3/3 個有完整度分數的回答都選了分數最高的選項（最高分是 9/10，沒有 10/10 的選項）
 
+## Implementation notes (2026-12-04, T1–T10 done)
+
+Measured after the build, with the same `osm.json`:
+
+- `upper`: 164 ways, 11 pieces, 276 nodes, 277 edges. 3 pieces wholly outside named buildings are left out (5 ways).
+- `upper.joins`: 4 pairs, not 5. The fifth shared node (`osm-5169143092`) is on one of the 3 pieces left out.
+- Underground `nodes`, `edges`, `shops`, `exits` and `checks` are identical before and after (T3). The 276 m check passes.
+- `data/umeda-underground.json` is 432,003 bytes (limit 535,660).
+- 9 buildings have 1F or 2F corridor nodes; 14 building floors have only such nodes.
+- Whole-site tally from 「梅田駅 南改札付近」: ok 1,043, same 2, none 94, no exception. There are 1,139 places, 2 more than before: two floors that exist only because a corridor node lies on them. `checkFailed` is false.
+
+Changes from the reviewed shape:
+
+- Zone nodes are split in the page (`zoneNodeSets`), not merged. `anchors.zone_nodes` keeps underground nodes only and is the only list the route search sees. `world.roamAnchors.zone_nodes` adds the 1F and 2F nodes for free walking. So the seed rule of `linkedZones` and `buildPlaces` needed no change (T6), and no `up-` node reaches `findRoute` (checked on load).
+- Free walking stops at a 1F or 2F node only for a join, a named place or a connector with a known spot. A guessed floor-to-floor connector is offered at every node of a floor and would stop the walker at each one.
+- No node in this dump is on a piece that touches no zone, so the disabled 「從這裡找路」 was not seen in the browser. The self-check covers the rule.
+
+Not done yet: T11 and T12 (research, cutoff 2026-12-10), T13 (/qa and a real phone with `?fps`).
+
 ## GSTACK REVIEW REPORT
 
 | Review | Trigger | Why | Runs | Status | Findings |

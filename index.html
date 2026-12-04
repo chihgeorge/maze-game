@@ -31,7 +31,7 @@
   .toggles label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
   .toggles input { width: 22px; height: 22px; flex: none; }
   .floor { font-size: 13px; font-weight: 700; color: #fff; background: #555; padding: 1px 8px; border-radius: 12px; flex: none; }
-  .floor.f-1 { background: var(--b1); } .floor.f-2 { background: var(--b2); } .floor.f0 { background: var(--g0); }
+  .floor.f-1 { background: var(--b1); } .floor.f-2 { background: var(--b2); } .floor.f0 { background: var(--g0); } .floor.f1 { background: #7a5a9e; }
   .none { background: var(--error); padding: 12px; border-radius: 12px; }
   .note { font-size: 13px; color: var(--small); margin: 6px 0; }
   ol { padding-left: 24px; } li { margin-bottom: 8px; }
@@ -262,7 +262,44 @@ function roamLinks(zones, anchors) {
 }
 // Where the walker stands after a connector: its corridor node on that side, else the zone's first corridor node
 // (an estimate), else null: that zone has no corridors drawn.
-const landing = (anchors, c, zone) => anchors.connector_nodes[c.id]?.[zone] ?? anchors.zone_nodes[zone]?.[0] ?? null;
+// Without a connector node, the zone node nearest (on the plan) to where the walker came from is the better guess.
+const landing = (anchors, c, zone, N = {}, at = null) => {
+  const own = anchors.connector_nodes[c.id]?.[zone], list = anchors.zone_nodes[zone] ?? [], from = N[at];
+  if (own || !list.length) return own ?? null;
+  const far = id => Math.hypot(N[id].x - from.x, N[id].y - from.y);
+  return from ? list.reduce((best, id) => far(id) < far(best) ? id : best) : list[0];
+};
+// The corridor nodes of each zone, by use. Routes run over the underground network only, so route keeps underground nodes;
+// free walking (roam) also uses the 1F and 2F corridors, which carry a piece number. An id the corridor data does not have is
+// dropped: the data files load one by one, and an old corridor file may arrive with a new buildings file.
+function zoneNodeSets(zoneNodes, nodeById) {
+  const route = {}, roam = {};
+  for (const [z, ids] of Object.entries(zoneNodes)) {
+    const known = ids.filter(id => nodeById[id]), under = known.filter(id => nodeById[id].piece === undefined);
+    if (known.length) roam[z] = known;
+    if (under.length) route[z] = under;
+  }
+  return { route, roam };
+}
+// Pairs of one place on both networks, as a lookup both ways. A pair with an id the data does not have is dropped.
+function joinMap(joins, nodeById) {
+  const out = {};
+  for (const [a, b] of joins) if (nodeById[a] && nodeById[b]) { out[a] = b; out[b] = a; }
+  return out;
+}
+// From a 1F or 2F corridor node: the nearest node along the corridors that lies in a zone, and the metres to it.
+// null when no zone can be walked to. Routes do not use these corridors; this only picks where a route starts.
+function nearestZoned(next, from, zoneOf) {
+  const dist = { [from]: 0 }, done = new Set();
+  for (;;) {
+    let u = null;
+    for (const id in dist) if (!done.has(id) && (u === null || dist[id] < dist[u])) u = id;
+    if (u === null) return null;
+    if (zoneOf[u]) return { zone: zoneOf[u], m: Math.round(dist[u]) };
+    done.add(u);
+    for (const o of next[u] ?? []) if (!(dist[o.node] <= dist[u] + o.edge.length_m)) dist[o.node] = dist[u] + o.edge.length_m;
+  }
+}
 // Shops within radius metres of a point, nearest first. Every floor counts: a shop one floor down is still worth knowing about.
 const nearby = (shops, at, radius) => shops.map(s => ({ shop: s, m: Math.round(Math.hypot(s.draw.x - at.x, s.draw.y - at.y)) }))
   .filter(r => r.m <= radius).sort((a, b) => a.m - b.m);
@@ -520,6 +557,13 @@ function selfCheck() {
   check(ids(rl.byNode.a1) === 'k1?>B,k3>G' && ids(rl.byNode.a2) === 'k1?>B', 'a connector is offered at its own node, or at every node of its zone');
   check(ids(rl.byZone.G) === 'k3?>A,k4?>C' && !rl.byZone.D, 'a zone lists its connectors; conflicting and already-drawn ones are left out');
   check(landing(an, zs.connectors[2], 'A') === 'a1' && landing(an, zs.connectors[0], 'A') === 'a1' && landing(an, zs.connectors[0], 'B') === null, 'landing: the connector node, else the first zone node, else none');
+  check(landing(an, zs.connectors[0], 'A', { a1: { x: 0, y: 0 }, a2: { x: 9, y: 0 }, b: { x: 8, y: 1 } }, 'b') === 'a2', 'landing: without a connector node, the zone node nearest to where the walker came from');
+  const byId = { a1: {}, u1: { piece: 0 }, u2: { piece: 1 } }, sets = zoneNodeSets({ A: ['a1', 'u1', 'gone'], U: ['u2'], X: ['gone'] }, byId);
+  check(JSON.stringify(sets) === '{"route":{"A":["a1"]},"roam":{"A":["a1","u1"],"U":["u2"]}}', 'zone nodes: routes get underground nodes only, free walking gets all, unknown ids are dropped');
+  check(JSON.stringify(joinMap([['a1', 'u1'], ['a1', 'gone']], byId)) === '{"a1":"u1","u1":"a1"}', 'joins: both ways, and a pair with an unknown id is dropped');
+  const upNext = nextOf([{ from: 'p', to: 'q', direction: 'both', length_m: 5 }, { from: 'q', to: 'r', direction: 'both', length_m: 7 }, { from: 'q', to: 's', direction: 'both', length_m: 30 }]);
+  check(JSON.stringify(nearestZoned(upNext, 'p', { r: 'R', s: 'S' })) === '{"zone":"R","m":12}' && nearestZoned(upNext, 'r', { r: 'R' }).m === 0 && nearestZoned(upNext, 'p', {}) === null,
+    'route start from a 1F or 2F node: the zone nearest along the corridor, or none');
   check([...linkedZones(zs, an)].sort().join() === 'A,B,C,G', 'linked zones: connectors lead on from the corridors, but not through the ground and not by a conflicting connector');
   check(['B2', 'B1', '1F', '3F', '?'].map(floorNum).join() === '-2,-1,0,2,0' && [-2, 0, 2].map(floorLabel).join() === 'B2,1F,3F', 'floor labels and height orders');
   const bz = buildingZones({ zones: [{ id: 'e1', facility: 'X', floor: 'B1' }, { id: 'e3', facility: 'X', floor: '3F' }], connectors: [{ from: 'e1', to: 'bld:X:-2' }] },
@@ -676,7 +720,7 @@ function tokenImage([color, icon]) {
 const FLOOR_H = 4, HALF = 3, NEAR = 0.4, SEE = 90, TOP_NEAR = 45, SPEED = 7, SIGN_M = 3, LOOK_MAX = Math.PI / 3;
 const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, steps: [], marked: 0 };
 const ui = { layout: 'plan', view: 'first', chip: null, text: '', fromText: '', from: null, to: null, picked: false, route: 'none', panel: null, lastSpoken: '', parts: [] };
-const world = { zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, counts: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
+const world = { edges: [], joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, counts: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
 const store = probeStorage((() => { try { return window.localStorage; } catch { return null; } })());
 const mem = { links: loadRecords(store, LINK_KEY), records: loadRecords(store, CONFIRM_KEY), walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
 const roam = { at: null, zone: null, ang: 0, note: '', exits: [] };  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
@@ -776,7 +820,7 @@ function drawScene(ctx, W, H, cam, top) {
   };
   const sameFloor = h => Math.abs(h - cam.h) < 2.5;
 
-  const N = world.N, near = world.data.edges.map(e => [e, N[e.from], N[e.to]])
+  const N = world.N, near = world.edges.map(e => [e, N[e.from], N[e.to]])
     .filter(([, a, b]) => (sameFloor(a.h) || sameFloor(b.h)) && segDist(a, b) < SEE);
   for (const [, a, b] of near) strip(a, b, HALF + 0.25, 0, '#d9d4c5');
   for (const [e, a, b] of near) strip(a, b, HALF, 0.01, e.type !== 'flat' ? '#ddd6f3' : mem.walked.has(edgeId(e)) ? '#bfe6a6' : '#efece3');
@@ -936,6 +980,7 @@ function paintSteps() {
   if (ui.route !== 'ok') return;
   const ol = el('ol');
   const add = (text, floor) => ol.append(el('li', {}, el('span', { className: `floor f${floor}`, textContent: floorName(floor) }), ' ' + text));
+  if (ui.from.lead) add(ui.from.lead, ui.from.floor);
   for (const part of ui.parts) {
     if (part.steps) { for (const line of describe(part.steps, world.nodeById)) add(line.text + (line.hours ? `（這段 ${line.hours} 才通）` : ''), line.floor); continue; }
     const c = part.link.edge.link, words = linkLine(part.link, world.zoneName, $('stepFree').checked), floor = floorNum(world.zones.zones.find(z => z.id === part.link.edge.zoneTo)?.floor);
@@ -1094,14 +1139,16 @@ const zoneFloor = z => floorNum(world.zones.zones.find(x => x.id === z)?.floor);
 function roamWhere(short) {  // short: one name only, for the bar over the view
   if (!roam.at) return world.zoneName[roam.zone] ?? '';
   const n = world.nodeById[roam.at], mark = n.name.ja || n.landmark.ja;
-  const zones = Object.entries(world.anchors?.zone_nodes ?? {}).filter(([, nodes]) => nodes.includes(roam.at)).map(([z]) => world.zoneName[z]);
+  const zones = Object.entries(world.roamAnchors?.zone_nodes ?? {}).filter(([, nodes]) => nodes.includes(roam.at)).map(([z]) => world.zoneName[z]);
   const parts = [...zones, mark ? `「${mark}」附近` : ''].filter(Boolean);
-  return (short ? parts.at(-1) : parts.join('・')) || '通道上';
+  return ((short ? parts.at(-1) : parts.join('・')) || '通道上') + (n.piece === undefined ? '' : '（館內通道・未確認）');
 }
 // The ways out of the node the walker stands on, straightest first, each with the turn it needs.
 function roamExits() {
   const here = world.N[roam.at];
-  const stop = id => !!world.links.byNode[id] || !!world.nodeById[id].name.ja;  // a connector or a named place is worth a stop
+  // A connector or a named place is worth a stop. On the 1F and 2F corridors only a connector with a known spot counts:
+  // a floor-to-floor guess is offered at every node of the floor, which would stop the walker at each one.
+  const stop = id => !!world.nodeById[id].name.ja || !!world.joins[id] || (world.links.byNode[id] ?? []).some(l => !l.loose || world.nodeById[id].piece === undefined);
   return (world.next[roam.at] ?? []).map(first => {
     const steps = stretch(world.next, first, roam.at, stop), p = world.N[first.node];
     const ang = Math.hypot(p.x - here.x, p.y - here.y) > 0.01 ? Math.atan2(p.y - here.y, p.x - here.x) : roam.ang;
@@ -1114,9 +1161,13 @@ function exitText(x) {
   const mark = x.end.name.ja || x.end.landmark.ja, deadEnd = (world.next[x.end.id] ?? []).length < 2;
   return `${arrow} ${word}${how}・約 ${x.metres} 公尺${mark ? `・到「${mark}」` : deadEnd ? '・到盡頭' : ''}`;
 }
-const hereAsStart = () => roam.at
-  ? { type: 'station', node: roam.at, name: '你現在的位置', label: '你現在的位置', floor: world.nodeById[roam.at].height_order }
-  : world.starts.find(p => p.node === roam.zone);
+function hereAsStart() {
+  if (!roam.at) return world.starts.find(p => p.node === roam.zone);
+  const n = world.nodeById[roam.at], here = { type: 'station', node: roam.at, name: '你現在的位置', label: '你現在的位置', floor: n.height_order };
+  if (n.piece === undefined) return here;
+  const near = nearestZoned(world.next, roam.at, world.upZone);  // routes do not run over the 1F and 2F corridors: start from the nearest zone
+  return near && { ...here, type: 'zone', node: near.zone, lead: near.m ? `先沿通道走約 ${near.m} 公尺到 ${world.zoneName[near.zone]}` : '' };
+}
 function roamFrom() { const here = hereAsStart(); if (here) { ui.from = here; ui.fromText = $('fromQ').value = here.label; } }
 
 function paintRoam() {
@@ -1127,11 +1178,20 @@ function paintRoam() {
   roam.exits = moving || !node ? [] : roamExits();
   const moves = $('roamMoves'), links = $('roamLinks'), near = $('roamNear');
   moves.textContent = links.textContent = near.textContent = $('roamExits').textContent = '';
-  const inZone = node ? [] : world.zoneShops[roam.zone] ?? [];
-  $('roamLook').hidden = $('roamEnd').hidden = moving; $('roamNearHead').hidden = moving || (!node && !inZone.length);
-  $('roamNearHead').textContent = node ? '附近的店' : `這一層的店（${inZone.length} 家）`;
+  const up = !!node && node.piece !== undefined, upZone = up ? world.upZone[roam.at] : null;  // up: on a 1F or 2F corridor
+  const inZone = up ? world.zoneShops[upZone] ?? [] : node ? [] : world.zoneShops[roam.zone] ?? [];
+  $('roamLook').hidden = $('roamEnd').hidden = moving; $('roamNearHead').hidden = moving || ((!node || up) && !inZone.length);
+  $('roamNearHead').textContent = node && !up ? '附近的店' : `這一層的店（${inZone.length} 家）`;
   if (moving) return;
-  if (roam.note) moves.append(el('p', { className: 'note', textContent: roam.note }));
+  const say1 = text => moves.append(el('p', { className: 'note', textContent: text }));
+  if (roam.note) say1(roam.note);
+  const canPlan = !!hereAsStart();
+  $('roamPlan').disabled = !canPlan;
+  if (up) {
+    say1('這段通道來自 OpenStreetMap，還沒有人到現場確認。');
+    if (!upZone) say1(canPlan ? '這裡不在任何一棟樓裡。' : '這裡不在任何一棟樓裡，請先走進一棟樓再找路。');
+    else if (world.pieces[upZone] > 1) say1('這一層另有通道，從這裡走不到。');
+  }
   if (!node) moves.append(el('p', { className: 'note', textContent: '這一區的通道還沒有收錄，只知道它和下面這些地方相連。' }));
   for (const x of roam.exits) moves.append(row(exitText(x), () => roamGo(x)));
   for (const l of (node ? world.links.byNode[roam.at] : world.links.byZone[roam.zone]) ?? []) {
@@ -1140,9 +1200,14 @@ function paintRoam() {
     if (tags.length) b.lastChild.append(el('span', { className: 'tags', textContent: tags.join('・') }));
     links.append(b);
   }
+  const other = node && world.joins[roam.at];  // the same place on the other network
+  if (other) {
+    const f = world.nodeById[other].height_order;
+    links.append(row(up ? '接著走通往地下的通道' : `接著走 ${floorLabel(f)} 的通道`, () => roamPut(other, null, ''), el('span', { className: `floor f${f}`, textContent: floorName(f) })));
+  }
   const token = shop => { const pic = el('canvas', { width: 64, height: 64 }); pic.getContext('2d').drawImage(tokenImage(styleOf(shop)), 0, 0, 64, 64); return pic; };
-  if (!node) {
-    if (!links.children.length) moves.append(el('p', { className: 'none', textContent: '這一區沒有已知的連接。' }));
+  if (!node || up) {
+    if (!node && !links.children.length) moves.append(el('p', { className: 'none', textContent: '這一區沒有已知的連接。' }));
     for (const shop of inZone) near.append(el('p', { className: 'line' }, token(shop), el('span', { textContent: shop.name.ja })));
     if (inZone.length) near.append(el('p', { className: 'note', textContent: '店的名單來自 OpenStreetMap，可能不全，也可能已經換店。' }));
     return;
@@ -1160,7 +1225,7 @@ function paintRoam() {
 
 const faceWay = () => { if (roam.at) roam.ang = roamExits()[0]?.ang ?? roam.ang; };  // after a jump, face the way out nearest to the old heading, not a wall
 function roamStart(id) {  // id: a corridor node, or a zone
-  const node = world.N[id] ? id : world.anchors?.zone_nodes[id]?.[0] ?? null;
+  const node = world.N[id] ? id : world.roamAnchors?.zone_nodes[id]?.[0] ?? null;
   leave(); walk.playing = false; setRoute(null);
   Object.assign(roam, { at: node, zone: node ? null : id, note: '' });
   faceWay();
@@ -1182,9 +1247,12 @@ function roamArrive() {
   say(`你在 ${roamWhere()}`);
 }
 function roamTake(l) {
-  const node = landing(world.anchors, l.link, l.there);
+  const node = landing(world.roamAnchors, l.link, l.there, world.N, roam.at);
+  roamPut(node, node ? null : l.there, node && !world.anchors.connector_nodes[l.link.id]?.[l.there] ? '落點為推測，請看現場指示。' : '');
+}
+function roamPut(node, zone, note) {  // the walker now stands on a node, or in a zone that has no corridors
   setRoute(null);
-  Object.assign(roam, { at: node, zone: node ? null : l.there, note: node && !world.anchors.connector_nodes[l.link.id]?.[l.there] ? '這個位置是估計的：只知道連到這一區。' : '' });
+  Object.assign(roam, { at: node, zone, note });
   faceWay();
   paintRoam(); render();
   say(`你在 ${roamWhere()}`);
@@ -1231,12 +1299,30 @@ function begin(data, zones, anchors, buildings) {
     // shortcut: a corridor node inside a building's outline counts as that floor of the building (from OSM shapes, no source says so), confirm on site.
     for (const [z, ids] of Object.entries(b.nodes)) anchors.zone_nodes[z] = [...new Set([...(anchors.zone_nodes[z] ?? []), ...ids])];
   }
+  // The 1F and 2F corridors are drawn and walked in free walking, but never given to findRoute: world.data.edges stays underground only.
+  const upper = data.upper ?? { nodes: [], edges: [], joins: [] }, nodes = [...data.nodes, ...upper.nodes];
+  world.edges = [...data.edges, ...upper.edges];
+  world.nodeById = Object.fromEntries(nodes.map(n => [n.id, n]));
+  world.N = Object.fromEntries(nodes.map(n => [n.id, { x: n.draw.x, y: n.draw.y, h: n.height_order * FLOOR_H }]));
+  for (const e of world.edges) for (const id of [e.from, e.to]) world.degree[id] = (world.degree[id] ?? 0) + 1;
+  world.next = nextOf(world.edges);
+  world.joins = joinMap(upper.joins, world.nodeById);
+  if (anchors) {
+    const all = Object.values(anchors.zone_nodes).flat(), sets = zoneNodeSets(anchors.zone_nodes, world.nodeById);
+    // not a failed check: the page still works, those floors show a card until the newer file arrives
+    if (!all.every(id => world.nodeById[id])) console.error('a zone lists corridor nodes that are not in the corridor data (the data files are out of step); those are dropped');
+    anchors.zone_nodes = sets.route;
+    world.roamAnchors = { ...anchors, zone_nodes: sets.roam };
+    for (const [z, ids] of Object.entries(sets.roam)) {
+      const ups = ids.filter(id => world.nodeById[id].piece !== undefined);
+      for (const id of ups) world.upZone[id] ??= z;
+      world.pieces[z] = new Set(ups.map(id => world.nodeById[id].piece)).size;
+    }
+    check([...data.edges.flatMap(e => [e.from, e.to]), ...Object.values(anchors.zone_nodes).flat(), ...Object.values(anchors.connector_nodes).flatMap(ends => Object.values(ends))]
+      .every(id => world.nodeById[id]?.piece === undefined), 'a 1F or 2F corridor node would be given to the route search');
+  }
   if (zones && anchors) Object.assign(world, { zones, anchors, zoneName: Object.fromEntries(zones.zones.map(z => [z.id, `${z.facility} ${z.floor}`])) });
-  world.nodeById = Object.fromEntries(data.nodes.map(n => [n.id, n]));
-  world.N = Object.fromEntries(data.nodes.map(n => [n.id, { x: n.draw.x, y: n.draw.y, h: n.height_order * FLOOR_H }]));
-  for (const e of data.edges) for (const id of [e.from, e.to]) world.degree[id] = (world.degree[id] ?? 0) + 1;
-  world.next = nextOf(data.edges);
-  if (world.zones) world.links = roamLinks(zones, anchors);
+  if (world.zones) world.links = roamLinks(zones, world.roamAnchors);
   for (const x of data.exits) (world.exitsAt[x.nearest_node] ??= []).push(x);
   check(Object.keys(world.links.byNode).every(id => world.N[id]), 'a connector is anchored to a corridor node that is not in the data');
   // A shop on a public passage is on that passage's floor. OpenStreetMap tags some one floor lower than the passage beside them:

@@ -1,4 +1,4 @@
-"""Extract the connected underground walking network around Umeda from an OSM dump.
+"""Extract the connected underground walking network around Umeda from an OSM dump, and the 1F and 2F corridors as separate pieces.
 
 Get the dump (public data, ODbL):
   curl "https://api.openstreetmap.org/api/0.6/map.json?bbox=135.4890,34.6960,135.5065,34.7070" -o osm.json
@@ -109,44 +109,48 @@ def main(src, dst):
     mid = (origin[0], origin[1] + 0.0005)
     assert seg_dist((origin[0] + 0.0001, mid[1]), origin, (origin[0], origin[1] + 0.001)) < 11.2, "a point beside the middle of a segment is near it"
 
-    edges, seen, pieces = [], set(), []  # pieces: every stretch of a corridor with the two kept nodes of its edge
-    for start in sorted(kept):
-        for nxt, w in adjacency[start]:
-            first, prev_n, cur, length = nxt, start, nxt, dist(pos[start], pos[nxt])
-            walked = [start, nxt]
-            while cur not in kept:
-                step = next(x for x in adjacency[cur] if x[0] != prev_n)
-                length += dist(pos[cur], pos[step[0]])
-                prev_n, cur = cur, step[0]
-                walked.append(cur)
-            key = (min(start, cur), max(start, cur), w["id"], round(length))
-            if key in seen or start == cur:
-                continue
-            seen.add(key)
-            pieces += [(pos[u], pos[v], start, cur) for u, v in zip(walked, walked[1:])]
-            tags, kind = w["tags"], edge_type(w["tags"])
-            a, b = start, cur
-            one_way = kind == "escalator" and tags.get("conveying") != "reversible"
-            index = {n: i for i, n in enumerate(w["nodes"])}
-            along = index[start] < index[first]  # do we walk in the way's own direction
-            if one_way and along != (tags.get("conveying") != "backward"):
-                a, b, along = b, a, not along  # store from -> to in the direction people are carried
-            incline = tags.get("incline")
-            if incline in ("up", "down") and not along:
-                incline = "down" if incline == "up" else "up"
-            edges.append({
-                "from": node_id(a), "to": node_id(b),
-                "direction": "one_way" if one_way else "both",
-                "type": kind,
-                "incline": incline if incline in ("up", "down") else None,  # along from -> to
-                "length_m": max(1, round(length)),
-                "hours": None,
-                "instruction_forward": {"ja": "", "zh-Hant": ""},
-                "instruction_back": None if one_way else {"ja": "", "zh-Hant": ""},
-                "hints": [],
-                "level_osm": tags.get("level"),
-                "source": f"OpenStreetMap way {w['id']}", "source_date": today,
-            })
+    def build(adjacency, kept, node_id):  # edges between kept nodes, and every stretch of corridor with the two kept nodes of its edge
+        edges, seen, pieces = [], set(), []
+        for start in sorted(kept):
+            for nxt, w in adjacency[start]:
+                first, prev_n, cur, length = nxt, start, nxt, dist(pos[start], pos[nxt])
+                walked = [start, nxt]
+                while cur not in kept:
+                    step = next(x for x in adjacency[cur] if x[0] != prev_n)
+                    length += dist(pos[cur], pos[step[0]])
+                    prev_n, cur = cur, step[0]
+                    walked.append(cur)
+                key = (min(start, cur), max(start, cur), w["id"], round(length))
+                if key in seen or start == cur:
+                    continue
+                seen.add(key)
+                pieces += [(pos[u], pos[v], start, cur) for u, v in zip(walked, walked[1:])]
+                tags, kind = w["tags"], edge_type(w["tags"])
+                a, b = start, cur
+                one_way = kind == "escalator" and tags.get("conveying") != "reversible"
+                index = {n: i for i, n in enumerate(w["nodes"])}
+                along = index[start] < index[first]  # do we walk in the way's own direction
+                if one_way and along != (tags.get("conveying") != "backward"):
+                    a, b, along = b, a, not along  # store from -> to in the direction people are carried
+                incline = tags.get("incline")
+                if incline in ("up", "down") and not along:
+                    incline = "down" if incline == "up" else "up"
+                edges.append({
+                    "from": node_id(a), "to": node_id(b),
+                    "direction": "one_way" if one_way else "both",
+                    "type": kind,
+                    "incline": incline if incline in ("up", "down") else None,  # along from -> to
+                    "length_m": max(1, round(length)),
+                    "hours": None,
+                    "instruction_forward": {"ja": "", "zh-Hant": ""},
+                    "instruction_back": None if one_way else {"ja": "", "zh-Hant": ""},
+                    "hints": [],
+                    "level_osm": tags.get("level"),
+                    "source": f"OpenStreetMap way {w['id']}", "source_date": today,
+                })
+        return edges, pieces
+
+    edges, pieces = build(adjacency, kept, node_id)
 
     # Underground shop names and exit numbers a traveller can read on site.
     shops, exits = [], []
@@ -206,6 +210,73 @@ def main(src, dst):
             "source": f"OpenStreetMap node {n}", "source_date": today,
         })
 
+    # ---- 1F and 2F corridors: separate pieces for free walking. They are never merged into the underground network above,
+    # because street-level paths pulled underground routes up; the page joins them only through connectors and "joins".
+    def one_level(w):  # 0 or 1 when the way is tagged with exactly that one level
+        lv = levels(w["tags"].get("level"))
+        return int(lv[0]) if len(lv) == 1 and lv[0] in (0, 1) else None
+
+    under_ways = {w["id"] for w in ways}
+    other = [e for e in dump["elements"] if e["type"] == "way" and e.get("tags", {}).get("highway") in PED
+             and e["id"] not in under_ways and all(n in pos for n in e["nodes"])]
+    up_ways = [w for w in other if one_level(w) is not None]
+    up_adj, up_level = collections.defaultdict(list), {}
+    for w in up_ways:
+        for a, b in zip(w["nodes"], w["nodes"][1:]):
+            up_adj[a].append((b, w))
+            up_adj[b].append((a, w))
+            assert up_level.setdefault(a, one_level(w)) == up_level.setdefault(b, one_level(w)) == one_level(w), f"node on two floors: way {w['id']}"
+
+    def up_keep(n):  # as keep(), plus the nodes shared with the underground network, so a join has a node on both sides
+        return (len(up_adj[n]) != 2 or up_adj[n][0][1]["id"] != up_adj[n][1][1]["id"] or n in kept
+                or node_tags.get(n, {}).get("highway") == "elevator")
+
+    from extract_buildings import inside, named_buildings  # here, not at the top: that module imports this one
+    rings = [r for _, _, rs in named_buildings(dump) for r in rs]
+    comps, placed = [], set()
+    for n in sorted(up_adj):
+        if n in placed:
+            continue
+        comp, todo = {n}, [n]
+        while todo:
+            for v, _ in up_adj[todo.pop()]:
+                if v not in comp:
+                    comp.add(v)
+                    todo.append(v)
+        placed |= comp
+        comps.append(comp)
+    length_of = lambda comp: sum(dist(pos[a], pos[b]) for a in comp for b, _ in up_adj[a]) / 2
+    # A piece with no node inside a named building belongs to no floor of any building: nothing could land on it.
+    housed = [c for c in comps if any(up_keep(n) and any(inside(pos[n], r) for r in rings) for n in c)]
+    housed.sort(key=lambda c: (-length_of(c), min(c)))  # piece 0 is the longest
+    up_id = lambda n: f"up-{n}"
+    up_nodes, up_edges = [], []
+    for i, comp in enumerate(housed):
+        up_kept = {n for n in comp if up_keep(n)}
+        up_edges += build(up_adj, up_kept, up_id)[0]
+        up_nodes += [{
+            "id": up_id(n), "name": {"ja": "", "zh-Hant": ""}, "landmark": {"ja": "", "zh-Hant": ""},
+            "facility": "", "level_label": "", "height_order": up_level[n], "piece": i,
+            "draw": draw_at(pos[n]), "lat": pos[n][0], "lon": pos[n][1],
+            "elevator": node_tags.get(n, {}).get("highway") == "elevator",
+            "source": f"OpenStreetMap node {n}", "source_date": today,
+        } for n in sorted(up_kept, key=lambda n: dist(pos[n], origin))]
+    # Where OpenStreetMap has one node on both networks and the underground side arrives by stairs or an escalator, the walker
+    # may step across. A shared node whose underground side is a level corridor is left out: its two floors disagree.
+    up_ids = {n["id"] for n in up_nodes}
+    joins = sorted([node_id(n), up_id(n)] for n in kept if up_id(n) in up_ids
+                   and any(e["type"] != "flat" for e in edges if node_id(n) in (e["from"], e["to"])))
+    assert not up_ids & {node_id(n) for n in kept} and all(i.startswith("up-") for i in up_ids), "an upper node id is also an underground id"
+    assert all(e["from"] in up_ids and e["to"] in up_ids for e in up_edges), "an upper edge points at a missing node"
+    assert not {e["source"] for e in up_edges} & {e["source"] for e in edges}, "one OSM way is in both networks"
+    assert {n["piece"] for n in up_nodes} == set(range(len(housed))), "a piece has no node"
+    assert all(a.split("-")[1] == b.split("-")[1] for a, b in joins if a.startswith("osm-")), "a join pairs two different OSM nodes"
+    upper_checks = {"ways": sum(any(n in c for c in housed) for n in (w["nodes"][0] for w in up_ways)), "pieces": len(housed),
+                    "nodes": len(up_nodes), "edges": len(up_edges), "joins": len(joins),
+                    "left_out_pieces_outside_buildings": len(comps) - len(housed),
+                    "left_out_ways_no_level": sum("level" not in w["tags"] for w in other),
+                    "left_out_ways_other_level": sum("level" in w["tags"] and one_level(w) is None for w in other)}
+
     def route_length(ban=(), a=START[0], b=END[0]):
         graph = collections.defaultdict(list)
         for e in edges:
@@ -247,6 +318,7 @@ def main(src, dst):
     floor_of = {n["id"]: n["height_order"] for n in nodes}
     checks["reachable_shops"] = sum(p["off_path_m"] <= PLACE_RADIUS_M and p["kind"] != "toilets"
                                     and p["floor"] == floor_of[p["nearest_node"]] for p in shops)
+    checks["upper"] = upper_checks
     assert checks["reachable_shops"] > 0, "no shop is reachable"
     assert any(p["kind"] == "toilets" for p in shops), "no toilet was exported"
 
@@ -259,6 +331,9 @@ def main(src, dst):
         },
         "checks": checks,
         "nodes": nodes, "edges": edges, "shops": shops, "exits": exits,
+        # 1F and 2F corridors, for free walking only: not part of the network above, and not used for routes.
+        # joins: [underground node id, upper node id] where OpenStreetMap has one node on both.
+        "upper": {"nodes": up_nodes, "edges": up_edges, "joins": joins},
     }
     json.dump(out, open(dst, "w"), ensure_ascii=False, separators=(",", ":"))  # compact: phones download this file
     print(f"nodes {len(nodes)}, edges {len(edges)}, shops {len(shops)}, exits {len(exits)}")
@@ -270,6 +345,7 @@ def main(src, dst):
           "| elevators:", sum(n["elevator"] for n in nodes))
     print("node floors:", dict(collections.Counter(n["height_order"] for n in nodes)),
           "| shop floors:", dict(collections.Counter(p["floor"] for p in shops)))
+    print("upper:", upper_checks, "| node floors:", dict(collections.Counter(n["height_order"] for n in up_nodes)), "| joins:", joins)
     print("checks:", out["checks"])
 
 

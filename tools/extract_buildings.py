@@ -3,8 +3,8 @@
 OSM has no corridors inside most buildings, so the page shows a building floor as a card with its shops.
 Run:
   python3 tools/extract_buildings.py osm.json data/umeda-buildings.json data/umeda-underground.json
-The third file is the output of extract_corridor.py: its corridor nodes that lie inside a building's outline are listed
-with the building, so the page can join that floor of the building to the drawn corridors.
+The third file is the output of extract_corridor.py: its corridor nodes (underground, and the 1F and 2F pieces in "upper")
+that lie inside a building's outline are listed with the building, so the page can join that floor of the building to the drawn corridors.
 """
 import collections, datetime, json, sys
 from extract_corridor import AMENITIES, clean
@@ -22,9 +22,7 @@ def inside(pt, ring):  # ray casting; pt and ring are (lat, lon)
     return hit
 
 
-def main(src, dst, corridors="data/umeda-underground.json"):
-    dump = json.load(open(src))
-    corridor_nodes = json.load(open(corridors))["nodes"]
+def named_buildings(dump):  # [(name, source, outline rings)], rings as (lat, lon) lists
     pos = {e["id"]: (e["lat"], e["lon"]) for e in dump["elements"] if e["type"] == "node"}
     ways = {e["id"]: e for e in dump["elements"] if e["type"] == "way"}
     ring = lambda w: [pos[n] for n in w["nodes"] if n in pos]
@@ -45,6 +43,17 @@ def main(src, dst, corridors="data/umeda-underground.json"):
         tags = w.get("tags", {})
         if tags.get("building") and tags.get("name") and w["id"] not in taken and len(w["nodes"]) > 3:
             buildings.append((clean(tags["name"]), f"OpenStreetMap way {w['id']}", [ring(w)]))
+    return buildings
+
+
+def main(src, dst, corridors="data/umeda-underground.json"):
+    dump = json.load(open(src))
+    corridor = json.load(open(corridors))
+    # The underground nodes come first, then the 1F and 2F nodes with the longest piece first: with nothing else to go by,
+    # a walker who jumps to a floor lands on its first node.
+    corridor_nodes = corridor["nodes"] + sorted(corridor.get("upper", {}).get("nodes", []), key=lambda n: n["piece"])
+    pos = {e["id"]: (e["lat"], e["lon"]) for e in dump["elements"] if e["type"] == "node"}
+    buildings = named_buildings(dump)
 
     floors = collections.defaultdict(lambda: collections.defaultdict(list))  # building index -> level -> shops
     below = []  # every underground shop that sits inside a named building, whatever the building's size

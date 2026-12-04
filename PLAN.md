@@ -1652,3 +1652,7 @@ The owner answered every gate item (UC1 lift the gate and build everything; UC2 
 - O121 Build order, replacing O1: B in the new style, then A, then the small audit fixes, then C (O118 and O119), then the view from above (O120).
 - O122 The view from above gets its own short design and eng review just before it is built, when the renderer after B is known. Self-checks added: a walked edge is stored once and survives a reload; a corrupt `umeda.walked.v1` is treated as empty; the flower rule gives the same result for the same edge id.
 - O123 Frame rate (O28, O43, O105) is measured in both views. If shadows or flowers push the owner's phone under 30 frames per second, shadows go first, then flowers.
+
+## 1F and 2F corridors (2026-12-04)
+
+Built from `docs/designs/pre-check-indoor-corridors.md` (tasks T1–T10). `data/umeda-underground.json` has a new field `upper`: 276 nodes, 277 edges, 11 pieces, 4 joins. Free walking uses it; routes do not. Measured numbers and the changes from the reviewed design are in that document under "Implementation notes". Open: T11 and T12 (north gate, 94 places, table of 10 buildings; cutoff 2026-12-10), then /qa and a real phone.
