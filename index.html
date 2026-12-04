@@ -53,6 +53,9 @@
   #panel canvas { width: 96px; height: 96px; display: block; }
   #panel .answers { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 8px 0; }
   #panel .answers button { padding: 4px; }
+  #result .tags { font-size: 13px; color: var(--small); }
+  #result .verify button { min-height: 44px; min-width: 56px; margin: 4px 0 4px 8px; padding: 4px 12px; }
+  #result .verify button[aria-pressed="true"] { font-weight: 700; border-width: 3px; }
   #panel p { margin: 6px 0; }
   details { margin-top: 12px; } summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
   textarea { width: 100%; height: 96px; font: 13px/1.4 ui-monospace, monospace; }
@@ -120,7 +123,7 @@ const FLOOR_NAME = { 0: '地面', '-1': 'B1', '-2': 'B2' };
 const floorName = f => FLOOR_NAME[f] ?? (f < 0 ? `B${-f}` : `${f + 1}F`);
 const FONT = "ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif";
 const START_NAME = '梅田駅 南改札付近', DEFAULT_TO = '青山フラワーマーケット', FALLBACK_TO = '東梅田駅';
-const CONFIRM_KEY = 'umeda.confirm.v1', WALKED_KEY = 'umeda.walked.v1', NEAR_M = 40, MAX_ROWS = 30;
+const CONFIRM_KEY = 'umeda.confirm.v1', WALKED_KEY = 'umeda.walked.v1', LINK_KEY = 'umeda.link.v1', NEAR_M = 40, MAX_ROWS = 30;
 
 // ---- Logic with no page access. Every function here has a case in selfCheck(). ----
 
@@ -183,6 +186,27 @@ function zoneEdges(zones, anchors, from, to) {
     if (z === to) for (const id of outs[z]) add(`${z}|out|${id}`, z, 0);
   }
   return out;
+}
+
+// A combined route cut into corridor stretches ({ steps }) and zone-level connectors ({ link: step }).
+function routeParts(steps) {
+  const parts = [];
+  for (const s of steps) {
+    if (s.edge.link) parts.push({ link: s });
+    else if (s.edge.type !== 'zone') { if (parts.at(-1)?.steps) parts.at(-1).steps.push(s); else parts.push({ steps: [s] }); }
+  }
+  return parts;
+}
+const FLOOR_OF = { B2: -2, B1: -1, '1F': 0 };
+const LINK_VERB = { 通道: '走通道', 樓梯: '走樓梯', 電扶梯: '搭電扶梯', 電梯: '搭電梯', 坡道: '走坡道' };
+// The words for one connector step. loose: an end sits on a zone, so only "these connect" is known.
+function linkLine(step, zoneName, stepFree) {
+  const c = step.edge.link, loose = [step.from, step.node].some(id => id.includes('|')), tags = [];
+  if (c.verified === 'guess') tags.push('推測'); else if (c.verified === 'none') tags.push('未核對');
+  if (loose) tags.push('這一段只知道相連，不知道確切走法');
+  if (loose && stepFree) tags.push('這一層內是否無階梯未確認');
+  if (c.type === '電梯' && (c.hours ?? 'unknown') === 'unknown') tags.push('營業時間未確認');
+  return { text: `${LINK_VERB[c.type] ?? c.type}：${zoneName[step.edge.zoneFrom]} → ${zoneName[step.edge.zoneTo]}（${c.name}）`, tags };
 }
 
 // One instruction per landmark: flat stretches are joined until a node the traveller can recognise.
@@ -365,6 +389,10 @@ function selfCheck() {
   check(total(zr('a1', 'G')) === 60, 'a connector end on a corridor node starts from that node');
   check(zr('a1', 'D') === null, 'a conflict connector and one already in the corridor data are not used');
   check(total(zr('A', 'a2')) === 0, 'a route that starts at a zone reaches its corridor nodes for free');
+  const parts = routeParts([...zr('a2', 'a1'), ...zr('a1', 'G')]);
+  check(parts.length === 2 && parts[0].steps.length === 1 && parts[1].link.edge.link.id === 'k3', 'a route is cut into a corridor stretch and a connector');
+  const words = linkLine(routeParts(zr('a2', 'C'))[0].link, { A: '甲', B: '乙' }, true);
+  check(words.text === '走通道：甲 → 乙（undefined）' && words.tags.includes('這一層內是否無階梯未確認') && !words.tags.includes('營業時間未確認'), 'a zone-level connector says what is not known');
 
   // The prompt text must stay what it was before nextMove returned fields.
   const n = mark => ({ landmark: { ja: mark }, height_order: -1 });
@@ -478,7 +506,7 @@ const OWN_ICON = {
 };
 const EXIT_STYLE = ['#b8860b', 'exit'], STATION_STYLE = ['#2e7d32', 'station'];
 const styleOf = shop => OWN_ICON[shop.name.ja] ?? (KIND.find(([re]) => re.test(shop.kind)) ?? [null, '#8a7fbd', 'bag']).slice(-2);
-const placeStyle = p => p.shop ? styleOf(p.shop) : p.type === 'exit' ? EXIT_STYLE : STATION_STYLE;
+const placeStyle = p => p.shop ? styleOf(p.shop) : p.type === 'exit' ? EXIT_STYLE : STATION_STYLE;  // a zone uses the station look
 
 // Each token is painted once into a small off-screen canvas; a frame then costs one drawImage per shop.
 // Confirmed state is never painted here: several shops share one picture, so state is drawn over it per shop.
@@ -500,10 +528,10 @@ function tokenImage([color, icon]) {
 // ---- State. The page is painted from these objects; no decision reads a value back from the page. ----
 const FLOOR_H = 4, HALF = 3, NEAR = 0.4, SEE = 90, TOP_NEAR = 45, SPEED = 7, SIGN_M = 3, LOOK_MAX = Math.PI / 3;
 const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, steps: [], marked: 0 };
-const ui = { layout: 'plan', view: 'first', chip: null, text: '', fromText: '', from: null, to: null, picked: false, route: 'none', panel: null, lastSpoken: '' };
-const world = { data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
+const ui = { layout: 'plan', view: 'first', chip: null, text: '', fromText: '', from: null, to: null, picked: false, route: 'none', panel: null, lastSpoken: '', parts: [] };
+const world = { zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
 const store = probeStorage((() => { try { return window.localStorage; } catch { return null; } })());
-const mem = { records: loadRecords(store, CONFIRM_KEY), walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
+const mem = { links: loadRecords(store, LINK_KEY), records: loadRecords(store, CONFIRM_KEY), walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const showFps = new URLSearchParams(location.search).has('fps'), frames = [];
 const atEnd = () => walk.total > 0 && walk.t >= walk.total - 0.05;
@@ -725,10 +753,13 @@ function paintPlan() {
   paintRows($('rows'), world.places, ui.chip, ui.to && !ui.chip ? '' : ui.text, pickTo);
   paintRows($('fromRows'), world.starts, null, ui.from ? '' : ui.fromText, pickFrom);
   $('fromNote').textContent = ui.from?.name === START_NAME ? '（估計位置）' : '';
-  const total = walk.steps.reduce((m, s) => m + s.edge.length_m, 0), stairs = walk.steps.some(s => s.edge.type === 'stairs');
+  const corridor = ui.parts.flatMap(p => p.steps ?? []), links = ui.parts.filter(p => p.link);
+  const total = corridor.reduce((m, s) => m + s.edge.length_m, 0), stairs = [...corridor, ...links.map(p => p.link)].some(s => s.edge.type === 'stairs');
+  // Zone-level lengths are estimates, so only the corridor metres are shown.
+  const free = links.length ? ($('stepFree').checked ? '・無階梯（部分未確認）' : '') : stairs ? '' : '・無樓梯';
   $('summary').textContent = ui.route !== 'ok' ? '' :
-    `從 ${ui.from.name} 出發・約 ${total} 公尺${stairs ? '' : '・無樓梯'}${ui.to.note ? '・' + ui.to.note : ''}`;
-  $('start').disabled = ui.route !== 'ok';
+    `從 ${ui.from.name} 出發・${links.length ? '通道部分' : ''}約 ${total} 公尺${links.length ? `・另有 ${links.length} 段只知道相連` : ''}${free}${ui.to.note ? '・' + ui.to.note : ''}`;
+  $('start').disabled = ui.route !== 'ok' || walk.total <= 0;
 }
 
 function paintWalk() {
@@ -745,9 +776,24 @@ function paintSteps() {
   if (ui.route !== 'ok') return;
   const ol = el('ol');
   const add = (text, floor) => ol.append(el('li', {}, el('span', { className: `floor f${floor}`, textContent: floorName(floor) }), ' ' + text));
-  for (const line of describe(walk.steps, world.nodeById)) add(line.text + (line.hours ? `（這段 ${line.hours} 才通）` : ''), line.floor);
-  const endFloor = world.nodeById[ui.to.node].height_order;
-  if (ui.to.near) add(ui.to.near(endFloor), ui.to.at.floor);
+  for (const part of ui.parts) {
+    if (part.steps) { for (const line of describe(part.steps, world.nodeById)) add(line.text + (line.hours ? `（這段 ${line.hours} 才通）` : ''), line.floor); continue; }
+    const c = part.link.edge.link, words = linkLine(part.link, world.zoneName, $('stepFree').checked), floor = FLOOR_OF[world.zones.zones.find(z => z.id === part.link.edge.zoneTo)?.floor] ?? 0;
+    add(words.text, floor);
+    const li = ol.lastChild, old = validRecord(mem.links, c.id);
+    li.append(el('span', { className: 'tags', textContent: ' ' + words.tags.join('・') }));
+    if (!store) continue;
+    // Anyone on site can confirm or deny a connector; the answer stays on this device for now.
+    const answers = el('span', { className: 'verify' });
+    for (const [text, answer] of [['對', 'yes'], ['不對', 'no']]) {
+      const b = el('button', { type: 'button', textContent: text });
+      b.setAttribute('aria-pressed', String(old?.answer === answer));
+      b.addEventListener('click', () => { if (saveRecord(store, LINK_KEY, c.id, answer)) mem.links = loadRecords(store, LINK_KEY); paintSteps(); say('已記下。'); });
+      answers.append(b);
+    }
+    li.append(el('span', { className: 'note', textContent: ' 你在現場嗎？這一段：' }), answers);
+  }
+  if (ui.to.near) add(ui.to.near(world.nodeById[ui.to.node].height_order), ui.to.at.floor);
   out.append(ol, el('p', { className: 'note', textContent: '每一段的通行時間都還沒確認。' }));
 }
 
@@ -761,11 +807,12 @@ function paintPanel() {
   const box = $('panel'), to = ui.to;
   box.hidden = !ui.panel; box.textContent = '';
   if (!ui.panel) return;
-  const head = el('h2', { tabIndex: -1, textContent: `到了：${to.name}` });
+  const head = el('h2', { tabIndex: -1, textContent: ui.panel === 'more' ? '通道畫到這裡' : `到了：${to.name}` });
   const close = el('button', { type: 'button', textContent: '關閉' });
   close.addEventListener('click', leave);
   box.append(head);
-  if (to.reach) {
+  if (ui.panel === 'more') box.append(el('p', { textContent: '這條路線還有只知道相連的路段。請按「改」回去看步驟清單。' }));
+  else if (to.reach) {
     const pic = el('canvas', { width: 192, height: 192 });
     drawToken(pic.getContext('2d'), styleOf(to.shop), 96, 96, 150, confirmed(to.shop) ? 'bloom' : 'plain');
     box.append(pic);
@@ -803,10 +850,12 @@ function setLayout(layout) {
 // Works out the route from the chosen start, destination and switches, and shows it from 0 metres in the plan layout.
 function plan() {
   leave();
-  const ban = $('stepFree').checked ? ['stairs', 'escalator'] : $('noStairs').checked ? ['stairs'] : [];
-  const steps = !ui.from || !ui.to ? null : ui.from.node === ui.to.node ? [] : findRoute(world.data.edges, ui.from.node, ui.to.node, ban);
-  ui.route = !ui.from || !ui.to ? 'pick' : !steps ? 'none' : steps.length ? 'ok' : 'same';
-  setRoute(steps);
+  const ban = $('stepFree').checked ? STEP_FREE_BAN : $('noStairs').checked ? ['stairs'] : [];
+  const edges = world.zones && ui.from && ui.to ? [...world.data.edges, ...zoneEdges(world.zones, world.anchors, ui.from.node, ui.to.node)] : world.data.edges;
+  const steps = !ui.from || !ui.to ? null : ui.from.node === ui.to.node ? [] : findRoute(edges, ui.from.node, ui.to.node, ban);
+  ui.parts = routeParts(steps ?? []);
+  ui.route = !ui.from || !ui.to ? 'pick' : !steps ? 'none' : ui.parts.length ? 'ok' : 'same';
+  setRoute(ui.parts.find(p => p.steps)?.steps);  // the walk view covers the first corridor stretch; the step list covers everything
   ui.lastSpoken = '';
   paintSteps();
   setLayout('plan');
@@ -818,7 +867,7 @@ function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('pl
 // Arrival has one way in and one way out.
 function arrive() {
   if (ui.panel || !atEnd()) return;
-  ui.panel = !ui.to.reach ? 'info' : store ? 'ask' : 'nostore';
+  ui.panel = ui.parts.some(p => p.link) ? 'more' : !ui.to.reach ? 'info' : store ? 'ask' : 'nostore';
   paintPanel().focus();
 }
 function leave() { if (ui.panel) { ui.panel = null; paintPanel(); } }
@@ -887,14 +936,18 @@ function buildPlaces(data) {
     return { type: isShop(s) ? 'shop' : 'toilet', node: s.nearest_node, name: s.name.ja, base: `${s.name.ja}（${floorName(s.floor)}）`, mark: world.nodeById[s.nearest_node].landmark.ja,
       floor: s.floor, shop: s, reach, note: reachNote(s, nf), first: reach || !isShop(s), at: { ...s.draw, floor: s.floor }, near: shopNear(s) };
   }), true);
-  world.starts = [...stations, ...exits];
-  world.places = [...stations, ...exits, ...shops];
+  // A zone is offered only when a route can reach it: it has corridor nodes or a connector that routing uses.
+  const usable = new Set(world.zones ? [...Object.keys(world.anchors.zone_nodes), ...world.zones.connectors.filter(c => !c.conflict && !world.anchors.in_osm.includes(c.id)).flatMap(c => [c.from, c.to])] : []);
+  const zones = setLabels((world.zones?.zones ?? []).filter(z => usable.has(z.id)).map(z => ({ type: 'zone', node: z.id, name: world.zoneName[z.id], base: world.zoneName[z.id], floor: FLOOR_OF[z.floor] ?? 0, first: false })), false);
+  world.starts = [...stations, ...exits, ...zones];
+  world.places = [...stations, ...exits, ...zones, ...shops];
   world.reach = new Set(shops.filter(p => p.reach).map(p => p.shop));
   world.reachIds = new Set([...world.reach].map(s => s.source));
 }
 
-function begin(data) {
+function begin(data, zones, anchors) {
   world.data = data;
+  if (zones && anchors) Object.assign(world, { zones, anchors, zoneName: Object.fromEntries(zones.zones.map(z => [z.id, `${z.facility} ${z.floor}`])) });
   world.nodeById = Object.fromEntries(data.nodes.map(n => [n.id, n]));
   world.N = Object.fromEntries(data.nodes.map(n => [n.id, { x: n.draw.x, y: n.draw.y, h: n.height_order * FLOOR_H }]));
   for (const e of data.edges) for (const id of [e.from, e.to]) world.degree[id] = (world.degree[id] ?? 0) + 1;
@@ -955,14 +1008,15 @@ function begin(data) {
 }
 
 function credit(extra = '') {
-  $('credit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap} 店的圖示是依商品類別畫的，不是商標或照片。桌面驗證中，尚未實地校對。` : ''}`;
+  $('credit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''} 店的圖示是依商品類別畫的，不是商標或照片。桌面驗證中，尚未實地校對。` : ''}`;
 }
 
 selfCheck();
-fetch('data/umeda-underground.json', { cache: 'no-cache' })
-  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-  .then(data => {
-    try { begin(data); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
+const readData = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+const optional = name => readData(name).catch(err => { console.error(err); return null; });  // without the zone graph the page still routes over the corridors
+Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('umeda-zone-anchors')])
+  .then(([data, zones, anchors]) => {
+    try { begin(data, zones, anchors); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
     credit();
   }, err => {
     console.error(err);
