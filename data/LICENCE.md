@@ -4,6 +4,7 @@
 |---|---|---|
 | `umeda-underground.json` | ODbL 1.0 | © OpenStreetMap contributors |
 | `umeda-zone-anchors.json` | ODbL 1.0 | © OpenStreetMap contributors (it points at OpenStreetMap nodes) |
+| `umeda-buildings.json` | ODbL 1.0 | © OpenStreetMap contributors |
 | `umeda-zones.json` | CC BY 4.0 | maze-game contributors. Based on 大阪市 梅田地区バリアフリーマップ (CC BY 4.0), changed. Other sources are listed in the file's `sources` field; only facts were taken from them. |
 
 - ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/

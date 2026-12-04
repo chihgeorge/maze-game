@@ -1,6 +1,6 @@
 {
  "attribution": "大阪市 梅田地区バリアフリーマップ、CC BY 4.0、加工あり",
- "note": "Facts only: which zones connect and by what. No OSM node ids here (see docs/designs/umeda-connectivity-graph.md). verified 'guess' = no source states this connector; it is inferred and waits for a player to confirm or deny it on site.",
+ "note": "Facts only: which zones connect and by what. No OSM node ids here (see docs/designs/umeda-connectivity-graph.md). verified 'desk' = two independent sources state it; 'none' = one source; 'guess' = no source states this connector; it is inferred and waits for a player to confirm or deny it on site.",
  "sources": {
   "osaka-bf-transfer-2": "大阪市 交通バリアフリーマップ 梅田 各鉄道駅間の乗り換え経路 2 (umeda04-2, 2026-06)",
   "osaka-bf-transfer-3": "大阪市 交通バリアフリーマップ 梅田 各鉄道駅間の乗り換え経路 3 (umeda04-3, 2026-06)",
@@ -9,7 +9,9 @@
   "osaka-bf-route-3": "大阪市 交通バリアフリーマップ 梅田 地下ルート及び歩道橋の詳細情報 3 (umeda05-3, 2026-07)",
   "osaka-city-585427": "大阪市 都市整備局「大阪駅前第3・第4ビル間地下連絡通路への広告掲載者を募集します」ページ本文 (ページ番号 585427, 2026-12-02, CC BY 4.0)",
   "ekimae4-official": "大阪駅前第4ビル 公式サイト トップページ・アクセス (ekimae4.jp)。利用規約のページは見つからず。事実のみ記録",
-  "wikipedia-ja-ekimae": "Wikipedia 日本語版「大阪駅前ビル」(CC BY-SA)。事実のみ、自分の言葉で記録。出典の弱い二次情報"
+  "wikipedia-ja-ekimae": "Wikipedia 日本語版「大阪駅前ビル」(CC BY-SA)。事実のみ、自分の言葉で記録。出典の弱い二次情報",
+  "osaka-annai-ekimae": "オオサカ案内所「大阪駅前ビル第1〜第4ビルの行き方」(osaka-annai.com/osaka-ekimae-building/)。記事に 2026-09 現地確認とある。2026-12-04 閲覧。個人運営の案内サイト。事実のみ、自分の言葉で記録",
+  "ekimae2-shinkokai": "大阪駅前第2ビル振興会 アクセスページ (osaka-ekimae2biru.jimdofree.com)。2026-12-04 閲覧。事実のみ記録"
  },
  "zones": [
   {
@@ -425,12 +427,17 @@
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "none",
+   "verified": "desk",
    "sources": [
     {
      "source": "osaka-city-585427",
      "date": "2026-12-03",
      "claim": "名称: 大阪駅前第3・第4ビル間地下連絡通路（地下1階、地下2階）"
+    },
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "地下1階は第1ビルから第4ビルまで、ビルの中の通路と渡り廊下のような通路でつながり、地下街に出ずに移動できると書かれている"
     }
    ]
   },
@@ -463,12 +470,17 @@
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "none",
+   "verified": "desk",
    "sources": [
     {
      "source": "wikipedia-ja-ekimae",
      "date": "2026-12-03",
      "claim": "以前は階段があったが、北新地駅の工事に合わせて段差のない動線に改修されたと書かれている"
+    },
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "地下1階は第1ビルから第4ビルまで、ビルの中の通路と渡り廊下のような通路でつながり、地下街に出ずに移動できると書かれている"
     }
    ]
   },
@@ -482,12 +494,17 @@
    "step_free": "no",
    "hours": "unknown",
    "conflict": false,
-   "verified": "none",
+   "verified": "desk",
    "sources": [
     {
      "source": "wikipedia-ja-ekimae",
      "date": "2026-12-03",
      "claim": "階段と上りエスカレーター1基。西梅田駅南改札口は第1ビルの地下1階と地下2階の中間の高さと書かれている"
+    },
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "第1ビル西側の入口は階段で、地下1階と地下2階のどちらにも行けると書かれている"
     }
    ]
   },
@@ -501,12 +518,17 @@
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "none",
    "sources": [
     {
      "source": "wikipedia-ja-ekimae",
      "date": "2026-12-03",
      "claim": "各ビルは地下通路と地下2階で直結と書かれている（ビル名なし）。このビルのこの位置で接続するというのは、大阪市地図の通路の位置からの推測"
+    },
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "ディアモールのロビーから右の通路を進むと右側に第1ビルの入口（D-51 の表示）がある。大阪駅から地下街を歩くとどのビルも地下2階に着くと書かれている。北新地駅の入口の右にも第1ビルの入口がある"
     }
    ]
   },
@@ -520,12 +542,22 @@
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "desk",
    "sources": [
     {
      "source": "wikipedia-ja-ekimae",
      "date": "2026-12-03",
      "claim": "各ビルは地下通路と地下2階で直結と書かれている（ビル名なし）。このビルのこの位置で接続するというのは、大阪市地図の通路の位置からの推測"
+    },
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "同じ通路の左側に第2ビルの入口（D-52 の表示）があり、第1ビルの入口と向かい合う。北新地駅の入口の左にも第2ビルの入口がある"
+    },
+    {
+     "source": "ekimae2-shinkokai",
+     "date": "2026-12-04",
+     "claim": "地下道（ディアモール）から来ると第2ビルの地下2階に着くと書かれている"
     }
    ]
   },
@@ -539,12 +571,17 @@
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "none",
    "sources": [
     {
      "source": "wikipedia-ja-ekimae",
      "date": "2026-12-03",
      "claim": "各ビルは地下通路と地下2階で直結と書かれている（ビル名なし）。このビルのこの位置で接続するというのは、大阪市地図の通路の位置からの推測"
+    },
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "ロビーから左の通路を進むと、第4ビルの入口の先に第3ビルの入口がある。入った所は地下2階"
     }
    ]
   },
@@ -558,21 +595,26 @@
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "desk",
    "sources": [
     {
      "source": "wikipedia-ja-ekimae",
      "date": "2026-12-03",
      "claim": "第4ビルとディアモール大阪は通じていると書かれている。階と位置は推測"
+    },
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "ロビーから左の通路を進むと先に第4ビルの入口がある。入った所は地下2階"
     }
    ]
   },
   {
    "id": "g05",
    "from": "tanimachi-gates-b1",
-   "to": "ekimae4-b2",
+   "to": "ekimae4-b1",
    "type": "通道",
-   "name": "東梅田駅から第4ビルへ",
+   "name": "東梅田駅から第4ビル地下1階へ",
    "direction": "both",
    "step_free": "unknown",
    "hours": "unknown",
@@ -582,7 +624,12 @@
     {
      "source": "ekimae4-official",
      "date": "2026-12-03",
-     "claim": "地下鉄東梅田とはビルと直結と書かれている。階は推測"
+     "claim": "地下鉄東梅田とはビルと直結と書かれている。階は書かれていない"
+    },
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "谷町線（東梅田駅）や阪急方面から来ると地下1階の連絡通路からビルに入ると書かれている（ビル名なし）。第4ビルの地下1階というのは二つの来源を合わせた推測"
     }
    ]
   },
@@ -590,18 +637,232 @@
    "id": "g06",
    "from": "nishi-umeda-b1",
    "to": "ekimae1-b2",
-   "type": "通道",
-   "name": "西梅田駅との連絡通路から第1ビル地下2階へ",
+   "type": "樓梯",
+   "name": "西梅田駅側の階段から第1ビル地下2階へ",
    "direction": "both",
-   "step_free": "unknown",
+   "step_free": "no",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "desk",
    "sources": [
     {
      "source": "wikipedia-ja-ekimae",
      "date": "2026-12-03",
      "claim": "階段だけだと人の流れは第1ビル地下2階へ向かうと書かれている。接続の形と段差の有無は推測"
+    },
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "西梅田駅からいちばん近いのは第1ビル西側の階段のある入口。階段で地下1階と地下2階のどちらにも行けると書かれている"
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "from": "ekimae1-b1",
+   "to": "ekimae2-b1",
+   "type": "通道",
+   "name": "第1ビルと第2ビルの地下1階の連絡通路",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "地下1階は第1ビルから第4ビルまでビルの中の通路と渡り廊下のような通路でつながると書かれている。第1と第2が隣り合うというのは記事にあるビルの並び順から"
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "from": "kitashinchi-b1",
+   "to": "ekimae2-b2",
+   "type": "樓梯",
+   "name": "北新地駅 東改札口の正面の階段",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae2-shinkokai",
+     "date": "2026-12-04",
+     "claim": "東改札口を出てすぐ正面に第2ビル地下2階への階段とバリアフリーのスロープがあると書かれている"
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "from": "kitashinchi-b1",
+   "to": "ekimae2-b2",
+   "type": "坡道",
+   "name": "北新地駅 東改札口の正面のスロープ",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae2-shinkokai",
+     "date": "2026-12-04",
+     "claim": "東改札口を出てすぐ正面に第2ビル地下2階への階段とバリアフリーのスロープがあると書かれている"
+    }
+   ]
+  },
+  {
+   "id": "v12",
+   "from": "ekimae1-b2",
+   "to": "ekimae1-b1",
+   "type": "館內上下",
+   "name": "第1ビルの館内（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "飲食店は1つ上の地下1階にもあり、見つからないときは上の階を探すよう書かれている。上下の手段と位置は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "v10",
+   "from": "ekimae1-b1",
+   "to": "ground",
+   "type": "館內上下",
+   "name": "第1ビルの館内（地下から1階へ）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "どのビルでも、ビルの中で1階に上がれば地上に出られると書かれている。上下の手段と位置は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "v22",
+   "from": "ekimae2-b2",
+   "to": "ekimae2-b1",
+   "type": "館內上下",
+   "name": "第2ビルの館内（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "飲食店は1つ上の地下1階にもあり、見つからないときは上の階を探すよう書かれている。上下の手段と位置は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "v20",
+   "from": "ekimae2-b1",
+   "to": "ground",
+   "type": "館內上下",
+   "name": "第2ビルの館内（地下から1階へ）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "どのビルでも、ビルの中で1階に上がれば地上に出られると書かれている。上下の手段と位置は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "v32",
+   "from": "ekimae3-b2",
+   "to": "ekimae3-b1",
+   "type": "館內上下",
+   "name": "第3ビルの館内（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "飲食店は1つ上の地下1階にもあり、見つからないときは上の階を探すよう書かれている。上下の手段と位置は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "v30",
+   "from": "ekimae3-b1",
+   "to": "ground",
+   "type": "館內上下",
+   "name": "第3ビルの館内（地下から1階へ）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "どのビルでも、ビルの中で1階に上がれば地上に出られると書かれている。上下の手段と位置は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "v42",
+   "from": "ekimae4-b2",
+   "to": "ekimae4-b1",
+   "type": "館內上下",
+   "name": "第4ビルの館内（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "飲食店は1つ上の地下1階にもあり、見つからないときは上の階を探すよう書かれている。上下の手段と位置は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "v40",
+   "from": "ekimae4-b1",
+   "to": "ground",
+   "type": "館內上下",
+   "name": "第4ビルの館内（地下から1階へ）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-annai-ekimae",
+     "date": "2026-12-04",
+     "claim": "どのビルでも、ビルの中で1階に上がれば地上に出られると書かれている。上下の手段と位置は書かれていない"
     }
    ]
   }

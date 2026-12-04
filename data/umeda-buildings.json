@@ -1,0 +1,6220 @@
+{
+ "licence": "ODbL 1.0 (derived from OpenStreetMap). © OpenStreetMap contributors. https://www.openstreetmap.org/copyright",
+ "note": "Shops by building and floor. level is the OSM level: 0 is the ground floor (1F), -1 is B1. inside_below lists every underground shop that sits inside a named building, so the page can tell a shop in a building from a shop on a public passage.",
+ "source_date": "2026-12-04",
+ "buildings": [
+  {
+   "name": "ヨドバシ梅田タワー",
+   "source": "OpenStreetMap way 788888925",
+   "floors": {
+    "-1": [
+     {
+      "name": {
+       "ja": "HUB",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091701734"
+     },
+     {
+      "name": {
+       "ja": "うまいもん酒場",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091701731"
+     },
+     {
+      "name": {
+       "ja": "おっど",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091699543"
+     },
+     {
+      "name": {
+       "ja": "さち福や CAFE",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091701728"
+     },
+     {
+      "name": {
+       "ja": "しんちゃん",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091699542"
+     },
+     {
+      "name": {
+       "ja": "たこ酒場くれおーる",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091699544"
+     },
+     {
+      "name": {
+       "ja": "みどりの雑貨屋",
+       "zh-Hant": ""
+      },
+      "kind": "florist",
+      "source": "OpenStreetMap node 14091701726"
+     },
+     {
+      "name": {
+       "ja": "もつ焼もつ福",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091701735"
+     },
+     {
+      "name": {
+       "ja": "らーめん桐麺",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699540"
+     },
+     {
+      "name": {
+       "ja": "サブウェイ",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 14091699535"
+     },
+     {
+      "name": {
+       "ja": "スギ薬局",
+       "zh-Hant": ""
+      },
+      "kind": "pharmacy",
+      "source": "OpenStreetMap node 8074470216"
+     },
+     {
+      "name": {
+       "ja": "スターバックス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 7037609685"
+     },
+     {
+      "name": {
+       "ja": "ニューすしセンター",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091701732"
+     },
+     {
+      "name": {
+       "ja": "ハーベス",
+       "zh-Hant": ""
+      },
+      "kind": "supermarket",
+      "source": "OpenStreetMap node 8074503818"
+     },
+     {
+      "name": {
+       "ja": "ビストロ酒場ウオスケ",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091699539"
+     },
+     {
+      "name": {
+       "ja": "ボトルバード",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091701738"
+     },
+     {
+      "name": {
+       "ja": "ポンパドウル",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "OpenStreetMap node 7028385414"
+     },
+     {
+      "name": {
+       "ja": "マクドナルド",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 8074503817"
+     },
+     {
+      "name": {
+       "ja": "中華酒場ワカバヤシ",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091699541"
+     },
+     {
+      "name": {
+       "ja": "函館函太郎",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699538"
+     },
+     {
+      "name": {
+       "ja": "堂山食堂",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091701737"
+     },
+     {
+      "name": {
+       "ja": "大阪串カツどて焼金の粉",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091699545"
+     },
+     {
+      "name": {
+       "ja": "沖縄物産の店わしたショップ",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 14091701727"
+     },
+     {
+      "name": {
+       "ja": "漁師酒場あらき",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091699537"
+     },
+     {
+      "name": {
+       "ja": "焼肉ジャパン",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091701733"
+     },
+     {
+      "name": {
+       "ja": "竹乃屋",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091701736"
+     },
+     {
+      "name": {
+       "ja": "肉処大阪ブラウン",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091699546"
+     },
+     {
+      "name": {
+       "ja": "貢茶",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14091699536"
+     },
+     {
+      "name": {
+       "ja": "鈴音",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14091701730"
+     },
+     {
+      "name": {
+       "ja": "青山フラワーマーケット",
+       "zh-Hant": ""
+      },
+      "kind": "florist",
+      "source": "OpenStreetMap node 14091701712"
+     },
+     {
+      "name": {
+       "ja": "韓time",
+       "zh-Hant": ""
+      },
+      "kind": "supermarket",
+      "source": "OpenStreetMap node 14091701729"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "ファミリーマート",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 14091701723"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "AINZ & TULPE",
+       "zh-Hant": ""
+      },
+      "kind": "cosmetics",
+      "source": "OpenStreetMap node 14091701722"
+     },
+     {
+      "name": {
+       "ja": "バーガーキング",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 12833518025"
+     }
+    ],
+    "2": [
+     {
+      "name": {
+       "ja": "3COINS",
+       "zh-Hant": ""
+      },
+      "kind": "variety_store",
+      "source": "OpenStreetMap node 14091701720"
+     },
+     {
+      "name": {
+       "ja": "Beau Atout",
+       "zh-Hant": ""
+      },
+      "kind": "fashion_accessories",
+      "source": "OpenStreetMap node 14091701739"
+     },
+     {
+      "name": {
+       "ja": "FUN",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091701716"
+     },
+     {
+      "name": {
+       "ja": "GU",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091701719"
+     },
+     {
+      "name": {
+       "ja": "GU",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14419980454"
+     },
+     {
+      "name": {
+       "ja": "LUPIS",
+       "zh-Hant": ""
+      },
+      "kind": "fashion_accessories",
+      "source": "OpenStreetMap node 14091701718"
+     },
+     {
+      "name": {
+       "ja": "Luck Rack",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091701710"
+     },
+     {
+      "name": {
+       "ja": "Vision Style",
+       "zh-Hant": ""
+      },
+      "kind": "optician",
+      "source": "OpenStreetMap node 14091701717"
+     },
+     {
+      "name": {
+       "ja": "Wonder Fruits",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 14091701713"
+     },
+     {
+      "name": {
+       "ja": "coca",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 9289756550"
+     },
+     {
+      "name": {
+       "ja": "earth music & ecology",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091701714"
+     },
+     {
+      "name": {
+       "ja": "お直しラボ",
+       "zh-Hant": ""
+      },
+      "kind": "repair",
+      "source": "OpenStreetMap node 14091701715"
+     },
+     {
+      "name": {
+       "ja": "ジンズ",
+       "zh-Hant": ""
+      },
+      "kind": "optician",
+      "source": "OpenStreetMap node 14091701721"
+     }
+    ],
+    "3": [
+     {
+      "name": {
+       "ja": "ABC-MART GRAND STAGE",
+       "zh-Hant": ""
+      },
+      "kind": "shoes",
+      "source": "OpenStreetMap node 4870411421"
+     },
+     {
+      "name": {
+       "ja": "AZUL",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091701706"
+     },
+     {
+      "name": {
+       "ja": "FLAVA HAT",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091701709"
+     },
+     {
+      "name": {
+       "ja": "GLOBAL WORK",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5242643219"
+     },
+     {
+      "name": {
+       "ja": "IKKA LOUNGE",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091701705"
+     },
+     {
+      "name": {
+       "ja": "PET PARADISE",
+       "zh-Hant": ""
+      },
+      "kind": "pet",
+      "source": "OpenStreetMap node 14091701708"
+     },
+     {
+      "name": {
+       "ja": "graniph",
+       "zh-Hant": ""
+      },
+      "kind": "general",
+      "source": "OpenStreetMap node 14091701703"
+     },
+     {
+      "name": {
+       "ja": "スーパースポーツゼビオ",
+       "zh-Hant": ""
+      },
+      "kind": "sports",
+      "source": "OpenStreetMap node 14091701707"
+     },
+     {
+      "name": {
+       "ja": "貢茶",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14091701704"
+     }
+    ],
+    "4": [
+     {
+      "name": {
+       "ja": "Honeys",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091699599"
+     },
+     {
+      "name": {
+       "ja": "THANK YOU MART",
+       "zh-Hant": ""
+      },
+      "kind": "variety_store",
+      "source": "OpenStreetMap node 14091701702"
+     },
+     {
+      "name": {
+       "ja": "coca",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091699598"
+     },
+     {
+      "name": {
+       "ja": "アニメイト",
+       "zh-Hant": ""
+      },
+      "kind": "anime",
+      "source": "OpenStreetMap node 14091699600"
+     },
+     {
+      "name": {
+       "ja": "アートスポーツ",
+       "zh-Hant": ""
+      },
+      "kind": "sports",
+      "source": "OpenStreetMap node 9289756549"
+     },
+     {
+      "name": {
+       "ja": "キャラトラステーション",
+       "zh-Hant": ""
+      },
+      "kind": "general",
+      "source": "OpenStreetMap node 14091701701"
+     },
+     {
+      "name": {
+       "ja": "ダイソー",
+       "zh-Hant": ""
+      },
+      "kind": "variety_store",
+      "source": "OpenStreetMap node 12287786460"
+     }
+    ],
+    "5": [
+     {
+      "name": {
+       "ja": "ART SPORTS",
+       "zh-Hant": ""
+      },
+      "kind": "sports",
+      "source": "OpenStreetMap node 14091699583"
+     },
+     {
+      "name": {
+       "ja": "CALL & RESPONSE",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091699594"
+     },
+     {
+      "name": {
+       "ja": "FITNESS Shop",
+       "zh-Hant": ""
+      },
+      "kind": "sports",
+      "source": "OpenStreetMap node 14091699585"
+     },
+     {
+      "name": {
+       "ja": "GEAR's JAM",
+       "zh-Hant": ""
+      },
+      "kind": "outdoor",
+      "source": "OpenStreetMap node 14091699588"
+     },
+     {
+      "name": {
+       "ja": "GRAN SAC'S",
+       "zh-Hant": ""
+      },
+      "kind": "bag",
+      "source": "OpenStreetMap node 14091699591"
+     },
+     {
+      "name": {
+       "ja": "HIDE AWAYS",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091699593"
+     },
+     {
+      "name": {
+       "ja": "LEVI'S",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091699586"
+     },
+     {
+      "name": {
+       "ja": "NYS COLLECTION",
+       "zh-Hant": ""
+      },
+      "kind": "sunglasses",
+      "source": "OpenStreetMap node 14091699596"
+     },
+     {
+      "name": {
+       "ja": "ROCOCO",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091699592"
+     },
+     {
+      "name": {
+       "ja": "SHIRTS PLAZA",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091699587"
+     },
+     {
+      "name": {
+       "ja": "TORUNE",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091699595"
+     },
+     {
+      "name": {
+       "ja": "TRANS CONTINENTS",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091699590"
+     },
+     {
+      "name": {
+       "ja": "UNION STATION",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091699589"
+     },
+     {
+      "name": {
+       "ja": "ライトオン",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5242643218"
+     },
+     {
+      "name": {
+       "ja": "眼鏡市場",
+       "zh-Hant": ""
+      },
+      "kind": "optician",
+      "source": "OpenStreetMap node 5246918083"
+     },
+     {
+      "name": {
+       "ja": "石井スポーツ",
+       "zh-Hant": ""
+      },
+      "kind": "sports",
+      "source": "OpenStreetMap node 14091699584"
+     }
+    ],
+    "6": [
+     {
+      "name": {
+       "ja": "ASICS WALKING",
+       "zh-Hant": ""
+      },
+      "kind": "shoes",
+      "source": "OpenStreetMap node 14091699575"
+     },
+     {
+      "name": {
+       "ja": "BunBun",
+       "zh-Hant": ""
+      },
+      "kind": "fishing",
+      "source": "OpenStreetMap node 14091699576"
+     },
+     {
+      "name": {
+       "ja": "REGAL SHOES",
+       "zh-Hant": ""
+      },
+      "kind": "shoes",
+      "source": "OpenStreetMap node 14091699582"
+     },
+     {
+      "name": {
+       "ja": "SUIT SQUARE",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091699534"
+     },
+     {
+      "name": {
+       "ja": "Swallowtail",
+       "zh-Hant": ""
+      },
+      "kind": "beauty",
+      "source": "OpenStreetMap node 14091699580"
+     },
+     {
+      "name": {
+       "ja": "エイチ・アイ・エス",
+       "zh-Hant": ""
+      },
+      "kind": "travel_agency",
+      "source": "OpenStreetMap node 5051066997"
+     },
+     {
+      "name": {
+       "ja": "オンデーズ",
+       "zh-Hant": ""
+      },
+      "kind": "optician",
+      "source": "OpenStreetMap node 14091699577"
+     },
+     {
+      "name": {
+       "ja": "コンタクトのハートアップ",
+       "zh-Hant": ""
+      },
+      "kind": "optician",
+      "source": "OpenStreetMap node 14091699579"
+     },
+     {
+      "name": {
+       "ja": "ニトリ",
+       "zh-Hant": ""
+      },
+      "kind": "furniture",
+      "source": "OpenStreetMap node 6991502498"
+     },
+     {
+      "name": {
+       "ja": "洋服の青山",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14091699572"
+     }
+    ],
+    "7": [
+     {
+      "name": {
+       "ja": "BAQUET",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 9014035662"
+     },
+     {
+      "name": {
+       "ja": "PORCHETTA",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699564"
+     },
+     {
+      "name": {
+       "ja": "barefoot Curry",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699560"
+     },
+     {
+      "name": {
+       "ja": "うなぎの中庄",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5582388774"
+     },
+     {
+      "name": {
+       "ja": "とんかつ和幸",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699549"
+     },
+     {
+      "name": {
+       "ja": "ねぎし",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699557"
+     },
+     {
+      "name": {
+       "ja": "カプリチョーザ",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699556"
+     },
+     {
+      "name": {
+       "ja": "スターバックス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14091699568"
+     },
+     {
+      "name": {
+       "ja": "タケル",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699547"
+     },
+     {
+      "name": {
+       "ja": "ポムの樹",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699565"
+     },
+     {
+      "name": {
+       "ja": "京都勝牛",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699566"
+     },
+     {
+      "name": {
+       "ja": "但馬屋",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699561"
+     },
+     {
+      "name": {
+       "ja": "博多おおやま",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699552"
+     },
+     {
+      "name": {
+       "ja": "天ぷら寿し米福",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699563"
+     },
+     {
+      "name": {
+       "ja": "星乃珈琲店",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 11388907869"
+     },
+     {
+      "name": {
+       "ja": "月島もんじゃくうや",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699559"
+     },
+     {
+      "name": {
+       "ja": "炭炉まん",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699569"
+     },
+     {
+      "name": {
+       "ja": "焼肉の牛太本陣",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699571"
+     },
+     {
+      "name": {
+       "ja": "神戸元町ドリア",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699548"
+     },
+     {
+      "name": {
+       "ja": "紅虎餃子房",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699550"
+     },
+     {
+      "name": {
+       "ja": "舎鈴",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699555"
+     },
+     {
+      "name": {
+       "ja": "虎鶏屋",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699570"
+     },
+     {
+      "name": {
+       "ja": "豚と炭火。こぶた家",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699551"
+     },
+     {
+      "name": {
+       "ja": "酒場食堂ニューワクラ",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699553"
+     },
+     {
+      "name": {
+       "ja": "鉄板肉食堂TEPPACHI",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699562"
+     },
+     {
+      "name": {
+       "ja": "難波千日前釜たけうどん",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699554"
+     },
+     {
+      "name": {
+       "ja": "香港茶龍",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 10976497207"
+     },
+     {
+      "name": {
+       "ja": "鳥料理藤よし",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699567"
+     },
+     {
+      "name": {
+       "ja": "鶴橋風月",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 4262568990"
+     },
+     {
+      "name": {
+       "ja": "麺屋優光",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14091699558"
+     }
+    ]
+   }
+  },
+  {
+   "name": "大阪梅田",
+   "source": "OpenStreetMap way 139168082",
+   "floors": {
+    "-2": [
+     {
+      "name": {
+       "ja": "1ポンドのステーキハンバーグタケル",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14400982890"
+     },
+     {
+      "name": {
+       "ja": "Salon de Royal",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "OpenStreetMap node 13647113413"
+     },
+     {
+      "name": {
+       "ja": "Tendon Tenkushi Kushikatsu Ishinoya",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5208153031"
+     },
+     {
+      "name": {
+       "ja": "だし藏 だし茶漬け",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 4675834190"
+     },
+     {
+      "name": {
+       "ja": "インデアンカレー",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 4586369390"
+     },
+     {
+      "name": {
+       "ja": "成城石井",
+       "zh-Hant": ""
+      },
+      "kind": "supermarket",
+      "source": "OpenStreetMap node 5023923386"
+     },
+     {
+      "name": {
+       "ja": "東春閣",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5756410724"
+     },
+     {
+      "name": {
+       "ja": "田毎そば",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 12339208361"
+     },
+     {
+      "name": {
+       "ja": "青冥",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 3150235530"
+     }
+    ],
+    "-1": [
+     {
+      "name": {
+       "ja": "KAWACHI",
+       "zh-Hant": ""
+      },
+      "kind": "stationery",
+      "source": "OpenStreetMap node 14091916383"
+     },
+     {
+      "name": {
+       "ja": "Mending Service",
+       "zh-Hant": ""
+      },
+      "kind": "repair",
+      "source": "OpenStreetMap node 14026329290"
+     },
+     {
+      "name": {
+       "ja": "コスメキッチン",
+       "zh-Hant": ""
+      },
+      "kind": "cosmetics",
+      "source": "OpenStreetMap node 7514508625"
+     },
+     {
+      "name": {
+       "ja": "デコホーム",
+       "zh-Hant": ""
+      },
+      "kind": "furniture",
+      "source": "OpenStreetMap node 5023923391"
+     },
+     {
+      "name": {
+       "ja": "ハーブス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 4496336591"
+     },
+     {
+      "name": {
+       "ja": "ユザワヤ",
+       "zh-Hant": ""
+      },
+      "kind": "fabric",
+      "source": "OpenStreetMap node 5023923392"
+     },
+     {
+      "name": {
+       "ja": "ユナイテッドアローズ グリーンレーベル",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 7514508624"
+     },
+     {
+      "name": {
+       "ja": "三井住友銀行",
+       "zh-Hant": ""
+      },
+      "kind": "atm",
+      "source": "OpenStreetMap node 7514508628"
+     },
+     {
+      "name": {
+       "ja": "上島珈琲店",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 4213400891"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "3COINS",
+       "zh-Hant": ""
+      },
+      "kind": "variety_store",
+      "source": "OpenStreetMap node 11892985852"
+     },
+     {
+      "name": {
+       "ja": "PHOENIX",
+       "zh-Hant": ""
+      },
+      "kind": "florist",
+      "source": "OpenStreetMap node 14026329295"
+     },
+     {
+      "name": {
+       "ja": "PatSat",
+       "zh-Hant": ""
+      },
+      "kind": "atm",
+      "source": "OpenStreetMap node 9836021661"
+     },
+     {
+      "name": {
+       "ja": "Samantha Vega",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 4162932692"
+     },
+     {
+      "name": {
+       "ja": "Seattle's Best Coffee",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5128425605"
+     },
+     {
+      "name": {
+       "ja": "Soup Stock Tokyo",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 6393791331"
+     },
+     {
+      "name": {
+       "ja": "Taco Bell",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 9289756546"
+     },
+     {
+      "name": {
+       "ja": "おにぎり家一粒",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 14026329294"
+     },
+     {
+      "name": {
+       "ja": "どうとんぼり神座",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 4358381492"
+     },
+     {
+      "name": {
+       "ja": "むさし乃",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5096563470"
+     },
+     {
+      "name": {
+       "ja": "アフタヌーンティーリビング",
+       "zh-Hant": ""
+      },
+      "kind": "houseware",
+      "source": "OpenStreetMap node 9833372334"
+     },
+     {
+      "name": {
+       "ja": "カスカード",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "OpenStreetMap node 6333103988"
+     },
+     {
+      "name": {
+       "ja": "カフェ・ド・クリエ",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 9836021662"
+     },
+     {
+      "name": {
+       "ja": "キーフェル",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 9836021666"
+     },
+     {
+      "name": {
+       "ja": "グレディ ブリリアン",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 6350018410"
+     },
+     {
+      "name": {
+       "ja": "ココカラファイン",
+       "zh-Hant": ""
+      },
+      "kind": "chemist",
+      "source": "OpenStreetMap node 5475761039"
+     },
+     {
+      "name": {
+       "ja": "タビオメン",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 9836021667"
+     },
+     {
+      "name": {
+       "ja": "タリーズコーヒー",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5989816219"
+     },
+     {
+      "name": {
+       "ja": "タリーズコーヒー",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 6333103987"
+     },
+     {
+      "name": {
+       "ja": "ビクター",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5226406219"
+     },
+     {
+      "name": {
+       "ja": "ミオール",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 9833372345"
+     },
+     {
+      "name": {
+       "ja": "レゴストア",
+       "zh-Hant": ""
+      },
+      "kind": "toys",
+      "source": "OpenStreetMap node 9836021647"
+     },
+     {
+      "name": {
+       "ja": "ロッテリア",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 5118683890"
+     },
+     {
+      "name": {
+       "ja": "煮干しらーめん玉五郎",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 11578739102"
+     },
+     {
+      "name": {
+       "ja": "獅子林",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 11578739101"
+     },
+     {
+      "name": {
+       "ja": "紀伊國屋書店",
+       "zh-Hant": ""
+      },
+      "kind": "books",
+      "source": "OpenStreetMap way 362616258"
+     },
+     {
+      "name": {
+       "ja": "赤のれん",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5563301253"
+     },
+     {
+      "name": {
+       "ja": "赤白",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5178187488"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "Dr.ストレッチ",
+       "zh-Hant": ""
+      },
+      "kind": "massage",
+      "source": "OpenStreetMap node 9836021641"
+     },
+     {
+      "name": {
+       "ja": "PatSat",
+       "zh-Hant": ""
+      },
+      "kind": "atm",
+      "source": "OpenStreetMap node 9836021669"
+     },
+     {
+      "name": {
+       "ja": "QBハウス",
+       "zh-Hant": ""
+      },
+      "kind": "hairdresser",
+      "source": "OpenStreetMap node 9836021640"
+     },
+     {
+      "name": {
+       "ja": "asnas exp-b",
+       "zh-Hant": ""
+      },
+      "kind": "kiosk",
+      "source": "OpenStreetMap node 5733936535"
+     },
+     {
+      "name": {
+       "ja": "asnas exp-b",
+       "zh-Hant": ""
+      },
+      "kind": "kiosk",
+      "source": "OpenStreetMap node 5898159335"
+     },
+     {
+      "name": {
+       "ja": "みずほ証券",
+       "zh-Hant": ""
+      },
+      "kind": "bank",
+      "source": "OpenStreetMap node 9833372323"
+     },
+     {
+      "name": {
+       "ja": "みずほ銀行",
+       "zh-Hant": ""
+      },
+      "kind": "bank",
+      "source": "OpenStreetMap node 4930283824"
+     },
+     {
+      "name": {
+       "ja": "アトリエ ハルカ",
+       "zh-Hant": ""
+      },
+      "kind": "beauty",
+      "source": "OpenStreetMap node 9836021639"
+     },
+     {
+      "name": {
+       "ja": "カラーフィールド",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 7514508622"
+     },
+     {
+      "name": {
+       "ja": "チュチュアンナ",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 9836021670"
+     },
+     {
+      "name": {
+       "ja": "トイレ",
+       "zh-Hant": ""
+      },
+      "kind": "toilets",
+      "source": "OpenStreetMap node 12339208360"
+     },
+     {
+      "name": {
+       "ja": "フレッズカフェ",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "OpenStreetMap node 6027152589"
+     },
+     {
+      "name": {
+       "ja": "ブックファースト",
+       "zh-Hant": ""
+      },
+      "kind": "books",
+      "source": "OpenStreetMap node 6423375444"
+     },
+     {
+      "name": {
+       "ja": "ミスタードーナツ",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 14076075488"
+     },
+     {
+      "name": {
+       "ja": "ユニクロ",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 11521914911"
+     },
+     {
+      "name": {
+       "ja": "ローソン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 9836021668"
+     },
+     {
+      "name": {
+       "ja": "大和証券",
+       "zh-Hant": ""
+      },
+      "kind": "bank",
+      "source": "OpenStreetMap node 9833372322"
+     },
+     {
+      "name": {
+       "ja": "成城石井",
+       "zh-Hant": ""
+      },
+      "kind": "supermarket",
+      "source": "OpenStreetMap node 7514508623"
+     },
+     {
+      "name": {
+       "ja": "星乃珈琲店",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5017248155"
+     },
+     {
+      "name": {
+       "ja": "果汁屋",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 11491161145"
+     },
+     {
+      "name": {
+       "ja": "若菜そば",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 11578739100"
+     },
+     {
+      "name": {
+       "ja": "高木鮮魚店",
+       "zh-Hant": ""
+      },
+      "kind": "seafood",
+      "source": "OpenStreetMap node 5666518541"
+     }
+    ],
+    "2": [
+     {
+      "name": {
+       "ja": "PatSat",
+       "zh-Hant": ""
+      },
+      "kind": "atm",
+      "source": "OpenStreetMap node 6586380248"
+     },
+     {
+      "name": {
+       "ja": "おさかなキッチン",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 8184090113"
+     },
+     {
+      "name": {
+       "ja": "タリーズコーヒー",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 6586380250"
+     },
+     {
+      "name": {
+       "ja": "ローソン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 5824797505"
+     },
+     {
+      "name": {
+       "ja": "ローソン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 6586380247"
+     },
+     {
+      "name": {
+       "ja": "ローソン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 6586380249"
+     },
+     {
+      "name": {
+       "ja": "阪急そば",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 3204227061"
+     }
+    ]
+   }
+  },
+  {
+   "name": "大阪駅前第1ビル",
+   "source": "OpenStreetMap relation 6803729",
+   "floors": {
+    "-2": [
+     {
+      "name": {
+       "ja": "BUD",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459991"
+     },
+     {
+      "name": {
+       "ja": "CRAFTROOM",
+       "zh-Hant": ""
+      },
+      "kind": "bar",
+      "source": "OpenStreetMap node 8067224971"
+     },
+     {
+      "name": {
+       "ja": "LULUAS",
+       "zh-Hant": ""
+      },
+      "kind": "massage",
+      "source": "OpenStreetMap node 14180459994"
+     },
+     {
+      "name": {
+       "ja": "NIRVANA",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14180459979"
+     },
+     {
+      "name": {
+       "ja": "Relaxation Fine",
+       "zh-Hant": ""
+      },
+      "kind": "massage",
+      "source": "OpenStreetMap node 14180459975"
+     },
+     {
+      "name": {
+       "ja": "Smile Hand",
+       "zh-Hant": ""
+      },
+      "kind": "massage",
+      "source": "OpenStreetMap node 14180564801"
+     },
+     {
+      "name": {
+       "ja": "la sow",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459996"
+     },
+     {
+      "name": {
+       "ja": "spice32",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 6280956942"
+     },
+     {
+      "name": {
+       "ja": "さかなのくち",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459992"
+     },
+     {
+      "name": {
+       "ja": "すし処いしもん",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14180564813"
+     },
+     {
+      "name": {
+       "ja": "つかさ屋",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459999"
+     },
+     {
+      "name": {
+       "ja": "どろ焼酒場",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180564815"
+     },
+     {
+      "name": {
+       "ja": "ひもの野郎",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459990"
+     },
+     {
+      "name": {
+       "ja": "ふくじゃ",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459976"
+     },
+     {
+      "name": {
+       "ja": "ふらん",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14180564802"
+     },
+     {
+      "name": {
+       "ja": "ぶたのくち",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459987"
+     },
+     {
+      "name": {
+       "ja": "まぐろ一徹",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459971"
+     },
+     {
+      "name": {
+       "ja": "らーめんやまちゃん",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14180459980"
+     },
+     {
+      "name": {
+       "ja": "アイボリー",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459978"
+     },
+     {
+      "name": {
+       "ja": "インド料理ミラ",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14180459993"
+     },
+     {
+      "name": {
+       "ja": "カレーショップ ミクロ",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 6280956943"
+     },
+     {
+      "name": {
+       "ja": "シスターブラウン",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459989"
+     },
+     {
+      "name": {
+       "ja": "ファミリーマート",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 14180459985"
+     },
+     {
+      "name": {
+       "ja": "一二三堂鍼灸院",
+       "zh-Hant": ""
+      },
+      "kind": "massage",
+      "source": "OpenStreetMap node 14180564804"
+     },
+     {
+      "name": {
+       "ja": "中国気功整体院",
+       "zh-Hant": ""
+      },
+      "kind": "massage",
+      "source": "OpenStreetMap node 14180459982"
+     },
+     {
+      "name": {
+       "ja": "中華居酒屋",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14180564814"
+     },
+     {
+      "name": {
+       "ja": "串揚げたぬき",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459995"
+     },
+     {
+      "name": {
+       "ja": "吉豊",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180564816"
+     },
+     {
+      "name": {
+       "ja": "呑み処りんご屋",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459972"
+     },
+     {
+      "name": {
+       "ja": "呑み処九州もん",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459977"
+     },
+     {
+      "name": {
+       "ja": "呑処大阪梅田ブラウン",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180564806"
+     },
+     {
+      "name": {
+       "ja": "喫茶モクバ",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14180459970"
+     },
+     {
+      "name": {
+       "ja": "大富豪",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180564808"
+     },
+     {
+      "name": {
+       "ja": "屯舎 喜酔",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459974"
+     },
+     {
+      "name": {
+       "ja": "彦寿司",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14180564803"
+     },
+     {
+      "name": {
+       "ja": "徳田酒店",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459973"
+     },
+     {
+      "name": {
+       "ja": "愉快酒場",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459998"
+     },
+     {
+      "name": {
+       "ja": "新世界串カツいっとく",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180564809"
+     },
+     {
+      "name": {
+       "ja": "梅田スタンプ",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180460000"
+     },
+     {
+      "name": {
+       "ja": "立呑み処和",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180564807"
+     },
+     {
+      "name": {
+       "ja": "立呑パーラー",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459981"
+     },
+     {
+      "name": {
+       "ja": "第一ギフト",
+       "zh-Hant": ""
+      },
+      "kind": "ticket",
+      "source": "OpenStreetMap node 14180459984"
+     },
+     {
+      "name": {
+       "ja": "花と緑のフラワーガーデン",
+       "zh-Hant": ""
+      },
+      "kind": "florist",
+      "source": "OpenStreetMap node 14180564810"
+     },
+     {
+      "name": {
+       "ja": "買取本舗ドットコム",
+       "zh-Hant": ""
+      },
+      "kind": "second_hand",
+      "source": "OpenStreetMap node 14180459988"
+     },
+     {
+      "name": {
+       "ja": "酒菜やいしもん",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459997"
+     },
+     {
+      "name": {
+       "ja": "酒菜やいしもん",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180564811"
+     },
+     {
+      "name": {
+       "ja": "銀座屋",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14180459986"
+     },
+     {
+      "name": {
+       "ja": "青空",
+       "zh-Hant": ""
+      },
+      "kind": "massage",
+      "source": "OpenStreetMap node 14180564817"
+     },
+     {
+      "name": {
+       "ja": "鞄や",
+       "zh-Hant": ""
+      },
+      "kind": "bag",
+      "source": "OpenStreetMap node 14180564805"
+     }
+    ],
+    "-1": [
+     {
+      "name": {
+       "ja": "Galette",
+       "zh-Hant": ""
+      },
+      "kind": "hairdresser",
+      "source": "OpenStreetMap node 11576327501"
+     },
+     {
+      "name": {
+       "ja": "Mockba",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 7972238425"
+     },
+     {
+      "name": {
+       "ja": "RAPUR",
+       "zh-Hant": ""
+      },
+      "kind": "massage",
+      "source": "OpenStreetMap node 14080261618"
+     },
+     {
+      "name": {
+       "ja": "Sherlock Holmes",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 11576327500"
+     },
+     {
+      "name": {
+       "ja": "TREVOR DE'RTISAN",
+       "zh-Hant": ""
+      },
+      "kind": "hairdresser",
+      "source": "OpenStreetMap node 14080261611"
+     },
+     {
+      "name": {
+       "ja": "サカバ第一",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14118824003"
+     },
+     {
+      "name": {
+       "ja": "スパイスカレーRoche",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14118804596"
+     },
+     {
+      "name": {
+       "ja": "ツキテラス",
+       "zh-Hant": ""
+      },
+      "kind": "pharmacy",
+      "source": "OpenStreetMap node 14118824001"
+     },
+     {
+      "name": {
+       "ja": "ドトールコーヒーショップ",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 3664062228"
+     },
+     {
+      "name": {
+       "ja": "マヅラ",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 4568132891"
+     },
+     {
+      "name": {
+       "ja": "リラクゼーションPeace",
+       "zh-Hant": ""
+      },
+      "kind": "massage",
+      "source": "OpenStreetMap node 14080261637"
+     },
+     {
+      "name": {
+       "ja": "三起",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 7042898885"
+     },
+     {
+      "name": {
+       "ja": "今井きしょう",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 11576327499"
+     },
+     {
+      "name": {
+       "ja": "全身マッサージコリ研究所",
+       "zh-Hant": ""
+      },
+      "kind": "massage",
+      "source": "OpenStreetMap node 14118824004"
+     },
+     {
+      "name": {
+       "ja": "理容ユイ",
+       "zh-Hant": ""
+      },
+      "kind": "hairdresser",
+      "source": "OpenStreetMap node 14118804599"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "お弁当物語",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 14141872365"
+     },
+     {
+      "name": {
+       "ja": "ウインザーラケットショップ",
+       "zh-Hant": ""
+      },
+      "kind": "sports",
+      "source": "OpenStreetMap node 5226429660"
+     },
+     {
+      "name": {
+       "ja": "ジャンヌダルク",
+       "zh-Hant": ""
+      },
+      "kind": "psychic",
+      "source": "OpenStreetMap node 11046323490"
+     },
+     {
+      "name": {
+       "ja": "ダイコクドラッグ",
+       "zh-Hant": ""
+      },
+      "kind": "pharmacy",
+      "source": "OpenStreetMap node 2314389968"
+     },
+     {
+      "name": {
+       "ja": "信長書店",
+       "zh-Hant": ""
+      },
+      "kind": "erotic",
+      "source": "OpenStreetMap node 5226429659"
+     },
+     {
+      "name": {
+       "ja": "大林",
+       "zh-Hant": ""
+      },
+      "kind": "yes",
+      "source": "OpenStreetMap node 5226429658"
+     },
+     {
+      "name": {
+       "ja": "大阪厚生信用金庫",
+       "zh-Hant": ""
+      },
+      "kind": "bank",
+      "source": "OpenStreetMap node 5226429661"
+     },
+     {
+      "name": {
+       "ja": "旨いもん酒場章",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14141872364"
+     }
+    ]
+   }
+  },
+  {
+   "name": "大阪駅",
+   "source": "OpenStreetMap relation 17915329",
+   "floors": {
+    "-1": [
+     {
+      "name": {
+       "ja": "マクドナルド",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 5085862322"
+     },
+     {
+      "name": {
+       "ja": "マツモトキヨシ",
+       "zh-Hant": ""
+      },
+      "kind": "pharmacy",
+      "source": "OpenStreetMap node 6726515644"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "551蓬莱",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 14144667534"
+     },
+     {
+      "name": {
+       "ja": "551蓬莱",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 14162602582"
+     },
+     {
+      "name": {
+       "ja": "A-1 BAKERY",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "OpenStreetMap node 14162602581"
+     },
+     {
+      "name": {
+       "ja": "Dream Shop Lottery",
+       "zh-Hant": ""
+      },
+      "kind": "lottery",
+      "source": "OpenStreetMap node 14061249996"
+     },
+     {
+      "name": {
+       "ja": "FOXY LASH",
+       "zh-Hant": ""
+      },
+      "kind": "beauty",
+      "source": "OpenStreetMap node 14162602575"
+     },
+     {
+      "name": {
+       "ja": "HUB",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 12698866800"
+     },
+     {
+      "name": {
+       "ja": "LaPalette",
+       "zh-Hant": ""
+      },
+      "kind": "fashion_accessories",
+      "source": "OpenStreetMap node 14162602577"
+     },
+     {
+      "name": {
+       "ja": "OPAQUE.CLIP",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14144667525"
+     },
+     {
+      "name": {
+       "ja": "coca",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14423414112"
+     },
+     {
+      "name": {
+       "ja": "episode",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14144667536"
+     },
+     {
+      "name": {
+       "ja": "fiveran Osaka Coffee BASE",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 8878597308"
+     },
+     {
+      "name": {
+       "ja": "index pres",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14162602576"
+     },
+     {
+      "name": {
+       "ja": "piccoro",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14162602579"
+     },
+     {
+      "name": {
+       "ja": "いかり",
+       "zh-Hant": ""
+      },
+      "kind": "supermarket",
+      "source": "OpenStreetMap node 5283166321"
+     },
+     {
+      "name": {
+       "ja": "からふね屋CAFE",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14144667514"
+     },
+     {
+      "name": {
+       "ja": "こなな",
+       "zh-Hant": ""
+      },
+      "kind": "pasta",
+      "source": "OpenStreetMap node 14061249987"
+     },
+     {
+      "name": {
+       "ja": "ろうきん",
+       "zh-Hant": ""
+      },
+      "kind": "atm",
+      "source": "OpenStreetMap node 14061249995"
+     },
+     {
+      "name": {
+       "ja": "エキドンキ",
+       "zh-Hant": ""
+      },
+      "kind": "variety_store",
+      "source": "OpenStreetMap node 9598562182"
+     },
+     {
+      "name": {
+       "ja": "クリスピー・クリーム・ドーナツ",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 12846493195"
+     },
+     {
+      "name": {
+       "ja": "ココカラファイン",
+       "zh-Hant": ""
+      },
+      "kind": "chemist",
+      "source": "OpenStreetMap node 14162602578"
+     },
+     {
+      "name": {
+       "ja": "サブウェイ",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 14423414114"
+     },
+     {
+      "name": {
+       "ja": "スターバックス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 6048835700"
+     },
+     {
+      "name": {
+       "ja": "セブン-イレブン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 4927165221"
+     },
+     {
+      "name": {
+       "ja": "セブン-イレブン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 5152027302"
+     },
+     {
+      "name": {
+       "ja": "セブン-イレブン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 8836160774"
+     },
+     {
+      "name": {
+       "ja": "セブン-イレブン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 9598562180"
+     },
+     {
+      "name": {
+       "ja": "セブン-イレブン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 12095159226"
+     },
+     {
+      "name": {
+       "ja": "セブン銀行",
+       "zh-Hant": ""
+      },
+      "kind": "atm",
+      "source": "OpenStreetMap node 14061249994"
+     },
+     {
+      "name": {
+       "ja": "セブン銀行",
+       "zh-Hant": ""
+      },
+      "kind": "atm",
+      "source": "OpenStreetMap node 14061278507"
+     },
+     {
+      "name": {
+       "ja": "セブン銀行",
+       "zh-Hant": ""
+      },
+      "kind": "atm",
+      "source": "OpenStreetMap node 14109696315"
+     },
+     {
+      "name": {
+       "ja": "セブン銀行",
+       "zh-Hant": ""
+      },
+      "kind": "atm",
+      "source": "OpenStreetMap node 14162602584"
+     },
+     {
+      "name": {
+       "ja": "デリカフェ・キッチン",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 6726515638"
+     },
+     {
+      "name": {
+       "ja": "デリカフェ・キッチン",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14144667546"
+     },
+     {
+      "name": {
+       "ja": "トイレ",
+       "zh-Hant": ""
+      },
+      "kind": "toilets",
+      "source": "OpenStreetMap node 5152027307"
+     },
+     {
+      "name": {
+       "ja": "トイレ",
+       "zh-Hant": ""
+      },
+      "kind": "toilets",
+      "source": "OpenStreetMap node 12846493194"
+     },
+     {
+      "name": {
+       "ja": "トイレ",
+       "zh-Hant": ""
+      },
+      "kind": "toilets",
+      "source": "OpenStreetMap node 14061249991"
+     },
+     {
+      "name": {
+       "ja": "ビオラル",
+       "zh-Hant": ""
+      },
+      "kind": "supermarket",
+      "source": "OpenStreetMap node 9598562181"
+     },
+     {
+      "name": {
+       "ja": "ブックスタジオ",
+       "zh-Hant": ""
+      },
+      "kind": "books",
+      "source": "OpenStreetMap node 8987123751"
+     },
+     {
+      "name": {
+       "ja": "上海バール",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14061249988"
+     },
+     {
+      "name": {
+       "ja": "串かつ松葉",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 12698900301"
+     },
+     {
+      "name": {
+       "ja": "二代目一幸舎",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14061250000"
+     },
+     {
+      "name": {
+       "ja": "北新地さつま",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 12698866798"
+     },
+     {
+      "name": {
+       "ja": "回転寿司がんこ",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 4262568989"
+     },
+     {
+      "name": {
+       "ja": "宝くじ",
+       "zh-Hant": ""
+      },
+      "kind": "lottery",
+      "source": "OpenStreetMap node 14144667547"
+     },
+     {
+      "name": {
+       "ja": "旅弁当",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 11371408291"
+     },
+     {
+      "name": {
+       "ja": "日本旅行",
+       "zh-Hant": ""
+      },
+      "kind": "travel_agency",
+      "source": "OpenStreetMap node 14109696314"
+     },
+     {
+      "name": {
+       "ja": "昼酒場こみち",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14061278516"
+     },
+     {
+      "name": {
+       "ja": "氷見うどん麺つるり",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14061249989"
+     },
+     {
+      "name": {
+       "ja": "洋麺屋五右衛門",
+       "zh-Hant": ""
+      },
+      "kind": "pasta",
+      "source": "OpenStreetMap node 14162602580"
+     },
+     {
+      "name": {
+       "ja": "漁師酒場あらき",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14061249990"
+     },
+     {
+      "name": {
+       "ja": "観音屋",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "OpenStreetMap node 14144667526"
+     },
+     {
+      "name": {
+       "ja": "貢茶",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14423414113"
+     },
+     {
+      "name": {
+       "ja": "道頓堀くくる",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 12698866799"
+     },
+     {
+      "name": {
+       "ja": "銀座に志かわ",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "OpenStreetMap node 14144667529"
+     },
+     {
+      "name": {
+       "ja": "麺家大阪みどう",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 5042124296"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "A-1 BAKERY",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "OpenStreetMap node 14061278514"
+     },
+     {
+      "name": {
+       "ja": "からふね屋カレー店",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 12886574581"
+     },
+     {
+      "name": {
+       "ja": "スターバックス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 13273936695"
+     },
+     {
+      "name": {
+       "ja": "セブン-イレブン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 14026329300"
+     },
+     {
+      "name": {
+       "ja": "セブン銀行",
+       "zh-Hant": ""
+      },
+      "kind": "atm",
+      "source": "OpenStreetMap node 14141872366"
+     }
+    ],
+    "2": [
+     {
+      "name": {
+       "ja": "セブン-イレブン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 11366112287"
+     }
+    ],
+    "4": [
+     {
+      "name": {
+       "ja": "バール・デルソーレ",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5230319788"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ノースゲートビルディング",
+   "source": "OpenStreetMap relation 7837172",
+   "floors": {
+    "-2": [
+     {
+      "name": {
+       "ja": "Craft Beer Market",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5890883054"
+     },
+     {
+      "name": {
+       "ja": "クリスピー・クリーム・ドーナツ",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 5085933521"
+     },
+     {
+      "name": {
+       "ja": "スターバックス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14433432247"
+     },
+     {
+      "name": {
+       "ja": "博多新風 ラーメン食堂",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 4927025122"
+     },
+     {
+      "name": {
+       "ja": "貢茶",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14433432249"
+     }
+    ],
+    "-1": [
+     {
+      "name": {
+       "ja": "Biople by CosmeKitchen",
+       "zh-Hant": ""
+      },
+      "kind": "houseware",
+      "source": "OpenStreetMap node 9449454224"
+     },
+     {
+      "name": {
+       "ja": "GU",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 11834471405"
+     },
+     {
+      "name": {
+       "ja": "キュッフェニューミュンヘン",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14433432245"
+     },
+     {
+      "name": {
+       "ja": "サラベス",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5208153030"
+     },
+     {
+      "name": {
+       "ja": "マクドナルド",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 14433432246"
+     },
+     {
+      "name": {
+       "ja": "ユニクロ",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 11834471403"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "ACCEA CAFÉ",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14239362730"
+     },
+     {
+      "name": {
+       "ja": "AYANOKOJI",
+       "zh-Hant": ""
+      },
+      "kind": "bag",
+      "source": "OpenStreetMap node 14320699180"
+     },
+     {
+      "name": {
+       "ja": "Amigo",
+       "zh-Hant": ""
+      },
+      "kind": "fashion_accessories",
+      "source": "OpenStreetMap node 14320699175"
+     },
+     {
+      "name": {
+       "ja": "CHOOTOM SATOH HANAMISE",
+       "zh-Hant": ""
+      },
+      "kind": "florist",
+      "source": "OpenStreetMap node 14320699182"
+     },
+     {
+      "name": {
+       "ja": "JUNO",
+       "zh-Hant": ""
+      },
+      "kind": "fashion_accessories",
+      "source": "OpenStreetMap node 14320699176"
+     },
+     {
+      "name": {
+       "ja": "LE SPORTSAC",
+       "zh-Hant": ""
+      },
+      "kind": "bag",
+      "source": "OpenStreetMap node 14320699178"
+     },
+     {
+      "name": {
+       "ja": "PiPPi",
+       "zh-Hant": ""
+      },
+      "kind": "fashion_accessories",
+      "source": "OpenStreetMap node 14320699183"
+     },
+     {
+      "name": {
+       "ja": "SHOLAYERED",
+       "zh-Hant": ""
+      },
+      "kind": "perfumery",
+      "source": "OpenStreetMap node 14320699181"
+     },
+     {
+      "name": {
+       "ja": "THE BODY SHOP",
+       "zh-Hant": ""
+      },
+      "kind": "perfumery",
+      "source": "OpenStreetMap node 14320699174"
+     },
+     {
+      "name": {
+       "ja": "vacanza",
+       "zh-Hant": ""
+      },
+      "kind": "jewelry",
+      "source": "OpenStreetMap node 14320699177"
+     },
+     {
+      "name": {
+       "ja": "よーじや",
+       "zh-Hant": ""
+      },
+      "kind": "perfumery",
+      "source": "OpenStreetMap node 14320699184"
+     },
+     {
+      "name": {
+       "ja": "サンリオ",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 14320699179"
+     },
+     {
+      "name": {
+       "ja": "スターバックス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5255597321"
+     },
+     {
+      "name": {
+       "ja": "セブン-イレブン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 13608695001"
+     },
+     {
+      "name": {
+       "ja": "セブン銀行",
+       "zh-Hant": ""
+      },
+      "kind": "atm",
+      "source": "OpenStreetMap node 14144667538"
+     },
+     {
+      "name": {
+       "ja": "ファミリーマート",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 12546345176"
+     },
+     {
+      "name": {
+       "ja": "手作市場",
+       "zh-Hant": ""
+      },
+      "kind": "sewing",
+      "source": "OpenStreetMap node 14320699173"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "DIOR",
+       "zh-Hant": ""
+      },
+      "kind": "cosmetics",
+      "source": "OpenStreetMap node 14320699194"
+     },
+     {
+      "name": {
+       "ja": "DIPTYQUE",
+       "zh-Hant": ""
+      },
+      "kind": "perfumery",
+      "source": "OpenStreetMap node 14320699197"
+     },
+     {
+      "name": {
+       "ja": "H&F BELX",
+       "zh-Hant": ""
+      },
+      "kind": "tea",
+      "source": "OpenStreetMap node 14320699188"
+     },
+     {
+      "name": {
+       "ja": "JO MALONE LONDON",
+       "zh-Hant": ""
+      },
+      "kind": "perfumery",
+      "source": "OpenStreetMap node 14320699195"
+     },
+     {
+      "name": {
+       "ja": "OSAJI",
+       "zh-Hant": ""
+      },
+      "kind": "cosmetics",
+      "source": "OpenStreetMap node 14320699187"
+     },
+     {
+      "name": {
+       "ja": "PERFUME OIL FACTORY",
+       "zh-Hant": ""
+      },
+      "kind": "perfumery",
+      "source": "OpenStreetMap node 14320699200"
+     },
+     {
+      "name": {
+       "ja": "SABON",
+       "zh-Hant": ""
+      },
+      "kind": "cosmetics",
+      "source": "OpenStreetMap node 14320699196"
+     },
+     {
+      "name": {
+       "ja": "SuiSavon",
+       "zh-Hant": ""
+      },
+      "kind": "cosmetics",
+      "source": "OpenStreetMap node 14320713101"
+     },
+     {
+      "name": {
+       "ja": "TRUFFLE mini",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "OpenStreetMap node 14320699189"
+     },
+     {
+      "name": {
+       "ja": "hince",
+       "zh-Hant": ""
+      },
+      "kind": "perfumery",
+      "source": "OpenStreetMap node 14320699198"
+     },
+     {
+      "name": {
+       "ja": "john masters organics",
+       "zh-Hant": ""
+      },
+      "kind": "cosmetics",
+      "source": "OpenStreetMap node 14320699199"
+     },
+     {
+      "name": {
+       "ja": "meeth",
+       "zh-Hant": ""
+      },
+      "kind": "cosmetics",
+      "source": "OpenStreetMap node 14320699190"
+     },
+     {
+      "name": {
+       "ja": "miramira",
+       "zh-Hant": ""
+      },
+      "kind": "fashion_accessories",
+      "source": "OpenStreetMap node 14320699191"
+     },
+     {
+      "name": {
+       "ja": "カルディコーヒーファーム",
+       "zh-Hant": ""
+      },
+      "kind": "coffee",
+      "source": "OpenStreetMap node 14320699186"
+     },
+     {
+      "name": {
+       "ja": "スターバックス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14026329297"
+     },
+     {
+      "name": {
+       "ja": "スターバックス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14320699185"
+     },
+     {
+      "name": {
+       "ja": "スターバックス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14320699192"
+     },
+     {
+      "name": {
+       "ja": "伊右衛門カフェ",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14320713102"
+     },
+     {
+      "name": {
+       "ja": "青山フラワーマーケット",
+       "zh-Hant": ""
+      },
+      "kind": "florist",
+      "source": "OpenStreetMap node 14320699193"
+     }
+    ],
+    "2": [
+     {
+      "name": {
+       "ja": "トイレ",
+       "zh-Hant": ""
+      },
+      "kind": "toilets",
+      "source": "OpenStreetMap node 13551377427"
+     },
+     {
+      "name": {
+       "ja": "ビームス",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 7028385412"
+     }
+    ],
+    "4": [
+     {
+      "name": {
+       "ja": "nano universe",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 11834471402"
+     }
+    ],
+    "6": [
+     {
+      "name": {
+       "ja": "BASIC AND ACCENT",
+       "zh-Hant": ""
+      },
+      "kind": "houseware",
+      "source": "OpenStreetMap node 11736587558"
+     },
+     {
+      "name": {
+       "ja": "UNITED TOKYO",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 11736587560"
+     },
+     {
+      "name": {
+       "ja": "bills",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 10857710337"
+     }
+    ],
+    "7": [
+     {
+      "name": {
+       "ja": "スキンフード",
+       "zh-Hant": ""
+      },
+      "kind": "beauty",
+      "source": "OpenStreetMap node 4366584394"
+     },
+     {
+      "name": {
+       "ja": "無印良品",
+       "zh-Hant": ""
+      },
+      "kind": "variety_store",
+      "source": "OpenStreetMap node 5152027301"
+     }
+    ],
+    "8": [
+     {
+      "name": {
+       "ja": "CIO Store",
+       "zh-Hant": ""
+      },
+      "kind": "electronics",
+      "source": "OpenStreetMap node 12655220501"
+     },
+     {
+      "name": {
+       "ja": "ロフト",
+       "zh-Hant": ""
+      },
+      "kind": "variety_store",
+      "source": "OpenStreetMap node 7559250286"
+     },
+     {
+      "name": {
+       "ja": "蔦屋書店",
+       "zh-Hant": ""
+      },
+      "kind": "books",
+      "source": "OpenStreetMap node 5797424232"
+     }
+    ],
+    "9": [
+     {
+      "name": {
+       "ja": "博多もつ鍋 おおやま",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 6723137087"
+     },
+     {
+      "name": {
+       "ja": "大阪新世界元祖串かつ だるま",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 4927025027"
+     }
+    ]
+   }
+  },
+  {
+   "name": "グランフロント大阪 北館",
+   "source": "OpenStreetMap relation 7653938",
+   "floors": {
+    "-1": [
+     {
+      "name": {
+       "ja": "ココカラファイン",
+       "zh-Hant": ""
+      },
+      "kind": "chemist",
+      "source": "OpenStreetMap node 4959798661"
+     },
+     {
+      "name": {
+       "ja": "セブン-イレブン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 4959785378"
+     },
+     {
+      "name": {
+       "ja": "世界のビール博物館",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5194081017"
+     },
+     {
+      "name": {
+       "ja": "世界のワイン博物館",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5047211737"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "4℃ BRIDAL",
+       "zh-Hant": ""
+      },
+      "kind": "jewelry",
+      "source": "OpenStreetMap node 5219708131"
+     },
+     {
+      "name": {
+       "ja": "Armani Exchange",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 6350018409"
+     },
+     {
+      "name": {
+       "ja": "G-Shock Store Osaka",
+       "zh-Hant": ""
+      },
+      "kind": "watches",
+      "source": "OpenStreetMap node 5194081014"
+     },
+     {
+      "name": {
+       "ja": "Kampelmuur",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5291571667"
+     },
+     {
+      "name": {
+       "ja": "Mercedes me DOWNSTAIRS COFFEE",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5226406721"
+     },
+     {
+      "name": {
+       "ja": "ROCKPORT",
+       "zh-Hant": ""
+      },
+      "kind": "shoes",
+      "source": "OpenStreetMap node 5228146395"
+     },
+     {
+      "name": {
+       "ja": "Ring Jacket",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5219708129"
+     },
+     {
+      "name": {
+       "ja": "Zara Home",
+       "zh-Hant": ""
+      },
+      "kind": "interior_decoration",
+      "source": "OpenStreetMap node 5121103971"
+     },
+     {
+      "name": {
+       "ja": "art-berg do",
+       "zh-Hant": ""
+      },
+      "kind": "vacant",
+      "source": "OpenStreetMap node 5128284862"
+     },
+     {
+      "name": {
+       "ja": "スターバックス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 10705811363"
+     },
+     {
+      "name": {
+       "ja": "タリーズコーヒー",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 4784187237"
+     },
+     {
+      "name": {
+       "ja": "土屋鞄製造所",
+       "zh-Hant": ""
+      },
+      "kind": "bag",
+      "source": "OpenStreetMap node 5192341323"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "AVIREX",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5226406218"
+     },
+     {
+      "name": {
+       "ja": "Clarks",
+       "zh-Hant": ""
+      },
+      "kind": "shoes",
+      "source": "OpenStreetMap node 5200000755"
+     },
+     {
+      "name": {
+       "ja": "SENCE OF PLACE by URBAN RESEARCH",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5200000757"
+     },
+     {
+      "name": {
+       "ja": "Samsonite",
+       "zh-Hant": ""
+      },
+      "kind": "bag",
+      "source": "OpenStreetMap node 5200000751"
+     },
+     {
+      "name": {
+       "ja": "auショップ",
+       "zh-Hant": ""
+      },
+      "kind": "mobile_phone",
+      "source": "OpenStreetMap node 5250309012"
+     },
+     {
+      "name": {
+       "ja": "ソフトバンク",
+       "zh-Hant": ""
+      },
+      "kind": "mobile_phone",
+      "source": "OpenStreetMap node 5250309008"
+     },
+     {
+      "name": {
+       "ja": "ゾフ",
+       "zh-Hant": ""
+      },
+      "kind": "optician",
+      "source": "OpenStreetMap node 5291849559"
+     }
+    ],
+    "2": [
+     {
+      "name": {
+       "ja": "auショップ",
+       "zh-Hant": ""
+      },
+      "kind": "mobile_phone",
+      "source": "OpenStreetMap node 5449729885"
+     },
+     {
+      "name": {
+       "ja": "トイレ",
+       "zh-Hant": ""
+      },
+      "kind": "toilets",
+      "source": "OpenStreetMap node 13273475846"
+     },
+     {
+      "name": {
+       "ja": "ニトリ",
+       "zh-Hant": ""
+      },
+      "kind": "furniture",
+      "source": "OpenStreetMap node 13515984604"
+     }
+    ],
+    "3": [
+     {
+      "name": {
+       "ja": "Cafe&Meal MUJI",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5291849556"
+     }
+    ],
+    "4": [
+     {
+      "name": {
+       "ja": "Bose",
+       "zh-Hant": ""
+      },
+      "kind": "hifi",
+      "source": "OpenStreetMap node 5236781160"
+     },
+     {
+      "name": {
+       "ja": "HMV",
+       "zh-Hant": ""
+      },
+      "kind": "music",
+      "source": "OpenStreetMap node 5449729884"
+     },
+     {
+      "name": {
+       "ja": "好日山荘",
+       "zh-Hant": ""
+      },
+      "kind": "sports",
+      "source": "OpenStreetMap node 5225005187"
+     }
+    ],
+    "5": [
+     {
+      "name": {
+       "ja": "BBQ33",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5094514084"
+     },
+     {
+      "name": {
+       "ja": "LaCazuelo -rojo-",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5177488046"
+     },
+     {
+      "name": {
+       "ja": "Mamma Parma",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5345679625"
+     },
+     {
+      "name": {
+       "ja": "Motta Porteno",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5647703851"
+     },
+     {
+      "name": {
+       "ja": "Regina",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 4998945821"
+     },
+     {
+      "name": {
+       "ja": "bar-ya Riblin",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5136876405"
+     },
+     {
+      "name": {
+       "ja": "さわら",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5121103972"
+     },
+     {
+      "name": {
+       "ja": "しらすくじら",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5250309013"
+     },
+     {
+      "name": {
+       "ja": "ひょうたんや",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5072615468"
+     },
+     {
+      "name": {
+       "ja": "アズーロ・ヴェルドゥーラ",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5449729881"
+     },
+     {
+      "name": {
+       "ja": "テムジン",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 4956005128"
+     }
+    ],
+    "8": [
+     {
+      "name": {
+       "ja": "セブン-イレブン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 4959785377"
+     },
+     {
+      "name": {
+       "ja": "タリーズコーヒー",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 4959785376"
+     }
+    ]
+   }
+  },
+  {
+   "name": "大阪駅前第2ビル",
+   "source": "OpenStreetMap relation 6803730",
+   "floors": {
+    "-2": [
+     {
+      "name": {
+       "ja": "Yui",
+       "zh-Hant": ""
+      },
+      "kind": "hairdresser",
+      "source": "OpenStreetMap node 5760549760"
+     },
+     {
+      "name": {
+       "ja": "いわむら",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 13189807278"
+     },
+     {
+      "name": {
+       "ja": "つけ麺 紋次郎",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 12993506597"
+     },
+     {
+      "name": {
+       "ja": "らーめん　やまちゃん",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 13722339516"
+     },
+     {
+      "name": {
+       "ja": "セブン-イレブン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 5733936533"
+     },
+     {
+      "name": {
+       "ja": "ダイコクドラッグ",
+       "zh-Hant": ""
+      },
+      "kind": "pharmacy",
+      "source": "OpenStreetMap node 5121995204"
+     },
+     {
+      "name": {
+       "ja": "トイレ",
+       "zh-Hant": ""
+      },
+      "kind": "toilets",
+      "source": "OpenStreetMap node 5121995203"
+     },
+     {
+      "name": {
+       "ja": "トイレ",
+       "zh-Hant": ""
+      },
+      "kind": "toilets",
+      "source": "OpenStreetMap node 5121995205"
+     },
+     {
+      "name": {
+       "ja": "トキワ商会",
+       "zh-Hant": ""
+      },
+      "kind": "shoes",
+      "source": "OpenStreetMap node 12107526574"
+     },
+     {
+      "name": {
+       "ja": "ドコモショップ",
+       "zh-Hant": ""
+      },
+      "kind": "mobile_phone",
+      "source": "OpenStreetMap node 14330885739"
+     },
+     {
+      "name": {
+       "ja": "ボクのスタンド",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 13316084907"
+     },
+     {
+      "name": {
+       "ja": "モスバーガー",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 3469254238"
+     },
+     {
+      "name": {
+       "ja": "北京飯店",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 13022841279"
+     },
+     {
+      "name": {
+       "ja": "大阪駅前第２ビル内郵便局",
+       "zh-Hant": ""
+      },
+      "kind": "post_office",
+      "source": "OpenStreetMap node 1422991220"
+     },
+     {
+      "name": {
+       "ja": "居酒屋 きんやま",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5806113335"
+     },
+     {
+      "name": {
+       "ja": "居酒屋 北野",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5412279721"
+     },
+     {
+      "name": {
+       "ja": "居酒屋 平田",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5550125012"
+     },
+     {
+      "name": {
+       "ja": "楼蘭",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 5160783795"
+     },
+     {
+      "name": {
+       "ja": "祭太鼓",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 4999867725"
+     },
+     {
+      "name": {
+       "ja": "至極の麺 華",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 13022841278"
+     },
+     {
+      "name": {
+       "ja": "虎ノ王",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 5647703853"
+     },
+     {
+      "name": {
+       "ja": "豚々亭",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5550125011"
+     },
+     {
+      "name": {
+       "ja": "金明飯店",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 6280956944"
+     },
+     {
+      "name": {
+       "ja": "餃子の王将",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 3678410015"
+     },
+     {
+      "name": {
+       "ja": "鯨おでん くじらや",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5006253198"
+     },
+     {
+      "name": {
+       "ja": "麺屋7.5Hz",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 5687864725"
+     }
+    ],
+    "-1": [
+     {
+      "name": {
+       "ja": "cut-A",
+       "zh-Hant": ""
+      },
+      "kind": "hairdresser",
+      "source": "OpenStreetMap node 6417441521"
+     },
+     {
+      "name": {
+       "ja": "つるつる庵",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 6417441523"
+     },
+     {
+      "name": {
+       "ja": "グリル北斗星",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5733936534"
+     },
+     {
+      "name": {
+       "ja": "コロンボ",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5684981479"
+     },
+     {
+      "name": {
+       "ja": "サカグラ",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 10672651091"
+     },
+     {
+      "name": {
+       "ja": "セブン-イレブン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 5684981478"
+     },
+     {
+      "name": {
+       "ja": "北京整体院",
+       "zh-Hant": ""
+      },
+      "kind": "massage",
+      "source": "OpenStreetMap node 5073213466"
+     },
+     {
+      "name": {
+       "ja": "新・酒場なじみ野",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5733936532"
+     },
+     {
+      "name": {
+       "ja": "肴屋 あしか",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5824797503"
+     },
+     {
+      "name": {
+       "ja": "豪華",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5073255670"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "Mt.石井スポーツ",
+       "zh-Hant": ""
+      },
+      "kind": "sports",
+      "source": "OpenStreetMap node 5226429664"
+     },
+     {
+      "name": {
+       "ja": "ファミリーマート",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 2314355694"
+     },
+     {
+      "name": {
+       "ja": "フォーエル",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5226429663"
+     },
+     {
+      "name": {
+       "ja": "ヤトゴルフ",
+       "zh-Hant": ""
+      },
+      "kind": "sports",
+      "source": "OpenStreetMap node 5226429662"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "武道具 明倫産業",
+       "zh-Hant": ""
+      },
+      "kind": "sports",
+      "source": "OpenStreetMap node 6417441522"
+     }
+    ]
+   }
+  },
+  {
+   "name": "大阪駅前第3ビル",
+   "source": "OpenStreetMap relation 6803731",
+   "floors": {
+    "-2": [
+     {
+      "name": {
+       "ja": "Rudy's Israel Bar",
+       "zh-Hant": ""
+      },
+      "kind": "bar",
+      "source": "OpenStreetMap node 7972238428"
+     },
+     {
+      "name": {
+       "ja": "ぶどう亭",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 12293777543"
+     },
+     {
+      "name": {
+       "ja": "まきの",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 13701309917"
+     },
+     {
+      "name": {
+       "ja": "サイゼリヤ",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 6158655091"
+     },
+     {
+      "name": {
+       "ja": "スパニョラ",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 13176192951"
+     },
+     {
+      "name": {
+       "ja": "ラーメンステーション大阪駅前第３ビル",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 12293777542"
+     },
+     {
+      "name": {
+       "ja": "ロイヤルエイト",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5178187486"
+     },
+     {
+      "name": {
+       "ja": "ローマ軒",
+       "zh-Hant": ""
+      },
+      "kind": "pasta",
+      "source": "OpenStreetMap node 14201327254"
+     },
+     {
+      "name": {
+       "ja": "占い館 アナスタシア",
+       "zh-Hant": ""
+      },
+      "kind": "psychic",
+      "source": "OpenStreetMap node 11046323488"
+     },
+     {
+      "name": {
+       "ja": "大衆居酒屋第３ビルタイガー",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 12293777541"
+     },
+     {
+      "name": {
+       "ja": "新・酒場なじみ野",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5736513057"
+     },
+     {
+      "name": {
+       "ja": "王宮",
+       "zh-Hant": ""
+      },
+      "kind": "massage",
+      "source": "OpenStreetMap node 6253707957"
+     },
+     {
+      "name": {
+       "ja": "遙華",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 11591420345"
+     },
+     {
+      "name": {
+       "ja": "金の華",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 13701309918"
+     },
+     {
+      "name": {
+       "ja": "金明飯店",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 6253707955"
+     },
+     {
+      "name": {
+       "ja": "麟家厨房",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 11383634678"
+     }
+    ],
+    "-1": [
+     {
+      "name": {
+       "ja": "めん次郎",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 5989816218"
+     },
+     {
+      "name": {
+       "ja": "グリル異人館",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 6501394863"
+     },
+     {
+      "name": {
+       "ja": "ゲーマーズ",
+       "zh-Hant": ""
+      },
+      "kind": "hobby",
+      "source": "OpenStreetMap node 5858941191"
+     },
+     {
+      "name": {
+       "ja": "ダイヤモンドカリー",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5682041667"
+     },
+     {
+      "name": {
+       "ja": "ホリーズカフェ",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 4646460489"
+     },
+     {
+      "name": {
+       "ja": "マキシ亭",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5682041668"
+     },
+     {
+      "name": {
+       "ja": "マルリキ",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5989816214"
+     },
+     {
+      "name": {
+       "ja": "吉野家",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 6163703510"
+     },
+     {
+      "name": {
+       "ja": "大阪トンテキ",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 4646429191"
+     },
+     {
+      "name": {
+       "ja": "徳田酒店",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5682041669"
+     },
+     {
+      "name": {
+       "ja": "新・酒場なじみ野",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5736513052"
+     },
+     {
+      "name": {
+       "ja": "新世界串カツ からさき",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 6130552675"
+     },
+     {
+      "name": {
+       "ja": "煮干しらーめん玉五郎",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 4646457289"
+     },
+     {
+      "name": {
+       "ja": "花狩人",
+       "zh-Hant": ""
+      },
+      "kind": "bar",
+      "source": "OpenStreetMap node 11052511305"
+     },
+     {
+      "name": {
+       "ja": "餃子の一品居",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 3678410017"
+     },
+     {
+      "name": {
+       "ja": "餃子の王将",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 3678410016"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "Cloe",
+       "zh-Hant": ""
+      },
+      "kind": "hairdresser",
+      "source": "OpenStreetMap node 11757341656"
+     },
+     {
+      "name": {
+       "ja": "はるやま",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5226429668"
+     },
+     {
+      "name": {
+       "ja": "ドコモショップ",
+       "zh-Hant": ""
+      },
+      "kind": "mobile_phone",
+      "source": "OpenStreetMap node 2448097461"
+     },
+     {
+      "name": {
+       "ja": "ピュアサウンド",
+       "zh-Hant": ""
+      },
+      "kind": "music",
+      "source": "OpenStreetMap node 5226429666"
+     },
+     {
+      "name": {
+       "ja": "リユース相談本舗 梅田大阪駅前ビル店",
+       "zh-Hant": ""
+      },
+      "kind": "second_hand",
+      "source": "OpenStreetMap node 14104767746"
+     },
+     {
+      "name": {
+       "ja": "ローソン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 5226429667"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "ほしよみ堂",
+       "zh-Hant": ""
+      },
+      "kind": "psychic",
+      "source": "OpenStreetMap node 11046323489"
+     }
+    ]
+   }
+  },
+  {
+   "name": "グランフロント大阪 南館",
+   "source": "OpenStreetMap relation 7653939",
+   "floors": {
+    "-1": [
+     {
+      "name": {
+       "ja": "ERICK SOUTH",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14416518467"
+     },
+     {
+      "name": {
+       "ja": "Smith",
+       "zh-Hant": ""
+      },
+      "kind": "stationery",
+      "source": "OpenStreetMap node 14416518469"
+     },
+     {
+      "name": {
+       "ja": "グランフロント大阪郵便局",
+       "zh-Hant": ""
+      },
+      "kind": "post_office",
+      "source": "OpenStreetMap node 4919245157"
+     },
+     {
+      "name": {
+       "ja": "ケユカ",
+       "zh-Hant": ""
+      },
+      "kind": "houseware",
+      "source": "OpenStreetMap node 5291849555"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "AUX BACCHANALES",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5250309010"
+     },
+     {
+      "name": {
+       "ja": "GARB MONAQUE",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 9916230714"
+     },
+     {
+      "name": {
+       "ja": "Søsh The Market Bar",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5619379412"
+     },
+     {
+      "name": {
+       "ja": "bib baR",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5200000753"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "Apple Store",
+       "zh-Hant": ""
+      },
+      "kind": "electronics",
+      "source": "OpenStreetMap node 13028885519"
+     },
+     {
+      "name": {
+       "ja": "Beams House",
+       "zh-Hant": ""
+      },
+      "kind": "boutique",
+      "source": "OpenStreetMap node 5178187484"
+     },
+     {
+      "name": {
+       "ja": "Komin Cafe",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5701054672"
+     },
+     {
+      "name": {
+       "ja": "Qu'il fait bon",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 4335025989"
+     },
+     {
+      "name": {
+       "ja": "TEA ROOM KIKI",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14330719294"
+     },
+     {
+      "name": {
+       "ja": "journal standatd luxe",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5863197077"
+     },
+     {
+      "name": {
+       "ja": "nano universe",
+       "zh-Hant": ""
+      },
+      "kind": "vacant",
+      "source": "OpenStreetMap node 5252086062"
+     }
+    ],
+    "2": [
+     {
+      "name": {
+       "ja": "SHIPS",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5291849554"
+     }
+    ],
+    "3": [
+     {
+      "name": {
+       "ja": "JINS",
+       "zh-Hant": ""
+      },
+      "kind": "optician",
+      "source": "OpenStreetMap node 5291849558"
+     },
+     {
+      "name": {
+       "ja": "PORTER",
+       "zh-Hant": ""
+      },
+      "kind": "bag",
+      "source": "OpenStreetMap node 4318005289"
+     },
+     {
+      "name": {
+       "ja": "Urban Research Doors",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5291849557"
+     }
+    ],
+    "4": [
+     {
+      "name": {
+       "ja": "CW-X",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5915951811"
+     },
+     {
+      "name": {
+       "ja": "CW-X conditioning store",
+       "zh-Hant": ""
+      },
+      "kind": "sports",
+      "source": "OpenStreetMap node 5647703850"
+     },
+     {
+      "name": {
+       "ja": "Columbia",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5915951815"
+     },
+     {
+      "name": {
+       "ja": "Kappa",
+       "zh-Hant": ""
+      },
+      "kind": "sports",
+      "source": "OpenStreetMap node 5647703852"
+     },
+     {
+      "name": {
+       "ja": "Mont-bell",
+       "zh-Hant": ""
+      },
+      "kind": "sports",
+      "source": "OpenStreetMap node 5647703849"
+     },
+     {
+      "name": {
+       "ja": "P2 DOG&CAT",
+       "zh-Hant": ""
+      },
+      "kind": "pet",
+      "source": "OpenStreetMap node 4366587791"
+     },
+     {
+      "name": {
+       "ja": "Reric",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5915951813"
+     }
+    ],
+    "5": [
+     {
+      "name": {
+       "ja": "アリーナショップ大阪",
+       "zh-Hant": ""
+      },
+      "kind": "sports",
+      "source": "OpenStreetMap node 6092459885"
+     },
+     {
+      "name": {
+       "ja": "スターバックス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5435050138"
+     },
+     {
+      "name": {
+       "ja": "紀伊國屋書店",
+       "zh-Hant": ""
+      },
+      "kind": "books",
+      "source": "OpenStreetMap node 4634857449"
+     },
+     {
+      "name": {
+       "ja": "銀座 伊東屋",
+       "zh-Hant": ""
+      },
+      "kind": "stationery",
+      "source": "OpenStreetMap node 4999611042"
+     }
+    ],
+    "6": [
+     {
+      "name": {
+       "ja": "アイスモンスター",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "OpenStreetMap node 6337315185"
+     },
+     {
+      "name": {
+       "ja": "鶴橋 焼肉 白雲台",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 4502240391"
+     }
+    ],
+    "10": [
+     {
+      "name": {
+       "ja": "LIXILショールーム大阪",
+       "zh-Hant": ""
+      },
+      "kind": "yes",
+      "source": "OpenStreetMap node 4919245158"
+     }
+    ]
+   }
+  },
+  {
+   "name": "JPタワー大阪",
+   "source": "OpenStreetMap relation 15484474",
+   "floors": {
+    "0": [
+     {
+      "name": {
+       "ja": "Falette Flowers",
+       "zh-Hant": ""
+      },
+      "kind": "florist",
+      "source": "OpenStreetMap node 14107163590"
+     },
+     {
+      "name": {
+       "ja": "MIKIMOTO",
+       "zh-Hant": ""
+      },
+      "kind": "jewelry",
+      "source": "OpenStreetMap node 12615165953"
+     },
+     {
+      "name": {
+       "ja": "大阪中央郵便局",
+       "zh-Hant": ""
+      },
+      "kind": "post_office",
+      "source": "OpenStreetMap node 5197886446"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "@JP Cafe",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 12167701342"
+     },
+     {
+      "name": {
+       "ja": "HOKURIKU+",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 14252516555"
+     },
+     {
+      "name": {
+       "ja": "akinai大阪",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 14252516546"
+     },
+     {
+      "name": {
+       "ja": "あのん CAFE",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 12167706026"
+     },
+     {
+      "name": {
+       "ja": "かごしま屋",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 12167712992"
+     },
+     {
+      "name": {
+       "ja": "とさとさ",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 12167730151"
+     },
+     {
+      "name": {
+       "ja": "ひろしまIPPIN",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 14252516551"
+     },
+     {
+      "name": {
+       "ja": "みやざき館 KONNE",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 14252516552"
+     },
+     {
+      "name": {
+       "ja": "ゆったり、まったり ゆあさんぽ",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 14252516553"
+     },
+     {
+      "name": {
+       "ja": "クラシキ",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 14252516548"
+     },
+     {
+      "name": {
+       "ja": "コメダ珈琲店",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14252516556"
+     },
+     {
+      "name": {
+       "ja": "メイドイントーカイ",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 14252516554"
+     },
+     {
+      "name": {
+       "ja": "三輪山本",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 12167706029"
+     },
+     {
+      "name": {
+       "ja": "兵庫県おみやげ発掘屋",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 12167706031"
+     },
+     {
+      "name": {
+       "ja": "出雲しめなわや",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 12167730150"
+     },
+     {
+      "name": {
+       "ja": "北海道うまいもの館",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 14252516547"
+     },
+     {
+      "name": {
+       "ja": "巡る徳島・香川+小川生薬",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 14252516550"
+     },
+     {
+      "name": {
+       "ja": "沖縄宝島",
+       "zh-Hant": ""
+      },
+      "kind": "gift",
+      "source": "OpenStreetMap node 14252516549"
+     }
+    ],
+    "2": [
+     {
+      "name": {
+       "ja": "ちいかわベーカリー",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "OpenStreetMap node 14252516558"
+     },
+     {
+      "name": {
+       "ja": "カプコンコネクトスペース",
+       "zh-Hant": ""
+      },
+      "kind": "toys",
+      "source": "OpenStreetMap node 14252516557"
+     },
+     {
+      "name": {
+       "ja": "観音屋",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 12698900302"
+     }
+    ],
+    "3": [
+     {
+      "name": {
+       "ja": "杉養蜂園",
+       "zh-Hant": ""
+      },
+      "kind": "honey",
+      "source": "OpenStreetMap node 14252516545"
+     }
+    ]
+   }
+  },
+  {
+   "name": "大阪梅田ツインタワーズ・サウス",
+   "source": "OpenStreetMap relation 8477476",
+   "floors": {
+    "0": [
+     {
+      "name": {
+       "ja": "S・Fle'",
+       "zh-Hant": ""
+      },
+      "kind": "florist",
+      "source": "OpenStreetMap node 5714662622"
+     },
+     {
+      "name": {
+       "ja": "シェイクシャック",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 5785412656"
+     },
+     {
+      "name": {
+       "ja": "タシロ コーヒー ロースターズ",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5785412655"
+     }
+    ],
+    "2": [
+     {
+      "name": {
+       "ja": "コスメキッチンアダプテーション",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5785412657"
+     }
+    ],
+    "3": [
+     {
+      "name": {
+       "ja": "Biople by CosmeKitchen",
+       "zh-Hant": ""
+      },
+      "kind": "houseware",
+      "source": "OpenStreetMap node 9449454223"
+     },
+     {
+      "name": {
+       "ja": "フルーツ",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 9355260795"
+     }
+    ],
+    "4": [
+     {
+      "name": {
+       "ja": "カフェ モロゾフ",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5785412659"
+     }
+    ],
+    "5": [
+     {
+      "name": {
+       "ja": "マザームーンカフェ",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 9355260796"
+     },
+     {
+      "name": {
+       "ja": "梅田ロフト",
+       "zh-Hant": ""
+      },
+      "kind": "variety_store",
+      "source": "OpenStreetMap node 1734162900"
+     }
+    ],
+    "6": [
+     {
+      "name": {
+       "ja": "アフタヌーンティーリビング",
+       "zh-Hant": ""
+      },
+      "kind": "furniture",
+      "source": "OpenStreetMap node 9355260798"
+     },
+     {
+      "name": {
+       "ja": "アフタヌーンティー・ティールーム",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 9355260799"
+     },
+     {
+      "name": {
+       "ja": "喫茶館 英國屋倶楽部",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5785412658"
+     },
+     {
+      "name": {
+       "ja": "無印良品",
+       "zh-Hant": ""
+      },
+      "kind": "variety_store",
+      "source": "OpenStreetMap node 9355260801"
+     },
+     {
+      "name": {
+       "ja": "生活の木",
+       "zh-Hant": ""
+      },
+      "kind": "houseware",
+      "source": "OpenStreetMap node 9355260797"
+     }
+    ],
+    "8": [
+     {
+      "name": {
+       "ja": "スターバックス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 9355260804"
+     }
+    ]
+   }
+  },
+  {
+   "name": "大阪駅前第4ビル",
+   "source": "OpenStreetMap relation 6803732",
+   "floors": {
+    "-2": [
+     {
+      "name": {
+       "ja": "グリル欧風軒",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5890883052"
+     },
+     {
+      "name": {
+       "ja": "トイレ",
+       "zh-Hant": ""
+      },
+      "kind": "toilets",
+      "source": "OpenStreetMap node 5622141046"
+     },
+     {
+      "name": {
+       "ja": "ファミリーマート",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 1740972029"
+     },
+     {
+      "name": {
+       "ja": "ローソン",
+       "zh-Hant": ""
+      },
+      "kind": "convenience",
+      "source": "OpenStreetMap node 5058151890"
+     },
+     {
+      "name": {
+       "ja": "煮干しらーめん 玉五郎",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 5860962136"
+     },
+     {
+      "name": {
+       "ja": "玉五郎",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 12247355780"
+     }
+    ],
+    "-1": [
+     {
+      "name": {
+       "ja": "The Second Room Cafe / Vegan & Glutenfree Osaka",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 12561406760"
+     },
+     {
+      "name": {
+       "ja": "あかマル",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 14026329286"
+     },
+     {
+      "name": {
+       "ja": "ラーメンステーション大阪駅前第4ビル",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 14026329287"
+     },
+     {
+      "name": {
+       "ja": "丸亀製麺",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 14026329285"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "みずほ銀行",
+       "zh-Hant": ""
+      },
+      "kind": "bank",
+      "source": "OpenStreetMap node 3184448863"
+     },
+     {
+      "name": {
+       "ja": "大阪サンセイ",
+       "zh-Hant": ""
+      },
+      "kind": "sewing",
+      "source": "OpenStreetMap node 13598531629"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "クロサワバイオリン",
+       "zh-Hant": ""
+      },
+      "kind": "musical_instrument",
+      "source": "OpenStreetMap node 10297713928"
+     }
+    ]
+   }
+  },
+  {
+   "name": "サウスゲートビルディング",
+   "source": "OpenStreetMap relation 7837173",
+   "floors": {
+    "-2": [
+     {
+      "name": {
+       "ja": "つるとんたん",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5208153028"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "cafe de Clever",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 14162602574"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "Gucci",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 12167706032"
+     }
+    ],
+    "5": [
+     {
+      "name": {
+       "ja": "ハーブス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 4865954221"
+     }
+    ],
+    "12": [
+     {
+      "name": {
+       "ja": "トミカ",
+       "zh-Hant": ""
+      },
+      "kind": "toys",
+      "source": "OpenStreetMap node 5899709994"
+     },
+     {
+      "name": {
+       "ja": "ニンテンドーオオサカ",
+       "zh-Hant": ""
+      },
+      "kind": "toys",
+      "source": "OpenStreetMap node 12157787194"
+     },
+     {
+      "name": {
+       "ja": "ユニクロ",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5152027303"
+     }
+    ],
+    "13": [
+     {
+      "name": {
+       "ja": "ポケモンセンター",
+       "zh-Hant": ""
+      },
+      "kind": "hobby",
+      "source": "OpenStreetMap node 4328301119"
+     }
+    ],
+    "15": [
+     {
+      "name": {
+       "ja": "サンマルク",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 6165845178"
+     },
+     {
+      "name": {
+       "ja": "四六時中",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 6163703511"
+     }
+    ]
+   }
+  },
+  {
+   "name": "梅田楽天地ビル",
+   "source": "OpenStreetMap way 162157816",
+   "floors": {
+    "-1": [
+     {
+      "name": {
+       "ja": "サイゼリヤ",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 3889659140"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "HIGHBALLBAR梅田楽天地 1923",
+       "zh-Hant": ""
+      },
+      "kind": "bar",
+      "source": "OpenStreetMap node 6926406075"
+     },
+     {
+      "name": {
+       "ja": "Hide Away",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 11393132974"
+     },
+     {
+      "name": {
+       "ja": "PRONTO",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 6883894085"
+     },
+     {
+      "name": {
+       "ja": "かふぇ ぷりんす",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 11393132980"
+     },
+     {
+      "name": {
+       "ja": "とんかつ 小ばやし",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 11393132975"
+     },
+     {
+      "name": {
+       "ja": "油そば きりん寺",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 11393132973"
+     },
+     {
+      "name": {
+       "ja": "粉もん太郎",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 11393132979"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "Sweets Paradise",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 6883894385"
+     }
+    ]
+   }
+  },
+  {
+   "name": "HEP FIVE",
+   "source": "OpenStreetMap way 161451126",
+   "floors": {
+    "-1": [
+     {
+      "name": {
+       "ja": "ORiental TRaffic",
+       "zh-Hant": ""
+      },
+      "kind": "shoes",
+      "source": "OpenStreetMap node 5589737821"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "Yama Chan",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 5989816217"
+     },
+     {
+      "name": {
+       "ja": "niko and ...",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5634080301"
+     },
+     {
+      "name": {
+       "ja": "ビームス",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5634080300"
+     },
+     {
+      "name": {
+       "ja": "道頓堀くくる",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 12543247037"
+     }
+    ],
+    "3": [
+     {
+      "name": {
+       "ja": "スターバックス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 11505453569"
+     }
+    ],
+    "4": [
+     {
+      "name": {
+       "ja": "semanticdesign",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 5634080298"
+     }
+    ],
+    "5": [
+     {
+      "name": {
+       "ja": "ジャンプショップ",
+       "zh-Hant": ""
+      },
+      "kind": "anime",
+      "source": "OpenStreetMap node 5896269887"
+     }
+    ],
+    "6": [
+     {
+      "name": {
+       "ja": "スターバックス",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5634080297"
+     }
+    ]
+   }
+  },
+  {
+   "name": "大阪梅田ツインタワーズ・ノース",
+   "source": "OpenStreetMap relation 7292577",
+   "floors": {
+    "-2": [
+     {
+      "name": {
+       "ja": "ルピシア",
+       "zh-Hant": ""
+      },
+      "kind": "tea",
+      "source": "OpenStreetMap node 7516366439"
+     }
+    ],
+    "-1": [
+     {
+      "name": {
+       "ja": "たねや茶屋",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5208153029"
+     },
+     {
+      "name": {
+       "ja": "大阪阪急内郵便局",
+       "zh-Hant": ""
+      },
+      "kind": "post_office",
+      "source": "OpenStreetMap node 1422991187"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "コスメキッチンリュクス",
+       "zh-Hant": ""
+      },
+      "kind": "cosmetics",
+      "source": "OpenStreetMap node 7514508621"
+     }
+    ],
+    "7": [
+     {
+      "name": {
+       "ja": "タリーズコーヒー",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 7516366438"
+     }
+    ],
+    "11": [
+     {
+      "name": {
+       "ja": "グリルキャピタル東洋亭",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 4213387689"
+     }
+    ],
+    "12": [
+     {
+      "name": {
+       "ja": "シャンデリアテーブル",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 2318274963"
+     },
+     {
+      "name": {
+       "ja": "トイレ",
+       "zh-Hant": ""
+      },
+      "kind": "toilets",
+      "source": "OpenStreetMap node 13027624939"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ハービスENT",
+   "source": "OpenStreetMap relation 7842848",
+   "floors": {
+    "-2": [
+     {
+      "name": {
+       "ja": "Antico Caffe Al Avis",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "OpenStreetMap node 4572487893"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "Gucci",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 6024811135"
+     },
+     {
+      "name": {
+       "ja": "TIFFANY&CO.",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 6024811134"
+     },
+     {
+      "name": {
+       "ja": "cafe boo",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5384400512"
+     },
+     {
+      "name": {
+       "ja": "リストランテ ル・ミディ ひらまつ",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 6024811132"
+     }
+    ],
+    "2": [
+     {
+      "name": {
+       "ja": "grand musée",
+       "zh-Hant": ""
+      },
+      "kind": "interior_decoration",
+      "source": "OpenStreetMap node 11834471404"
+     }
+    ],
+    "3": [
+     {
+      "name": {
+       "ja": "ソニーストア",
+       "zh-Hant": ""
+      },
+      "kind": "electronics",
+      "source": "OpenStreetMap node 5370502688"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ACTⅢ",
+   "source": "OpenStreetMap way 611346513",
+   "floors": {
+    "0": [
+     {
+      "name": {
+       "ja": "Jazz On Top",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5995703417"
+     },
+     {
+      "name": {
+       "ja": "ディスクユニオン",
+       "zh-Hant": ""
+      },
+      "kind": "music",
+      "source": "OpenStreetMap node 3822127258"
+     },
+     {
+      "name": {
+       "ja": "創菜酒房おん",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 5985318555"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "メロンブックス",
+       "zh-Hant": ""
+      },
+      "kind": "books",
+      "source": "OpenStreetMap node 5875272475"
+     },
+     {
+      "name": {
+       "ja": "京風 青山",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5989816215"
+     },
+     {
+      "name": {
+       "ja": "豆吉",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 5942818036"
+     }
+    ]
+   }
+  },
+  {
+   "name": "堂島アーバンライフ",
+   "source": "OpenStreetMap way 221966218",
+   "floors": {
+    "-1": [
+     {
+      "name": {
+       "ja": "ラ・クレール",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5811038453"
+     },
+     {
+      "name": {
+       "ja": "堂島かつの",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5811031554"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "Osteria da Paolo",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5811038455"
+     },
+     {
+      "name": {
+       "ja": "セルフうどん ひろひろ",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 4066288501"
+     },
+     {
+      "name": {
+       "ja": "ファミーユ",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5811028957"
+     },
+     {
+      "name": {
+       "ja": "地鶏旬菜 心水",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 5811028955"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ギャザ阪急",
+   "source": "OpenStreetMap way 178958665",
+   "floors": {
+    "-1": [
+     {
+      "name": {
+       "ja": "一蘭",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 4927025822"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "ESPRIT",
+       "zh-Hant": ""
+      },
+      "kind": "bar",
+      "source": "OpenStreetMap node 12159842466"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "Griante",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 12159842462"
+     }
+    ],
+    "2": [
+     {
+      "name": {
+       "ja": "土佐清水ワールド",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 12159842465"
+     }
+    ],
+    "4": [
+     {
+      "name": {
+       "ja": "梅田ごだいご",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 12159842464"
+     }
+    ],
+    "5": [
+     {
+      "name": {
+       "ja": "塚田農場",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 4412477989"
+     }
+    ]
+   }
+  },
+  {
+   "name": "NU茶屋町",
+   "source": "OpenStreetMap way 161450583",
+   "floors": {
+    "-1": [
+     {
+      "name": {
+       "ja": "Drunk Bears",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 12153384721"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "旅籠",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 2327860703"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "WIRED CAFE",
+       "zh-Hant": ""
+      },
+      "kind": "cafe",
+      "source": "OpenStreetMap node 2327818567"
+     }
+    ],
+    "5": [
+     {
+      "name": {
+       "ja": "イシバシ楽器",
+       "zh-Hant": ""
+      },
+      "kind": "musical_instrument",
+      "source": "OpenStreetMap node 5917247231"
+     },
+     {
+      "name": {
+       "ja": "タワーレコード",
+       "zh-Hant": ""
+      },
+      "kind": "music",
+      "source": "OpenStreetMap node 2293363396"
+     }
+    ]
+   }
+  },
+  {
+   "name": "大阪富国生命ビル",
+   "source": "OpenStreetMap relation 7842846",
+   "floors": {
+    "-2": [
+     {
+      "name": {
+       "ja": "サブウェイ",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 2330452480"
+     }
+    ],
+    "0": [
+     {
+      "name": {
+       "ja": "Buzz",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 2330451165"
+     },
+     {
+      "name": {
+       "ja": "うどん しのぶ庵 梅田店",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 2330451989"
+     },
+     {
+      "name": {
+       "ja": "ゆかり",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "OpenStreetMap node 2330456226"
+     },
+     {
+      "name": {
+       "ja": "リンガーハット",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 8882848619"
+     }
+    ]
+   }
+  },
+  {
+   "name": "EXCEL UMEDA",
+   "source": "OpenStreetMap way 178942554",
+   "floors": {
+    "0": [
+     {
+      "name": {
+       "ja": "焼肉左近",
+       "zh-Hant": ""
+      },
+      "kind": "restaurant",
+      "source": "OpenStreetMap node 13516918784"
+     }
+    ],
+    "2": [
+     {
+      "name": {
+       "ja": "はなれ",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 13516918780"
+     },
+     {
+      "name": {
+       "ja": "四季彩",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 13516918781"
+     }
+    ],
+    "3": [
+     {
+      "name": {
+       "ja": "鶏っく",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 3444733593"
+     }
+    ],
+    "4": [
+     {
+      "name": {
+       "ja": "藁蔵",
+       "zh-Hant": ""
+      },
+      "kind": "pub",
+      "source": "OpenStreetMap node 13516918782"
+     }
+    ]
+   }
+  },
+  {
+   "name": "阪急グランドビル",
+   "source": "OpenStreetMap way 162157689",
+   "floors": {
+    "0": [
+     {
+      "name": {
+       "ja": "りそな銀行",
+       "zh-Hant": ""
+      },
+      "kind": "atm",
+      "source": "OpenStreetMap node 5073355747"
+     },
+     {
+      "name": {
+       "ja": "三井住友銀行",
+       "zh-Hant": ""
+      },
+      "kind": "bank",
+      "source": "OpenStreetMap node 5058197198"
+     },
+     {
+      "name": {
+       "ja": "三菱UFJ銀行",
+       "zh-Hant": ""
+      },
+      "kind": "bank",
+      "source": "OpenStreetMap node 5995683226"
+     }
+    ],
+    "1": [
+     {
+      "name": {
+       "ja": "三井住友信託銀行",
+       "zh-Hant": ""
+      },
+      "kind": "bank",
+      "source": "OpenStreetMap node 5118986023"
+     },
+     {
+      "name": {
+       "ja": "新生銀行",
+       "zh-Hant": ""
+      },
+      "kind": "bank",
+      "source": "OpenStreetMap node 5995683227"
+     }
+    ]
+   }
+  },
+  {
+   "name": "GUILDビル",
+   "source": "OpenStreetMap way 186856757",
+   "floors": {
+    "2": [
+     {
+      "name": {
+       "ja": "カラダメンテ",
+       "zh-Hant": ""
+      },
+      "kind": "massage",
+      "source": "OpenStreetMap node 13531564877"
+     }
+    ],
+    "4": [
+     {
+      "name": {
+       "ja": "美容室ベルタ",
+       "zh-Hant": ""
+      },
+      "kind": "hairdresser",
+      "source": "OpenStreetMap node 13531564875"
+     }
+    ],
+    "6": [
+     {
+      "name": {
+       "ja": "アイラッシュサロン デイジー バイ アルテフィーチェ",
+       "zh-Hant": ""
+      },
+      "kind": "beauty",
+      "source": "OpenStreetMap node 13531564874"
+     }
+    ],
+    "7": [
+     {
+      "name": {
+       "ja": "髪質改善 エレナ バイ アルテフィーチェ",
+       "zh-Hant": ""
+      },
+      "kind": "hairdresser",
+      "source": "OpenStreetMap node 13531564873"
+     }
+    ],
+    "9": [
+     {
+      "name": {
+       "ja": "Total Beauty Salon SINCE+",
+       "zh-Hant": ""
+      },
+      "kind": "beauty",
+      "source": "OpenStreetMap node 13531564871"
+     }
+    ]
+   }
+  },
+  {
+   "name": "阪急芝田町ビル",
+   "source": "OpenStreetMap way 178942545",
+   "floors": {
+    "4": [
+     {
+      "name": {
+       "ja": "ナチュラーレ",
+       "zh-Hant": ""
+      },
+      "kind": "beauty",
+      "source": "OpenStreetMap node 14367120511"
+     },
+     {
+      "name": {
+       "ja": "ナチュラーレ",
+       "zh-Hant": ""
+      },
+      "kind": "beauty",
+      "source": "OpenStreetMap node 14367120512"
+     }
+    ],
+    "7": [
+     {
+      "name": {
+       "ja": "ファストネイル",
+       "zh-Hant": ""
+      },
+      "kind": "beauty",
+      "source": "OpenStreetMap node 14367120509"
+     }
+    ],
+    "8": [
+     {
+      "name": {
+       "ja": "Bodysh",
+       "zh-Hant": ""
+      },
+      "kind": "massage",
+      "source": "OpenStreetMap node 14367120508"
+     }
+    ],
+    "9": [
+     {
+      "name": {
+       "ja": "RentalHakama&Kimono ange",
+       "zh-Hant": ""
+      },
+      "kind": "clothes",
+      "source": "OpenStreetMap node 14367120507"
+     }
+    ]
+   }
+  }
+ ],
+ "inside_below": [
+  "OpenStreetMap node 10672651091",
+  "OpenStreetMap node 11046323488",
+  "OpenStreetMap node 11052511305",
+  "OpenStreetMap node 11348247628",
+  "OpenStreetMap node 11383634678",
+  "OpenStreetMap node 11396024379",
+  "OpenStreetMap node 11396024380",
+  "OpenStreetMap node 11576327499",
+  "OpenStreetMap node 11576327500",
+  "OpenStreetMap node 11576327501",
+  "OpenStreetMap node 11591420345",
+  "OpenStreetMap node 11739057255",
+  "OpenStreetMap node 11795158056",
+  "OpenStreetMap node 11834471403",
+  "OpenStreetMap node 11834471405",
+  "OpenStreetMap node 12000565562",
+  "OpenStreetMap node 12037360356",
+  "OpenStreetMap node 12037421502",
+  "OpenStreetMap node 12107526574",
+  "OpenStreetMap node 12153384721",
+  "OpenStreetMap node 12153650986",
+  "OpenStreetMap node 12168286221",
+  "OpenStreetMap node 12247355780",
+  "OpenStreetMap node 12293777541",
+  "OpenStreetMap node 12293777542",
+  "OpenStreetMap node 12293777543",
+  "OpenStreetMap node 12339208361",
+  "OpenStreetMap node 12517864634",
+  "OpenStreetMap node 12561406760",
+  "OpenStreetMap node 12993506597",
+  "OpenStreetMap node 13022841278",
+  "OpenStreetMap node 13022841279",
+  "OpenStreetMap node 13176192951",
+  "OpenStreetMap node 13189807278",
+  "OpenStreetMap node 13266859698",
+  "OpenStreetMap node 13266859699",
+  "OpenStreetMap node 13316084907",
+  "OpenStreetMap node 13428606285",
+  "OpenStreetMap node 13647113413",
+  "OpenStreetMap node 13701309917",
+  "OpenStreetMap node 13701309918",
+  "OpenStreetMap node 13722339516",
+  "OpenStreetMap node 13925723485",
+  "OpenStreetMap node 14026329285",
+  "OpenStreetMap node 14026329286",
+  "OpenStreetMap node 14026329287",
+  "OpenStreetMap node 14026329290",
+  "OpenStreetMap node 14080261611",
+  "OpenStreetMap node 14080261618",
+  "OpenStreetMap node 14080261637",
+  "OpenStreetMap node 14091699535",
+  "OpenStreetMap node 14091699536",
+  "OpenStreetMap node 14091699537",
+  "OpenStreetMap node 14091699538",
+  "OpenStreetMap node 14091699539",
+  "OpenStreetMap node 14091699540",
+  "OpenStreetMap node 14091699541",
+  "OpenStreetMap node 14091699542",
+  "OpenStreetMap node 14091699543",
+  "OpenStreetMap node 14091699544",
+  "OpenStreetMap node 14091699545",
+  "OpenStreetMap node 14091699546",
+  "OpenStreetMap node 14091701712",
+  "OpenStreetMap node 14091701726",
+  "OpenStreetMap node 14091701727",
+  "OpenStreetMap node 14091701728",
+  "OpenStreetMap node 14091701729",
+  "OpenStreetMap node 14091701730",
+  "OpenStreetMap node 14091701731",
+  "OpenStreetMap node 14091701732",
+  "OpenStreetMap node 14091701733",
+  "OpenStreetMap node 14091701734",
+  "OpenStreetMap node 14091701735",
+  "OpenStreetMap node 14091701736",
+  "OpenStreetMap node 14091701737",
+  "OpenStreetMap node 14091701738",
+  "OpenStreetMap node 14091916383",
+  "OpenStreetMap node 14107163586",
+  "OpenStreetMap node 14118804596",
+  "OpenStreetMap node 14118804599",
+  "OpenStreetMap node 14118824001",
+  "OpenStreetMap node 14118824003",
+  "OpenStreetMap node 14118824004",
+  "OpenStreetMap node 14166423522",
+  "OpenStreetMap node 14180459970",
+  "OpenStreetMap node 14180459971",
+  "OpenStreetMap node 14180459972",
+  "OpenStreetMap node 14180459973",
+  "OpenStreetMap node 14180459974",
+  "OpenStreetMap node 14180459975",
+  "OpenStreetMap node 14180459976",
+  "OpenStreetMap node 14180459977",
+  "OpenStreetMap node 14180459978",
+  "OpenStreetMap node 14180459979",
+  "OpenStreetMap node 14180459980",
+  "OpenStreetMap node 14180459981",
+  "OpenStreetMap node 14180459982",
+  "OpenStreetMap node 14180459984",
+  "OpenStreetMap node 14180459985",
+  "OpenStreetMap node 14180459986",
+  "OpenStreetMap node 14180459987",
+  "OpenStreetMap node 14180459988",
+  "OpenStreetMap node 14180459989",
+  "OpenStreetMap node 14180459990",
+  "OpenStreetMap node 14180459991",
+  "OpenStreetMap node 14180459992",
+  "OpenStreetMap node 14180459993",
+  "OpenStreetMap node 14180459994",
+  "OpenStreetMap node 14180459995",
+  "OpenStreetMap node 14180459996",
+  "OpenStreetMap node 14180459997",
+  "OpenStreetMap node 14180459998",
+  "OpenStreetMap node 14180459999",
+  "OpenStreetMap node 14180460000",
+  "OpenStreetMap node 14180564801",
+  "OpenStreetMap node 14180564802",
+  "OpenStreetMap node 14180564803",
+  "OpenStreetMap node 14180564804",
+  "OpenStreetMap node 14180564805",
+  "OpenStreetMap node 14180564806",
+  "OpenStreetMap node 14180564807",
+  "OpenStreetMap node 14180564808",
+  "OpenStreetMap node 14180564809",
+  "OpenStreetMap node 14180564810",
+  "OpenStreetMap node 14180564811",
+  "OpenStreetMap node 14180564813",
+  "OpenStreetMap node 14180564814",
+  "OpenStreetMap node 14180564815",
+  "OpenStreetMap node 14180564816",
+  "OpenStreetMap node 14180564817",
+  "OpenStreetMap node 14201327254",
+  "OpenStreetMap node 1422991187",
+  "OpenStreetMap node 1422991220",
+  "OpenStreetMap node 1422999532",
+  "OpenStreetMap node 14239362728",
+  "OpenStreetMap node 14243120807",
+  "OpenStreetMap node 14252047718",
+  "OpenStreetMap node 14252047725",
+  "OpenStreetMap node 14252047726",
+  "OpenStreetMap node 14255274185",
+  "OpenStreetMap node 14255274200",
+  "OpenStreetMap node 14272920142",
+  "OpenStreetMap node 14330885739",
+  "OpenStreetMap node 14330885749",
+  "OpenStreetMap node 14400982890",
+  "OpenStreetMap node 14401098635",
+  "OpenStreetMap node 14401098637",
+  "OpenStreetMap node 14401113101",
+  "OpenStreetMap node 14416518467",
+  "OpenStreetMap node 14416518469",
+  "OpenStreetMap node 14433432245",
+  "OpenStreetMap node 14433432246",
+  "OpenStreetMap node 14433432247",
+  "OpenStreetMap node 14433432249",
+  "OpenStreetMap node 1740972029",
+  "OpenStreetMap node 1740980814",
+  "OpenStreetMap node 2330452480",
+  "OpenStreetMap node 2390513162",
+  "OpenStreetMap node 3150235530",
+  "OpenStreetMap node 3174629720",
+  "OpenStreetMap node 3469254238",
+  "OpenStreetMap node 3656173130",
+  "OpenStreetMap node 3664062228",
+  "OpenStreetMap node 3678410015",
+  "OpenStreetMap node 3678410016",
+  "OpenStreetMap node 3678410017",
+  "OpenStreetMap node 3889659140",
+  "OpenStreetMap node 3910191158",
+  "OpenStreetMap node 3910230031",
+  "OpenStreetMap node 4213400891",
+  "OpenStreetMap node 4496336591",
+  "OpenStreetMap node 4568132891",
+  "OpenStreetMap node 4572487893",
+  "OpenStreetMap node 4586369390",
+  "OpenStreetMap node 4641757290",
+  "OpenStreetMap node 4646429191",
+  "OpenStreetMap node 4646457289",
+  "OpenStreetMap node 4646460489",
+  "OpenStreetMap node 4675834190",
+  "OpenStreetMap node 4919245157",
+  "OpenStreetMap node 4927025122",
+  "OpenStreetMap node 4927025822",
+  "OpenStreetMap node 4959785378",
+  "OpenStreetMap node 4959798661",
+  "OpenStreetMap node 4972962721",
+  "OpenStreetMap node 4999867725",
+  "OpenStreetMap node 5006253198",
+  "OpenStreetMap node 5023923386",
+  "OpenStreetMap node 5023923391",
+  "OpenStreetMap node 5023923392",
+  "OpenStreetMap node 5047211737",
+  "OpenStreetMap node 5049923521",
+  "OpenStreetMap node 5058151890",
+  "OpenStreetMap node 5073213466",
+  "OpenStreetMap node 5073255670",
+  "OpenStreetMap node 5085052121",
+  "OpenStreetMap node 5085067422",
+  "OpenStreetMap node 5085862322",
+  "OpenStreetMap node 5085933521",
+  "OpenStreetMap node 5121995203",
+  "OpenStreetMap node 5121995204",
+  "OpenStreetMap node 5121995205",
+  "OpenStreetMap node 5160783795",
+  "OpenStreetMap node 5178187486",
+  "OpenStreetMap node 5194081017",
+  "OpenStreetMap node 5200000756",
+  "OpenStreetMap node 5208153028",
+  "OpenStreetMap node 5208153029",
+  "OpenStreetMap node 5208153030",
+  "OpenStreetMap node 5208153031",
+  "OpenStreetMap node 5291849555",
+  "OpenStreetMap node 5412279721",
+  "OpenStreetMap node 5454067832",
+  "OpenStreetMap node 5550125011",
+  "OpenStreetMap node 5550125012",
+  "OpenStreetMap node 5589737821",
+  "OpenStreetMap node 5622141046",
+  "OpenStreetMap node 5647703853",
+  "OpenStreetMap node 5682041667",
+  "OpenStreetMap node 5682041668",
+  "OpenStreetMap node 5682041669",
+  "OpenStreetMap node 5684981478",
+  "OpenStreetMap node 5684981479",
+  "OpenStreetMap node 5687864725",
+  "OpenStreetMap node 5689104480",
+  "OpenStreetMap node 5733936532",
+  "OpenStreetMap node 5733936533",
+  "OpenStreetMap node 5733936534",
+  "OpenStreetMap node 5736513052",
+  "OpenStreetMap node 5736513057",
+  "OpenStreetMap node 5756410724",
+  "OpenStreetMap node 5760549760",
+  "OpenStreetMap node 5806113335",
+  "OpenStreetMap node 5811031554",
+  "OpenStreetMap node 5811038453",
+  "OpenStreetMap node 5824797503",
+  "OpenStreetMap node 5858941191",
+  "OpenStreetMap node 5860962136",
+  "OpenStreetMap node 5890883052",
+  "OpenStreetMap node 5890883054",
+  "OpenStreetMap node 5989816214",
+  "OpenStreetMap node 5989816218",
+  "OpenStreetMap node 5989816220",
+  "OpenStreetMap node 6027152588",
+  "OpenStreetMap node 6130552675",
+  "OpenStreetMap node 6158655091",
+  "OpenStreetMap node 6163703510",
+  "OpenStreetMap node 6182794085",
+  "OpenStreetMap node 6253707955",
+  "OpenStreetMap node 6253707957",
+  "OpenStreetMap node 6280956942",
+  "OpenStreetMap node 6280956943",
+  "OpenStreetMap node 6280956944",
+  "OpenStreetMap node 6417441521",
+  "OpenStreetMap node 6417441523",
+  "OpenStreetMap node 6501394863",
+  "OpenStreetMap node 6698890835",
+  "OpenStreetMap node 6726515643",
+  "OpenStreetMap node 6726515644",
+  "OpenStreetMap node 7028385414",
+  "OpenStreetMap node 7037609685",
+  "OpenStreetMap node 7042898885",
+  "OpenStreetMap node 7160255947",
+  "OpenStreetMap node 7183871293",
+  "OpenStreetMap node 7514508624",
+  "OpenStreetMap node 7514508625",
+  "OpenStreetMap node 7514508628",
+  "OpenStreetMap node 7516366439",
+  "OpenStreetMap node 7972238425",
+  "OpenStreetMap node 7972238428",
+  "OpenStreetMap node 8067224971",
+  "OpenStreetMap node 8074470216",
+  "OpenStreetMap node 8074503817",
+  "OpenStreetMap node 8074503818",
+  "OpenStreetMap node 8137176410",
+  "OpenStreetMap node 8882820911",
+  "OpenStreetMap node 9449454224"
+ ]
+}

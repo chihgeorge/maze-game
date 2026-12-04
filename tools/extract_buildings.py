@@ -1,0 +1,99 @@
+"""List the shops of each named building, floor by floor, from the same OSM dump as extract_corridor.py.
+
+OSM has no corridors inside most buildings, so the page shows a building floor as a card with its shops.
+Run:
+  python3 tools/extract_buildings.py osm.json data/umeda-buildings.json
+"""
+import collections, datetime, json, sys
+from extract_corridor import AMENITIES, clean
+
+MIN_SHOPS = 5  # a building with fewer shops that carry a floor tag is left out
+
+
+def inside(pt, ring):  # ray casting; pt and ring are (lat, lon)
+    y, x = pt
+    hit = False
+    for i in range(len(ring)):
+        (y1, x1), (y2, x2) = ring[i], ring[i - 1]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            hit = not hit
+    return hit
+
+
+def main(src, dst):
+    dump = json.load(open(src))
+    pos = {e["id"]: (e["lat"], e["lon"]) for e in dump["elements"] if e["type"] == "node"}
+    ways = {e["id"]: e for e in dump["elements"] if e["type"] == "way"}
+    ring = lambda w: [pos[n] for n in w["nodes"] if n in pos]
+
+    # A building is a named way, or a named relation whose outline ways carry the shape (its name wins over the way's:
+    # the way of グランフロント大阪 北館 is only called 北館).
+    buildings, taken = [], set()
+    for e in dump["elements"]:
+        tags = e.get("tags", {})
+        if e["type"] == "relation" and tags.get("name") and (tags.get("building") or tags.get("type") == "building"):
+            rings = [ring(ways[m["ref"]]) for m in e["members"]
+                     if m["type"] == "way" and m["ref"] in ways and m.get("role") in ("outer", "outline", "")]
+            rings = [r for r in rings if len(r) > 3]
+            if rings:
+                buildings.append((clean(tags["name"]), f"OpenStreetMap relation {e['id']}", rings))
+                taken.update(m["ref"] for m in e["members"] if m["type"] == "way")
+    for w in ways.values():
+        tags = w.get("tags", {})
+        if tags.get("building") and tags.get("name") and w["id"] not in taken and len(w["nodes"]) > 3:
+            buildings.append((clean(tags["name"]), f"OpenStreetMap way {w['id']}", [ring(w)]))
+
+    floors = collections.defaultdict(lambda: collections.defaultdict(list))  # building index -> level -> shops
+    below = []  # every underground shop that sits inside a named building, whatever the building's size
+    for e in dump["elements"]:
+        tags = e.get("tags", {})
+        if e["type"] == "node":
+            where = (e["lat"], e["lon"])
+        elif e["type"] == "way" and e["nodes"] and all(n in pos for n in e["nodes"]):
+            pts = [pos[n] for n in e["nodes"]]
+            where = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+        else:
+            continue
+        is_toilet = tags.get("amenity") == "toilets"  # kept without a name, as in extract_corridor.py
+        if not (("name" in tags or is_toilet) and tags.get("shop") != "mall" and ("shop" in tags or tags.get("amenity") in AMENITIES)):
+            continue
+        try:
+            level = int(tags.get("level", ""))  # one whole floor only: a department store tagged on ten floors is the building itself
+        except ValueError:
+            continue
+        home = next((i for i, (_, _, rings) in enumerate(buildings) if any(inside(where, r) for r in rings)), None)
+        if home is None:
+            continue
+        source = f"OpenStreetMap {e['type']} {e['id']}"
+        floors[home][level].append({"name": {"ja": clean(tags.get("name", "")) or "トイレ", "zh-Hant": ""}, "kind": tags.get("shop") or tags["amenity"], "source": source})
+        if level < 0:
+            below.append(source)
+
+    out = []
+    for i, by_level in floors.items():
+        if sum(len(v) for v in by_level.values()) < MIN_SHOPS:
+            continue
+        name, source, _ = buildings[i]
+        out.append({"name": name, "source": source,
+                    "floors": {str(level): sorted(shops, key=lambda s: s["name"]["ja"]) for level, shops in sorted(by_level.items())}})
+    out.sort(key=lambda b: -sum(len(v) for v in b["floors"].values()))
+    assert len({b["name"] for b in out}) == len(out), "two buildings share a name"
+    assert any(b["name"] == "大阪駅前第1ビル" and "-2" in b["floors"] for b in out), "大阪駅前第1ビル B2 is missing"
+
+    result = {
+        "licence": "ODbL 1.0 (derived from OpenStreetMap). © OpenStreetMap contributors. https://www.openstreetmap.org/copyright",
+        "note": "Shops by building and floor. level is the OSM level: 0 is the ground floor (1F), -1 is B1. "
+                "inside_below lists every underground shop that sits inside a named building, so the page can tell "
+                "a shop in a building from a shop on a public passage.",
+        "source_date": datetime.date.today().isoformat(),
+        "buildings": out,
+        "inside_below": sorted(below),
+    }
+    json.dump(result, open(dst, "w"), ensure_ascii=False, indent=1)
+    print(f"buildings {len(out)}, floors {sum(len(b['floors']) for b in out)}, shops {sum(len(v) for b in out for v in b['floors'].values())}, underground shops inside a building {len(below)}")
+    for b in out[:12]:
+        print(" ", b["name"], {k: len(v) for k, v in b["floors"].items()})
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])
