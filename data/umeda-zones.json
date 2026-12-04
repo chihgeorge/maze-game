@@ -29,7 +29,9 @@
   "osakametro-y11": "Osaka Metro 西梅田駅 出入口・周辺地図 (subway.osakametro.co.jp/station_guide/Y/y11)。2026-12-04 閲覧。事実のみ記録",
   "osaka-news-ekimae4": "osaka-news.jp 道案内記事「東梅田駅から大阪駅前第4ビル」。2026-12-04 閲覧。事実のみ記録",
   "osaka-city-taisaku": "大阪市「大阪駅周辺地区 浸水対策計画 (ver.2)」参考1 接続ビル一覧 (city.osaka.lg.jp)。2026-12-04 閲覧。事実のみ記録",
-  "wikipedia-ja-sanbangai": "Wikipedia 日本語版「阪急三番街」「阪急グランドビル」。二次資料。2026-12-04 閲覧"
+  "wikipedia-ja-sanbangai": "Wikipedia 日本語版「阪急三番街」「阪急グランドビル」。二次資料。2026-12-04 閲覧",
+  "wikipedia-ja-yodobashi": "Wikipedia 日本語版「ヨドバシ梅田」(CC BY-SA)。2026-12-04 閲覧。事実のみ、自分の言葉で記録。出典の弱い二次情報",
+  "osakametro-m16-exits": "Osaka Metro 御堂筋線梅田駅 出口案内 (subway.osakametro.co.jp/station_guide/M/m16/map.php)。2026-12-04 閲覧。事実のみ記録"
  },
  "zones": [
   {
@@ -1294,12 +1296,22 @@
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "none",
    "sources": [
     {
      "source": "impress-links-2019",
      "date": "2026-12-04",
      "claim": "ヨドバシ梅田タワーは地下1階レベルで周辺と行き来できると書かれている。相手が北改札前だとは書かれていない（推測）"
+    },
+    {
+     "source": "wikipedia-ja-yodobashi",
+     "date": "2026-12-04",
+     "claim": "御堂筋線梅田駅の北改札から1分未満で、コンコースがヨドバシ梅田の地下1階と直結していると書かれている"
+    },
+    {
+     "source": "osakametro-m16-exits",
+     "date": "2026-12-04",
+     "claim": "梅田駅の出口4と5の行き先が「ヨドバシ梅田連絡通路」と書かれている。どの改札の出口か、ヨドバシ側の階は書かれていない"
     }
    ]
   }

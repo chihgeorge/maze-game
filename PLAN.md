@@ -1656,3 +1656,25 @@ The owner answered every gate item (UC1 lift the gate and build everything; UC2 
 ## 1F and 2F corridors (2026-12-04)
 
 Built from `docs/designs/pre-check-indoor-corridors.md` (tasks T1–T10). `data/umeda-underground.json` has a new field `upper`: 276 nodes, 277 edges, 11 pieces, 4 joins. Free walking uses it; routes do not. Measured numbers and the changes from the reviewed design are in that document under "Implementation notes". Open: T11 and T12 (north gate, 94 places, table of 10 buildings; cutoff 2026-12-10), then /qa and a real phone.
+
+## Research round before the checks (2026-12-04, T11 and T12)
+
+All pages were read on 2026-12-04. Only facts with a citable source went into `data/umeda-zones.json`.
+
+North gate of 御堂筋線梅田駅 (connector `g09`, 北改札前 ↔ ヨドバシ梅田タワー B1): changed from 「推測」 to 「未核對」. One source states it (Wikipedia ja 「ヨドバシ梅田」: the north gate concourse is joined to B1). The Osaka Metro exit page agrees but does not state the floor (exits 4 and 5 lead to 「ヨドバシ梅田連絡通路」). No source was found for a B1 walk from the north gate to the JR side, or to the central and south gates outside the paid area.
+
+| # | Building | Sources searched | Result |
+|---|---|---|---|
+| 1 | ハービスENT | Hanshin station map PDF, Osaka City umeda05-2, Wikipedia ja; herbis.jp did not open | Joined to the stations by underground passage (Wikipedia ja), floor not stated. Not written: no floor |
+| 2 | 阪急グランドビル | Wikipedia ja; office.hankyu-hanshin.co.jp and hankyu32.hankyu.co.jp did not open | Nothing new |
+| 3 | NU茶屋町 | Wikipedia ja, Osaka City umeda02-1, web search; nu-chayamachi.com did not open | No statement found |
+| 4 | ギャザ阪急 (阪急ターミナルビル) | Osaka City umeda04-3, umeda04-1, umeda02-1, Wikipedia ja | B1 to the north gate by elevator ⑤ and an underground passage: already in the data as `c34`. Nothing names ギャザ阪急 |
+| 5 | 梅田楽天地ビル | web search, Osaka City umeda05-1 | No statement found |
+| 6 | 堂島アーバンライフ | web search, Osaka City umeda05-2 | No statement found |
+| 7 | EXCEL UMEDA | web search | No statement found; the building was not identified |
+| 8 | ACTⅢ | web search | No statement found; the building was not identified |
+| 9 | GUILDビル | web search | No statement found; the building was not identified |
+| 10 | 阪急芝田町ビル | web search, Osaka City umeda02-1 and umeda02-2 | No statement found |
+
+No source says that any of the ten is not connected. The 94 places without a route stay as they are. Not searched: web.archive.org, the JR West station map, the drawings in the map PDFs (text only).
+
