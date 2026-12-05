@@ -62,9 +62,28 @@
   #result .verify button[aria-pressed="true"] { font-weight: 700; border-width: 3px; }
   #panel p { margin: 6px 0; }
   #roam { width: 100%; min-height: 48px; margin-top: 8px; }
-  #roamWhere { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-weight: 700; }
-  #roamStop { width: 100%; min-height: 48px; }
-  #roamLook, #roamEnd { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  #roamWhere { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; flex: 1; }
+  #roamTop { display: flex; align-items: center; gap: 8px; }
+  #roamStop, #roamQuit { width: 100%; min-height: 48px; margin-top: 8px; }
+  #roamLook { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  /* Free walking: the view fills the screen, and the rows sit in a panel over its lower part with three heights. */
+  body.roam { overflow: hidden; }
+  body.roam h1, body.roam #records, body.roam #counter, body.roam #credit { display: none; }
+  body.roam #stage { position: fixed; inset: 0; z-index: 1; }
+  body.roam #view { height: 100%; min-height: 0; border-radius: 0; }
+  body.roam #hud { bottom: auto; top: 8px; right: 112px; min-height: 44px; padding: 4px 14px; font-size: 16px; }
+  body.roam #hudText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.roam #fps { top: 60px; left: 76px; }
+  #roamUi { position: fixed; z-index: 2; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100%, 560px); max-height: 55vh; max-height: 55dvh; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--page); border-radius: 18px 18px 0 0; box-shadow: 0 -3px 12px rgba(51,64,44,.25); padding: 0 12px 12px; }
+  #roamUi[data-h="full"] { max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); }
+  #roamUi[data-h="low"] .more, #roamUi[data-h="low"] #roamLinksHead, #roamUi[data-h="low"] #roamLinks .tags { display: none; }
+  #roamUi[data-h="low"] #roamLinks { display: flex; overflow-x: auto; overscroll-behavior: contain; padding-bottom: 2px; }  /* one line that scrolls sideways */
+  #roamUi[data-h="low"] #roamLinks button { flex: none; width: auto; max-width: 78vw; }
+  #roamUi[data-h="low"] #roamLinks button > span:last-child, #roamUi[data-h="low"] #roamWhere > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #roamWhere { min-width: 0; }
+  #roamHandle { display: block; width: 100%; border: 0; border-radius: 0; background: var(--page); padding: 0; touch-action: none; position: sticky; top: 0; z-index: 1; }
+  #roamHandle::before { content: ''; display: block; width: 44px; height: 5px; border-radius: 3px; background: #b9b3a0; margin: 0 auto; }
   #roamUi h2 { font-size: 16px; margin: 14px 0 0; }
   #roamUi .line { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 14px; font-weight: 600; }
   #roamUi .rows .tags { display: block; font-size: 13px; font-weight: 400; color: var(--small); }
@@ -124,22 +143,28 @@
   <div id="panel" hidden></div>
 </section>
 
-<section id="roamUi" hidden>
-  <p id="roamWhere"></p>
+<section id="roamUi" hidden data-h="low" aria-label="自由逛的操作">
+  <button type="button" id="roamHandle"></button>
+  <div id="roamTop"><p id="roamWhere"></p><button type="button" id="roamPlan">從這裡找路</button></div>
   <button type="button" id="roamStop" class="main" hidden>停在下一個點</button>
-  <div id="roamMoves" class="rows"></div>
+  <div id="roamNow" class="rows"></div>
   <h2 id="roamLinksHead" hidden>這裡可以去</h2>
-  <div id="roamLinks" class="rows"></div>
-  <div id="roamLook">
-    <button type="button" id="roamL">◀ 看左邊</button>
-    <button type="button" id="roamR">看右邊 ▶</button>
-  </div>
-  <p id="roamExits" class="note"></p>
-  <h2 id="roamNearHead">附近的店</h2>
-  <div id="roamNear" class="rows"></div>
-  <div id="roamEnd">
-    <button type="button" id="roamPlan">從這裡找路</button>
+  <div id="roamLinks" class="rows" role="group" aria-label="這裡可以去"></div>
+  <div class="more">
+    <div id="roamInfo"></div>
+    <details id="roamText">
+      <summary>用文字操作</summary>
+      <div id="roamMoves" class="rows"></div>
+      <div id="roamLook">
+        <button type="button" id="roamL">◀ 看左邊</button>
+        <button type="button" id="roamR">看右邊 ▶</button>
+      </div>
+    </details>
+    <p id="roamExits" class="note"></p>
+    <h2 id="roamNearHead">附近的店</h2>
+    <div id="roamNear" class="rows"></div>
     <button type="button" id="roamQuit">回到找路畫面</button>
+    <p id="roamCredit" class="note"></p>
   </div>
 </section>
 
@@ -679,6 +704,7 @@ function mapChecks() {
   const pts2 = [{ d: 0 }, { d: 10 }, { d: 10.01 }, { d: 20 }], st2 = ['w1', 'join', 'w2'].map(source => ({ edge: { from: 'a', to: 'b', source } }));
   check(passed(pts2, st2, 0, 20).ids.join() === 'a>b>w1,a>b>w2' && passed(pts2, st2, 2, 20).ids.length === 1 && passed(pts2, st2, 0, 12).marked === 2 && passed(pts2, st2, 0, 5).ids.length === 0,
     'walked edges: after a scrub passed a node the count starts again, so both edges are kept; a join is never one');
+  check(panelNext('low', 0) === 'half' && panelNext('full', 5) === 'low' && panelNext('low', -60) === 'half' && panelNext('full', -60) === 'full' && panelNext('half', 60) === 'low' && panelNext('low', 60) === 'low', 'panel: a press goes round the three heights, a drag goes one step and stops at the ends');
   check(nearestPt({ x: 0, y: 0 }, [{ x: 40, y: 0 }, { x: 0, y: 30 }], ARROW_PX).i === 1 && nearestPt({ x: 0, y: 0 }, [{ x: 40, y: 0 }], ARROW_PX) === null, 'tap: a floor arrow within 32 px, else nothing');
   // run(mode, events): each event is 'type id x y t'; gives the last state and the actions
   const run = (mode, ...evs) => evs.reduce(([st, acts], line) => {
@@ -940,7 +966,7 @@ function render() {
   paintTools();
   if (mapOn() && world.data) {
     const cam = still ?? (walk.pts.length > 1 ? pose(walk.t) : null);
-    drawMap(ctx, W, H, cam);
+    drawMap(ctx, W, viewSize()[1], cam, H);
     return paintHud(cam ?? { h: zoneFloor(roam.zone) * FLOOR_H });
   }
   if (!still && walk.pts.length < 2) {
@@ -1126,13 +1152,13 @@ function mapScene(W, H) {
   };
 }
 // The flat map: north up, the shown floor in full and the other floors faint. cam is the walker (null in a zone with no corridors).
-function drawMap(ctx, W, H, cam) {
+function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free; full: the whole canvas
   const camFloor = cam ? Math.round(cam.h / FLOOR_H) : null;
   if (cam && (walk.playing || !map.pin)) map.floor = camFloor;
   if (cam && map.follow) { map.cx = cam.x; map.cy = cam.y; }
   Object.assign(map, clampMap(map, W, H, world.box));
   paintTools();
-  ctx.fillStyle = '#f8f6ef'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#f8f6ef'; ctx.fillRect(0, 0, W, full);
   const k = mapScale(map, W, H), wide = Math.max(2, Math.min(10, 3 * k)), at = id => toScreen(map, W, H, world.N[id]);
   ctx.lineCap = 'round'; ctx.lineWidth = wide;
   for (const shown of [false, true]) {
@@ -1140,7 +1166,7 @@ function drawMap(ctx, W, H, cam) {
     for (const e of world.edges) {
       if (onFloor(e, map.floor) !== shown) continue;
       const a = at(e.from), b = at(e.to);
-      if (Math.max(a.x, b.x) < 0 || Math.min(a.x, b.x) > W || Math.max(a.y, b.y) < 0 || Math.min(a.y, b.y) > H) continue;
+      if (Math.max(a.x, b.x) < 0 || Math.min(a.x, b.x) > W || Math.max(a.y, b.y) < 0 || Math.min(a.y, b.y) > full) continue;
       ctx.strokeStyle = mem.walked.has(edgeId(e)) ? '#2e7d32' : e.type === 'flat' ? '#8a8f80' : '#b8860b';
       ctx.setLineDash(e.type === 'flat' ? [] : [wide, wide * 1.6]);  // stairs, escalators and lifts are dashed
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
@@ -1158,7 +1184,7 @@ function drawMap(ctx, W, H, cam) {
     ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-9, 9); ctx.lineTo(-4, 0); ctx.lineTo(-9, -9); ctx.closePath();
     ctx.fillStyle = '#2e7d32'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore();
   }
-  ctx.font = `11px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = '#5f6857'; ctx.fillText('© OpenStreetMap', 8, 20);
+  ctx.font = `11px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = '#5f6857'; ctx.fillText('© OpenStreetMap', 8, H - 8);
 }
 
 function paintHud(cam) {
@@ -1293,6 +1319,7 @@ function paintPanel() {
 }
 
 function setLayout(layout) {
+  if (ui.layout === 'roam' && layout !== 'roam') scrollTo(0, 0);  // the page did not scroll under the full-screen view
   ui.layout = layout;
   document.body.classList.toggle('walk', layout !== 'plan'); document.body.classList.toggle('roam', layout === 'roam');
   $('planUi').hidden = layout !== 'plan'; $('walkUi').hidden = layout !== 'walk'; $('roamUi').hidden = layout !== 'roam';
@@ -1434,19 +1461,19 @@ function paintRoam() {
   $('roamWhere').replaceChildren(el('span', { className: `floor f${floor}`, textContent: floorName(floor) }), el('span', { textContent: moving ? '走路中…' : `你在 ${roamWhere()}` }));
   $('roamStop').hidden = !moving;
   roam.exits = moving || !node ? [] : roamExits();
-  const moves = $('roamMoves'), links = $('roamLinks'), near = $('roamNear');
-  moves.textContent = links.textContent = near.textContent = $('roamExits').textContent = ''; $('roamLinksHead').hidden = true;
+  const moves = $('roamMoves'), links = $('roamLinks'), near = $('roamNear'), now = $('roamNow'), info = $('roamInfo');  // now: always in sight; info and moves: from the half height
+  moves.textContent = links.textContent = near.textContent = now.textContent = info.textContent = $('roamExits').textContent = ''; $('roamLinksHead').hidden = true;
   const up = !!node && node.piece !== undefined, upZone = up ? world.upZone[roam.at] : null;  // up: on a 1F or 2F corridor
   const inZone = up ? world.zoneShops[upZone] ?? [] : node ? [] : world.zoneShops[roam.zone] ?? [];
-  $('roamLook').hidden = $('roamEnd').hidden = moving; $('roamNearHead').hidden = moving || ((!node || up) && !inZone.length);
+  $('roamText').hidden = $('roamQuit').hidden = $('roamPlan').hidden = moving; $('roamNearHead').hidden = moving || ((!node || up) && !inZone.length);
   $('roamNearHead').textContent = node && !up ? '附近的店' : `這一層的店（${inZone.length} 家）`;
   if (moving) return;
-  const say1 = text => moves.append(el('p', { className: 'note', textContent: text }));
+  const say1 = (text, box = info) => box.append(el('p', { className: 'note', textContent: text }));
   const token = shop => { const pic = el('canvas', { width: 64, height: 64 }); pic.getContext('2d').drawImage(tokenImage(styleOf(shop)), 0, 0, 64, 64); return pic; };
   const toShop = shop => { const p = world.places.find(q => q.shop === shop); roamFrom(); if (p) pickTo(p); };
-  if (roam.note) say1(roam.note);
-  if (roam.put) moves.append(row('直接移到這裡', () => roamPut(roam.put, null, '不是走過去的：這兩段之間怎麼走還沒有收錄。')));
-  if (roam.shop) moves.append(row(`${roam.shop.name.ja}・從這裡找路過去`, () => toShop(roam.shop), token(roam.shop), el('span', { className: `floor f${roam.shop.floor}`, textContent: floorName(roam.shop.floor) })));
+  if (roam.note) say1(roam.note, now);
+  if (roam.put) now.append(row('直接移到這裡', () => roamPut(roam.put, null, '不是走過去的：這兩段之間怎麼走還沒有收錄。')));
+  if (roam.shop) now.append(row(`${roam.shop.name.ja}・從這裡找路過去`, () => toShop(roam.shop), token(roam.shop), el('span', { className: `floor f${roam.shop.floor}`, textContent: floorName(roam.shop.floor) })));
   const canPlan = !!hereAsStart();
   $('roamPlan').disabled = !canPlan;
   if (up) {
@@ -1454,7 +1481,7 @@ function paintRoam() {
     if (!upZone) say1(canPlan ? '這裡不在任何一棟樓裡。' : '這裡不在任何一棟樓裡，請先走進一棟樓再找路。');
     else if (world.pieces[upZone] > 1) say1('這一層另有通道，從這裡走不到。');
   }
-  if (!node) moves.append(el('p', { className: 'note', textContent: '這一區的通道還沒有收錄，只知道它和下面這些地方相連。' }));
+  if (!node) say1('這一區的通道還沒有收錄，只知道它和下面這些地方相連。', now);
   for (const x of roam.exits) moves.append(row(exitText(x), () => roamGo(x)));
   for (const l of (node ? world.links.byNode[roam.at] : world.links.byZone[roam.zone]) ?? []) {
     const c = l.link, tags = [{ guess: '推測', none: '未核對' }[c.verified], l.loose && node ? '確切位置不明，只知道在這一區' : ''].filter(Boolean);
@@ -1469,7 +1496,7 @@ function paintRoam() {
   }
   $('roamLinksHead').hidden = !links.children.length;
   if (!node || up) {
-    if (!node && !links.children.length) moves.append(el('p', { className: 'none', textContent: '這一區沒有已知的連接。' }));
+    if (!node && !links.children.length) now.append(el('p', { className: 'none', textContent: '這一區沒有已知的連接。' }));
     for (const shop of inZone) near.append(el('p', { className: 'line' }, token(shop), el('span', { textContent: shop.name.ja })));
     if (inZone.length) near.append(el('p', { className: 'note', textContent: '店的名單來自 OpenStreetMap，可能不全，也可能已經換店。' }));
     return;
@@ -1554,10 +1581,19 @@ function mapTap(x, y, W, H) {
   if (move.type === 'shop') roam.shop = move.shop;
   if (move.type === 'put') { roam.put = move.node; roam.note = roam.at ? '從這裡沿通道走不到那裡。' : `你在 ${world.zoneName[roam.zone]}，這一層沒有通道資料，請用下面的連接離開。`; }
   paintRoam(); render();
-  if (move.type === 'panel') { $('roamLinksHead').scrollIntoView({ block: 'nearest' }); $('roamLinks').querySelector('button')?.focus(); }
+  if (move.type === 'panel') { if ($('roamUi').dataset.h === 'low') setPanel('half'); $('roamLinksHead').scrollIntoView({ block: 'nearest' }); $('roamLinks').querySelector('button')?.focus(); }
   else say(move.type === 'shop' ? move.shop.name.ja : roam.note);
 }
-const viewSize = () => [$('view').clientWidth, $('view').clientHeight];
+// The flat map uses the part of the view that the panel does not cover: the panel's real height, at most 45 % of the view.
+const viewSize = () => { const v = $('view'), h = v.clientHeight; return [v.clientWidth, h - (mapOn() ? Math.min($('roamUi').offsetHeight, h * 0.45) : 0)]; };
+const PANEL = ['low', 'half', 'full'], PANEL_WORD = { low: '低', half: '中', full: '高' };
+// The next height of the panel: a drag of the handle over 20 px goes one step that way, a press goes round.
+const panelNext = (h, dy) => { const i = PANEL.indexOf(h); return PANEL[Math.abs(dy) <= 20 ? (i + 1) % 3 : Math.max(0, Math.min(2, i + (dy < 0 ? 1 : -1)))]; };
+function setPanel(h) {
+  const p = $('roamUi'); p.dataset.h = h; p.scrollTop = 0;
+  $('roamHandle').setAttribute('aria-label', `面板高度：${PANEL_WORD[h]}。按一下換高度`);
+  render();
+}
 function zoomBy(factor) { const [W, H] = viewSize(); Object.assign(map, zoomAt(map, W, H, world.box, { x: W / 2, y: H / 2 }, factor)); render(); }
 function panBy(dx, dy) { const [W, H] = viewSize(), k = mapScale(map, W, H); Object.assign(map, clampMap({ ...map, cx: map.cx - dx / k, cy: map.cy - dy / k, follow: false }, W, H, world.box)); }
 function roamPut(node, zone, note) {  // the walker now stands on a node, or in a zone that has no corridors
@@ -1690,6 +1726,12 @@ function begin(data, zones, anchors, buildings) {
   $('roamR').addEventListener('click', () => lookBy(Math.PI / 6));
   $('roamPlan').addEventListener('click', () => { roamFrom(); plan(); $('q').focus(); });
   $('roamQuit').addEventListener('click', () => plan());
+  let grabY = 0, grabbed = -1e9;
+  const handle = $('roamHandle');
+  handle.addEventListener('pointerdown', e => { grabY = e.clientY; handle.setPointerCapture(e.pointerId); });
+  handle.addEventListener('pointerup', e => { grabbed = e.timeStamp; setPanel(panelNext($('roamUi').dataset.h, e.clientY - grabY)); });
+  handle.addEventListener('click', e => { if (e.timeStamp - grabbed > 500) setPanel(panelNext($('roamUi').dataset.h, 0)); });  // a keyboard or a screen reader: no pointer came first
+  setPanel('low');
   // Arrow keys in free walking: up takes the straightest way, left and right the best way on that side, down turns back.
   const KEY = { ArrowUp: t => Math.abs(t) < 60, ArrowDown: t => Math.abs(t) > 150, ArrowLeft: t => t <= -30 && t >= -150, ArrowRight: t => t >= 30 && t <= 150 };
   const PAN = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [1, 0], ArrowRight: [-1, 0] };
@@ -1763,7 +1805,7 @@ function begin(data, zones, anchors, buildings) {
 }
 
 function credit(extra = '') {
-  $('credit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''} 你按的「對／不對」會匿名送出，和其他玩家共用。 店的圖示是依商品類別畫的，不是商標或照片。桌面驗證中，尚未實地校對。` : ''}`;
+  $('credit').textContent = $('roamCredit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''} 你按的「對／不對」會匿名送出，和其他玩家共用。 店的圖示是依商品類別畫的，不是商標或照片。桌面驗證中，尚未實地校對。` : ''}`;
 }
 
 selfCheck();
