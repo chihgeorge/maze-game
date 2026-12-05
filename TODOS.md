@@ -34,3 +34,5 @@ After shops were measured to the corridor itself, 186 shops count as reachable, 
 - Cons: routes would pass corridors nobody has confirmed, so the step list must mark them; street-level paths once pulled underground routes up (see the comment at `tools/extract_corridor.py:49`), so a rule must stop that.
 - Context: in this round `upper.edges` is for free walking only (`docs/designs/pre-check-indoor-corridors.md`, step 2). Start at `plan()` in `index.html`, which gives only `world.data.edges` to `findRoute`.
 - Depends on: the on-site walk of 2026-12-19, to learn whether the OSM level tags can be trusted.
+
+- [ ] QA 2026-12-05 ISSUE-002 (low): a building name on the flat map can sit under a map button (「HEP NAVIO」 under 定位我 at 375 px). Names avoid each other and the screen edge only.
