@@ -5,12 +5,12 @@ Google 地圖連結只是用我們自己的名稱組成的搜尋網址，資料�
 
 ## 摘要
 
-- 建物：204 棟；另有地下街・車站・通道區塊（zone）共 38 個
+- 建物：204 棟；另有地下街・車站・通道區塊（zone）共 40 個
 - 樓層：378 層（建物）
 - 店家：建物內 993 間；不屬於任何建物的地下通道店 172 間
-- 連接器（connector）：53 條（推測 2、未核對 43、桌面核對 8）
-- 還沒找到：57 項（PLAN 表 10、unplaced 19、接不到地下通道網的區塊 15、不在資料裡的設施 13）
-- 沒有路線的店：751 間，分布在 330 個建物樓層（見第 2 部分 D；頁面顯示的 94 與這個算法不同，見該節說明）
+- 連接器（connector）：57 條（推測 2、未核對 47、桌面核對 8）
+- 還沒找到：54 項（PLAN 表 10、unplaced 19、接不到地下通道網的區塊 12、不在資料裡的設施 13）
+- 沒有路線的店：730 間，分布在 326 個建物樓層（見第 2 部分 D；頁面顯示的 94 與這個算法不同，見該節說明）
 
 ## 第 1 部分　已收錄
 
@@ -76,9 +76,9 @@ Google 地圖連結只是用我們自己的名稱組成的搜尋網址，資料�
 
 - **B2**（5 間）通道：只有卡片；連接器：這層沒有區塊
   [Craft Beer Market](https://www.google.com/maps/search/?api=1&query=Craft%20Beer%20Market%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[クリスピー・クリーム・ドーナツ](https://www.google.com/maps/search/?api=1&query=%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%94%E3%83%BC%E3%83%BB%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%BB%E3%83%89%E3%83%BC%E3%83%8A%E3%83%84%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[スターバックス](https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF%E3%82%B9%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[博多新風 ラーメン食堂](https://www.google.com/maps/search/?api=1&query=%E5%8D%9A%E5%A4%9A%E6%96%B0%E9%A2%A8%20%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E9%A3%9F%E5%A0%82%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[貢茶](https://www.google.com/maps/search/?api=1&query=%E8%B2%A2%E8%8C%B6%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)
-- **B1**（6 間）通道：地下通道網；連接器 `c32` 通道（未核對）
+- **B1**（6 間）通道：地下通道網；連接器 `c32` 通道（未核對）、`v60` 電梯（未核對）
   [Biople by CosmeKitchen](https://www.google.com/maps/search/?api=1&query=Biople%20by%20CosmeKitchen%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[GU](https://www.google.com/maps/search/?api=1&query=GU%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[キュッフェニューミュンヘン](https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%A5%E3%83%83%E3%83%95%E3%82%A7%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%9F%E3%83%A5%E3%83%B3%E3%83%98%E3%83%B3%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[サラベス](https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%83%A9%E3%83%99%E3%82%B9%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[マクドナルド](https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%82%AF%E3%83%89%E3%83%8A%E3%83%AB%E3%83%89%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[ユニクロ](https://www.google.com/maps/search/?api=1&query=%E3%83%A6%E3%83%8B%E3%82%AF%E3%83%AD%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)
-- **1F**（17 間）通道：地下通道網；連接器：這層沒有區塊
+- **1F**（17 間）通道：地下通道網；連接器 `v60` 電梯（未核對）
   [ACCEA CAFÉ](https://www.google.com/maps/search/?api=1&query=ACCEA%20CAF%C3%89%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[AYANOKOJI](https://www.google.com/maps/search/?api=1&query=AYANOKOJI%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[Amigo](https://www.google.com/maps/search/?api=1&query=Amigo%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[CHOOTOM SATOH HANAMISE](https://www.google.com/maps/search/?api=1&query=CHOOTOM%20SATOH%20HANAMISE%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[JUNO](https://www.google.com/maps/search/?api=1&query=JUNO%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[LE SPORTSAC](https://www.google.com/maps/search/?api=1&query=LE%20SPORTSAC%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[PiPPi](https://www.google.com/maps/search/?api=1&query=PiPPi%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[SHOLAYERED](https://www.google.com/maps/search/?api=1&query=SHOLAYERED%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[THE BODY SHOP](https://www.google.com/maps/search/?api=1&query=THE%20BODY%20SHOP%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[vacanza](https://www.google.com/maps/search/?api=1&query=vacanza%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[よーじや](https://www.google.com/maps/search/?api=1&query=%E3%82%88%E3%83%BC%E3%81%98%E3%82%84%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[サンリオ](https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%83%B3%E3%83%AA%E3%82%AA%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[スターバックス](https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF%E3%82%B9%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[セブン-イレブン](https://www.google.com/maps/search/?api=1&query=%E3%82%BB%E3%83%96%E3%83%B3-%E3%82%A4%E3%83%AC%E3%83%96%E3%83%B3%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[セブン銀行](https://www.google.com/maps/search/?api=1&query=%E3%82%BB%E3%83%96%E3%83%B3%E9%8A%80%E8%A1%8C%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[ファミリーマート](https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[手作市場](https://www.google.com/maps/search/?api=1&query=%E6%89%8B%E4%BD%9C%E5%B8%82%E5%A0%B4%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)
 - **2F**（19 間）通道：上層通道（1F/2F）；連接器：這層沒有區塊
   [DIOR](https://www.google.com/maps/search/?api=1&query=DIOR%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[DIPTYQUE](https://www.google.com/maps/search/?api=1&query=DIPTYQUE%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[H&F BELX](https://www.google.com/maps/search/?api=1&query=H%26F%20BELX%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[JO MALONE LONDON](https://www.google.com/maps/search/?api=1&query=JO%20MALONE%20LONDON%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[OSAJI](https://www.google.com/maps/search/?api=1&query=OSAJI%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[PERFUME OIL FACTORY](https://www.google.com/maps/search/?api=1&query=PERFUME%20OIL%20FACTORY%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[SABON](https://www.google.com/maps/search/?api=1&query=SABON%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[SuiSavon](https://www.google.com/maps/search/?api=1&query=SuiSavon%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[TRUFFLE mini](https://www.google.com/maps/search/?api=1&query=TRUFFLE%20mini%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[hince](https://www.google.com/maps/search/?api=1&query=hince%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[john masters organics](https://www.google.com/maps/search/?api=1&query=john%20masters%20organics%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[meeth](https://www.google.com/maps/search/?api=1&query=meeth%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[miramira](https://www.google.com/maps/search/?api=1&query=miramira%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[カルディコーヒーファーム](https://www.google.com/maps/search/?api=1&query=%E3%82%AB%E3%83%AB%E3%83%87%E3%82%A3%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[スターバックス](https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF%E3%82%B9%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)×3、[伊右衛門カフェ](https://www.google.com/maps/search/?api=1&query=%E4%BC%8A%E5%8F%B3%E8%A1%9B%E9%96%80%E3%82%AB%E3%83%95%E3%82%A7%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)、[青山フラワーマーケット](https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E5%B1%B1%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%83%E3%83%88%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)
@@ -204,9 +204,9 @@ Google 地圖連結只是用我們自己的名稱組成的搜尋網址，資料�
 
 - **B2**（1 間）通道：只有卡片；連接器：這層沒有區塊
   [つるとんたん](https://www.google.com/maps/search/?api=1&query=%E3%81%A4%E3%82%8B%E3%81%A8%E3%82%93%E3%81%9F%E3%82%93%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)
-- **1F**（1 間）通道：上層通道（1F/2F）；連接器：這層沒有區塊
+- **1F**（1 間）通道：上層通道（1F/2F）；連接器 `v50` 電梯（未核對）、`v51` 電梯（未核對）
   [cafe de Clever](https://www.google.com/maps/search/?api=1&query=cafe%20de%20Clever%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)
-- **2F**（1 間）通道：上層通道（1F/2F）；連接器 `c25` 通道（未核對）
+- **2F**（1 間）通道：上層通道（1F/2F）；連接器 `c25` 通道（未核對）、`v51` 電梯（未核對）、`v52` 電梯（未核對）
   [Gucci](https://www.google.com/maps/search/?api=1&query=Gucci%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)
 - **6F**（1 間）通道：只有卡片；連接器：這層沒有區塊
   [ハーブス](https://www.google.com/maps/search/?api=1&query=%E3%83%8F%E3%83%BC%E3%83%96%E3%82%B9%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)
@@ -1440,27 +1440,24 @@ Google 地圖連結只是用我們自己的名稱組成的搜尋網址，資料�
 - [大阪駅前第4ビル](https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E9%A7%85%E5%89%8D%E7%AC%AC4%E3%83%93%E3%83%AB%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) ↔ ディアモール大阪・東梅田駅：第4ビルは両方の接続ビルに挙がっている。階は書かれていない（`osaka-city-taisaku`）
 - [NU茶屋町・ギャザ阪急・梅田楽天地ビル・堂島アーバンライフ・EXCEL UMEDA・ACTⅢ・GUILDビル・阪急芝田町ビル](https://www.google.com/maps/search/?api=1&query=NU%E8%8C%B6%E5%B1%8B%E7%94%BA%E3%83%BB%E3%82%AE%E3%83%A3%E3%82%B6%E9%98%AA%E6%80%A5%E3%83%BB%E6%A2%85%E7%94%B0%E6%A5%BD%E5%A4%A9%E5%9C%B0%E3%83%93%E3%83%AB%E3%83%BB%E5%A0%82%E5%B3%B6%E3%82%A2%E3%83%BC%E3%83%90%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%95%E3%83%BBEXCEL%20UMEDA%E3%83%BBACT%E2%85%A2%E3%83%BBGUILD%E3%83%93%E3%83%AB%E3%83%BB%E9%98%AA%E6%80%A5%E8%8A%9D%E7%94%B0%E7%94%BA%E3%83%93%E3%83%AB%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) ↔ 梅田の地下街・駅：市の接続ビル一覧（55棟）にもホワイティの接続施設（19）にも載っていない。「つながっていない」と書いた資料はない（`osaka-city-taisaku`）
 
-### C　接不到地下通道網的區塊（15 個；其中完全沒有連接器 0 個）
+### C　接不到地下通道網的區塊（12 個；其中完全沒有連接器 0 個）
 
 判斷法：從有地下通道節點的區塊出發，沿非衝突連接器（推測也算）走不到。`ground`（地上）只當終點不當通道。
 
 - [大阪駅](https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E9%A7%85%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) 1F（`osaka-st-1f`）：有連接器但連不到地下通道網；`c24` 通道（未核對）
 - [大阪駅](https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E9%A7%85%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) 2F（`osaka-st-2f`）：有連接器但連不到地下通道網；`c29` 通道（桌面核對）
-- [大阪駅](https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E9%A7%85%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) 3F（`osaka-st-3f`）：有連接器但連不到地下通道網；`c28` 電梯（未核對）
 - [JPタワー大阪](https://www.google.com/maps/search/?api=1&query=JP%E3%82%BF%E3%83%AF%E3%83%BC%E5%A4%A7%E9%98%AA%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) 1F（`jptower-1f`）：有連接器但連不到地下通道網；`c24` 通道（未核對）
-- [JPタワー大阪](https://www.google.com/maps/search/?api=1&query=JP%E3%82%BF%E3%83%AF%E3%83%BC%E5%A4%A7%E9%98%AA%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) 2F（`jptower-2f`）：有連接器但連不到地下通道網；`c25` 通道（未核對）
-- [サウスゲートビルディング](https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%82%A6%E3%82%B9%E3%82%B2%E3%83%BC%E3%83%88%E3%83%93%E3%83%AB%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) 2F（`southgate-2f`）：有連接器但連不到地下通道網；`c25` 通道（未核對）
-- [サウスゲートビルディング](https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%82%A6%E3%82%B9%E3%82%B2%E3%83%BC%E3%83%88%E3%83%93%E3%83%AB%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) 3F（`southgate-3f`）：有連接器但連不到地下通道網；`c28` 電梯（未核對）
 - [グランフロント大阪 南館](https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E5%A4%A7%E9%98%AA%20%E5%8D%97%E9%A4%A8%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) 2F（`gfo-south-2f`）：有連接器但連不到地下通道網；`c29` 通道（桌面核對）、`c31` 通道（未核對）
 - [グランフロント大阪 北館](https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E5%A4%A7%E9%98%AA%20%E5%8C%97%E9%A4%A8%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) 2F（`gfo-north-2f`）：有連接器但連不到地下通道網；`c31` 通道（未核對）
 - [グランフロント大阪 南館](https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%95%E3%83%AD%E3%83%B3%E3%83%88%E5%A4%A7%E9%98%AA%20%E5%8D%97%E9%A4%A8%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) B1（`gfo-south-b1`）：有連接器但連不到地下通道網；`c32` 通道（未核對）
-- [ノースゲートビルディング](https://www.google.com/maps/search/?api=1&query=%E3%83%8E%E3%83%BC%E3%82%B9%E3%82%B2%E3%83%BC%E3%83%88%E3%83%93%E3%83%AB%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) B1（`northgate-b1`）：有連接器但連不到地下通道網；`c32` 通道（未核對）
+- [ノースゲートビルディング](https://www.google.com/maps/search/?api=1&query=%E3%83%8E%E3%83%BC%E3%82%B9%E3%82%B2%E3%83%BC%E3%83%88%E3%83%93%E3%83%AB%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) B1（`northgate-b1`）：有連接器但連不到地下通道網；`c32` 通道（未核對）、`v60` 電梯（未核對）
+- [ノースゲートビルディング](https://www.google.com/maps/search/?api=1&query=%E3%83%8E%E3%83%BC%E3%82%B9%E3%82%B2%E3%83%BC%E3%83%88%E3%83%93%E3%83%AB%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) 1F（`northgate-1f`）：有連接器但連不到地下通道網；`v60` 電梯（未核對）
 - [御堂筋線梅田駅 北改札前](https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E5%A0%82%E7%AD%8B%E7%B7%9A%E6%A2%85%E7%94%B0%E9%A7%85%20%E5%8C%97%E6%94%B9%E6%9C%AD%E5%89%8D%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) B1（`midosuji-north-b1`）：有連接器但連不到地下通道網；`c33` 坡道（未核對）、`c34` 電梯（未核對）、`c35` 電梯（未核對）、`g09` 通道（未核對）
 - [大阪梅田](https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) B1（`hankyu-st-b1`）：有連接器但連不到地下通道網；`c33` 坡道（未核對）
 - [大阪梅田](https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E6%A2%85%E7%94%B0%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) 3F（`hankyu-st-3f`）：有連接器但連不到地下通道網；`c34` 電梯（未核對）
 - [ヨドバシ梅田タワー](https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E6%A2%85%E7%94%B0%E3%82%BF%E3%83%AF%E3%83%BC%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) B1（`yodobashi-b1`）：有連接器但連不到地下通道網；`g09` 通道（未核對）
 
-### D　沒有路線的店（建物樓層，共 751 間）
+### D　沒有路線的店（建物樓層，共 730 間）
 
 算法：該建物樓層沒有區塊，或區塊走不到（見 C），且該店不在地下通道網的店單裡。頁面寫的 94 個地點用的是頁面自己的算法，這裡沒有重現。
 
@@ -1481,7 +1478,6 @@ Google 地圖連結只是用我們自己的名稱組成的搜尋網址，資料�
 - 大阪駅前第1ビル 1F：8 間
 - 大阪駅 1F：55 間
 - 大阪駅 2F：5 間
-- 大阪駅 3F：1 間
 - 大阪駅 5F：1 間
 - ノースゲートビルディング 1F：17 間
 - ノースゲートビルディング 2F：19 間
@@ -1512,7 +1508,6 @@ Google 地圖連結只是用我們自己的名稱組成的搜尋網址，資料�
 - グランフロント大阪 南館 7F：2 間
 - グランフロント大阪 南館 11F：1 間
 - JPタワー大阪 1F：3 間
-- JPタワー大阪 2F：18 間
 - JPタワー大阪 3F：3 間
 - JPタワー大阪 4F：1 間
 - 大阪梅田ツインタワーズ・サウス 1F：3 間
@@ -1524,8 +1519,6 @@ Google 地圖連結只是用我們自己的名稱組成的搜尋網址，資料�
 - 大阪梅田ツインタワーズ・サウス 9F：1 間
 - 大阪駅前第4ビル 1F：2 間
 - 大阪駅前第4ビル 2F：1 間
-- サウスゲートビルディング 1F：1 間
-- サウスゲートビルディング 2F：1 間
 - サウスゲートビルディング 6F：1 間
 - サウスゲートビルディング 13F：3 間
 - サウスゲートビルディング 14F：1 間
@@ -1804,7 +1797,7 @@ Google 地圖連結只是用我們自己的名稱組成的搜尋網址，資料�
 - [阪神梅田本店](https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E7%A5%9E%E6%A2%85%E7%94%B0%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)（百貨店）：不在資料裡
 - [大丸梅田店](https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E4%B8%B8%E6%A2%85%E7%94%B0%E5%BA%97%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)（百貨店）：只出現在連接資料（沒有收錄店家和樓層）
 - [ルクア大阪](https://www.google.com/maps/search/?api=1&query=%E3%83%AB%E3%82%AF%E3%82%A2%E5%A4%A7%E9%98%AA%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)（購物中心）：不在資料裡
-- [ルクア イーレ](https://www.google.com/maps/search/?api=1&query=%E3%83%AB%E3%82%AF%E3%82%A2%20%E3%82%A4%E3%83%BC%E3%83%AC%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)（購物中心）：不在資料裡
+- [ルクア イーレ](https://www.google.com/maps/search/?api=1&query=%E3%83%AB%E3%82%AF%E3%82%A2%20%E3%82%A4%E3%83%BC%E3%83%AC%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)（購物中心）：只出現在連接資料（沒有收錄店家和樓層）
 - [ヒルトンプラザウエスト](https://www.google.com/maps/search/?api=1&query=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E3%83%97%E3%83%A9%E3%82%B6%E3%82%A6%E3%82%A8%E3%82%B9%E3%83%88%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)（購物中心）：只出現在連接資料（沒有收錄店家和樓層）
 - [ヒルトンプラザイースト](https://www.google.com/maps/search/?api=1&query=%E3%83%92%E3%83%AB%E3%83%88%E3%83%B3%E3%83%97%E3%83%A9%E3%82%B6%E3%82%A4%E3%83%BC%E3%82%B9%E3%83%88%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)（購物中心）：不在資料裡
 - [ドージマ地下センター（ドーチカ）](https://www.google.com/maps/search/?api=1&query=%E3%83%89%E3%83%BC%E3%82%B8%E3%83%9E%E5%9C%B0%E4%B8%8B%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%EF%BC%88%E3%83%89%E3%83%BC%E3%83%81%E3%82%AB%EF%BC%89%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0)（地下街）：不在資料裡

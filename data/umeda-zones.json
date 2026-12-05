@@ -31,7 +31,9 @@
   "osaka-city-taisaku": "大阪市「大阪駅周辺地区 浸水対策計画 (ver.2)」参考1 接続ビル一覧 (city.osaka.lg.jp)。2026-12-04 閲覧。事実のみ記録",
   "wikipedia-ja-sanbangai": "Wikipedia 日本語版「阪急三番街」「阪急グランドビル」。二次資料。2026-12-04 閲覧",
   "wikipedia-ja-yodobashi": "Wikipedia 日本語版「ヨドバシ梅田」(CC BY-SA)。2026-12-04 閲覧。事実のみ、自分の言葉で記録。出典の弱い二次情報",
-  "osakametro-m16-exits": "Osaka Metro 御堂筋線梅田駅 出口案内 (subway.osakametro.co.jp/station_guide/M/m16/map.php)。2026-12-04 閲覧。事実のみ記録"
+  "osakametro-m16-exits": "Osaka Metro 御堂筋線梅田駅 出口案内 (subway.osakametro.co.jp/station_guide/M/m16/map.php)。2026-12-04 閲覧。事実のみ記録",
+  "jr-west-osaka-premises": "JR西日本 JRおでかけネット 大阪駅 構内図 (eki.jr-odekake.net/premises?id=0610130、PDF 版は 2026年1月14日時点)。2026-12-04 閲覧。事実のみ記録",
+  "daimaru-umeda-floor-maps": "大丸梅田店 フロアマップ B1・1F (daimaru.co.jp/umedamise/floor、2026/12/1時点)。2026-12-04 閲覧。エレベーターの位置と階のみ記録、店舗一覧は写していない"
  },
  "zones": [
   {
@@ -167,6 +169,11 @@
    "floor": "B1"
   },
   {
+   "id": "southgate-1f",
+   "facility": "サウスゲートビルディング",
+   "floor": "1F"
+  },
+  {
    "id": "southgate-2f",
    "facility": "サウスゲートビルディング",
    "floor": "2F"
@@ -205,6 +212,11 @@
    "id": "northgate-b1",
    "facility": "ノースゲートビルディング",
    "floor": "B1"
+  },
+  {
+   "id": "northgate-1f",
+   "facility": "ノースゲートビルディング",
+   "floor": "1F"
   },
   {
    "id": "midosuji-north-b1",
@@ -1312,6 +1324,87 @@
      "source": "osakametro-m16-exits",
      "date": "2026-12-04",
      "claim": "梅田駅の出口4と5の行き先が「ヨドバシ梅田連絡通路」と書かれている。どの改札の出口か、ヨドバシ側の階は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "v50",
+   "from": "southgate-b1",
+   "to": "southgate-1f",
+   "type": "電梯",
+   "name": "サウスゲートビルディングのエレベーター R・S（地下1階と1階の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "jr-west-osaka-premises",
+     "date": "2026-12-04",
+     "claim": "エレベーター R と S は B1・1F・3F の各階の図に描かれている（2F の図にはない）"
+    },
+    {
+     "source": "daimaru-umeda-floor-maps",
+     "date": "2026-12-04",
+     "claim": "B1 と 1F の両方の図にエレベーター ①〜⑩ と ㉛〜㉝ が描かれている。停止階は状況により変わる場合があると書かれている"
+    }
+   ]
+  },
+  {
+   "id": "v51",
+   "from": "southgate-1f",
+   "to": "southgate-2f",
+   "type": "電梯",
+   "name": "サウスゲートビルディングのエレベーター（1階と2階の間、乗り継ぎ）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "jr-west-osaka-premises",
+     "date": "2026-12-04",
+     "claim": "1F と 2F の両方に停まると読めるエレベーターは図にない。R・S は 1F と 3F、T は 2F と 3F、U は B1 と 2F を「直通」と書かれ、U の印は 1F の図にもある。1F から 2F へは 3F での乗り継ぎになる"
+    }
+   ]
+  },
+  {
+   "id": "v52",
+   "from": "southgate-2f",
+   "to": "southgate-3f",
+   "type": "電梯",
+   "name": "サウスゲートビルディングのエレベーター T（2階と3階の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "jr-west-osaka-premises",
+     "date": "2026-12-04",
+     "claim": "エレベーター T は 2F と 3F の図に描かれている"
+    }
+   ]
+  },
+  {
+   "id": "v60",
+   "from": "northgate-b1",
+   "to": "northgate-1f",
+   "type": "電梯",
+   "name": "ノースゲートビルディングのエレベーター B・J（地下1階と1階の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "jr-west-osaka-premises",
+     "date": "2026-12-04",
+     "claim": "エレベーター B（ルクア イーレ側）と J（ルクア・御堂筋北口側）は B1 と 1F の図に描かれている"
     }
    ]
   }
