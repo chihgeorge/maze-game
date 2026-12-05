@@ -3,7 +3,7 @@
 
 Google Maps links are plain search URLs built from our own names. Nothing is fetched from Google.
 """
-import collections, json, re
+import collections, json, re, subprocess
 from pathlib import Path
 from urllib.parse import quote
 
@@ -131,6 +131,12 @@ w(f"- 連接器（connector）：{len(conns)} 條（推測 {sum(c['verified']=='
 w(f"- 還沒找到：{missing_items} 項（PLAN 表 {len(plan_rows)}、unplaced {len(unplaced)}、"
   f"接不到地下通道網的區塊 {len(dead_zones)}、不在資料裡的設施 {len(cands)}）")
 w(f"- 沒有路線的店：{sum(noroute.values())} 間，分布在 {len(noroute)} 個建物樓層（見第 2 部分 D；頁面顯示的 94 與這個算法不同，見該節說明）")
+# What the page's own route finder reaches (tools/zone_reach.js runs the code of index.html). check=True: a failed run stops this script.
+R = json.loads(subprocess.run(["node", str(ROOT / "tools" / "zone_reach.js"), "--json"], check=True, capture_output=True, text=True).stdout)
+w(f"- 頁面排得出路線的建物樓層店家（`tools/zone_reach.js`，用頁面自己的找路程式，從地下通道一個固定起點排到每個區塊）："
+  f"含推測 {R['guesses']['shops']} / {R['guesses']['of_shops']} 間（區塊 {R['guesses']['zones']} / {R['guesses']['of_zones']}）；"
+  f"只算有來源 {R['sourced']['shops']} / {R['sourced']['of_shops']} 間（區塊 {R['sourced']['zones']} / {R['sourced']['of_zones']}）。"
+  f"「只算有來源」不用推測的連接，也不用建物外框推出來的落點")
 w("")
 w("## 第 1 部分　已收錄")
 w("")
