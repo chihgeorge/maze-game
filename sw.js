@@ -1,6 +1,6 @@
 // Keeps the page and its data usable underground with no signal.
 // The network is tried first for 3 seconds so a fresh copy wins when there is one; otherwise the saved copy is used.
-const CACHE = 'umeda-v2', FILES = ['./', 'index.html', 'data/umeda-underground.json', 'data/umeda-zones.json', 'data/umeda-zone-anchors.json', 'data/umeda-buildings.json'];
+const CACHE = 'umeda-v3', FILES = ['./', 'index.html', 'data/umeda-underground.json', 'data/umeda-zones.json', 'data/umeda-zone-anchors.json', 'data/umeda-buildings.json', 'data/umeda-outlines.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {

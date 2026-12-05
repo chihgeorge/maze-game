@@ -607,6 +607,17 @@ function tapMove(pick, scene, at, pathTo) {
   const steps = at ? pathTo(node) : null;
   return steps ? { type: 'walk', steps } : { type: 'put', node };  // no corridor path: the player may ask to be put there
 }
+// Which names the map draws. boxes are { x, y, w, h } in the order of who gets room first: one is kept unless it covers
+// a box already taken, up to max. taken holds the boxes kept so far and grows, so a later group gives way to an earlier one.
+function placeLabels(boxes, max, taken = []) {
+  const kept = [];
+  for (let i = 0; i < boxes.length && kept.length < max; i++) {
+    const b = boxes[i];
+    if (taken.some(t => b.x < t.x + t.w && t.x < b.x + b.w && b.y < t.y + t.h && t.y < b.y + b.h)) continue;
+    taken.push(b); kept.push(i);
+  }
+  return kept;
+}
 // One place on both networks is a 0 m edge for the walk search. It is never drawn and never saved as walked.
 const joinEdges = joins => joins.map(([from, to]) => ({ from, to, direction: 'both', length_m: 0, type: 'flat', source: 'join' }));
 
@@ -697,6 +708,9 @@ function mapChecks() {
   const ride = [{ from: 'a', to: 'b', type: 'escalator', direction: 'one_way', length_m: 10 }, ...joinEdges([['b', 'up-b']]), { from: 'up-b', to: 'up-c', type: 'flat', direction: 'both', length_m: 5 }];
   const over = findRoute(ride, 'a', 'up-c');
   check(over?.length === 3 && over[1].edge.source === 'join' && findRoute(ride, 'up-c', 'b')?.length === 2 && findRoute(ride, 'up-c', 'a') === null, 'tap to walk crosses a join both ways and never rides an escalator backwards');
+  const bx = (x, y) => ({ x, y, w: 50, h: 12 }), took = [];
+  check(placeLabels([bx(0, 0), bx(40, 5), bx(100, 0), bx(200, 0)], 2, took).join() === '0,2' && placeLabels([bx(120, 8), bx(300, 0)], 9, took).join() === '1' && took.length === 3,
+    'map names: a name that would cover another is skipped, the count is capped, and a later group gives way to an earlier one');
   const ex = [{ ang: 0 }, { ang: 1 }, { ang: Math.PI }];
   check(scrubExit(ex, 0.4) === ex[0] && scrubExit(ex, 0.6) === ex[1] && scrubExit(ex, 2) === null && scrubExit(ex, 0.1 - Math.PI) === ex[2] && scrubExit([], 0) === null, 'scrub: the way out nearest to the view, within 45 degrees, also across the half turn');
   check(scrubMetres(100, 80) === 15 && scrubMetres(1000, 80) === 80 && scrubMetres(-50, 80) === 0, 'scrub: 0.15 m for each pixel, kept inside the stretch');
@@ -924,7 +938,7 @@ function tokenImage([color, icon]) {
 const FLOOR_H = 4, HALF = 3, NEAR = 0.4, SEE = 90, TOP_NEAR = 45, SPEED = 7, SIGN_M = 3, LOOK_MAX = Math.PI / 3;
 const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, steps: [], marked: 0, speed: 7 };
 const ui = { layout: 'plan', view: 'first', chip: null, text: '', fromText: '', from: null, to: null, picked: false, route: 'none', panel: null, lastSpoken: '', parts: [] };
-const world = { edges: [], roamEdges: [], marks: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, counts: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
+const world = { edges: [], roamEdges: [], marks: [], outlines: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, counts: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
 const store = probeStorage((() => { try { return window.localStorage; } catch { return null; } })());
 const mem = { links: loadRecords(store, LINK_KEY), records: loadRecords(store, CONFIRM_KEY), walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
 const roam = { at: null, zone: null, ang: 0, note: '', exits: [], put: null, shop: null, arrows: [], scrub: null };  // arrows: where the floor arrows were last drawn; scrub: a drag forward in progress  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
@@ -1155,11 +1169,23 @@ function mapScene(W, H) {
 function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free; full: the whole canvas
   const camFloor = cam ? Math.round(cam.h / FLOOR_H) : null;
   if (cam && (walk.playing || !map.pin)) map.floor = camFloor;
-  if (cam && map.follow) { map.cx = cam.x; map.cy = cam.y; }
+  // A walker in a zone with no corridors stands at the label point of its building, when the outlines have one.
+  const spot = cam ? null : world.outlines.find(b => b.label && b.name === world.zones?.zones.find(z => z.id === roam.zone)?.facility)?.label ?? null;
+  const centre = cam ?? spot;
+  if (centre && map.follow) { map.cx = centre.x; map.cy = centre.y; }
   Object.assign(map, clampMap(map, W, H, world.box));
   paintTools();
   ctx.fillStyle = '#f8f6ef'; ctx.fillRect(0, 0, W, full);
   const k = mapScale(map, W, H), wide = Math.max(2, Math.min(10, 3 * k)), at = id => toScreen(map, W, H, world.N[id]);
+  // Building outlines, pale, under everything else.
+  const left = map.cx - W / 2 / k, right = map.cx + W / 2 / k, top = map.cy - H / 2 / k, bottom = map.cy + (full - H / 2) / k;
+  const seen = world.outlines.filter(b => b.box[2] > left && b.box[0] < right && b.box[3] > top && b.box[1] < bottom);
+  ctx.fillStyle = '#ece7d8'; ctx.strokeStyle = '#d6cfba'; ctx.lineWidth = 1;
+  for (const b of seen) {
+    ctx.beginPath();
+    for (const r of b.outline) { for (let i = 0; i < r.length; i += 2) ctx[i ? 'lineTo' : 'moveTo'](W / 2 + (r[i] - map.cx) * k, H / 2 + (r[i + 1] - map.cy) * k); ctx.closePath(); }
+    ctx.fill('evenodd'); ctx.stroke();
+  }
   ctx.lineCap = 'round'; ctx.lineWidth = wide;
   for (const shown of [false, true]) {
     ctx.globalAlpha = shown ? 1 : 0.15;
@@ -1184,6 +1210,20 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
     ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-9, 9); ctx.lineTo(-4, 0); ctx.lineTo(-9, -9); ctx.closePath();
     ctx.fillStyle = '#2e7d32'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore();
   }
+  if (spot) { const p = toScreen(map, W, H, spot); dot(p, 10, '#2e7d32', '#fff'); }
+  // Names, by zoom: stations and buildings always; exits under 400 m across; shops of the shown floor under 150 m.
+  const me = centre ? toScreen(map, W, H, centre) : null, taken = me ? [{ x: me.x - 14, y: me.y - 14, w: 28, h: 28 }] : [];
+  const names = (list, max, size, color) => {  // list: [{ x, y, text }], the first gets room first
+    ctx.font = `700 ${size}px ${FONT}`;
+    const all = list.filter(l => l.text && l.y > 44 && l.y < H).map(l => { const w = ctx.measureText(l.text).width; return { l, box: { x: l.x - w / 2 - 3, y: l.y - size, w: w + 6, h: size + 5 } }; });
+    const on = all.filter(a => a.box.x >= 0 && a.box.x + a.box.w <= W);  // a name cut by the edge of the screen is not drawn
+    for (const i of placeLabels(on.map(a => a.box), max, taken)) label(ctx, on[i].l.text, on[i].l.x, on[i].l.y, size, color);
+  };
+  const N = world.N, far = map.span > 400;
+  names(world.data.nodes.filter(n => n.name.ja).map(n => ({ ...toScreen(map, W, H, N[n.id]), text: n.name.ja })).map(l => ({ ...l, y: l.y - 12 })), 20, 13, '#2e7d32');
+  names(seen.filter(b => b.label).map(b => ({ ...toScreen(map, W, H, b.label), text: b.name })), far ? 30 : 60, 12, '#6b6452');
+  if (!far) names(world.data.exits.filter(x => map.floor === 0 || world.nodeById[x.nearest_node].height_order === map.floor).map(x => ({ ...toScreen(map, W, H, x.draw), text: x.name.ja })), 40, 11, '#8a6d1d');
+  names(scene.shops.map(s => ({ x: s.x, y: s.y - 8, text: s.shop.name.ja })), 40, 11, '#33402c');
   ctx.font = `11px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = '#5f6857'; ctx.fillText('© OpenStreetMap', 8, H - 8);
 }
 
@@ -1638,8 +1678,13 @@ function buildPlaces(data) {
   world.reachIds = new Set([...world.reach].map(s => s.source));
 }
 
-function begin(data, zones, anchors, buildings) {
+function begin(data, zones, anchors, buildings, outlines) {
   world.data = data;
+  // Building shapes for the flat map. An older saved file, or none: the map draws without them.
+  world.outlines = (outlines?.buildings ?? []).filter(b => b.outline?.length).map(b => {
+    const xs = b.outline.flatMap(r => r.filter((_, i) => i % 2 === 0)), ys = b.outline.flatMap(r => r.filter((_, i) => i % 2));
+    return { ...b, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+  });
   if (zones && anchors && buildings) {
     const b = buildingZones(zones, buildings.buildings);
     zones.zones.push(...b.zones); zones.connectors.push(...b.connectors); world.zoneShops = b.shops;
@@ -1821,9 +1866,9 @@ addEventListener('online', () => sendLinks());
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(err => console.error(err));  // offline copy; needs https or localhost
 const readData = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
 const optional = name => readData(name).catch(err => { console.error(err); return null; });  // without the zone graph the page still routes over the corridors
-Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('umeda-zone-anchors'), optional('umeda-buildings')])
-  .then(([data, zones, anchors, buildings]) => {
-    try { begin(data, zones, anchors, buildings); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
+Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('umeda-zone-anchors'), optional('umeda-buildings'), optional('umeda-outlines')])
+  .then(([data, zones, anchors, buildings, outlines]) => {
+    try { begin(data, zones, anchors, buildings, outlines); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
     credit();
     sendLinks();
     fetch('api/answers').then(r => r.ok ? r.json() : null).then(c => { if (c && typeof c === 'object') { world.counts = c; paintSteps(); } }).catch(() => {});  // other players' answers; the page works without them
