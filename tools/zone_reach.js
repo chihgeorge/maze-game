@@ -10,6 +10,9 @@ if (a < 0 || b < a) { console.error('zone_reach: the slice markers are not in in
 const { findRoute, zoneEdges, buildingZones } = new Function(page.slice(a, b) + '; return { findRoute, zoneEdges, buildingZones };')();
 const read = f => JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8'));
 const data = read('umeda-underground.json'), buildings = read('umeda-buildings.json').buildings;
+// The corridor edges a route may use: underground, 1F and 2F, and the joins between them, as the second try of plan() in index.html (world.roamEdges). Its first try, underground only, reaches a part of the same zones.
+const up = data.upper ?? { edges: [], joins: [] }, ids = new Set([...data.nodes, ...(up.nodes ?? [])].map(n => n.id));
+const corridors = [...data.edges, ...up.edges, ...up.joins.filter(([a, b]) => ids.has(a) && ids.has(b)).map(([from, to]) => ({ from, to, direction: 'both', length_m: 0, type: 'flat', source: 'join' }))];
 // One fixed start on the underground network: the node the drawing counts from.
 const start = data.nodes.find(n => n.draw.x === 0 && n.draw.y === 0)?.id;
 if (!start) { console.error('zone_reach: no node at draw 0,0 to start from'); process.exit(1); }
@@ -22,7 +25,7 @@ function count(sourcedOnly) {
     zones.connectors.push(...made.connectors);
     for (const [z, ids] of Object.entries(made.nodes)) anchors.zone_nodes[z] = [...new Set([...(anchors.zone_nodes[z] ?? []), ...ids])];
   }
-  const routed = zones.zones.map(z => z.id).filter(z => z !== 'ground' && findRoute([...data.edges, ...zoneEdges(zones, anchors, start, z)], start, z));
+  const routed = zones.zones.map(z => z.id).filter(z => z !== 'ground' && findRoute([...corridors, ...zoneEdges(zones, anchors, start, z)], start, z));
   const shops = z => made.shops[z]?.length ?? 0, all = zones.zones.filter(z => z.id !== 'ground');
   return { zones: routed.length, of_zones: all.length, shops: routed.reduce((n, z) => n + shops(z), 0), of_shops: all.reduce((n, z) => n + shops(z.id), 0), routed };
 }

@@ -400,18 +400,18 @@ function describe(steps, nodeById) {
     const written = (s.forward ? s.edge.instruction_forward : s.edge.instruction_back)?.ja;
     const node = nodeById[s.node], before = nodeById[s.from];
     const mark = node.landmark.ja || node.name.ja;
-    const floor = node.height_order;
+    const floor = node.height_order, unsure = node.piece === undefined ? '' : '（館內通道・未確認）';  // 1F and 2F corridors: from OpenStreetMap, nobody has checked them on site
     if (s.edge.type === 'flat' && !written) {
       metres += s.edge.length_m;
       if (!mark && i < steps.length - 1 && steps[i + 1].edge.type === 'flat') return;
       // Two junctions in a row can share the same nearest landmark: say it once.
       const last = lines.at(-1);
       if (mark && last?.mark === mark) metres += lines.pop().metres;
-      lines.push({ text: `直走約 ${metres} 公尺，到${mark ? `「${mark}」` : '下一個路口'}`, floor, hours: s.edge.hours, mark, metres });
+      lines.push({ text: `直走約 ${metres} 公尺，到${mark ? `「${mark}」` : '下一個路口'}${unsure}`, floor, hours: s.edge.hours, mark, metres });
       metres = 0;
     } else {
       const change = before.height_order === floor ? '' : `，從 ${floorName(before.height_order)} ${floor > before.height_order ? '往上' : '往下'}到 ${floorName(floor)}`;
-      lines.push({ text: written || `${TYPE_TEXT[s.edge.type] ?? s.edge.type}${change}${mark ? `，到「${mark}」` : ''}`, floor, hours: s.edge.hours });
+      lines.push({ text: (written || `${TYPE_TEXT[s.edge.type] ?? s.edge.type}${change}${mark ? `，到「${mark}」` : ''}`) + unsure, floor, hours: s.edge.hours });
     }
   });
   return lines;
@@ -727,6 +727,8 @@ function mapChecks() {
   const ride = [{ from: 'a', to: 'b', type: 'escalator', direction: 'one_way', length_m: 10 }, ...joinEdges([['b', 'up-b']]), { from: 'up-b', to: 'up-c', type: 'flat', direction: 'both', length_m: 5 }];
   const over = findRoute(ride, 'a', 'up-c');
   check(over?.length === 3 && over[1].edge.source === 'join' && findRoute(ride, 'up-c', 'b')?.length === 2 && findRoute(ride, 'up-c', 'a') === null, 'tap to walk crosses a join both ways and never rides an escalator backwards');
+  const said = describe(over, { a: { height_order: -2, name: {}, landmark: {} }, b: { height_order: -1, name: {}, landmark: {} }, 'up-b': { height_order: 0, piece: 1, name: {}, landmark: {} }, 'up-c': { height_order: 0, piece: 1, name: {}, landmark: {} } });
+  check(said.length === 2 && !said[0].text.includes('未確認') && said[1].text.endsWith('（館內通道・未確認）'), 'route steps: a stretch on a 1F or 2F corridor is marked as not confirmed, an underground one is not');
   const bx = (x, y) => ({ x, y, w: 50, h: 12 }), took = [];
   check(placeLabels([bx(0, 0), bx(40, 5), bx(100, 0), bx(200, 0)], 2, took).join() === '0,2' && placeLabels([bx(120, 8), bx(300, 0)], 9, took).join() === '1' && took.length === 3,
     'map names: a name that would cover another is skipped, the count is capped, and a later group gives way to an earlier one');
@@ -1409,8 +1411,10 @@ function setLayout(layout) {
 function plan() {
   leave();
   const ban = $('stepFree').checked ? STEP_FREE_BAN : $('noStairs').checked ? ['stairs'] : [];
-  const edges = world.zones && ui.from && ui.to ? [...world.data.edges, ...zoneEdges(world.zones, world.anchors, ui.from.node, ui.to.node)] : world.data.edges;
-  const steps = !ui.from || !ui.to ? null : ui.from.node === ui.to.node ? [] : findRoute(edges, ui.from.node, ui.to.node, ban);
+  const route = (base, anchors) => findRoute(world.zones ? [...base, ...zoneEdges(world.zones, anchors, ui.from.node, ui.to.node)] : base, ui.from.node, ui.to.node, ban);
+  // Underground first. The 1F and 2F corridors come from OpenStreetMap and nobody has checked them on site, so a route uses them
+  // only when the underground network alone gives none (design decision D8; always using them rerouted 429 of 1,056 routes over guesses).
+  const steps = !ui.from || !ui.to ? null : ui.from.node === ui.to.node ? [] : route(world.data.edges, world.anchors) ?? route(world.roamEdges, world.roamAnchors);
   ui.parts = routeParts(steps ?? []);
   ui.route = !ui.from || !ui.to ? 'pick' : !steps ? 'none' : ui.parts.length ? 'ok' : 'same';
   setRoute(ui.parts.find(p => p.steps)?.steps);  // the walk view covers the first corridor stretch; the step list covers everything
@@ -1770,7 +1774,7 @@ function begin(data, zones, anchors, buildings, outlines) {
     // shortcut: a corridor node inside a building's outline counts as that floor of the building (from OSM shapes, no source says so), confirm on site.
     for (const [z, ids] of Object.entries(b.nodes)) anchors.zone_nodes[z] = [...new Set([...(anchors.zone_nodes[z] ?? []), ...ids])];
   }
-  // The 1F and 2F corridors are drawn and walked in free walking, but never given to findRoute: world.data.edges stays underground only.
+  // The 1F and 2F corridors are drawn and walked in free walking. A route uses them only when the underground network gives none (see plan()); such a step is marked 未確認.
   const upper = data.upper ?? { nodes: [], edges: [], joins: [] }, nodes = [...data.nodes, ...upper.nodes];
   world.edges = [...data.edges, ...upper.edges];
   world.nodeById = Object.fromEntries(nodes.map(n => [n.id, n]));
@@ -1807,7 +1811,7 @@ function begin(data, zones, anchors, buildings, outlines) {
       world.pieces[z] = new Set(ups.map(id => world.nodeById[id].piece)).size;
     }
     check([...data.edges.flatMap(e => [e.from, e.to]), ...Object.values(anchors.zone_nodes).flat(), ...Object.values(anchors.connector_nodes).flatMap(ends => Object.values(ends))]
-      .every(id => world.nodeById[id]?.piece === undefined), 'a 1F or 2F corridor node would be given to the route search');
+      .every(id => world.nodeById[id]?.piece === undefined), 'a 1F or 2F corridor node would be given to the underground route search');
   }
   if (zones && anchors) Object.assign(world, { zones, anchors, zoneName: Object.fromEntries(zones.zones.map(z => [z.id, `${z.facility} ${z.floor}`])) });
   if (world.zones) world.links = roamLinks(zones, world.roamAnchors);
