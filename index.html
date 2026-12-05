@@ -971,6 +971,9 @@ const map = { cx: 0, cy: 0, span: 150, floor: -1, follow: true, pin: false, fix:
 const mapOn = () => ui.layout === 'roam' && ui.view === 'top';
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const showFps = new URLSearchParams(location.search).has('fps'), frames = [];
+// The canvas draws at most this many pixels for each CSS pixel. ?dpr=1.5 tries a lower cap on a phone without a new build:
+// if the full-height first-person view reads over 5 fps lower with ?fps than the build before it, 1.5 becomes the value here.
+const DPR_CAP = Math.max(1, Math.min(3, +new URLSearchParams(location.search).get('dpr') || 2));
 const atEnd = () => walk.total > 0 && walk.t >= walk.total - 0.05;
 const confirmed = shop => validRecord(mem.records, shop.source)?.answer === 'yes';
 const say = text => { $('live').textContent = text; };
@@ -995,7 +998,7 @@ function pose(t) {
 
 // ---- Drawing ----
 function render() {
-  const cv = $('view'), ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cv = $('view'), ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
   const W = cv.clientWidth, H = cv.clientHeight;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
