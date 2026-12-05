@@ -41,7 +41,7 @@
   #hud { position: absolute; left: 8px; right: 8px; bottom: 8px; background: var(--card); padding: 8px 14px; border-radius: 24px; font-size: 18px; font-weight: 700; display: flex; gap: 8px; align-items: center; pointer-events: none; box-shadow: 0 3px 10px rgba(51,64,44,.22); }
   #hud .arrow { font-size: 24px; line-height: 1; }
   #viewMode { position: absolute; right: 8px; top: 8px; box-shadow: 0 3px 10px rgba(51,64,44,.22); }
-  body.mapview #view { touch-action: none; }  /* the flat map takes every gesture; the page scrolls from outside the view */
+  body.roam #view { touch-action: none; }  /* free walking takes every gesture on the view: pan, pinch and the drag forward */
   #floors, #mapTools { position: absolute; top: 60px; display: flex; flex-direction: column; gap: 6px; }
   #floors { left: 8px; } #mapTools { right: 8px; align-items: flex-end; }
   #floors button, #mapTools button { min-width: 48px; box-shadow: 0 3px 10px rgba(51,64,44,.22); }
@@ -567,9 +567,9 @@ function pickOnEdges(p, segs, radius) {
 }
 // What a tap picks: a connector or join mark first, then a shop dot, then a corridor.
 const MARK_PX = 24, SHOP_PX = 20, EDGE_PX = 28;
+const nearestPt = (p, list, r) => list.reduce((best, q, i) => { const d = Math.hypot(q.x - p.x, q.y - p.y); return d <= r && (!best || d < best.d) ? { i, d } : best; }, null);
 function pickTarget(p, marks, shops, segs) {
-  const nearest = (list, r) => list.reduce((best, q, i) => { const d = Math.hypot(q.x - p.x, q.y - p.y); return d <= r && (!best || d < best.d) ? { i, d } : best; }, null);
-  const m = nearest(marks, MARK_PX), shop = !m && nearest(shops, SHOP_PX), e = !m && !shop && pickOnEdges(p, segs, EDGE_PX);
+  const m = nearestPt(p, marks, MARK_PX), shop = !m && nearestPt(p, shops, SHOP_PX), e = !m && !shop && pickOnEdges(p, segs, EDGE_PX);
   return m ? { kind: 'mark', i: m.i } : shop ? { kind: 'shop', i: shop.i } : e ? { kind: 'edge', i: e.i, f: e.f } : null;
 }
 // What the tap does. scene is { marks: [{ node }], shops: [{ shop }], segs: [{ edge }] }; at is the walker's node (null in a zone with no
@@ -584,6 +584,20 @@ function tapMove(pick, scene, at, pathTo) {
 }
 // One place on both networks is a 0 m edge for the walk search. It is never drawn and never saved as walked.
 const joinEdges = joins => joins.map(([from, to]) => ({ from, to, direction: 'both', length_m: 0, type: 'flat', source: 'join' }));
+
+// ---- The scrub of the first-person view: an upward drag moves the walker forward along the way out it faces. ----
+const SCRUB_M = 0.15, SCRUB_RAD = Math.PI / 4, ARROW_PX = 32;
+// The way out nearest to the view direction, within 45 degrees. exits: [{ ang }].
+const scrubExit = (exits, viewAng) => exits.reduce((best, x) => { const off = Math.abs(turnOf(x.ang - viewAng)); return off <= SCRUB_RAD && (!best || off < best.off) ? { x, off } : best; }, null)?.x ?? null;
+const scrubMetres = (px, total) => Math.max(0, Math.min(total, px * SCRUB_M));
+// On release the walk goes on to the end of the stretch after 6 m, or after half of a stretch shorter than 12 m. Less puts the walker back.
+const scrubCommits = (m, total) => m >= Math.min(6, total / 2);
+// The edges passed between the count so far (marked) and t metres. A join is one place, not an edge to walk.
+function passed(pts, steps, marked, t) {
+  const ids = [];
+  while (marked < pts.length - 1 && pts[marked + 1].d <= t + 0.01) { const e = steps[marked++].edge; if (e.source !== 'join') ids.push(edgeId(e)); }
+  return { marked, ids };
+}
 
 // ---- Gestures on the view, as a state machine with no page access. ev is { type: 'down' | 'move' | 'up' | 'cancel', id, x, y, t }. ----
 // mode: 'plan' and 'walk' (a drag looks round), 'map' (one finger pans, two pinch), 'first' (sideways looks, upward scrubs forward).
@@ -658,6 +672,14 @@ function mapChecks() {
   const ride = [{ from: 'a', to: 'b', type: 'escalator', direction: 'one_way', length_m: 10 }, ...joinEdges([['b', 'up-b']]), { from: 'up-b', to: 'up-c', type: 'flat', direction: 'both', length_m: 5 }];
   const over = findRoute(ride, 'a', 'up-c');
   check(over?.length === 3 && over[1].edge.source === 'join' && findRoute(ride, 'up-c', 'b')?.length === 2 && findRoute(ride, 'up-c', 'a') === null, 'tap to walk crosses a join both ways and never rides an escalator backwards');
+  const ex = [{ ang: 0 }, { ang: 1 }, { ang: Math.PI }];
+  check(scrubExit(ex, 0.4) === ex[0] && scrubExit(ex, 0.6) === ex[1] && scrubExit(ex, 2) === null && scrubExit(ex, 0.1 - Math.PI) === ex[2] && scrubExit([], 0) === null, 'scrub: the way out nearest to the view, within 45 degrees, also across the half turn');
+  check(scrubMetres(100, 80) === 15 && scrubMetres(1000, 80) === 80 && scrubMetres(-50, 80) === 0, 'scrub: 0.15 m for each pixel, kept inside the stretch');
+  check(scrubCommits(6, 300) && !scrubCommits(5.9, 300) && scrubCommits(4, 8) && !scrubCommits(3.9, 8), 'scrub: the release walks on after 6 m, or after half of a short stretch');
+  const pts2 = [{ d: 0 }, { d: 10 }, { d: 10.01 }, { d: 20 }], st2 = ['w1', 'join', 'w2'].map(source => ({ edge: { from: 'a', to: 'b', source } }));
+  check(passed(pts2, st2, 0, 20).ids.join() === 'a>b>w1,a>b>w2' && passed(pts2, st2, 2, 20).ids.length === 1 && passed(pts2, st2, 0, 12).marked === 2 && passed(pts2, st2, 0, 5).ids.length === 0,
+    'walked edges: after a scrub passed a node the count starts again, so both edges are kept; a join is never one');
+  check(nearestPt({ x: 0, y: 0 }, [{ x: 40, y: 0 }, { x: 0, y: 30 }], ARROW_PX).i === 1 && nearestPt({ x: 0, y: 0 }, [{ x: 40, y: 0 }], ARROW_PX) === null, 'tap: a floor arrow within 32 px, else nothing');
   // run(mode, events): each event is 'type id x y t'; gives the last state and the actions
   const run = (mode, ...evs) => evs.reduce(([st, acts], line) => {
     const [type, id, x, y, t] = line.split(' '), [next, a] = gesture(st, { type, id: +id, x: +x, y: +y, t: +t }, mode);
@@ -879,7 +901,7 @@ const ui = { layout: 'plan', view: 'first', chip: null, text: '', fromText: '', 
 const world = { edges: [], roamEdges: [], marks: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, counts: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
 const store = probeStorage((() => { try { return window.localStorage; } catch { return null; } })());
 const mem = { links: loadRecords(store, LINK_KEY), records: loadRecords(store, CONFIRM_KEY), walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
-const roam = { at: null, zone: null, ang: 0, note: '', exits: [], put: null, shop: null };  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
+const roam = { at: null, zone: null, ang: 0, note: '', exits: [], put: null, shop: null, arrows: [], scrub: null };  // arrows: where the floor arrows were last drawn; scrub: a drag forward in progress  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
 // The flat map of free walking. pin: the player chose the floor, so it no longer follows the walker. follow: the centre follows the walker.
 const map = { cx: 0, cy: 0, span: 150, floor: -1, follow: true, pin: false };
 const mapOn = () => ui.layout === 'roam' && ui.view === 'top';
@@ -1012,7 +1034,12 @@ function drawScene(ctx, W, H, cam, top) {
   };
   for (let d = Math.ceil((walk.t + 1.5) / 3) * 3; d < Math.min(walk.total, walk.t + 45); d += 3) arrow(pose(d));
   // Free walking, standing still: one arrow for each way out of this node.
-  if (ui.layout === 'roam' && walk.total <= 0) for (const x of roam.exits) arrow({ x: cam.x + Math.cos(x.ang) * 6, y: cam.y + Math.sin(x.ang) * 6, h: cam.h, ang: x.ang });
+  roam.arrows = [];
+  if (ui.layout === 'roam' && walk.total <= 0) for (const x of roam.exits) {
+    const p = { x: cam.x + Math.cos(x.ang) * 6, y: cam.y + Math.sin(x.ang) * 6, h: cam.h, ang: x.ang }, c = toCam(p);
+    arrow(p);
+    if (c[2] > NEAR) { const [sx, sy] = px(c); roam.arrows.push({ x: sx, y: sy, exit: x }); }  // a tap near it takes this way out
+  }
   // Walls, far ones first. They stop short of a junction so side corridors stay open.
   // shortcut: every corridor is drawn 6 m wide and walls do not hide signs; real widths and shopfronts come with on-site data
   const walls = top ? [] : near.filter(([e, a, b]) => e.type === 'flat' && segDist(a, b) < 50).map(([e, a, b]) => [segDist(a, b), e, a, b]).sort((x, y) => y[0] - x[0]);
@@ -1083,7 +1110,6 @@ function drawScene(ctx, W, H, cam, top) {
 // The buttons over the view: which are shown, and what they say.
 function paintTools() {
   const on = mapOn() && !!world.data;
-  document.body.classList.toggle('mapview', on);
   $('floors').hidden = $('mapTools').hidden = !on;
   $('viewMode').textContent = ui.view === 'top' ? '第一人稱' : ui.layout === 'roam' ? '地圖' : '俯視';
   for (const b of $('floors').children) b.setAttribute('aria-pressed', String(+b.dataset.floor === map.floor));
@@ -1268,7 +1294,7 @@ function paintPanel() {
 
 function setLayout(layout) {
   ui.layout = layout;
-  document.body.classList.toggle('walk', layout !== 'plan');
+  document.body.classList.toggle('walk', layout !== 'plan'); document.body.classList.toggle('roam', layout === 'roam');
   $('planUi').hidden = layout !== 'plan'; $('walkUi').hidden = layout !== 'walk'; $('roamUi').hidden = layout !== 'roam';
   $('result').hidden = layout === 'roam';  // the step list belongs to a route
   if (layout === 'plan') paintPlan(); else if (layout === 'roam') paintRoam(); else paintWalk();
@@ -1323,8 +1349,8 @@ function record(answer) {
 
 // Edges passed with the play button or 下一段 count as walked; a jump with the slider does not.
 function markWalked() {
-  const ids = [];
-  while (walk.marked < walk.pts.length - 1 && walk.pts[walk.marked + 1].d <= walk.t + 0.01) { const e = walk.steps[walk.marked++].edge; if (e.source !== 'join') ids.push(edgeId(e)); }
+  const { marked, ids } = passed(walk.pts, walk.steps, walk.marked, walk.t);
+  walk.marked = marked;
   if (ids.length) { for (const id of ids) mem.walked.add(id); saveWalked(store, WALKED_KEY, ids); }
 }
 function jumpTo(t) {
@@ -1463,12 +1489,13 @@ const faceWay = () => { if (roam.at) roam.ang = roamExits()[0]?.ang ?? roam.ang;
 function roamStart(id) {  // id: a corridor node, or a zone
   const node = world.N[id] ? id : world.roamAnchors?.zone_nodes[id]?.[0] ?? null;
   leave(); walk.playing = false; setRoute(null);
-  Object.assign(roam, { at: node, zone: node ? null : id, note: '', put: null, shop: null });
+  Object.assign(roam, { at: node, zone: node ? null : id, note: '', put: null, shop: null, scrub: null });
   Object.assign(map, { follow: true, pin: false });
   faceWay();
   setLayout('roam');
 }
 function roamGo(x) {
+  if (roam.scrub) return;  // a finger is dragging the walker forward: the buttons and keys wait
   Object.assign(roam, { ang: x.ang, note: '', put: null, shop: null });
   setRoute(x.steps);
   walkTo(walk.total);
@@ -1486,6 +1513,31 @@ function roamArrive() {
 function roamTake(l) {
   const node = landing(world.roamAnchors, l.link, l.there, world.N, roam.at);
   roamPut(node, node ? null : l.there, node && !world.anchors.connector_nodes[l.link.id]?.[l.there] ? '落點為推測，請看現場指示。' : '');
+}
+// The drag forward in first person. px: pixels the finger is above where it went down.
+function scrubTo(px) {
+  if (walk.playing || !roam.at) return;
+  if (!roam.scrub) {
+    const exit = scrubExit(roam.exits, roam.ang + walk.look);
+    roam.scrub = { exit, ang: roam.ang, look: walk.look };
+    if (!exit) { roam.note = '前面沒有路，請先轉向。'; paintRoam(); return say(roam.note); }
+    Object.assign(roam, { ang: exit.ang, note: '', put: null, shop: null });
+    setRoute(exit.steps);
+  }
+  if (roam.scrub.exit) { jumpTo(scrubMetres(px, walk.total)); render(); }
+}
+function scrubEnd(px) {
+  if (!roam.scrub?.exit || !scrubCommits(scrubMetres(px, walk.total), walk.total)) return roamCancel();
+  roam.scrub = null;
+  walk.marked = 0;  // jumpTo moved the count past the nodes under the finger without recording them
+  walkTo(walk.total); paintRoam();
+}
+// A scrub let go early, or cancelled: the walker stands where it stood and looks where it looked. No edge was marked: jumpTo never marks.
+function roamCancel() {
+  const s = roam.scrub; roam.scrub = null;
+  if (!s?.exit) return;
+  setRoute(null); roam.ang = s.ang; walk.look = s.look;
+  paintRoam(); render();
 }
 // A tap on the flat map: walk there along the corridors, or say why not. A tap while walking stops at the next node.
 function mapTap(x, y, W, H) {
@@ -1509,6 +1561,7 @@ const viewSize = () => [$('view').clientWidth, $('view').clientHeight];
 function zoomBy(factor) { const [W, H] = viewSize(); Object.assign(map, zoomAt(map, W, H, world.box, { x: W / 2, y: H / 2 }, factor)); render(); }
 function panBy(dx, dy) { const [W, H] = viewSize(), k = mapScale(map, W, H); Object.assign(map, clampMap({ ...map, cx: map.cx - dx / k, cy: map.cy - dy / k, follow: false }, W, H, world.box)); }
 function roamPut(node, zone, note) {  // the walker now stands on a node, or in a zone that has no corridors
+  if (roam.scrub) return;
   setRoute(null);
   Object.assign(roam, { at: node, zone, note, put: null, shop: null });
   faceWay();
@@ -1648,7 +1701,7 @@ function begin(data, zones, anchors, buildings) {
       const [W, H] = viewSize(), step = Math.min(W, H) / 4;
       panBy(PAN[e.key][0] * step, PAN[e.key][1] * step); return render();
     }
-    if (walk.playing || e.shiftKey || !KEY[e.key]) return;
+    if (walk.playing || roam.scrub || e.shiftKey || !KEY[e.key]) return;
     const x = roam.exits.find(x => KEY[e.key](x.turn));
     if (x) { e.preventDefault(); roamGo(x); }
   });
@@ -1664,13 +1717,21 @@ function begin(data, zones, anchors, buildings) {
   $('lookR').addEventListener('click', () => lookBy(Math.PI / 6));
   $('pos').addEventListener('input', e => { if (walk.total <= 0) return; jumpTo(e.target.value / 1000 * walk.total); if (!atEnd()) leave(); render(); paintWalk(); });
   $('pos').addEventListener('change', arrive);  // the slider let go at the end
-  // shortcut: free walking still uses the drag-to-look of the walk layout; the flat map and the scrub will give it the modes 'map' and 'first'.
-  const gestureMode = () => mapOn() ? 'map' : ui.layout === 'plan' ? 'plan' : 'walk';
+  const gestureMode = () => mapOn() ? 'map' : ui.layout === 'roam' ? 'first' : ui.layout;
   let drawn = 0;
   const soon = () => { drawn ||= requestAnimationFrame(() => { drawn = 0; render(); }); };  // at most one map draw for each frame
   const act = a => {
     if (a?.type === 'look') return lookBy(-a.dx * 0.006);
-    if (!a || !mapOn()) return;
+    if (!a || ui.layout !== 'roam') return;
+    if (a.type === 'scrubTo') return scrubTo(a.px);
+    if (a.type === 'scrubEnd') return scrubEnd(a.px);
+    if (a.type === 'scrubCancel') return roamCancel();
+    if (!mapOn()) {  // first person: a tap on a floor arrow takes that way out; a tap while walking stops at the next node
+      if (a.type !== 'tap') return;
+      if (walk.playing) { walk.target = Math.min(walk.target, corner(1)); return; }
+      const hit = nearestPt(a, roam.arrows, ARROW_PX);
+      return hit ? roamGo(roam.arrows[hit.i].exit) : undefined;
+    }
     const [W, H] = viewSize();
     if (a.type === 'tap') return mapTap(a.x, a.y, W, H);
     if (a.type === 'zoom') Object.assign(map, zoomAt(map, W, H, world.box, a, a.factor));
