@@ -1855,9 +1855,10 @@ function begin(data, zones, anchors, buildings, outlines) {
   const PAN = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [1, 0], ArrowRight: [-1, 0] };
   addEventListener('keydown', e => {
     if (ui.layout !== 'roam' || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
-    if (mapOn() && (e.shiftKey ? PAN[e.key] : ['+', '=', '-'].includes(e.key))) {  // on the map: Shift with an arrow key moves it, + and - zoom
+    const zoom = { '+': 1.5, '=': 1.5, '-': 1 / 1.5 }[e.key];  // read from the key, not from Shift: most keyboards need Shift for +
+    if (mapOn() && (zoom || e.shiftKey && PAN[e.key])) {  // on the map: Shift with an arrow key moves it, + and - zoom
       e.preventDefault();
-      if (!e.shiftKey) return zoomBy(e.key === '-' ? 1 / 1.5 : 1.5);
+      if (zoom) return zoomBy(zoom);
       const [W, H] = viewSize(), step = Math.min(W, H) / 4;
       panBy(PAN[e.key][0] * step, PAN[e.key][1] * step); return render();
     }
