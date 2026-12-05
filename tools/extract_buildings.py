@@ -9,7 +9,7 @@ that lie inside a building's outline are listed with the building, so the page c
 import collections, datetime, json, sys
 from extract_corridor import AMENITIES, clean
 
-MIN_SHOPS = 5  # a building with fewer shops that carry a floor tag is left out
+MIN_SHOPS = 1  # a building with fewer shops that carry a floor tag is left out (owner, 2026-12-04: keep small buildings too; was 5)
 
 
 def inside(pt, ring):  # ray casting; pt and ring are (lat, lon)
@@ -57,6 +57,8 @@ def main(src, dst, corridors="data/umeda-underground.json"):
 
     floors = collections.defaultdict(lambda: collections.defaultdict(list))  # building index -> level -> shops
     below = []  # every underground shop that sits inside a named building, whatever the building's size
+    street = []  # shops with one floor tag outside every named building (owner, 2026-12-04: keep them)
+    on_corridor = {s["source"] for s in corridor.get("shops", [])}  # already on the underground passages
     for e in dump["elements"]:
         tags = e.get("tags", {})
         if e["type"] == "node":
@@ -74,10 +76,13 @@ def main(src, dst, corridors="data/umeda-underground.json"):
         except ValueError:
             continue
         home = next((i for i, (_, _, rings) in enumerate(buildings) if any(inside(where, r) for r in rings)), None)
-        if home is None:
-            continue
         source = f"OpenStreetMap {e['type']} {e['id']}"
-        floors[home][level].append({"name": {"ja": clean(tags.get("name", "")) or "トイレ", "zh-Hant": ""}, "kind": tags.get("shop") or tags["amenity"], "source": source})
+        shop = {"name": {"ja": clean(tags.get("name", "")) or "トイレ", "zh-Hant": ""}, "kind": tags.get("shop") or tags["amenity"], "source": source}
+        if home is None:
+            if source not in on_corridor:
+                street.append({**shop, "level": level, "lat": round(where[0], 7), "lon": round(where[1], 7)})
+            continue
+        floors[home][level].append(shop)
         if level < 0:
             below.append(source)
 
@@ -95,6 +100,14 @@ def main(src, dst, corridors="data/umeda-underground.json"):
                     "floors": {str(level): sorted(shops, key=lambda s: s["name"]["ja"]) for level, shops in sorted(by_level.items())},
                     "corridor_nodes": {str(level): ids for level, ids in sorted(under.items())}})
     out.sort(key=lambda b: -sum(len(v) for v in b["floors"].values()))
+    # Small buildings can share a name (two 水野ビル 700 m apart). The page keys a building by name, so a repeated
+    # name gets its OSM neighbourhood, or else its OSM id, in brackets.
+    tags = {f"OpenStreetMap {e['type']} {e['id']}": e.get("tags", {}) for e in dump["elements"] if e["type"] != "node"}
+    seen = collections.Counter(b["name"] for b in out)
+    for b in out:
+        if seen[b["name"]] > 1:
+            t = tags[b["source"]]
+            b["name"] += f"（{t.get('addr:neighbourhood') or t.get('addr:quarter') or b['source'].replace('OpenStreetMap ', 'OSM ')}）"
     assert len({b["name"] for b in out}) == len(out), "two buildings share a name"
     assert any(b["name"] == "大阪駅前第1ビル" and "-2" in b["floors"] for b in out), "大阪駅前第1ビル B2 is missing"
 
@@ -103,13 +116,15 @@ def main(src, dst, corridors="data/umeda-underground.json"):
         "note": "Shops by building and floor. level is the OSM level: 0 is the ground floor (1F), -1 is B1. "
                 "inside_below lists every underground shop that sits inside a named building, so the page can tell "
                 "a shop in a building from a shop on a public passage. corridor_nodes: nodes of umeda-underground.json that lie "
-                "inside the building's outline, by floor; this comes from the shapes in OSM, not from a statement that the floor and the corridor are joined.",
+                "inside the building's outline, by floor; this comes from the shapes in OSM, not from a statement that the floor and the corridor are joined. "
+                "street: shops with one OSM level that lie outside every named building and are not on the underground passages, with their position.",
         "source_date": datetime.date.today().isoformat(),
         "buildings": out,
         "inside_below": sorted(below),
+        "street": sorted(street, key=lambda s: s["source"]),
     }
     json.dump(result, open(dst, "w"), ensure_ascii=False, indent=1)
-    print(f"buildings {len(out)}, floors {sum(len(b['floors']) for b in out)}, shops {sum(len(v) for b in out for v in b['floors'].values())}, underground shops inside a building {len(below)}")
+    print(f"buildings {len(out)}, floors {sum(len(b['floors']) for b in out)}, shops {sum(len(v) for b in out for v in b['floors'].values())}, underground shops inside a building {len(below)}, street shops {len(street)}")
     for b in out[:12]:
         print(" ", b["name"], {k: len(v) for k, v in b["floors"].items()})
 
