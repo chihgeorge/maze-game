@@ -1566,6 +1566,8 @@ function begin(data, zones, anchors, buildings) {
   world.next = nextOf(world.edges);
   world.joins = joinMap(upper.joins, world.nodeById);
   world.roamEdges = [...world.edges, ...joinEdges(upper.joins.filter(([a]) => world.joins[a]))];
+  // Success criterion 4 of the map design: the walk from the start to the 1F join of ノースゲートビルディング (one-way escalator, then the join).
+  if (world.nodeById['up-9014035679'] && world.nodeById['midosuji-umeda-south']) check(!!findRoute(world.roamEdges, 'midosuji-umeda-south', 'up-9014035679'), 'free walking: no corridor path from the start node to the 1F join up-9014035679');
   const xs = nodes.map(n => n.draw.x), ys = nodes.map(n => n.draw.y);
   world.box = { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
   $('floors').replaceChildren(...[...new Set(nodes.map(n => n.height_order))].sort((a, b) => b - a).map(f => {  // one button for each floor the data has
