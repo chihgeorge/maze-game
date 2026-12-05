@@ -710,6 +710,9 @@ function mapChecks() {
   const c = clampMap({ cx: 9999, cy: -9999, span: 5000 }, 812, 375, box);  // also what a turned phone needs
   const c2 = clampMap({ cx: 9999, cy: -9999, span: 100 }, 375, 812, box);
   check(near(c.cx, (box.x0 + box.x1) / 2) && near(c.cy, (box.y0 + box.y1) / 2) && near(c.span, 1.1 * 1214, 0.01) && c2.cx === 562 && c2.cy === -600, 'map: zoomed in the centre stays in the box, and the whole box is centred at the fit span');
+  // Regression: ISSUE-001 (Shift and + did not zoom), found by /qa on 2026-12-05
+  check(mapKey('+', true)?.zoom === 1.5 && mapKey('=', false)?.zoom === 1.5 && mapKey('-', false)?.zoom === 1 / 1.5 && mapKey('ArrowRight', true)?.pan[0] === -1 && mapKey('ArrowRight', false) === null && mapKey('a', true) === null,
+    'map keys: + zooms with Shift down too, Shift with an arrow moves the map, an arrow alone is left for walking');
   const seg = (ax, ay, bx, by, from, to) => ({ a: { x: ax, y: ay }, b: { x: bx, y: by }, edge: { from, to } });
   const segs = [seg(0, 0, 100, 0, 'a', 'b'), seg(100, 0, 100, 100, 'b', 'c')], hit = pickOnEdges({ x: 30, y: 20 }, segs, 28);
   check(hit.i === 0 && near(hit.f, 0.3) && near(hit.d, 20) && pickOnEdges({ x: 30, y: 40 }, segs, 28) === null && pickOnEdges({ x: 130, y: 120 }, segs, 28) === null, 'tap: the nearest point on a corridor within 28 px, else nothing');
@@ -1704,6 +1707,11 @@ function setPanel(h) {
   $('roamHandle').setAttribute('aria-label', `面板高度：${PANEL_WORD[h]}。按一下換高度`);
   render();
 }
+// What a key does on the flat map: + and - zoom, Shift with an arrow key moves it. The zoom is read from the key, not from Shift: most keyboards need Shift for +.
+function mapKey(key, shift) {
+  const zoom = { '+': 1.5, '=': 1.5, '-': 1 / 1.5 }[key], pan = shift && { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [1, 0], ArrowRight: [-1, 0] }[key];
+  return zoom ? { zoom } : pan ? { pan } : null;
+}
 function zoomBy(factor) { const [W, H] = viewSize(); Object.assign(map, zoomAt(map, W, H, world.box, { x: W / 2, y: H / 2 }, factor)); render(); }
 function panBy(dx, dy) { const [W, H] = viewSize(), k = mapScale(map, W, H); Object.assign(map, clampMap({ ...map, cx: map.cx - dx / k, cy: map.cy - dy / k, follow: false }, W, H, world.box)); }
 function roamPut(node, zone, note) {  // the walker now stands on a node, or in a zone that has no corridors
@@ -1852,15 +1860,14 @@ function begin(data, zones, anchors, buildings, outlines) {
   setPanel('low');
   // Arrow keys in free walking: up takes the straightest way, left and right the best way on that side, down turns back.
   const KEY = { ArrowUp: t => Math.abs(t) < 60, ArrowDown: t => Math.abs(t) > 150, ArrowLeft: t => t <= -30 && t >= -150, ArrowRight: t => t >= 30 && t <= 150 };
-  const PAN = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [1, 0], ArrowRight: [-1, 0] };
   addEventListener('keydown', e => {
     if (ui.layout !== 'roam' || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
-    const zoom = { '+': 1.5, '=': 1.5, '-': 1 / 1.5 }[e.key];  // read from the key, not from Shift: most keyboards need Shift for +
-    if (mapOn() && (zoom || e.shiftKey && PAN[e.key])) {  // on the map: Shift with an arrow key moves it, + and - zoom
+    const act = mapOn() && mapKey(e.key, e.shiftKey);
+    if (act) {
       e.preventDefault();
-      if (zoom) return zoomBy(zoom);
+      if (act.zoom) return zoomBy(act.zoom);
       const [W, H] = viewSize(), step = Math.min(W, H) / 4;
-      panBy(PAN[e.key][0] * step, PAN[e.key][1] * step); return render();
+      panBy(act.pan[0] * step, act.pan[1] * step); return render();
     }
     if (walk.playing || roam.scrub || e.shiftKey || !KEY[e.key]) return;
     const x = roam.exits.find(x => KEY[e.key](x.turn));
