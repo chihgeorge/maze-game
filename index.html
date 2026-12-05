@@ -520,6 +520,64 @@ function cameraOf(at, ang, top) {
   return p => { const x = p.x - ex, y = p.y - ey, u = p.h - eh, f = x * dx + y * dy; return [y * dx - x * dy, u * cp + f * sp, f * cp - u * sp]; };
 }
 
+// ---- The flat map of free walking. A map is { cx, cy, span }: its centre in draw units, and the metres across the short side of the view. ----
+const MAP_MIN = 40;
+const mapScale = (map, w, h) => Math.min(w, h) / map.span;  // pixels for one metre
+const toScreen = (map, w, h, p) => { const k = mapScale(map, w, h); return { x: w / 2 + (p.x - map.cx) * k, y: h / 2 + (p.y - map.cy) * k }; };
+const toWorld = (map, w, h, s) => { const k = mapScale(map, w, h); return { x: map.cx + (s.x - w / 2) / k, y: map.cy + (s.y - h / 2) / k }; };
+// The span that shows the whole box { x0, y0, x1, y1 }, north up, with a margin.
+const fitSpan = (w, h, box) => 1.1 * Math.max((box.x1 - box.x0) * Math.min(w, h) / w, (box.y1 - box.y0) * Math.min(w, h) / h);
+function clampMap(map, w, h, box) {
+  const mid = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  return { ...map, span: Math.max(MAP_MIN, Math.min(fitSpan(w, h, box), map.span)), cx: mid(map.cx, box.x0, box.x1), cy: mid(map.cy, box.y0, box.y1) };
+}
+// Zoom by factor (over 1 is closer). The world point under the screen point s stays under it, unless the clamp moves the centre.
+function zoomAt(map, w, h, box, s, factor) {
+  const at = toWorld(map, w, h, s), span = clampMap({ ...map, span: map.span / factor }, w, h, box).span, k = Math.min(w, h) / span;
+  return clampMap({ ...map, span, cx: at.x - (s.x - w / 2) / k, cy: at.y - (s.y - h / 2) / k }, w, h, box);
+}
+
+// ---- Gestures on the view, as a state machine with no page access. ev is { type: 'down' | 'move' | 'up' | 'cancel', id, x, y, t }. ----
+// mode: 'plan' and 'walk' (a drag looks round), 'map' (one finger pans, two pinch), 'first' (sideways looks, upward scrubs forward).
+// Returns [next state, action or null]. Actions: look { dx }, pan { dx, dy }, zoom { factor, x, y, dx, dy }, tap { x, y },
+// scrubTo { px }, scrubEnd { px } (px: pixels above the start of the drag), scrubCancel.
+const TAP_PX = 10, TAP_MS = 300, IDLE = { kind: 'idle', pts: {} };
+function gesture(st, ev, mode) {
+  if (ev.type === 'cancel') return [IDLE, st.kind === 'scrub' ? { type: 'scrubCancel' } : null];
+  const pts = { ...st.pts }, count = Object.keys(pts).length, p = { x: ev.x, y: ev.y };
+  if (ev.type === 'down') {
+    if (!count) return [{ kind: 'pending', pts: { [ev.id]: p }, x0: ev.x, y0: ev.y, t0: ev.t }, null];
+    if (count > 1 || pts[ev.id]) return [st, null];
+    if (st.kind === 'scrub') return [{ kind: 'none', pts }, { type: 'scrubCancel' }];  // a second finger ends a scrub
+    if (mode !== 'map') return [st, null];  // only the map follows a second finger
+    return [{ kind: 'pinch', pts: { ...pts, [ev.id]: p } }, null];
+  }
+  const was = pts[ev.id];
+  if (!was) return [st, null];
+  if (ev.type === 'up') {
+    delete pts[ev.id];
+    if (st.kind === 'pending') return [IDLE, Math.hypot(ev.x - st.x0, ev.y - st.y0) < TAP_PX && ev.t - st.t0 < TAP_MS ? { type: 'tap', x: ev.x, y: ev.y } : null];
+    if (st.kind === 'scrub') return [IDLE, { type: 'scrubEnd', px: st.y0 - ev.y }];
+    return [count === 1 ? IDLE : { kind: 'pan', pts }, null];  // after a pinch the finger that stays goes on as a pan, from where it is
+  }
+  pts[ev.id] = p;
+  const dx = ev.x - was.x, dy = ev.y - was.y, next = { ...st, pts };
+  if (st.kind === 'pending') {
+    const ax = ev.x - st.x0, ay = ev.y - st.y0;
+    if (Math.hypot(ax, ay) < TAP_PX) return [next, null];
+    next.kind = mode === 'map' ? 'pan' : mode !== 'first' || Math.abs(ax) >= Math.abs(ay) ? 'look' : ay < 0 ? 'scrub' : 'none';
+    return [next, next.kind === 'pan' ? { type: 'pan', dx: ax, dy: ay } : next.kind === 'look' ? { type: 'look', dx: ax } : next.kind === 'scrub' ? { type: 'scrubTo', px: -ay } : null];
+  }
+  if (st.kind === 'look') return [next, { type: 'look', dx }];
+  if (st.kind === 'pan') return [next, { type: 'pan', dx, dy }];
+  if (st.kind === 'scrub') return [next, { type: 'scrubTo', px: st.y0 - ev.y }];
+  if (st.kind === 'pinch') {
+    const o = pts[Object.keys(pts).find(id => id !== String(ev.id))], d0 = Math.hypot(was.x - o.x, was.y - o.y), d1 = Math.hypot(p.x - o.x, p.y - o.y);
+    return [next, { type: 'zoom', factor: d0 > 1 && d1 > 1 ? d1 / d0 : 1, x: (p.x + o.x) / 2, y: (p.y + o.y) / 2, dx: dx / 2, dy: dy / 2 }];
+  }
+  return [next, null];
+}
+
 let checkFailed = false;
 function check(condition, message) { if (!condition) { checkFailed = true; console.error('自我檢查沒過：' + message); } }
 function fakeStorage(fail) {
@@ -527,7 +585,42 @@ function fakeStorage(fail) {
   return { getItem: k => m.get(k) ?? null, removeItem: k => m.delete(k), setItem: (k, v) => { if (fail?.()) throw new Error('full'); m.set(k, String(v)); } };
 }
 
+function mapChecks() {
+  const box = { x0: -500, y0: -600, x1: 562, y1: 614 }, near = (a, b, by = 1e-6) => Math.abs(a - b) < by;
+  const m = { cx: 30, cy: -40, span: 200 }, s = toScreen(m, 375, 812, { x: 55, y: 10 }), back = toWorld(m, 375, 812, s);
+  check(near(back.x, 55) && near(back.y, 10) && near(s.x, 187.5 + 25 * 375 / 200), 'map: world to screen and back');
+  check(near(fitSpan(375, 812, box), 1168.2, 0.01) && near(fitSpan(812, 375, box), 1.1 * 1214, 0.01), 'map: the fit span shows the whole box, upright and on its side');
+  const z = zoomAt(m, 375, 812, box, { x: 300, y: 100 }, 2), at = toWorld(m, 375, 812, { x: 300, y: 100 }), still = toScreen(z, 375, 812, at);
+  check(z.span === 100 && near(still.x, 300) && near(still.y, 100), 'map: a zoom keeps the point under the finger');
+  check(zoomAt(m, 375, 812, box, { x: 0, y: 0 }, 99).span === MAP_MIN && near(zoomAt(m, 375, 812, box, { x: 0, y: 0 }, 0.01).span, 1168.2, 0.01), 'map: the span stays between 40 m and the fit');
+  const c = clampMap({ cx: 9999, cy: -9999, span: 5000 }, 812, 375, box);  // also what a turned phone needs
+  check(c.cx === 562 && c.cy === -600 && near(c.span, 1.1 * 1214, 0.01), 'map: the centre and the span are clamped to the box');
+  // run(mode, events): each event is 'type id x y t'; gives the last state and the actions
+  const run = (mode, ...evs) => evs.reduce(([st, acts], line) => {
+    const [type, id, x, y, t] = line.split(' '), [next, a] = gesture(st, { type, id: +id, x: +x, y: +y, t: +t }, mode);
+    return [next, a ? [...acts, a] : acts];
+  }, [IDLE, []]);
+  const kinds = r => r[1].map(a => a.type).join();
+  check(kinds(run('map', 'down 1 50 50 0', 'move 1 54 53 50', 'up 1 54 53 200')) === 'tap' && kinds(run('map', 'down 1 50 50 0', 'up 1 50 50 400')) === '', 'gesture: a short press that stays put is a tap, a long one is nothing');
+  let r = run('walk', 'down 1 50 50 0', 'move 1 70 52 50', 'move 1 75 90 60', 'up 1 75 90 70');
+  check(kinds(r) === 'look,look' && r[1][0].dx === 20 && r[1][1].dx === 5 && r[0] === IDLE, 'gesture: in the walk layout a drag looks round, as before, with no lost pixels');
+  check(kinds(run('plan', 'down 1 50 50 0', 'move 1 50 20 50', 'up 1 50 20 60')) === 'look', 'gesture: the plan layout has no scrub');
+  r = run('map', 'down 1 100 100 0', 'move 1 100 130 20', 'down 2 200 130 30', 'move 2 300 130 40', 'up 1 100 130 50', 'move 2 310 140 60', 'up 2 310 140 70');
+  check(kinds(r) === 'pan,zoom,pan' && r[1][0].dy === 30 && r[1][1].factor === 2 && r[1][1].x === 200 && r[1][2].dx === 10 && r[1][2].dy === 10 && r[0] === IDLE,
+    'gesture: pan, then a pinch about the middle, then the finger that stays pans on with no jump');
+  r = run('first', 'down 1 100 400 0', 'move 1 103 370 20', 'move 1 103 300 40', 'up 1 103 320 60');
+  check(kinds(r) === 'scrubTo,scrubTo,scrubEnd' && r[1][0].px === 30 && r[1][1].px === 100 && r[1][2].px === 80, 'gesture: an upward drag in first person scrubs, and the release reports where');
+  check(kinds(run('first', 'down 1 100 400 0', 'move 1 140 395 20')) === 'look' && kinds(run('first', 'down 1 100 400 0', 'move 1 100 440 20', 'up 1 100 440 30')) === '', 'gesture: the axis is locked: sideways looks, downward does nothing');
+  r = run('first', 'down 1 100 400 0', 'move 1 100 350 20', 'down 2 200 300 30', 'move 1 100 300 40', 'up 1 100 300 50');
+  check(kinds(r) === 'scrubTo,scrubCancel' && r[0] === IDLE, 'gesture: a second finger cancels a scrub, and nothing follows');
+  for (const [mode, want] of [['map', 'pan'], ['first', 'scrubTo,scrubCancel'], ['walk', 'look']]) {
+    r = run(mode, 'down 1 100 400 0', 'move 1 100 350 20', 'cancel 1 0 0 30');
+    check(kinds(r) === want && r[0] === IDLE, `gesture: a cancelled touch ends everything (${mode})`);
+  }
+  check(kinds(run('map', 'move 1 10 10 0', 'up 1 10 10 5')) === '', 'gesture: a pointer that never went down does nothing');
+}
 function selfCheck() {
+  mapChecks();
   const e = (from, to, type, direction = 'both') => ({ from, to, type, direction, length_m: 10 });
   const edges = [e('a', 'b', 'flat'), e('b', 'c', 'escalator', 'one_way'), e('b', 'c', 'stairs'), e('c', 'd', 'flat')];
   check(findRoute(edges, 'a', 'd').length === 3, 'route a to d');
@@ -1382,7 +1475,7 @@ function begin(data, zones, anchors, buildings) {
   // Arrow keys in free walking: up takes the straightest way, left and right the best way on that side, down turns back.
   const KEY = { ArrowUp: t => Math.abs(t) < 60, ArrowDown: t => Math.abs(t) > 150, ArrowLeft: t => t <= -30 && t >= -150, ArrowRight: t => t >= 30 && t <= 150 };
   addEventListener('keydown', e => {
-    if (ui.layout !== 'roam' || walk.playing || !KEY[e.key] || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (ui.layout !== 'roam' || walk.playing || e.shiftKey || !KEY[e.key] || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
     const x = roam.exits.find(x => KEY[e.key](x.turn));
     if (x) { e.preventDefault(); roamGo(x); }
   });
@@ -1398,12 +1491,17 @@ function begin(data, zones, anchors, buildings) {
   $('lookR').addEventListener('click', () => lookBy(Math.PI / 6));
   $('pos').addEventListener('input', e => { if (walk.total <= 0) return; jumpTo(e.target.value / 1000 * walk.total); if (!atEnd()) leave(); render(); paintWalk(); });
   $('pos').addEventListener('change', arrive);  // the slider let go at the end
-  let dragX = null;
+  // shortcut: free walking still uses the drag-to-look of the walk layout; the flat map and the scrub will give it the modes 'map' and 'first'.
+  const gestureMode = () => ui.layout === 'plan' ? 'plan' : 'walk';
+  const act = a => { if (a?.type === 'look') lookBy(-a.dx * 0.006); };
   const view = $('view');
-  view.addEventListener('pointerdown', e => { dragX = e.clientX; view.setPointerCapture(e.pointerId); });
-  view.addEventListener('pointermove', e => { if (dragX === null) return; lookBy(-(e.clientX - dragX) * 0.006); dragX = e.clientX; });
-  view.addEventListener('pointerup', () => { dragX = null; });
-  view.addEventListener('pointercancel', () => { dragX = null; });
+  let touch = IDLE;
+  for (const [name, type] of [['pointerdown', 'down'], ['pointermove', 'move'], ['pointerup', 'up'], ['pointercancel', 'cancel']]) view.addEventListener(name, e => {
+    if (type === 'down') view.setPointerCapture(e.pointerId);
+    const box = view.getBoundingClientRect();
+    let a; [touch, a] = gesture(touch, { type, id: e.pointerId, x: e.clientX - box.left, y: e.clientY - box.top, t: e.timeStamp }, gestureMode());
+    act(a);
+  });
   window.addEventListener('resize', render);
   $('copy').addEventListener('click', async () => {
     const text = JSON.stringify({ [CONFIRM_KEY]: loadRecords(store, CONFIRM_KEY), [WALKED_KEY]: [...loadWalked(store, WALKED_KEY)] });
