@@ -1188,7 +1188,8 @@ function mapScene(W, H) {
   const at = p => toScreen(map, W, H, p), f = map.floor;
   return {
     segs: world.edges.filter(e => onFloor(e, f)).map(e => ({ a: at(world.N[e.from]), b: at(world.N[e.to]), edge: e })),
-    marks: map.span < 400 ? world.marks.filter(id => world.nodeById[id].height_order === f).map(id => ({ ...at(world.N[id]), node: id })) : [],
+    // the walker's own node comes first: two joins can share one spot, and a tap there must open the list, not walk to the twin
+    marks: map.span < 400 ? world.marks.filter(id => world.nodeById[id].height_order === f).sort((a, b) => (b === roam.at) - (a === roam.at)).map(id => ({ ...at(world.N[id]), node: id })) : [],
     shops: map.span < 150 ? world.data.shops.filter(s => s.floor === f).map(s => ({ ...at(s.draw), shop: s })) : [],
   };
 }
