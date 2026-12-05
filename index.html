@@ -1072,6 +1072,18 @@ function plan() {
 function pickTo(p) { ui.to = p; ui.picked = true; ui.chip = null; ui.text = $('q').value = p.label; plan(); }
 function pickFrom(p) { ui.from = p; ui.fromText = $('fromQ').value = p.label; plan(); }
 function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('plan'); if (focus) $('q').focus(); }
+// For the console: plans a route from the start place to every place, both switches off, and counts the outcomes.
+// The line must stay the same when a change is not meant to touch routes. The page is put back as it was.
+function tally() {
+  const keep = { from: ui.from, to: ui.to, layout: ui.layout, on: ['noStairs', 'stepFree'].map(id => $(id).checked) }, n = { ok: 0, same: 0, none: 0, error: 0 };
+  $('noStairs').checked = $('stepFree').checked = false;
+  ui.from = world.starts.find(p => p.name === START_NAME);
+  for (const p of world.places) { ui.to = p; try { plan(); n[ui.route]++; } catch { n.error++; } }
+  ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = keep.on[i]; });
+  Object.assign(ui, { from: keep.from, to: keep.to }); plan(); setLayout(keep.layout);
+  const line = `tally: ok ${n.ok} same ${n.same} none ${n.none} error ${n.error}`;
+  console.log(line); return line;
+}
 
 // Arrival has one way in and one way out.
 function arrive() {
