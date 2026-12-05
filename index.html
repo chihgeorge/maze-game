@@ -965,7 +965,7 @@ function tokenImage([color, icon]) {
 const FLOOR_H = 4, HALF = 3, NEAR = 0.4, SEE = 90, TOP_NEAR = 45, SPEED = 7, SIGN_M = 3, LOOK_MAX = Math.PI / 3;
 const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, steps: [], marked: 0, speed: 7 };
 const ui = { layout: 'plan', view: 'first', chip: null, text: '', fromText: '', from: null, to: null, picked: false, route: 'none', panel: null, lastSpoken: '', parts: [] };
-const world = { edges: [], roamEdges: [], marks: [], outlines: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, counts: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
+const world = { street: [], edges: [], roamEdges: [], marks: [], outlines: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, counts: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
 const store = probeStorage((() => { try { return window.localStorage; } catch { return null; } })());
 const mem = { links: loadRecords(store, LINK_KEY), records: loadRecords(store, CONFIRM_KEY), walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
 const roam = { at: null, zone: null, ang: 0, note: '', exits: [], put: null, shop: null, arrows: [], scrub: null };  // arrows: where the floor arrows were last drawn; scrub: a drag forward in progress  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
@@ -1193,7 +1193,7 @@ function mapScene(W, H) {
     segs: world.edges.filter(e => onFloor(e, f)).map(e => ({ a: at(world.N[e.from]), b: at(world.N[e.to]), edge: e })),
     // the walker's own node comes first: two joins can share one spot, and a tap there must open the list, not walk to the twin
     marks: map.span < 400 ? world.marks.filter(id => world.nodeById[id].height_order === f).sort((a, b) => (b === roam.at) - (a === roam.at)).map(id => ({ ...at(world.N[id]), node: id })) : [],
-    shops: map.span < 150 ? world.data.shops.filter(s => s.floor === f).map(s => ({ ...at(s.draw), shop: s })) : [],
+    shops: map.span < 150 ? [...world.data.shops, ...world.street].filter(s => s.floor === f).map(s => ({ ...at(s.draw), shop: s })) : [],
   };
 }
 // The flat map: north up, the shown floor in full and the other floors faint. cam is the walker (null in a zone with no corridors).
@@ -1549,7 +1549,8 @@ function paintRoam() {
   const toShop = shop => { const p = world.places.find(q => q.shop === shop); roamFrom(); if (p) pickTo(p); };
   if (roam.note) say1(roam.note, now);
   if (roam.put) now.append(row('直接移到這裡', () => roamPut(roam.put, null, '不是走過去的：這兩段之間怎麼走還沒有收錄。')));
-  if (roam.shop) now.append(row(`${roam.shop.name.ja}・從這裡找路過去`, () => toShop(roam.shop), token(roam.shop), el('span', { className: `floor f${roam.shop.floor}`, textContent: floorName(roam.shop.floor) })));
+  if (roam.shop?.street) say1(`${roam.shop.name.ja}（${floorName(roam.shop.floor)}）是路邊的店，不在已收錄的建物或地下通道裡，還沒有路線。`, now);
+  else if (roam.shop) now.append(row(`${roam.shop.name.ja}・從這裡找路過去`, () => toShop(roam.shop), token(roam.shop), el('span', { className: `floor f${roam.shop.floor}`, textContent: floorName(roam.shop.floor) })));
   const canPlan = !!hereAsStart();
   $('roamPlan').disabled = !canPlan;
   if (up) {
@@ -1775,6 +1776,10 @@ function begin(data, zones, anchors, buildings, outlines) {
   world.nodeById = Object.fromEntries(nodes.map(n => [n.id, n]));
   world.origin = data.nodes.find(n => n.draw.x === 0 && n.draw.y === 0 && typeof n.lat === 'number') ?? null;  // draw units count from this node
   $('findMe').hidden = !world.origin;
+  // Shops outside every named building (data/umeda-buildings.json street): shown on the flat map only. An older saved file has none.
+  // shortcut: no route to them and the map has floors B2 to 2F only, so the few on 3F and up are not shown; upgrade when streets get corridors.
+  world.street = world.origin ? (buildings?.street ?? []).map(s => ({ ...s, floor: s.level, street: true, draw: drawAt(world.origin, s.lat, s.lon) })) : [];
+  check(world.street.every(s => s.name.ja && Number.isFinite(s.draw.x + s.draw.y) && Number.isInteger(s.floor)), 'street shops: each has a name, a floor and a place on the map');
   if (world.origin) check(nodes.every(n => typeof n.lat !== 'number' || Math.hypot(drawAt(world.origin, n.lat, n.lon).x - n.draw.x, drawAt(world.origin, n.lat, n.lon).y - n.draw.y) < 1), 'position: the page and the data file disagree on where a node is');
   world.N = Object.fromEntries(nodes.map(n => [n.id, { x: n.draw.x, y: n.draw.y, h: n.height_order * FLOOR_H }]));
   for (const e of world.edges) for (const id of [e.from, e.to]) world.degree[id] = (world.degree[id] ?? 0) + 1;
