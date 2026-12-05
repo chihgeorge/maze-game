@@ -41,6 +41,10 @@
   #hud { position: absolute; left: 8px; right: 8px; bottom: 8px; background: var(--card); padding: 8px 14px; border-radius: 24px; font-size: 18px; font-weight: 700; display: flex; gap: 8px; align-items: center; pointer-events: none; box-shadow: 0 3px 10px rgba(51,64,44,.22); }
   #hud .arrow { font-size: 24px; line-height: 1; }
   #viewMode { position: absolute; right: 8px; top: 8px; box-shadow: 0 3px 10px rgba(51,64,44,.22); }
+  body.mapview #view { touch-action: none; }  /* the flat map takes every gesture; the page scrolls from outside the view */
+  #floors, #mapTools { position: absolute; top: 60px; display: flex; flex-direction: column; gap: 6px; }
+  #floors { left: 8px; } #mapTools { right: 8px; align-items: flex-end; }
+  #floors button, #mapTools button { min-width: 48px; box-shadow: 0 3px 10px rgba(51,64,44,.22); }
   #fps { position: absolute; left: 8px; top: 8px; background: var(--card); padding: 2px 8px; border-radius: 8px; font-size: 13px; }
   #start { width: 100%; min-height: 48px; font-size: 19px; margin-top: 4px; }
   #dest { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-weight: 700; }
@@ -76,6 +80,12 @@
   <canvas id="view" role="img" aria-label="走廊畫面：路線的文字說明在下方"></canvas>
   <div id="fps" hidden></div>
   <button type="button" id="viewMode">俯視</button>
+  <div id="floors" role="group" aria-label="地圖顯示的樓層" hidden></div>
+  <div id="mapTools" hidden>
+    <button type="button" id="zoomIn" aria-label="放大地圖">＋</button>
+    <button type="button" id="zoomOut" aria-label="縮小地圖">−</button>
+    <button type="button" id="mapMe">回到我</button>
+  </div>
   <div id="hud"><span class="arrow" id="hudArrow"></span><span class="floor" id="hudFloor" hidden></span><span id="hudText">載入地圖中…</span></div>
 </div>
 <div id="live" class="sr" aria-live="polite"></div>
@@ -118,6 +128,7 @@
   <p id="roamWhere"></p>
   <button type="button" id="roamStop" class="main" hidden>停在下一個點</button>
   <div id="roamMoves" class="rows"></div>
+  <h2 id="roamLinksHead" hidden>這裡可以去</h2>
   <div id="roamLinks" class="rows"></div>
   <div id="roamLook">
     <button type="button" id="roamL">◀ 看左邊</button>
@@ -528,14 +539,51 @@ const toWorld = (map, w, h, s) => { const k = mapScale(map, w, h); return { x: m
 // The span that shows the whole box { x0, y0, x1, y1 }, north up, with a margin.
 const fitSpan = (w, h, box) => 1.1 * Math.max((box.x1 - box.x0) * Math.min(w, h) / w, (box.y1 - box.y0) * Math.min(w, h) / h);
 function clampMap(map, w, h, box) {
-  const mid = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  return { ...map, span: Math.max(MAP_MIN, Math.min(fitSpan(w, h, box), map.span)), cx: mid(map.cx, box.x0, box.x1), cy: mid(map.cy, box.y0, box.y1) };
+  const span = Math.max(MAP_MIN, Math.min(fitSpan(w, h, box), map.span)), k = Math.min(w, h) / span;
+  // Zoomed in, the centre may be anywhere in the box (the walker at an edge stays in the middle of the screen).
+  // From a view half as wide as the box, the allowed range shrinks, to the box centre at the fit span.
+  const mid = (v, lo, hi, half) => {
+    const size = hi - lo, r = size / 2 * Math.max(0, Math.min(1, (0.55 * size - half) / (0.3 * size))), m = (lo + hi) / 2;
+    return Math.max(m - r, Math.min(m + r, v));
+  };
+  return { ...map, span, cx: mid(map.cx, box.x0, box.x1, w / 2 / k), cy: mid(map.cy, box.y0, box.y1, h / 2 / k) };
 }
 // Zoom by factor (over 1 is closer). The world point under the screen point s stays under it, unless the clamp moves the centre.
 function zoomAt(map, w, h, box, s, factor) {
   const at = toWorld(map, w, h, s), span = clampMap({ ...map, span: map.span / factor }, w, h, box).span, k = Math.min(w, h) / span;
   return clampMap({ ...map, span, cx: at.x - (s.x - w / 2) / k, cy: at.y - (s.y - h / 2) / k }, w, h, box);
 }
+
+// ---- A tap on the flat map. Points are screen pixels. ----
+// The nearest point on a segment { a, b } within radius: its index, how far along it (0 at a, 1 at b) and the distance.
+function pickOnEdges(p, segs, radius) {
+  let best = null;
+  segs.forEach((s, i) => {
+    const vx = s.b.x - s.a.x, vy = s.b.y - s.a.y, len2 = vx * vx + vy * vy;
+    const f = len2 ? Math.max(0, Math.min(1, ((p.x - s.a.x) * vx + (p.y - s.a.y) * vy) / len2)) : 0, d = Math.hypot(p.x - s.a.x - vx * f, p.y - s.a.y - vy * f);
+    if (d <= radius && (!best || d < best.d)) best = { i, f, d };
+  });
+  return best;
+}
+// What a tap picks: a connector or join mark first, then a shop dot, then a corridor.
+const MARK_PX = 24, SHOP_PX = 20, EDGE_PX = 28;
+function pickTarget(p, marks, shops, segs) {
+  const nearest = (list, r) => list.reduce((best, q, i) => { const d = Math.hypot(q.x - p.x, q.y - p.y); return d <= r && (!best || d < best.d) ? { i, d } : best; }, null);
+  const m = nearest(marks, MARK_PX), shop = !m && nearest(shops, SHOP_PX), e = !m && !shop && pickOnEdges(p, segs, EDGE_PX);
+  return m ? { kind: 'mark', i: m.i } : shop ? { kind: 'shop', i: shop.i } : e ? { kind: 'edge', i: e.i, f: e.f } : null;
+}
+// What the tap does. scene is { marks: [{ node }], shops: [{ shop }], segs: [{ edge }] }; at is the walker's node (null in a zone with no
+// corridors); pathTo(node) gives the corridor path or null. A mark only ever walks the walker to its node: it never takes a connector.
+function tapMove(pick, scene, at, pathTo) {
+  if (!pick) return null;
+  if (pick.kind === 'shop') return { type: 'shop', shop: scene.shops[pick.i].shop };
+  const edge = scene.segs[pick.i]?.edge, node = pick.kind === 'mark' ? scene.marks[pick.i].node : pick.f < 0.5 ? edge.from : edge.to;  // the end of the edge nearer the tap
+  if (node === at) return pick.kind === 'mark' ? { type: 'panel' } : null;
+  const steps = at ? pathTo(node) : null;
+  return steps ? { type: 'walk', steps } : { type: 'put', node };  // no corridor path: the player may ask to be put there
+}
+// One place on both networks is a 0 m edge for the walk search. It is never drawn and never saved as walked.
+const joinEdges = joins => joins.map(([from, to]) => ({ from, to, direction: 'both', length_m: 0, type: 'flat', source: 'join' }));
 
 // ---- Gestures on the view, as a state machine with no page access. ev is { type: 'down' | 'move' | 'up' | 'cancel', id, x, y, t }. ----
 // mode: 'plan' and 'walk' (a drag looks round), 'map' (one finger pans, two pinch), 'first' (sideways looks, upward scrubs forward).
@@ -594,7 +642,22 @@ function mapChecks() {
   check(z.span === 100 && near(still.x, 300) && near(still.y, 100), 'map: a zoom keeps the point under the finger');
   check(zoomAt(m, 375, 812, box, { x: 0, y: 0 }, 99).span === MAP_MIN && near(zoomAt(m, 375, 812, box, { x: 0, y: 0 }, 0.01).span, 1168.2, 0.01), 'map: the span stays between 40 m and the fit');
   const c = clampMap({ cx: 9999, cy: -9999, span: 5000 }, 812, 375, box);  // also what a turned phone needs
-  check(c.cx === 562 && c.cy === -600 && near(c.span, 1.1 * 1214, 0.01), 'map: the centre and the span are clamped to the box');
+  const c2 = clampMap({ cx: 9999, cy: -9999, span: 100 }, 375, 812, box);
+  check(near(c.cx, (box.x0 + box.x1) / 2) && near(c.cy, (box.y0 + box.y1) / 2) && near(c.span, 1.1 * 1214, 0.01) && c2.cx === 562 && c2.cy === -600, 'map: zoomed in the centre stays in the box, and the whole box is centred at the fit span');
+  const seg = (ax, ay, bx, by, from, to) => ({ a: { x: ax, y: ay }, b: { x: bx, y: by }, edge: { from, to } });
+  const segs = [seg(0, 0, 100, 0, 'a', 'b'), seg(100, 0, 100, 100, 'b', 'c')], hit = pickOnEdges({ x: 30, y: 20 }, segs, 28);
+  check(hit.i === 0 && near(hit.f, 0.3) && near(hit.d, 20) && pickOnEdges({ x: 30, y: 40 }, segs, 28) === null && pickOnEdges({ x: 130, y: 120 }, segs, 28) === null, 'tap: the nearest point on a corridor within 28 px, else nothing');
+  const scene = { marks: [{ x: 100, y: 0, node: 'b' }], shops: [{ x: 60, y: 15, shop: 'S' }], segs };
+  const pick = (x, y) => pickTarget({ x, y }, scene.marks, scene.shops, scene.segs);
+  check(pick(80, 10).kind === 'mark' && pick(60, 10).kind === 'shop' && pick(20, 10).kind === 'edge' && pick(20, 60) === null, 'tap: a mark beats a shop, a shop beats a corridor');
+  check(pickTarget({ x: 80, y: 10 }, [], scene.shops, segs).kind === 'edge', 'tap: marks that are not shown (another floor, far zoom) are not picked');
+  const paths = { c: ['step'] }, move = (x, y, at) => tapMove(pick(x, y), scene, at, to => paths[to] ?? null);
+  check(move(100, 80, 'a').type === 'walk' && move(100, 30, 'a').type === 'put' && move(100, 30, 'a').node === 'b', 'tap: walks to the nearer end of the corridor; with no corridor path it offers to put the walker there');
+  check(move(100, 5, 'b').type === 'panel' && move(100, 30, 'b') === null && move(60, 10, 'a').shop === 'S', 'tap: a mark at the walker\'s own node opens the list and moves nothing');
+  check(move(100, 80, null).type === 'put' && move(20, 60, 'a') === null, 'tap: a walker in a zone with no corridors is never walked; a tap on nothing does nothing');
+  const ride = [{ from: 'a', to: 'b', type: 'escalator', direction: 'one_way', length_m: 10 }, ...joinEdges([['b', 'up-b']]), { from: 'up-b', to: 'up-c', type: 'flat', direction: 'both', length_m: 5 }];
+  const over = findRoute(ride, 'a', 'up-c');
+  check(over?.length === 3 && over[1].edge.source === 'join' && findRoute(ride, 'up-c', 'b')?.length === 2 && findRoute(ride, 'up-c', 'a') === null, 'tap to walk crosses a join both ways and never rides an escalator backwards');
   // run(mode, events): each event is 'type id x y t'; gives the last state and the actions
   const run = (mode, ...evs) => evs.reduce(([st, acts], line) => {
     const [type, id, x, y, t] = line.split(' '), [next, a] = gesture(st, { type, id: +id, x: +x, y: +y, t: +t }, mode);
@@ -811,12 +874,15 @@ function tokenImage([color, icon]) {
 
 // ---- State. The page is painted from these objects; no decision reads a value back from the page. ----
 const FLOOR_H = 4, HALF = 3, NEAR = 0.4, SEE = 90, TOP_NEAR = 45, SPEED = 7, SIGN_M = 3, LOOK_MAX = Math.PI / 3;
-const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, steps: [], marked: 0 };
+const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, steps: [], marked: 0, speed: 7 };
 const ui = { layout: 'plan', view: 'first', chip: null, text: '', fromText: '', from: null, to: null, picked: false, route: 'none', panel: null, lastSpoken: '', parts: [] };
-const world = { edges: [], joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, counts: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
+const world = { edges: [], roamEdges: [], marks: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, counts: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
 const store = probeStorage((() => { try { return window.localStorage; } catch { return null; } })());
 const mem = { links: loadRecords(store, LINK_KEY), records: loadRecords(store, CONFIRM_KEY), walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
-const roam = { at: null, zone: null, ang: 0, note: '', exits: [] };  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
+const roam = { at: null, zone: null, ang: 0, note: '', exits: [], put: null, shop: null };  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
+// The flat map of free walking. pin: the player chose the floor, so it no longer follows the walker. follow: the centre follows the walker.
+const map = { cx: 0, cy: 0, span: 150, floor: -1, follow: true, pin: false };
+const mapOn = () => ui.layout === 'roam' && ui.view === 'top';
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const showFps = new URLSearchParams(location.search).has('fps'), frames = [];
 const atEnd = () => walk.total > 0 && walk.t >= walk.total - 0.05;
@@ -826,7 +892,7 @@ const say = text => { $('live').textContent = text; };
 function setRoute(steps) {
   const ids = steps?.length ? [steps[0].from, ...steps.map(s => s.node)] : [];
   walk.pts = pathOf(ids.map(id => ({ ...world.N[id], node: world.nodeById[id] })));
-  Object.assign(walk, { total: walk.pts.at(-1)?.d ?? 0, t: 0, target: 0, look: 0, playing: false, steps: steps ?? [], marked: 0 });
+  Object.assign(walk, { total: walk.pts.at(-1)?.d ?? 0, t: 0, target: 0, look: 0, playing: false, steps: steps ?? [], marked: 0, speed: SPEED });
 }
 
 // Where the camera is after walking t metres. The heading eases through each corner over 5 m.
@@ -849,6 +915,12 @@ function render() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const roaming = ui.layout === 'roam' && walk.pts.length < 2;
   const still = roaming && roam.at ? { ...world.N[roam.at], ang: roam.ang, i: 0 } : null;  // free walking, standing on a node
+  paintTools();
+  if (mapOn() && world.data) {
+    const cam = still ?? (walk.pts.length > 1 ? pose(walk.t) : null);
+    drawMap(ctx, W, H, cam);
+    return paintHud(cam ?? { h: zoneFloor(roam.zone) * FLOOR_H });
+  }
   if (!still && walk.pts.length < 2) {
     ctx.fillStyle = '#f8f6ef'; ctx.fillRect(0, 0, W, H);
     if (!roaming) return paintHud(null);
@@ -1008,6 +1080,61 @@ function drawScene(ctx, W, H, cam, top) {
 }
 
 // ---- Painting the page from state ----
+// The buttons over the view: which are shown, and what they say.
+function paintTools() {
+  const on = mapOn() && !!world.data;
+  document.body.classList.toggle('mapview', on);
+  $('floors').hidden = $('mapTools').hidden = !on;
+  $('viewMode').textContent = ui.view === 'top' ? '第一人稱' : ui.layout === 'roam' ? '地圖' : '俯視';
+  for (const b of $('floors').children) b.setAttribute('aria-pressed', String(+b.dataset.floor === map.floor));
+}
+// An edge between two floors (stairs, an escalator) belongs to both.
+const onFloor = (e, f) => world.nodeById[e.from].height_order === f || world.nodeById[e.to].height_order === f;
+// What can be tapped on the shown floor, in screen pixels. Marks and shops are there only at the zooms that draw them.
+function mapScene(W, H) {
+  const at = p => toScreen(map, W, H, p), f = map.floor;
+  return {
+    segs: world.edges.filter(e => onFloor(e, f)).map(e => ({ a: at(world.N[e.from]), b: at(world.N[e.to]), edge: e })),
+    marks: map.span < 400 ? world.marks.filter(id => world.nodeById[id].height_order === f).map(id => ({ ...at(world.N[id]), node: id })) : [],
+    shops: map.span < 150 ? world.data.shops.filter(s => s.floor === f).map(s => ({ ...at(s.draw), shop: s })) : [],
+  };
+}
+// The flat map: north up, the shown floor in full and the other floors faint. cam is the walker (null in a zone with no corridors).
+function drawMap(ctx, W, H, cam) {
+  const camFloor = cam ? Math.round(cam.h / FLOOR_H) : null;
+  if (cam && (walk.playing || !map.pin)) map.floor = camFloor;
+  if (cam && map.follow) { map.cx = cam.x; map.cy = cam.y; }
+  Object.assign(map, clampMap(map, W, H, world.box));
+  paintTools();
+  ctx.fillStyle = '#f8f6ef'; ctx.fillRect(0, 0, W, H);
+  const k = mapScale(map, W, H), wide = Math.max(2, Math.min(10, 3 * k)), at = id => toScreen(map, W, H, world.N[id]);
+  ctx.lineCap = 'round'; ctx.lineWidth = wide;
+  for (const shown of [false, true]) {
+    ctx.globalAlpha = shown ? 1 : 0.15;
+    for (const e of world.edges) {
+      if (onFloor(e, map.floor) !== shown) continue;
+      const a = at(e.from), b = at(e.to);
+      if (Math.max(a.x, b.x) < 0 || Math.min(a.x, b.x) > W || Math.max(a.y, b.y) < 0 || Math.min(a.y, b.y) > H) continue;
+      ctx.strokeStyle = mem.walked.has(edgeId(e)) ? '#2e7d32' : e.type === 'flat' ? '#8a8f80' : '#b8860b';
+      ctx.setLineDash(e.type === 'flat' ? [] : [wide, wide * 1.6]);  // stairs, escalators and lifts are dashed
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+  }
+  ctx.setLineDash([]); ctx.globalAlpha = 1;
+  const scene = mapScene(W, H), dot = (p, r, fill, line) => { ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); if (line) { ctx.lineWidth = 2.5; ctx.strokeStyle = line; ctx.stroke(); } };
+  for (const s of scene.shops) dot(s, 4, styleOf(s.shop)[0]);
+  for (const m of scene.marks) { dot(m, 8, '#fff', '#33402c'); dot(m, 3, '#33402c'); }
+  if (roam.shop && roam.shop.floor === map.floor) dot(toScreen(map, W, H, roam.shop.draw), 9, 'rgba(0,0,0,0)', '#33402c');
+  if (roam.put && world.nodeById[roam.put].height_order === map.floor) dot(at(roam.put), 12, 'rgba(0,0,0,0)', '#c0392b');
+  if (cam) {  // the walker: an arrow along the heading, faint when the map shows another floor
+    const p = toScreen(map, W, H, cam), ang = cam.ang + walk.look;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(ang); ctx.globalAlpha = camFloor === map.floor ? 1 : 0.45;
+    ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-9, 9); ctx.lineTo(-4, 0); ctx.lineTo(-9, -9); ctx.closePath();
+    ctx.fillStyle = '#2e7d32'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore();
+  }
+  ctx.font = `11px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = '#5f6857'; ctx.fillText('© OpenStreetMap', 8, 20);
+}
+
 function paintHud(cam) {
   const floor = $('hudFloor'), here = cam ? Math.round(cam.h / FLOOR_H) : null;
   floor.hidden = here === null;
@@ -1197,7 +1324,7 @@ function record(answer) {
 // Edges passed with the play button or 下一段 count as walked; a jump with the slider does not.
 function markWalked() {
   const ids = [];
-  while (walk.marked < walk.pts.length - 1 && walk.pts[walk.marked + 1].d <= walk.t + 0.01) ids.push(edgeId(walk.steps[walk.marked++].edge));
+  while (walk.marked < walk.pts.length - 1 && walk.pts[walk.marked + 1].d <= walk.t + 0.01) { const e = walk.steps[walk.marked++].edge; if (e.source !== 'join') ids.push(edgeId(e)); }
   if (ids.length) { for (const id of ids) mem.walked.add(id); saveWalked(store, WALKED_KEY, ids); }
 }
 function jumpTo(t) {
@@ -1209,7 +1336,7 @@ let lastTick = 0;
 function tick(now) {
   const ms = now - lastTick; lastTick = now;
   if (showFps && ms > 0) frames.push(ms);
-  walk.t = Math.min(walk.target, walk.t + SPEED * Math.min(ms / 1000, 0.1));
+  walk.t = Math.min(walk.target, walk.t + walk.speed * Math.min(ms / 1000, 0.1));
   markWalked();
   render();
   if (walk.playing && walk.t < walk.target) return requestAnimationFrame(tick);
@@ -1282,14 +1409,18 @@ function paintRoam() {
   $('roamStop').hidden = !moving;
   roam.exits = moving || !node ? [] : roamExits();
   const moves = $('roamMoves'), links = $('roamLinks'), near = $('roamNear');
-  moves.textContent = links.textContent = near.textContent = $('roamExits').textContent = '';
+  moves.textContent = links.textContent = near.textContent = $('roamExits').textContent = ''; $('roamLinksHead').hidden = true;
   const up = !!node && node.piece !== undefined, upZone = up ? world.upZone[roam.at] : null;  // up: on a 1F or 2F corridor
   const inZone = up ? world.zoneShops[upZone] ?? [] : node ? [] : world.zoneShops[roam.zone] ?? [];
   $('roamLook').hidden = $('roamEnd').hidden = moving; $('roamNearHead').hidden = moving || ((!node || up) && !inZone.length);
   $('roamNearHead').textContent = node && !up ? '附近的店' : `這一層的店（${inZone.length} 家）`;
   if (moving) return;
   const say1 = text => moves.append(el('p', { className: 'note', textContent: text }));
+  const token = shop => { const pic = el('canvas', { width: 64, height: 64 }); pic.getContext('2d').drawImage(tokenImage(styleOf(shop)), 0, 0, 64, 64); return pic; };
+  const toShop = shop => { const p = world.places.find(q => q.shop === shop); roamFrom(); if (p) pickTo(p); };
   if (roam.note) say1(roam.note);
+  if (roam.put) moves.append(row('直接移到這裡', () => roamPut(roam.put, null, '不是走過去的：這兩段之間怎麼走還沒有收錄。')));
+  if (roam.shop) moves.append(row(`${roam.shop.name.ja}・從這裡找路過去`, () => toShop(roam.shop), token(roam.shop), el('span', { className: `floor f${roam.shop.floor}`, textContent: floorName(roam.shop.floor) })));
   const canPlan = !!hereAsStart();
   $('roamPlan').disabled = !canPlan;
   if (up) {
@@ -1310,7 +1441,7 @@ function paintRoam() {
     const f = world.nodeById[other].height_order;
     links.append(row(up ? '接著走通往地下的通道' : `接著走 ${floorLabel(f)} 的通道`, () => roamPut(other, null, ''), el('span', { className: `floor f${f}`, textContent: floorName(f) })));
   }
-  const token = shop => { const pic = el('canvas', { width: 64, height: 64 }); pic.getContext('2d').drawImage(tokenImage(styleOf(shop)), 0, 0, 64, 64); return pic; };
+  $('roamLinksHead').hidden = !links.children.length;
   if (!node || up) {
     if (!node && !links.children.length) moves.append(el('p', { className: 'none', textContent: '這一區沒有已知的連接。' }));
     for (const shop of inZone) near.append(el('p', { className: 'line' }, token(shop), el('span', { textContent: shop.name.ja })));
@@ -1321,7 +1452,7 @@ function paintRoam() {
   if (ways) $('roamExits').textContent = `這裡有 ${ways.map(x => x.name.ja).join('、')}，往上是地面。`;
   const all = nearby(world.data.shops, world.N[roam.at], NEAR_M);
   for (const { shop, m } of all.slice(0, 12)) {
-    const b = row(shop.name.ja, () => { const p = world.places.find(q => q.shop === shop); roamFrom(); if (p) pickTo(p); }, token(shop));
+    const b = row(shop.name.ja, () => toShop(shop), token(shop));
     b.append(el('span', { className: `floor f${shop.floor}`, textContent: floorName(shop.floor) }), el('span', { className: 'why', textContent: `約 ${m} 公尺${shop.floor === floor ? '' : '・不同樓層'}${shop.osmFloor === undefined ? '' : '・樓層為推測'}` }));
     near.append(b);
   }
@@ -1332,12 +1463,13 @@ const faceWay = () => { if (roam.at) roam.ang = roamExits()[0]?.ang ?? roam.ang;
 function roamStart(id) {  // id: a corridor node, or a zone
   const node = world.N[id] ? id : world.roamAnchors?.zone_nodes[id]?.[0] ?? null;
   leave(); walk.playing = false; setRoute(null);
-  Object.assign(roam, { at: node, zone: node ? null : id, note: '' });
+  Object.assign(roam, { at: node, zone: node ? null : id, note: '', put: null, shop: null });
+  Object.assign(map, { follow: true, pin: false });
   faceWay();
   setLayout('roam');
 }
 function roamGo(x) {
-  roam.ang = x.ang; roam.note = '';
+  Object.assign(roam, { ang: x.ang, note: '', put: null, shop: null });
   setRoute(x.steps);
   walkTo(walk.total);
   paintRoam();
@@ -1355,9 +1487,30 @@ function roamTake(l) {
   const node = landing(world.roamAnchors, l.link, l.there, world.N, roam.at);
   roamPut(node, node ? null : l.there, node && !world.anchors.connector_nodes[l.link.id]?.[l.there] ? '落點為推測，請看現場指示。' : '');
 }
+// A tap on the flat map: walk there along the corridors, or say why not. A tap while walking stops at the next node.
+function mapTap(x, y, W, H) {
+  if (walk.playing) { walk.target = Math.min(walk.target, corner(1)); return; }
+  const scene = mapScene(W, H), move = tapMove(pickTarget({ x, y }, scene.marks, scene.shops, scene.segs), scene, roam.at, to => findRoute(world.roamEdges, roam.at, to));
+  if (!move) return;
+  Object.assign(roam, { put: null, shop: null });
+  if (move.type === 'walk') {
+    roam.note = ''; setRoute(move.steps);
+    walk.speed = Math.max(SPEED, walk.total / 6);  // a long walk is shown in at most 6 seconds
+    map.follow = true; walkTo(walk.total);
+    return paintRoam();
+  }
+  if (move.type === 'shop') roam.shop = move.shop;
+  if (move.type === 'put') { roam.put = move.node; roam.note = roam.at ? '從這裡沿通道走不到那裡。' : `你在 ${world.zoneName[roam.zone]}，這一層沒有通道資料，請用下面的連接離開。`; }
+  paintRoam(); render();
+  if (move.type === 'panel') { $('roamLinksHead').scrollIntoView({ block: 'nearest' }); $('roamLinks').querySelector('button')?.focus(); }
+  else say(move.type === 'shop' ? move.shop.name.ja : roam.note);
+}
+const viewSize = () => [$('view').clientWidth, $('view').clientHeight];
+function zoomBy(factor) { const [W, H] = viewSize(); Object.assign(map, zoomAt(map, W, H, world.box, { x: W / 2, y: H / 2 }, factor)); render(); }
+function panBy(dx, dy) { const [W, H] = viewSize(), k = mapScale(map, W, H); Object.assign(map, clampMap({ ...map, cx: map.cx - dx / k, cy: map.cy - dy / k, follow: false }, W, H, world.box)); }
 function roamPut(node, zone, note) {  // the walker now stands on a node, or in a zone that has no corridors
   setRoute(null);
-  Object.assign(roam, { at: node, zone, note });
+  Object.assign(roam, { at: node, zone, note, put: null, shop: null });
   faceWay();
   paintRoam(); render();
   say(`你在 ${roamWhere()}`);
@@ -1412,6 +1565,14 @@ function begin(data, zones, anchors, buildings) {
   for (const e of world.edges) for (const id of [e.from, e.to]) world.degree[id] = (world.degree[id] ?? 0) + 1;
   world.next = nextOf(world.edges);
   world.joins = joinMap(upper.joins, world.nodeById);
+  world.roamEdges = [...world.edges, ...joinEdges(upper.joins.filter(([a]) => world.joins[a]))];
+  const xs = nodes.map(n => n.draw.x), ys = nodes.map(n => n.draw.y);
+  world.box = { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
+  $('floors').replaceChildren(...[...new Set(nodes.map(n => n.height_order))].sort((a, b) => b - a).map(f => {  // one button for each floor the data has
+    const b = el('button', { type: 'button', textContent: floorName(f) });
+    b.dataset.floor = f; b.addEventListener('click', () => { Object.assign(map, { floor: f, pin: true }); render(); });
+    return b;
+  }));
   if (anchors) {
     const all = Object.values(anchors.zone_nodes).flat(), sets = zoneNodeSets(anchors.zone_nodes, world.nodeById);
     // not a failed check: the page still works, those floors show a card until the newer file arrives
@@ -1428,6 +1589,8 @@ function begin(data, zones, anchors, buildings) {
   }
   if (zones && anchors) Object.assign(world, { zones, anchors, zoneName: Object.fromEntries(zones.zones.map(z => [z.id, `${z.facility} ${z.floor}`])) });
   if (world.zones) world.links = roamLinks(zones, world.roamAnchors);
+  // Marks on the map: a connector with a known spot, and a join. A connector known only by its zone has no mark.
+  world.marks = [...new Set([...Object.keys(world.links.byNode).filter(id => world.links.byNode[id].some(l => !l.loose)), ...Object.keys(world.joins)])];
   for (const x of data.exits) (world.exitsAt[x.nearest_node] ??= []).push(x);
   check(Object.keys(world.links.byNode).every(id => world.N[id]), 'a connector is anchored to a corridor node that is not in the data');
   // A shop on a public passage is on that passage's floor. OpenStreetMap tags some one floor lower than the passage beside them:
@@ -1474,8 +1637,16 @@ function begin(data, zones, anchors, buildings) {
   $('roamQuit').addEventListener('click', () => plan());
   // Arrow keys in free walking: up takes the straightest way, left and right the best way on that side, down turns back.
   const KEY = { ArrowUp: t => Math.abs(t) < 60, ArrowDown: t => Math.abs(t) > 150, ArrowLeft: t => t <= -30 && t >= -150, ArrowRight: t => t >= 30 && t <= 150 };
+  const PAN = { ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [1, 0], ArrowRight: [-1, 0] };
   addEventListener('keydown', e => {
-    if (ui.layout !== 'roam' || walk.playing || e.shiftKey || !KEY[e.key] || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (ui.layout !== 'roam' || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (mapOn() && (e.shiftKey ? PAN[e.key] : ['+', '=', '-'].includes(e.key))) {  // on the map: Shift with an arrow key moves it, + and - zoom
+      e.preventDefault();
+      if (!e.shiftKey) return zoomBy(e.key === '-' ? 1 / 1.5 : 1.5);
+      const [W, H] = viewSize(), step = Math.min(W, H) / 4;
+      panBy(PAN[e.key][0] * step, PAN[e.key][1] * step); return render();
+    }
+    if (walk.playing || e.shiftKey || !KEY[e.key]) return;
     const x = roam.exits.find(x => KEY[e.key](x.turn));
     if (x) { e.preventDefault(); roamGo(x); }
   });
@@ -1486,16 +1657,30 @@ function begin(data, zones, anchors, buildings) {
     if (atEnd()) { leave(); jumpTo(0); }
     walkTo(walk.total);
   });
-  $('viewMode').addEventListener('click', () => { ui.view = ui.view === 'top' ? 'first' : 'top'; $('viewMode').textContent = ui.view === 'top' ? '第一人稱' : '俯視'; render(); });
+  $('viewMode').addEventListener('click', () => { ui.view = ui.view === 'top' ? 'first' : 'top'; render(); });
   $('lookL').addEventListener('click', () => lookBy(-Math.PI / 6));
   $('lookR').addEventListener('click', () => lookBy(Math.PI / 6));
   $('pos').addEventListener('input', e => { if (walk.total <= 0) return; jumpTo(e.target.value / 1000 * walk.total); if (!atEnd()) leave(); render(); paintWalk(); });
   $('pos').addEventListener('change', arrive);  // the slider let go at the end
   // shortcut: free walking still uses the drag-to-look of the walk layout; the flat map and the scrub will give it the modes 'map' and 'first'.
-  const gestureMode = () => ui.layout === 'plan' ? 'plan' : 'walk';
-  const act = a => { if (a?.type === 'look') lookBy(-a.dx * 0.006); };
+  const gestureMode = () => mapOn() ? 'map' : ui.layout === 'plan' ? 'plan' : 'walk';
+  let drawn = 0;
+  const soon = () => { drawn ||= requestAnimationFrame(() => { drawn = 0; render(); }); };  // at most one map draw for each frame
+  const act = a => {
+    if (a?.type === 'look') return lookBy(-a.dx * 0.006);
+    if (!a || !mapOn()) return;
+    const [W, H] = viewSize();
+    if (a.type === 'tap') return mapTap(a.x, a.y, W, H);
+    if (a.type === 'zoom') Object.assign(map, zoomAt(map, W, H, world.box, a, a.factor));
+    if (a.type === 'zoom' || a.type === 'pan') { panBy(a.dx, a.dy); soon(); }
+  };
   const view = $('view');
   let touch = IDLE;
+  view.addEventListener('wheel', e => { if (!mapOn()) return; e.preventDefault(); const [W, H] = viewSize(), box = view.getBoundingClientRect(); Object.assign(map, zoomAt(map, W, H, world.box, { x: e.clientX - box.left, y: e.clientY - box.top }, Math.exp(-e.deltaY * 0.002))); map.follow = false; soon(); }, { passive: false });
+  view.addEventListener('gesturestart', e => { if (mapOn()) e.preventDefault(); });  // iOS: the page itself must not zoom
+  $('zoomIn').addEventListener('click', () => zoomBy(1.5));
+  $('zoomOut').addEventListener('click', () => zoomBy(1 / 1.5));
+  $('mapMe').addEventListener('click', () => { Object.assign(map, { follow: true, pin: false }); render(); });
   for (const [name, type] of [['pointerdown', 'down'], ['pointermove', 'move'], ['pointerup', 'up'], ['pointercancel', 'cancel']]) view.addEventListener(name, e => {
     if (type === 'down') view.setPointerCapture(e.pointerId);
     const box = view.getBoundingClientRect();
