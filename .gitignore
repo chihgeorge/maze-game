@@ -3,3 +3,4 @@
 __pycache__/
 osm.json
 .site/
+node_modules/
