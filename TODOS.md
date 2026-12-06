@@ -32,7 +32,20 @@ After shops were measured to the corridor itself, 186 shops count as reachable, 
 - Why: 6 pieces span two or more buildings (for example one 2F piece joins ノースゲートビルディング, ヨドバシ梅田タワー and グランフロント大阪 南館). These are sourced walks between buildings; today routes use guessed 館內上下 connectors there.
 - Pros: cross-building routes get a real path and a distance; the Hankyu side no longer depends only on `g09`.
 - Cons: routes would pass corridors nobody has confirmed, so the step list must mark them; street-level paths once pulled underground routes up (see the comment at `tools/extract_corridor.py:49`), so a rule must stop that.
-- Context: in this round `upper.edges` is for free walking only (`docs/designs/pre-check-indoor-corridors.md`, step 2). Start at `plan()` in `index.html`, which gives only `world.data.edges` to `findRoute`.
+- Context: in this round `upper.edges` is for free walking only (`docs/designs/pre-check-indoor-corridors.md`, step 2). Since D8, `plan()` in `index.html` tries `world.data.edges` first and `world.roamEdges` only when that gives no route; what remains is the 11 stairs and using these corridors for every route.
 - Depends on: the on-site walk of 2026-12-19, to learn whether the OSM level tags can be trusted.
 
 - [ ] QA 2026-12-05 ISSUE-002 (low): a building name on the flat map can sit under a map button (「HEP NAVIO」 under 定位我 at 375 px). Names avoid each other and the screen edge only.
+
+## Left open by the review of 2026-12-06
+
+- The fallback to the 1F and 2F corridors (D8) also runs when the step-free switch is on. All 277 `upper.edges` are typed `flat`, so the switch removes none of them. Decide: skip the fallback then, or say more than 「未確認」.
+- `describe()` in `index.html` takes 「未確認」 from the last node of a joined flat stretch. A 1F or 2F stretch followed by an underground one in the same line is not marked. No such route exists from the fixed start of `tools/zone_reach.js`; other starts were not probed.
+- `buildPlaces()` in `index.html` decides "reachable" from the underground anchors only, so 3 zones of イノゲート大阪 get a route from `plan()` while their note says there is none.
+- A drag forward that starts while the walker moves becomes a drag of the next stretch when the walker arrives (`scrubTo`). Not reproduced on a phone.
+- No `lostpointercapture` handling in the view's gesture code: a pointer that never ends would block later gestures until a reload. No known trigger.
+- 指南針 pressed on, off, on within 3 seconds: the first timer can switch the second one off.
+- While the walker is held between two nodes, 從這裡找路 and 回到找路畫面 are hidden, and 定位我 does nothing without saying so.
+- The D8 order (underground first) has no check in `selfCheck()`; only `tally()` shows a change.
+- `tools/coverage.py` has two fixed numbers in its text (「10 棟」 and 「94」).
+- `v51` in `data/umeda-zones.json` is typed 電梯 between 1F and 2F while its source says the ride changes at 3F. This follows decision D4; a 1F to 3F connector would say it better.

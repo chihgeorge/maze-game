@@ -5,7 +5,7 @@ Branch: main
 Repo: chihgeorge/maze-game
 Status: APPROVED
 Mode: Builder
-Supersedes: georgechih-main-design-20261204-150751.md (different topic; that doc covers map controls and stays in force)
+Supersedes: an earlier local-only design doc of 2026-12-04 (different topic; that doc covers map controls and stays in force)
 
 ## Problem Statement
 

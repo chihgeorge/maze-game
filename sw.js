@@ -2,10 +2,11 @@
 // The network is tried first for 3 seconds so a fresh copy wins when there is one; otherwise the saved copy is used.
 const CACHE = 'umeda-v3', FILES = ['./', 'index.html', 'data/umeda-underground.json', 'data/umeda-zones.json', 'data/umeda-zone-anchors.json', 'data/umeda-buildings.json', 'data/umeda-outlines.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+// Older caches go: a saved copy from an earlier version must never answer for this one.
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  const saved = () => caches.match(e.request, { ignoreSearch: true });
+  const saved = () => caches.open(CACHE).then(c => c.match(e.request, { ignoreSearch: true }));
   const fresh = fetch(e.request).then(r => {
     if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
     return r;

@@ -148,7 +148,7 @@
 <section id="roamUi" hidden data-h="low" aria-label="自由逛的操作">
   <button type="button" id="roamHandle"></button>
   <div id="roamTop"><p id="roamWhere"></p><button type="button" id="roamPlan">從這裡找路</button></div>
-  <button type="button" id="roamStop" class="main" hidden>停在下一個點</button>
+  <button type="button" id="roamStop" class="main" hidden>停</button>
   <div id="roamNow" class="rows"></div>
   <h2 id="roamLinksHead" hidden>這裡可以去</h2>
   <div id="roamLinks" class="rows" role="group" aria-label="這裡可以去"></div>
@@ -326,7 +326,7 @@ function joinMap(joins, nodeById) {
   return out;
 }
 // From a 1F or 2F corridor node: the nearest node along the corridors that lies in a zone, and the metres to it.
-// null when no zone can be walked to. Routes do not use these corridors; this only picks where a route starts.
+// null when no zone can be walked to. This only picks where a route starts; plan() uses these corridors only when the underground gives no route.
 function nearestZoned(next, from, zoneOf) {
   const dist = { [from]: 0 }, done = new Set();
   for (;;) {
@@ -491,6 +491,8 @@ function matchRows(list, chip, text) {
   return { rows: hit.slice(0, MAX_ROWS), more: Math.max(0, hit.length - MAX_ROWS) };
 }
 
+// Where 停 leaves the walker in free walking: where it is, or at the end of the stretch when that is under half a metre away.
+const holdAt = (t, total) => t < total - 0.5 ? t : total;
 const playLabel = (t, total, playing) => playing ? '停' : t <= 0 ? '開始走' : t >= total - 0.05 ? '從頭再走' : '繼續走';
 
 // ---- Records on this device only. st is a Storage or null; every function takes the key, so checks never touch real records. ----
@@ -864,6 +866,15 @@ function selfCheck() {
   check(matchRows(many, null, '店').rows.length === MAX_ROWS && matchRows(many, null, '店').more === 5, 'at most 30 rows, and the rest are counted');
 
   check(playLabel(0, 100, false) === '開始走' && playLabel(40, 100, true) === '停' && playLabel(40, 100, false) === '繼續走' && playLabel(100, 100, false) === '從頭再走', 'the four play labels');
+  check(holdAt(40, 317) === 40 && holdAt(316.8, 317) === 317 && holdAt(0, 15) === 0, '停 holds the walker where it is, not at the next node');
+  {  // roamHold on the real state, put back after: held in the middle of a stretch, not held half a metre from its end, and no change when nothing moves
+    const w = { ...walk }, h = roam.held;
+    Object.assign(walk, { playing: true, t: 40, total: 317, target: 317 }); roamHold(); const mid = roam.held && walk.target === 40;
+    walk.playing = false; roamHold(); const still = roam.held && walk.target === 40;
+    Object.assign(walk, { playing: true, t: 316.8, target: 317 }); roamHold();
+    check(mid && still && !roam.held && walk.target === 317, '停 sets held in the middle of a stretch only, and a second 停 changes nothing');
+    Object.assign(walk, w); roam.held = h;
+  }
 
   const K = 'umeda.confirm.selfcheck';
   let st = fakeStorage();
@@ -970,7 +981,7 @@ const ui = { layout: 'plan', view: 'first', chip: null, text: '', fromText: '', 
 const world = { street: [], edges: [], roamEdges: [], marks: [], outlines: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, counts: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
 const store = probeStorage((() => { try { return window.localStorage; } catch { return null; } })());
 const mem = { links: loadRecords(store, LINK_KEY), records: loadRecords(store, CONFIRM_KEY), walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
-const roam = { at: null, zone: null, ang: 0, note: '', exits: [], put: null, shop: null, arrows: [], scrub: null };  // arrows: where the floor arrows were last drawn; scrub: a drag forward in progress  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
+const roam = { at: null, zone: null, ang: 0, note: '', exits: [], put: null, shop: null, arrows: [], scrub: null, held: false };  // arrows: where the floor arrows were last drawn; scrub: a drag forward in progress; held: stopped between two nodes, the route kept  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
 // The flat map of free walking. pin: the player chose the floor, so it no longer follows the walker. follow: the centre follows the walker.
 const map = { cx: 0, cy: 0, span: 150, floor: -1, follow: true, pin: false, fix: null, heading: null };  // fix: the last position { x, y, acc }; heading: compass degrees
 const mapOn = () => ui.layout === 'roam' && ui.view === 'top';
@@ -1271,7 +1282,7 @@ function paintHud(cam) {
   if (here !== null) { floor.className = `floor f${here}`; floor.textContent = floorName(here); }
   let arrow = '', text;
   if (!world.data) text = '載入地圖中…';
-  else if (ui.layout === 'roam') text = walk.playing ? '走路中…' : roamWhere(true);
+  else if (ui.layout === 'roam') text = walk.playing ? '走路中…' : roam.held ? '停在通道中間' : roamWhere(true);
   else if (ui.route === 'pick') text = '選一個目的地';
   else if (ui.route === 'same') text = '起點和目的地在同一個通道點。';
   else if (ui.route === 'none') text = '沒有符合條件的路線。';
@@ -1530,16 +1541,16 @@ function hereAsStart() {
   if (!roam.at) return world.starts.find(p => p.node === roam.zone);
   const n = world.nodeById[roam.at], here = { type: 'station', node: roam.at, name: '你現在的位置', label: '你現在的位置', floor: n.height_order };
   if (n.piece === undefined) return here;
-  const near = nearestZoned(world.next, roam.at, world.upZone);  // routes do not run over the 1F and 2F corridors: start from the nearest zone
+  const near = nearestZoned(world.next, roam.at, world.upZone);  // a route starts from a zone: the nearest one along the corridor
   return near && { ...here, type: 'zone', node: near.zone, lead: near.m ? `先沿通道走約 ${near.m} 公尺到 ${world.zoneName[near.zone]}` : '' };
 }
 function roamFrom() { const here = hereAsStart(); if (here) { ui.from = here; ui.fromText = $('fromQ').value = here.label; } }
 
 function paintRoam() {
-  const moving = walk.playing, node = roam.at ? world.nodeById[roam.at] : null, floor = node ? node.height_order : zoneFloor(roam.zone);
+  const held = roam.held && !walk.playing, moving = walk.playing || held, node = roam.at ? world.nodeById[roam.at] : null, floor = node ? node.height_order : zoneFloor(roam.zone);
   const row = (text, onClick, ...kids) => { const b = el('button', { type: 'button' }, ...kids, el('span', { textContent: text })); b.addEventListener('click', onClick); return b; };
-  $('roamWhere').replaceChildren(el('span', { className: `floor f${floor}`, textContent: floorName(floor) }), el('span', { textContent: moving ? '走路中…' : `你在 ${roamWhere()}` }));
-  $('roamStop').hidden = !moving;
+  $('roamWhere').replaceChildren(el('span', { className: `floor f${floor}`, textContent: floorName(floor) }), el('span', { textContent: held ? '停在通道中間' : moving ? '走路中…' : `你在 ${roamWhere()}` }));
+  $('roamStop').hidden = !walk.playing;
   roam.exits = moving || !node ? [] : roamExits();
   const moves = $('roamMoves'), links = $('roamLinks'), near = $('roamNear'), now = $('roamNow'), info = $('roamInfo');  // now: always in sight; info and moves: from the half height
   moves.textContent = links.textContent = near.textContent = now.textContent = info.textContent = $('roamExits').textContent = ''; $('roamLinksHead').hidden = true;
@@ -1547,6 +1558,7 @@ function paintRoam() {
   const inZone = up ? world.zoneShops[upZone] ?? [] : node ? [] : world.zoneShops[roam.zone] ?? [];
   $('roamText').hidden = $('roamQuit').hidden = $('roamPlan').hidden = moving; $('roamNearHead').hidden = moving || ((!node || up) && !inZone.length);
   $('roamNearHead').textContent = node && !up ? '附近的店' : `這一層的店（${inZone.length} 家）`;
+  if (held) { const back = walk.pts[walk.marked].node.id; now.append(row('繼續往前走', roamResume), row('回到上一個點（不是走回去的）', () => roamPut(back, null, ''))); }
   if (moving) return;
   const say1 = (text, box = info) => box.append(el('p', { className: 'note', textContent: text }));
   const token = shop => { const pic = el('canvas', { width: 64, height: 64 }); pic.getContext('2d').drawImage(tokenImage(styleOf(shop)), 0, 0, 64, 64); return pic; };
@@ -1597,7 +1609,7 @@ const faceWay = () => { if (roam.at) roam.ang = roamExits()[0]?.ang ?? roam.ang;
 function roamStart(id) {  // id: a corridor node, or a zone
   const node = world.N[id] ? id : world.roamAnchors?.zone_nodes[id]?.[0] ?? null;
   leave(); walk.playing = false; setRoute(null);
-  Object.assign(roam, { at: node, zone: node ? null : id, note: '', put: null, shop: null, scrub: null });
+  Object.assign(roam, { at: node, zone: node ? null : id, note: '', put: null, shop: null, scrub: null, held: false });
   Object.assign(map, { follow: true, pin: false });
   faceWay();
   setLayout('roam');
@@ -1609,9 +1621,13 @@ function roamGo(x) {
   walkTo(walk.total);
   paintRoam();
 }
-// The end of a walk in free walking, or 停: the walker now stands on the last node passed.
+// 停, or a tap on the map while walking: the walker stops where it is. The route stays, so it can go on; roam.at is still the node it left.
+function roamHold() { if (!walk.playing) return; walk.target = holdAt(walk.t, walk.total); roam.held = walk.target < walk.total; }
+function roamResume() { roam.held = false; walkTo(walk.total); paintRoam(); }
+// The end of a walk in free walking: the walker now stands on the last node passed.
 function roamArrive() {
   if (walk.playing || walk.pts.length < 2) return;
+  if (roam.held) { paintRoam(); render(); return say('已停在通道中間'); }
   const i = Math.max(1, walk.marked);
   roam.at = walk.pts[i].node.id; roam.ang = walk.pts[i - 1].ang;
   setRoute(null);
@@ -1625,16 +1641,17 @@ function roamTake(l) {
 // 「定位我」: one reading for each press, no tracking. The fix has no floor, so the floor the map shows is used.
 function gpsSay(text) { roam.note = text; paintRoam(); say(text); }
 function findMe() {
-  if (walk.playing || roam.scrub) return;
+  if (walk.playing || roam.scrub || roam.held) return;
   if (!navigator.geolocation) return gpsSay('這台裝置不能定位。');
   gpsSay('定位中…位置只在這台裝置上使用，不會送出。');
   navigator.geolocation.getCurrentPosition(pos => {
+    if (ui.layout !== 'roam') return;  // the player left free walking while the reading was on its way: it must not touch the planned route
     const at = drawAt(world.origin, pos.coords.latitude, pos.coords.longitude), acc = pos.coords.accuracy, f = map.floor;
     const nodes = Object.keys(world.N).filter(id => world.nodeById[id].height_order === f).map(id => ({ id, ...world.N[id] }));
     const r = placeFromFix(at, acc, nodes, world.box);
     map.fix = r.type === 'outside' ? null : { ...at, acc };
     if (r.type === 'outside') return gpsSay('你不在梅田的地圖範圍內。');
-    if (walk.playing || roam.scrub) return render();  // the walker set off while the reading was on its way: only the dot is drawn
+    if (walk.playing || roam.scrub || roam.held) return render();  // the walker set off, or stands held on its route, while the reading was on its way: only the dot is drawn
     if (r.type === 'moved') { Object.assign(map, { follow: true, floor: f, pin: true }); return roamPut(r.node, null, `已移到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以你選的為準。`); }
     Object.assign(map, { cx: at.x, cy: at.y, follow: false });
     gpsSay(r.type === 'poor' ? `定位不準（約 ${r.acc} 公尺），請在地圖上點你的位置。` : `附近 ${GPS_NEAR_M} 公尺內沒有收錄的通道（定位誤差約 ${r.acc} 公尺）。`);
@@ -1661,7 +1678,7 @@ async function compass() {
 }
 // The drag forward in first person. px: pixels the finger is above where it went down.
 function scrubTo(px) {
-  if (walk.playing || !roam.at) return;
+  if (walk.playing || roam.held || !roam.at) return;
   if (!roam.scrub) {
     const exit = scrubExit(roam.exits, roam.ang + walk.look);
     roam.scrub = { exit, ang: roam.ang, look: walk.look };
@@ -1684,9 +1701,10 @@ function roamCancel() {
   setRoute(null); roam.ang = s.ang; walk.look = s.look;
   paintRoam(); render();
 }
-// A tap on the flat map: walk there along the corridors, or say why not. A tap while walking stops at the next node.
+// A tap on the flat map: walk there along the corridors, or say why not. A tap while walking stops the walker where it is.
 function mapTap(x, y, W, H) {
-  if (walk.playing) { walk.target = Math.min(walk.target, corner(1)); return; }
+  if (walk.playing) return roamHold();
+  if (roam.held) return;  // stopped between two nodes: the panel has the two ways on
   const scene = mapScene(W, H), move = tapMove(pickTarget({ x, y }, scene.marks, scene.shops, scene.segs), scene, roam.at, to => findRoute(world.roamEdges, roam.at, to));
   if (!move) return;
   Object.assign(roam, { put: null, shop: null });
@@ -1722,7 +1740,7 @@ function panBy(dx, dy) { const [W, H] = viewSize(), k = mapScale(map, W, H); Obj
 function roamPut(node, zone, note) {  // the walker now stands on a node, or in a zone that has no corridors
   if (roam.scrub) return;
   setRoute(null);
-  Object.assign(roam, { at: node, zone, note, put: null, shop: null });
+  Object.assign(roam, { at: node, zone, note, put: null, shop: null, held: false });
   faceWay();
   paintRoam(); render();
   say(`你在 ${roamWhere()}`);
@@ -1764,9 +1782,10 @@ function buildPlaces(data) {
 function begin(data, zones, anchors, buildings, outlines) {
   world.data = data;
   // Building shapes for the flat map. An older saved file, or none: the map draws without them.
+  const nameOf = Object.fromEntries((buildings?.buildings ?? []).map(b => [b.source, b.name]));  // the buildings file renames a repeated name; its name is the one the zones use
   world.outlines = (outlines?.buildings ?? []).filter(b => b.outline?.length).map(b => {
     const xs = b.outline.flatMap(r => r.filter((_, i) => i % 2 === 0)), ys = b.outline.flatMap(r => r.filter((_, i) => i % 2));
-    return { ...b, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+    return { ...b, name: nameOf[b.source] ?? b.name, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
   });
   if (zones && anchors && buildings) {
     const b = buildingZones(zones, buildings.buildings);
@@ -1783,7 +1802,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   // Shops outside every named building (data/umeda-buildings.json street): shown on the flat map only. An older saved file has none.
   // shortcut: no route to them and the map has floors B2 to 2F only, so the few on 3F and up are not shown; upgrade when streets get corridors.
   world.street = world.origin ? (buildings?.street ?? []).map(s => ({ ...s, floor: s.level, street: true, draw: drawAt(world.origin, s.lat, s.lon) })) : [];
-  check(world.street.every(s => s.name.ja && Number.isFinite(s.draw.x + s.draw.y) && Number.isInteger(s.floor)), 'street shops: each has a name, a floor and a place on the map');
+  check(world.street.every(s => s.name?.ja && Number.isFinite(s.draw.x + s.draw.y) && Number.isInteger(s.floor)), 'street shops: each has a name, a floor and a place on the map');
   if (world.origin) check(nodes.every(n => typeof n.lat !== 'number' || Math.hypot(drawAt(world.origin, n.lat, n.lon).x - n.draw.x, drawAt(world.origin, n.lat, n.lon).y - n.draw.y) < 1), 'position: the page and the data file disagree on where a node is');
   world.N = Object.fromEntries(nodes.map(n => [n.id, { x: n.draw.x, y: n.draw.y, h: n.height_order * FLOOR_H }]));
   for (const e of world.edges) for (const id of [e.from, e.to]) world.degree[id] = (world.degree[id] ?? 0) + 1;
@@ -1856,7 +1875,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   $('change').addEventListener('click', () => toPlan(true));
   $('roam').addEventListener('click', () => roamStart(ui.from.node));
   $('roamHere').addEventListener('click', () => { if (walk.pts.length > 1) roamStart(walk.pts[pose(walk.t).i].node.id); });
-  $('roamStop').addEventListener('click', () => { walk.target = Math.min(walk.target, corner(1)); });
+  $('roamStop').addEventListener('click', roamHold);
   $('roamL').addEventListener('click', () => lookBy(-Math.PI / 6));
   $('roamR').addEventListener('click', () => lookBy(Math.PI / 6));
   $('roamPlan').addEventListener('click', () => { roamFrom(); plan(); $('q').focus(); });
@@ -1878,7 +1897,7 @@ function begin(data, zones, anchors, buildings, outlines) {
       const [W, H] = viewSize(), step = Math.min(W, H) / 4;
       panBy(act.pan[0] * step, act.pan[1] * step); return render();
     }
-    if (walk.playing || roam.scrub || e.shiftKey || !KEY[e.key]) return;
+    if (walk.playing || roam.scrub || roam.held || e.shiftKey || !KEY[e.key]) return;
     const x = roam.exits.find(x => KEY[e.key](x.turn));
     if (x) { e.preventDefault(); roamGo(x); }
   });
@@ -1903,9 +1922,9 @@ function begin(data, zones, anchors, buildings, outlines) {
     if (a.type === 'scrubTo') return scrubTo(a.px);
     if (a.type === 'scrubEnd') return scrubEnd(a.px);
     if (a.type === 'scrubCancel') return roamCancel();
-    if (!mapOn()) {  // first person: a tap on a floor arrow takes that way out; a tap while walking stops at the next node
+    if (!mapOn()) {  // first person: a tap on a floor arrow takes that way out; a tap while walking stops the walker where it is
       if (a.type !== 'tap') return;
-      if (walk.playing) { walk.target = Math.min(walk.target, corner(1)); return; }
+      if (walk.playing) return roamHold();
       const hit = nearestPt(a, roam.arrows, ARROW_PX);
       return hit ? roamGo(roam.arrows[hit.i].exit) : undefined;
     }
