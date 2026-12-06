@@ -29,6 +29,10 @@ function count(sourcedOnly) {
   const shops = z => made.shops[z]?.length ?? 0, all = zones.zones.filter(z => z.id !== 'ground');
   return { zones: routed.length, of_zones: all.length, shops: routed.reduce((n, z) => n + shops(z), 0), of_shops: all.reduce((n, z) => n + shops(z.id), 0), routed };
 }
+// self-check: the data files the page reads, the files the service worker saves and the files deploy.sh copies are the same list
+const names = (text, re) => [...text.matchAll(re)].map(m => m[1]).sort().join(' '), sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), sh = fs.readFileSync(path.join(root, 'tools', 'deploy.sh'), 'utf8');
+const read_ = names(page, /(?:readData|optional)\('([\w-]+)'\)/g), saved = names(sw, /'data\/([\w-]+)\.json'/g), sent = names(sh, /data\/([\w-]+)\.json/g);
+if (!read_ || read_ !== saved || read_ !== sent) { console.error(`zone_reach: the data file lists differ\n  index.html: ${read_}\n  sw.js:      ${saved}\n  deploy.sh:  ${sent}`); process.exit(1); }
 const guesses = count(false), sourced = count(true);
 // self-check: taking links away can never add a zone
 if (!sourced.routed.every(z => guesses.routed.includes(z))) { console.error('zone_reach: a zone is routed with sourced links only but not with guesses'); process.exit(1); }

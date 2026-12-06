@@ -39,13 +39,42 @@ After shops were measured to the corridor itself, 186 shops count as reachable, 
 
 ## Left open by the review of 2026-12-06
 
-- The fallback to the 1F and 2F corridors (D8) also runs when the step-free switch is on. All 277 `upper.edges` are typed `flat`, so the switch removes none of them. Decide: skip the fallback then, or say more than 「未確認」.
 - `describe()` in `index.html` takes 「未確認」 from the last node of a joined flat stretch. A 1F or 2F stretch followed by an underground one in the same line is not marked. No such route exists from the fixed start of `tools/zone_reach.js`; other starts were not probed.
 - `buildPlaces()` in `index.html` decides "reachable" from the underground anchors only, so 3 zones of イノゲート大阪 get a route from `plan()` while their note says there is none.
 - A drag forward that starts while the walker moves becomes a drag of the next stretch when the walker arrives (`scrubTo`). Not reproduced on a phone.
 - No `lostpointercapture` handling in the view's gesture code: a pointer that never ends would block later gestures until a reload. No known trigger.
-- 指南針 pressed on, off, on within 3 seconds: the first timer can switch the second one off.
 - While the walker is held between two nodes, 從這裡找路 and 回到找路畫面 are hidden, and 定位我 does nothing without saying so.
-- The D8 order (underground first) has no check in `selfCheck()`; only `tally()` shows a change.
 - `tools/coverage.py` has two fixed numbers in its text (「10 棟」 and 「94」).
 - `v51` in `data/umeda-zones.json` is typed 電梯 between 1F and 2F while its source says the ride changes at 3F. This follows decision D4; a 1F to 3F connector would say it better.
+
+## Left open by the ship review of 2026-12-06
+
+- With the step-free or no-stairs switch on, a route no longer falls back to the 1F and 2F corridors (owner's decision of 2026-12-06): it says 「沒有符合條件的路線」. To offer these corridors again under the switches, each `upper.edges` entry first needs a checked type.
+- Two of the four joins pair an underground node at B1 with a 1F node. A route over one changes the floor badge from B1 to 1F with no step that says to go up, and the first-person walk jumps one floor.
+- A floor button sets `map.pin`, and `roamPut` never clears it: after a move to another floor the map stays on the old floor until 回到我.
+- `sw.js`: the activate step deletes every cache on the origin, not only those named `umeda-`; and a network answer that is not ok is returned even when a saved copy exists.
+- No check runs `sw.js`. It was checked by hand in a browser on 2026-12-06 (one cache `umeda-v3`; one saved page after visits with `?fps` and `?fps&dpr=1.5`).
+- `tools/zone_reach.js` builds the join edges by its own rule, not the page's `joinEdges`.
+- `tools/deploy.sh` does not run `node tools/zone_reach.js` before it deploys.
+- The same building name on two outlines shares one outline lookup (`drawMap`).
+- A view of zero size gives NaN in `clampMap` and `fitSpan`. No known trigger.
+- A late 定位我 reading can arrive after the player left free walking and came back.
+- `paintTools` writes the DOM and reads `offsetHeight` on every frame. Not measured.
+- `tools/coverage.py` writes names into markdown unescaped, and stops with IndexError if a `PLAN.md` heading is renamed.
+- The filter that drops join steps from the step list (`paintSteps`) has no check in `selfCheck()`; it was measured in a browser (2 of 14 sampled join routes showed a 0 m line before, 0 after).
+
+## Deferred from plan: docs/designs/find-missing-shops-and-links.md
+
+All P1. Research stops on 2026-12-10.
+
+- 大阪駅 B1–3F: links between floors (target: 78 shops).
+- グランフロント南館・北館: links between floors.
+- 大阪駅前第1〜第4ビル: 1F and 2F links.
+- HEP FIVE: links between floors.
+- 大阪富国生命ビル: links between floors.
+- ノースゲートビルディング: only B1–1F is done.
+- Group A: search for a source for the 10 buildings.
+- Group B: a second source for the 19 unplaced shops; zones ガーデンアベニュー and 阪急サン広場地下通り.
+- Group C: place the 6 OpenStreetMap nodes shared with the underground; link component 6.
+- Group E: check the 58 multi-floor shops of the four department stores.
+- Record the numbers in `PLAN.md` at the cutoff, with a before figure for sourced-only coverage.

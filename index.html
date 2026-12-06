@@ -873,7 +873,15 @@ function selfCheck() {
     walk.playing = false; roamHold(); const still = roam.held && walk.target === 40;
     Object.assign(walk, { playing: true, t: 316.8, target: 317 }); roamHold();
     check(mid && still && !roam.held && walk.target === 317, '停 sets held in the middle of a stretch only, and a second 停 changes nothing');
+    Object.assign(walk, { playing: true, t: 40, target: 317 }); roam.held = false; mapTap(0, 0, 100, 100);
+    check(roam.held && walk.target === 40, 'a tap on the flat map while walking stops the walker where it is');
     Object.assign(walk, w); roam.held = h;
+  }
+  {  // routeFor: the underground route wins even when the 1F/2F way is shorter, and the 1F/2F way is used only when underground gives none
+    const e = (from, to, length_m, source) => ({ from, to, direction: 'both', length_m, type: 'flat', source }), under = [e('a', 'b', 100, 'under')], up = [e('a', 'c', 1, 'up'), e('c', 'b', 1, 'up')];
+    const w = edges => ({ zones: null, data: { edges }, roamEdges: [...edges, ...up] });
+    check(routeFor(w(under), 'a', 'b').every(s => s.edge.source === 'under') && routeFor(w([]), 'a', 'b')?.length === 2 && routeFor({ zones: null, data: { edges: [] }, roamEdges: [] }, 'a', 'b') === null, 'a route uses the 1F and 2F corridors only when the underground gives none');
+    check(routeFor(w([]), 'a', 'b', ['stairs']) === null, 'with the step-free or no-stairs switch on, a route does not fall back to the 1F and 2F corridors');
   }
 
   const K = 'umeda.confirm.selfcheck';
@@ -1343,7 +1351,7 @@ function paintSteps() {
   const add = (text, floor) => ol.append(el('li', {}, el('span', { className: `floor f${floor}`, textContent: floorName(floor) }), ' ' + text));
   if (ui.from.lead) add(ui.from.lead, ui.from.floor);
   for (const part of ui.parts) {
-    if (part.steps) { for (const line of describe(part.steps, world.nodeById)) add(line.text + (line.hours ? `（這段 ${line.hours} 才通）` : ''), line.floor); continue; }
+    if (part.steps) { for (const line of describe(part.steps.filter(s => s.edge.source !== 'join'), world.nodeById)) add(line.text + (line.hours ? `（這段 ${line.hours} 才通）` : ''), line.floor); continue; }
     const c = part.link.edge.link, words = linkLine(part.link, world.zoneName, $('stepFree').checked), floor = floorNum(world.zones.zones.find(z => z.id === part.link.edge.zoneTo)?.floor);
     add(words.text, floor);
     const li = ol.lastChild, old = validRecord(mem.links, c.id);
@@ -1418,14 +1426,18 @@ function setLayout(layout) {
 }
 
 // ---- Actions ----
+// The route between two nodes. Underground first. The 1F and 2F corridors come from OpenStreetMap and nobody has checked them on site, so a route uses them
+// only when the underground network alone gives none (design decision D8; always using them rerouted 429 of 1,056 routes over guesses).
+// With the step-free or no-stairs switch on (ban not empty) it does not use them at all: all of them are typed flat, so the switch cannot tell which have steps.
+function routeFor(w, from, to, ban = []) {
+  const route = (base, anchors) => findRoute(w.zones ? [...base, ...zoneEdges(w.zones, anchors, from, to)] : base, from, to, ban);
+  return route(w.data.edges, w.anchors) ?? (ban.length ? null : route(w.roamEdges, w.roamAnchors));
+}
 // Works out the route from the chosen start, destination and switches, and shows it from 0 metres in the plan layout.
 function plan() {
   leave();
   const ban = $('stepFree').checked ? STEP_FREE_BAN : $('noStairs').checked ? ['stairs'] : [];
-  const route = (base, anchors) => findRoute(world.zones ? [...base, ...zoneEdges(world.zones, anchors, ui.from.node, ui.to.node)] : base, ui.from.node, ui.to.node, ban);
-  // Underground first. The 1F and 2F corridors come from OpenStreetMap and nobody has checked them on site, so a route uses them
-  // only when the underground network alone gives none (design decision D8; always using them rerouted 429 of 1,056 routes over guesses).
-  const steps = !ui.from || !ui.to ? null : ui.from.node === ui.to.node ? [] : route(world.data.edges, world.anchors) ?? route(world.roamEdges, world.roamAnchors);
+  const steps = !ui.from || !ui.to ? null : ui.from.node === ui.to.node ? [] : routeFor(world, ui.from.node, ui.to.node, ban);
   ui.parts = routeParts(steps ?? []);
   ui.route = !ui.from || !ui.to ? 'pick' : !steps ? 'none' : ui.parts.length ? 'ok' : 'same';
   setRoute(ui.parts.find(p => p.steps)?.steps);  // the walk view covers the first corridor stretch; the step list covers everything
@@ -1652,7 +1664,7 @@ function findMe() {
     map.fix = r.type === 'outside' ? null : { ...at, acc };
     if (r.type === 'outside') return gpsSay('你不在梅田的地圖範圍內。');
     if (walk.playing || roam.scrub || roam.held) return render();  // the walker set off, or stands held on its route, while the reading was on its way: only the dot is drawn
-    if (r.type === 'moved') { Object.assign(map, { follow: true, floor: f, pin: true }); return roamPut(r.node, null, `已移到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以你選的為準。`); }
+    if (r.type === 'moved') { Object.assign(map, { follow: true, floor: f }); return roamPut(r.node, null, `已移到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以你選的為準。`); }
     Object.assign(map, { cx: at.x, cy: at.y, follow: false });
     gpsSay(r.type === 'poor' ? `定位不準（約 ${r.acc} 公尺），請在地圖上點你的位置。` : `附近 ${GPS_NEAR_M} 公尺內沒有收錄的通道（定位誤差約 ${r.acc} 公尺）。`);
     render();
@@ -1671,10 +1683,10 @@ async function compass() {
   const on = e => { const h = headingOf(e); if (h === null) return; map.heading = h; drawn ||= requestAnimationFrame(() => { drawn = 0; if (mapOn() && !walk.playing) render(); }); };
   const names = ['deviceorientationabsolute', 'deviceorientation'];
   for (const n of names) addEventListener(n, on);
-  compassOff = () => { for (const n of names) removeEventListener(n, on); };
+  const mine = compassOff = () => { for (const n of names) removeEventListener(n, on); };
   b.setAttribute('aria-pressed', 'true');
   gpsSay('指南針已開。地下的方向僅供參考。');
-  setTimeout(() => { if (compassOff && map.heading === null) { compass(); gpsSay('這台裝置沒有指南針。'); } }, 3000);
+  setTimeout(() => { if (compassOff === mine && map.heading === null) { compass(); gpsSay('這台裝置沒有指南針。'); } }, 3000);
 }
 // The drag forward in first person. px: pixels the finger is above where it went down.
 function scrubTo(px) {
@@ -1835,7 +1847,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   if (zones && anchors) Object.assign(world, { zones, anchors, zoneName: Object.fromEntries(zones.zones.map(z => [z.id, `${z.facility} ${z.floor}`])) });
   if (world.zones) world.links = roamLinks(zones, world.roamAnchors);
   // Marks on the map: a connector with a known spot, and a join. A connector known only by its zone has no mark.
-  world.marks = [...new Set([...Object.keys(world.links.byNode).filter(id => world.links.byNode[id].some(l => !l.loose)), ...Object.keys(world.joins)])];
+  world.marks = [...new Set([...Object.keys(world.links.byNode).filter(id => world.links.byNode[id].some(l => !l.loose)), ...Object.keys(world.joins)])].filter(id => world.N[id]);
   for (const x of data.exits) (world.exitsAt[x.nearest_node] ??= []).push(x);
   check(Object.keys(world.links.byNode).every(id => world.N[id]), 'a connector is anchored to a corridor node that is not in the data');
   // A shop on a public passage is on that passage's floor. OpenStreetMap tags some one floor lower than the passage beside them:
@@ -1890,7 +1902,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   const KEY = { ArrowUp: t => Math.abs(t) < 60, ArrowDown: t => Math.abs(t) > 150, ArrowLeft: t => t <= -30 && t >= -150, ArrowRight: t => t >= 30 && t <= 150 };
   addEventListener('keydown', e => {
     if (ui.layout !== 'roam' || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
-    const act = mapOn() && mapKey(e.key, e.shiftKey);
+    const act = mapOn() && !e.ctrlKey && !e.metaKey && !e.altKey && mapKey(e.key, e.shiftKey);
     if (act) {
       e.preventDefault();
       if (act.zoom) return zoomBy(act.zoom);

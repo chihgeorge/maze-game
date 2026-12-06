@@ -8,7 +8,8 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   const saved = () => caches.open(CACHE).then(c => c.match(e.request, { ignoreSearch: true }));
   const fresh = fetch(e.request).then(r => {
-    if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+    // One copy per file, saved without the query: a visit with ?fps or ?dpr must not leave an old page behind.
+    if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request.url.split('?')[0], copy)); }
     return r;
   });
   const slow = new Promise(done => setTimeout(done, 3000)).then(saved);
