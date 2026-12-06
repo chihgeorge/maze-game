@@ -1655,7 +1655,7 @@ The owner answered every gate item (UC1 lift the gate and build everything; UC2 
 
 ## 1F and 2F corridors (2026-12-04)
 
-Built from `docs/designs/pre-check-indoor-corridors.md` (tasks T1–T10). `data/umeda-underground.json` has a new field `upper`: 276 nodes, 277 edges, 11 pieces, 4 joins. Free walking uses it; routes do not. Measured numbers and the changes from the reviewed design are in that document under "Implementation notes". Open: T11 and T12 (north gate, 94 places, table of 10 buildings; cutoff 2026-12-10), then /qa and a real phone.
+Built from `docs/designs/pre-check-indoor-corridors.md` (tasks T1–T10). `data/umeda-underground.json` has a new field `upper`: 276 nodes, 277 edges, 11 pieces, 4 joins. Free walking uses it; routes do not. (Changed later by D8 of `docs/designs/find-missing-shops-and-links.md`: a route tries the underground network first and uses the 1F and 2F corridors only when that gives no route, and never when 避開樓梯 or 完全無階梯 is on.) Measured numbers and the changes from the reviewed design are in that document under "Implementation notes". Open: T11 and T12 (north gate, 94 places, table of 10 buildings; cutoff 2026-12-10), then /qa and a real phone.
 
 ## Research round before the checks (2026-12-04, T11 and T12)
 

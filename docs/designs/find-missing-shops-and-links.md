@@ -521,3 +521,5 @@ Unresolved: none pending. Owner-kept risks: D4 B, D6 B.
 Next Steps item 2: the owner chose **both** rule changes. Lower `MIN_SHOPS` (up to 271 shops in 166 small buildings), and also keep leveled shops outside named buildings (267, mostly street shops at level 0). Shops with no `level` (550) stay out. Per R4 this runs before the connector edits.
 
 Done the same day (uncommitted): `MIN_SHOPS` 5 → 1; 178 new buildings with 303 shops (the 26 old buildings are unchanged); `street` holds 268 shops outside every named building (215 at 1F). Two different 水野ビル now carry a neighbourhood or OSM id. The page loads with `checkFailed` false; `tally()` reads ok 1056 / same 2 / none 471 (recorded before: ok 1041 / same 2 / none 94). The page does not show `street` yet; that needs `index.html`.
+
+Since then: these changes are committed, and the flat map in free walking shows the `street` shops on floors B2 to 2F when it is zoomed in (the few on 3F and up are not shown). They have no route; choosing one says it is a street shop outside the recorded buildings and corridors.
