@@ -331,7 +331,7 @@ def main(src, dst):
         },
         "checks": checks,
         "nodes": nodes, "edges": edges, "shops": shops, "exits": exits,
-        # 1F and 2F corridors, for free walking only: not part of the network above, and not used for routes.
+        # 1F and 2F corridors: not part of the network above. The page walks them freely, and routes over them only when the network above gives no route.
         # joins: [underground node id, upper node id] where OpenStreetMap has one node on both.
         "upper": {"nodes": up_nodes, "edges": up_edges, "joins": joins},
     }

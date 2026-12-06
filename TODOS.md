@@ -32,5 +32,50 @@ After shops were measured to the corridor itself, 186 shops count as reachable, 
 - Why: 6 pieces span two or more buildings (for example one 2F piece joins ノースゲートビルディング, ヨドバシ梅田タワー and グランフロント大阪 南館). These are sourced walks between buildings; today routes use guessed 館內上下 connectors there.
 - Pros: cross-building routes get a real path and a distance; the Hankyu side no longer depends only on `g09`.
 - Cons: routes would pass corridors nobody has confirmed, so the step list must mark them; street-level paths once pulled underground routes up (see the comment at `tools/extract_corridor.py:49`), so a rule must stop that.
-- Context: in this round `upper.edges` is for free walking only (`docs/designs/pre-check-indoor-corridors.md`, step 2). Start at `plan()` in `index.html`, which gives only `world.data.edges` to `findRoute`.
+- Context: in this round `upper.edges` is for free walking only (`docs/designs/pre-check-indoor-corridors.md`, step 2). Since D8, `plan()` in `index.html` tries `world.data.edges` first and `world.roamEdges` only when that gives no route; what remains is the 11 stairs and using these corridors for every route.
 - Depends on: the on-site walk of 2026-12-19, to learn whether the OSM level tags can be trusted.
+
+- [ ] QA 2026-12-05 ISSUE-002 (low): a building name on the flat map can sit under a map button (「HEP NAVIO」 under 定位我 at 375 px). Names avoid each other and the screen edge only.
+
+## Left open by the review of 2026-12-06
+
+- `describe()` in `index.html` takes 「未確認」 from the last node of a joined flat stretch. A 1F or 2F stretch followed by an underground one in the same line is not marked. No such route exists from the fixed start of `tools/zone_reach.js`; other starts were not probed.
+- `buildPlaces()` in `index.html` decides "reachable" from the underground anchors only, so 3 zones of イノゲート大阪 get a route from `plan()` while their note says there is none.
+- A drag forward that starts while the walker moves becomes a drag of the next stretch when the walker arrives (`scrubTo`). Not reproduced on a phone.
+- No `lostpointercapture` handling in the view's gesture code: a pointer that never ends would block later gestures until a reload. No known trigger.
+- While the walker is held between two nodes, 從這裡找路 and 回到找路畫面 are hidden, and 定位我 does nothing without saying so.
+- `tools/coverage.py` has two fixed numbers in its text (「10 棟」 and 「94」).
+- `v51` in `data/umeda-zones.json` is typed 電梯 between 1F and 2F while its source says the ride changes at 3F. This follows decision D4; a 1F to 3F connector would say it better.
+
+## Left open by the ship review of 2026-12-06
+
+- With the step-free or no-stairs switch on, a route no longer falls back to the 1F and 2F corridors (owner's decision of 2026-12-06): it says 「沒有符合條件的路線」. To offer these corridors again under the switches, each `upper.edges` entry first needs a checked type.
+- Two of the four joins pair an underground node at B1 with a 1F node. The step list now says 「在這裡上到／下到 …（上下方式未確認）」 there, but the first-person walk still jumps one floor, and nobody knows how the floors join at that point.
+- A floor button sets `map.pin`, and `roamPut` never clears it: after a move to another floor the map stays on the old floor until 回到我.
+- `sw.js`: the activate step deletes every cache on the origin, not only those named `umeda-`; and a network answer that is not ok is returned even when a saved copy exists.
+- No check runs `sw.js`. It was checked by hand in a browser on 2026-12-06 (one cache `umeda-v4`; one saved page after visits with `?fps` and `?fps&dpr=1.5`).
+- `tools/zone_reach.js` builds the join edges by its own rule, not the page's `joinEdges`.
+- `tools/deploy.sh` does not run `node tools/zone_reach.js` before it deploys.
+- The same building name on two outlines shares one outline lookup (`drawMap`).
+- A view of zero size gives NaN in `clampMap` and `fitSpan`. No known trigger.
+- A late 定位我 reading can arrive after the player left free walking and came back.
+- `paintTools` writes the DOM and reads `offsetHeight` on every frame. Not measured.
+- `tools/coverage.py` writes names into markdown unescaped, and stops with IndexError if a `PLAN.md` heading is renamed.
+- The plan summary says 「・無樓梯」 for a route that runs only over an unchecked 1F corridor with no connector (大阪駅 1F ↔ イノゲート大阪 1F, 24 m; 2 of 119,852 pairs). Leave the words out when a corridor step ends on a node with `piece` set.
+- The step list's handling of join steps (`paintSteps`: skip them, and say so when the floor changes) has no check in `selfCheck()`; it was looked at in a browser on 2026-12-06.
+
+## Deferred from plan: docs/designs/find-missing-shops-and-links.md
+
+All P1. Research stops on 2026-12-10.
+
+- 大阪駅 B1–3F: links between floors (target: 78 shops).
+- グランフロント南館・北館: links between floors.
+- 大阪駅前第1〜第4ビル: 1F and 2F links.
+- HEP FIVE: links between floors.
+- 大阪富国生命ビル: links between floors.
+- ノースゲートビルディング: only B1–1F is done.
+- Group A: search for a source for the 10 buildings.
+- Group B: a second source for the 19 unplaced shops; zones ガーデンアベニュー and 阪急サン広場地下通り.
+- Group C: place the 6 OpenStreetMap nodes shared with the underground; link component 6.
+- Group E: check the 58 multi-floor shops of the four department stores.
+- Record the numbers in `PLAN.md` at the cutoff, with a before figure for sourced-only coverage.
