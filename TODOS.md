@@ -61,6 +61,7 @@ After shops were measured to the corridor itself, 186 shops count as reachable, 
 - A late 定位我 reading can arrive after the player left free walking and came back.
 - `paintTools` writes the DOM and reads `offsetHeight` on every frame. Not measured.
 - `tools/coverage.py` writes names into markdown unescaped, and stops with IndexError if a `PLAN.md` heading is renamed.
+- The plan summary says 「・無樓梯」 for a route that runs only over an unchecked 1F corridor with no connector (大阪駅 1F ↔ イノゲート大阪 1F, 24 m; 2 of 119,852 pairs). Leave the words out when a corridor step ends on a node with `piece` set.
 - The step list's handling of join steps (`paintSteps`: skip them, and say so when the floor changes) has no check in `selfCheck()`; it was looked at in a browser on 2026-12-06.
 
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
