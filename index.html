@@ -1351,7 +1351,18 @@ function paintSteps() {
   const add = (text, floor) => ol.append(el('li', {}, el('span', { className: `floor f${floor}`, textContent: floorName(floor) }), ' ' + text));
   if (ui.from.lead) add(ui.from.lead, ui.from.floor);
   for (const part of ui.parts) {
-    if (part.steps) { for (const line of describe(part.steps.filter(s => s.edge.source !== 'join'), world.nodeById)) add(line.text + (line.hours ? `（這段 ${line.hours} 才通）` : ''), line.floor); continue; }
+    if (part.steps) {
+      // A join is one place in two networks, not a walked step. Where its two nodes are on different floors, the list says so:
+      // OpenStreetMap has one point there and does not say how to change floor.
+      let run = [];
+      const flush = () => { for (const line of describe(run, world.nodeById)) add(line.text + (line.hours ? `（這段 ${line.hours} 才通）` : ''), line.floor); run = []; };
+      for (const s of part.steps) {
+        if (s.edge.source !== 'join') { run.push(s); continue; }
+        const a = world.nodeById[s.from].height_order, b = world.nodeById[s.node].height_order;
+        if (a !== b) { flush(); add(`在這裡${b > a ? '上' : '下'}到 ${floorName(b)}（上下方式未確認）`, b); }
+      }
+      flush(); continue;
+    }
     const c = part.link.edge.link, words = linkLine(part.link, world.zoneName, $('stepFree').checked), floor = floorNum(world.zones.zones.find(z => z.id === part.link.edge.zoneTo)?.floor);
     add(words.text, floor);
     const li = ol.lastChild, old = validRecord(mem.links, c.id);
@@ -1901,8 +1912,8 @@ function begin(data, zones, anchors, buildings, outlines) {
   // Arrow keys in free walking: up takes the straightest way, left and right the best way on that side, down turns back.
   const KEY = { ArrowUp: t => Math.abs(t) < 60, ArrowDown: t => Math.abs(t) > 150, ArrowLeft: t => t <= -30 && t >= -150, ArrowRight: t => t >= 30 && t <= 150 };
   addEventListener('keydown', e => {
-    if (ui.layout !== 'roam' || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
-    const act = mapOn() && !e.ctrlKey && !e.metaKey && !e.altKey && mapKey(e.key, e.shiftKey);
+    if (ui.layout !== 'roam' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;  // Ctrl, Cmd and Alt shortcuts stay with the browser
+    const act = mapOn() && mapKey(e.key, e.shiftKey);
     if (act) {
       e.preventDefault();
       if (act.zoom) return zoomBy(act.zoom);

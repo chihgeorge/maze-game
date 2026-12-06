@@ -50,10 +50,10 @@ After shops were measured to the corridor itself, 186 shops count as reachable, 
 ## Left open by the ship review of 2026-12-06
 
 - With the step-free or no-stairs switch on, a route no longer falls back to the 1F and 2F corridors (owner's decision of 2026-12-06): it says 「沒有符合條件的路線」. To offer these corridors again under the switches, each `upper.edges` entry first needs a checked type.
-- Two of the four joins pair an underground node at B1 with a 1F node. A route over one changes the floor badge from B1 to 1F with no step that says to go up, and the first-person walk jumps one floor.
+- Two of the four joins pair an underground node at B1 with a 1F node. The step list now says 「在這裡上到／下到 …（上下方式未確認）」 there, but the first-person walk still jumps one floor, and nobody knows how the floors join at that point.
 - A floor button sets `map.pin`, and `roamPut` never clears it: after a move to another floor the map stays on the old floor until 回到我.
 - `sw.js`: the activate step deletes every cache on the origin, not only those named `umeda-`; and a network answer that is not ok is returned even when a saved copy exists.
-- No check runs `sw.js`. It was checked by hand in a browser on 2026-12-06 (one cache `umeda-v3`; one saved page after visits with `?fps` and `?fps&dpr=1.5`).
+- No check runs `sw.js`. It was checked by hand in a browser on 2026-12-06 (one cache `umeda-v4`; one saved page after visits with `?fps` and `?fps&dpr=1.5`).
 - `tools/zone_reach.js` builds the join edges by its own rule, not the page's `joinEdges`.
 - `tools/deploy.sh` does not run `node tools/zone_reach.js` before it deploys.
 - The same building name on two outlines shares one outline lookup (`drawMap`).
@@ -61,7 +61,7 @@ After shops were measured to the corridor itself, 186 shops count as reachable, 
 - A late 定位我 reading can arrive after the player left free walking and came back.
 - `paintTools` writes the DOM and reads `offsetHeight` on every frame. Not measured.
 - `tools/coverage.py` writes names into markdown unescaped, and stops with IndexError if a `PLAN.md` heading is renamed.
-- The filter that drops join steps from the step list (`paintSteps`) has no check in `selfCheck()`; it was measured in a browser (2 of 14 sampled join routes showed a 0 m line before, 0 after).
+- The step list's handling of join steps (`paintSteps`: skip them, and say so when the floor changes) has no check in `selfCheck()`; it was looked at in a browser on 2026-12-06.
 
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
