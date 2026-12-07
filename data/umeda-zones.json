@@ -1736,7 +1736,7 @@
    "from": "gfo-north-b1",
    "to": "gfo-north-1f",
    "type": "電梯",
-   "name": "グランフロント大阪 北館のエレベーター 北2・北4（B1 と 1F の間）",
+   "name": "グランフロント大阪 北館のエレベーター 北2・北3・北4（B1 と 1F の間）",
    "direction": "both",
    "step_free": "yes",
    "hours": "unknown",
@@ -1746,7 +1746,7 @@
     {
      "source": "gfo-sc-floor-maps",
      "date": "2026-12-07",
-     "claim": "エレベーター「北2」と「北4」は北館 B1 と 1F の両方のフロアマップに描かれている。エスカレーターも両方の図にある。図は停止階を文章では書いていない"
+     "claim": "エレベーター「北2」「北3」「北4」は北館 B1 と 1F の両方のフロアマップに描かれている。エスカレーターも両方の図にある。図は停止階を文章では書いていない"
     },
     {
      "source": "kc-space-access",
@@ -1862,7 +1862,7 @@
    "type": "電梯",
    "name": "グランフロント大阪 北館のエレベーター 北4（6F と 9F の間）",
    "direction": "both",
-   "step_free": "yes",
+   "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
    "verified": "none",

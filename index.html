@@ -1870,6 +1870,8 @@ function begin(data, zones, anchors, buildings, outlines) {
   if (world.zones) world.links = roamLinks(zones, world.roamAnchors);
   if (world.zones) {
     check(zones.connectors.every(c => LINK_TYPE[c.type] || c.type === '館內上下'), 'a connector has a type the route search does not know; it would be routed as unsure');
+    const zoneIds = new Set(zones.zones.map(z => z.id));
+    check(zones.connectors.every(c => zoneIds.has(c.from) && zoneIds.has(c.to) && c.sources.every(s => s.source in zones.sources)), 'a connector names a zone or a source key that the zone file does not have');
     // A floor label floorNum cannot read counts as no floor, so it fails here and is not taken for 1F. Zone nodes come from the anchors file and from building outlines.
     const floorOf = Object.fromEntries(zones.zones.filter(z => /^(B\d+|\d+F)$/.test(z.floor)).map(z => [z.id, floorNum(z.floor)]));
     const ends = [...Object.entries(world.roamAnchors.zone_nodes).flatMap(([z, ids]) => ids.map(id => [z, id])), ...Object.values(anchors.connector_nodes).flatMap(c => Object.entries(c))];
