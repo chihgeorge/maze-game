@@ -47,6 +47,11 @@ if (mustReach.length) { console.error(`zone_reach: not routed by sourced links, 
 //   why_new=the list above routes with stairs and escalators allowed, and zone_routes.js only prints its step-free route; seam=none; no_claim=that the lifts are step-free on site
 const noSteps = ['ekimae2-2f'].filter(z => !count(true, STEP_FREE_BAN).routed.includes(z));
 if (noSteps.length) { console.error(`zone_reach: not on a step-free route by sourced links: ${noSteps.join(' ')}`); process.exit(1); }
+// self-check: the floors this graph gained on 2026-12-07 stay routed from the start as the page builds the graph, and the building shops still land on them
+// Value: protects=阪神梅田本店 7F and 9F, 大阪梅田 2F and ヨドバシ梅田タワー 2F are routed from the default start and carry their building shops; fails_when=a zone's facility or floor stops matching the building data (the shops then land on a generated floor the sourced lifts do not reach), or the floor is cut off;
+//   why_new=the sourced-only list cannot hold them (their way in is a corridor node from the building outline) and zone_routes.js does not read the building shops; seam=none; no_claim=that x01 to x13 are the links used (a dropped link is replaced by a guessed 館內上下 link here; zone_routes.js rides them), sourced-only or step-free reach
+const mustReachGuess = ['twin-south-7f', 'twin-south-9f', 'hankyu-st-2f', 'yodobashi-2f'].filter(z => !guesses.routed.includes(z) || !guesses.shopsOn(z));
+if (mustReachGuess.length) { console.error(`zone_reach: not routed with guesses, or no shop on it: ${mustReachGuess.join(' ')}`); process.exit(1); }
 // self-check: taking links away can never add a zone
 if (!sourced.routed.every(z => guesses.routed.includes(z))) { console.error('zone_reach: a zone is routed with sourced links only but not with guesses'); process.exit(1); }
 if (process.argv.includes('--json')) console.log(JSON.stringify({ start, guesses: { ...guesses, routed: undefined, shopsOn: undefined }, sourced: { ...sourced, routed: undefined, shopsOn: undefined } }));
