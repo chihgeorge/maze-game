@@ -55,6 +55,18 @@ After shops were measured to the corridor itself, 186 shops count as reachable, 
 - `routeFor()` tries underground corridors, underground plus zone links, 1F and 2F corridors, 1F and 2F plus zone links, in that order. So from the two 1F nodes of the underground file (`osm-9014035679`, `osm-8987123750`) a zone link, a guess included, comes before the drawn 1F and 2F corridors: 98 places route over `c37` and `up:osaka-st-b1` (377 m) while the drawn corridors connect at 697 m.
 - With 避開樓梯, corridor-first makes 330 corridor-to-corridor routes ride more escalator edges than before, and some routes that used lift, ramp or passage links are up to 139 m longer (721 m against 582 m). With no switch, 606 have more stairs edges. No connector in the data is checked on site.
 
+## Left open by the ship review of 2026-12-07 (floor links of グランフロント)
+
+No connector fails the check today, so none of these shows on the page now.
+
+- `begin()` in `index.html` checks and filters the connectors only when the buildings file loaded. Without that file a connector that names an unknown zone still makes `zoneEdges()` throw.
+- `buildingZones()` skips the guessed floor link when a hand-written connector joins the two floors. If `badConnectors()` then drops that connector, the two floors have no link.
+- A dropped connector keeps its entry in `anchors.connector_nodes`, so `linkedZones()` still counts its zones as linked.
+- `tools/zone_reach.js` runs `badConnectors()` on the zone file as written; the page runs it after the generated zones and connectors are added.
+- `selfCheck()` covers `badConnectors()` alone: no row with an unknown `from`, and no check of the `begin()` wiring or of the repeated zone id check.
+- One lift ride is one route step per floor at 100 m each (`v80`–`v92`): a ride to 南館 7F reads as five 搭電梯 lines and scores 500 m.
+- `v88` (北館 1F–2F) names lifts 北2 and 北4 only; `v87` also names 北3.
+
 ## Left open by the ship review of 2026-12-06
 
 - With the step-free or no-stairs switch on, a route no longer falls back to the 1F and 2F corridors (owner's decision of 2026-12-06): it says 「沒有符合條件的路線」. To offer these corridors again under the switches, each `upper.edges` entry first needs a checked type.
