@@ -246,7 +246,7 @@ function zoneEdges(zones, anchors, from, to) {
   }
   for (const [z, nodes] of Object.entries(nodesOf)) {
     for (const n of nodes) {
-      add(n, `${z}|in`, 0, { enters: z });
+      add(n, `${z}|in`, 0, zoneById[z].through === false ? {} : { enters: z });  // no tag on a zone that cannot be passed through: after a link, its other links are reached only by way of a corridor node
       for (const id of outs[z]) add(`${z}|out|${id}`, n, 0, { leaves: z });
       if (z === from) add(z, n, 0);
       if (z === to) add(n, z, 0);
@@ -851,6 +851,8 @@ function selfCheck() {
   const ringWorld = { data: { edges: [] }, anchors: doors, zones: ring, roamEdges: [{ from: 'p1', to: 'p2', direction: 'both', type: 'flat', length_m: 50 }], roamAnchors: doors };
   check(routeFor(ringWorld, 'p1', 'p2').length === 1 && routeFor(ringWorld, 'p1', 'p2', ['stairs']).filter(s => s.edge.link).length === 3 && routeFor({ ...ringWorld, roamEdges: [] }, 'p1', 'p2').filter(s => s.edge.link).length === 3,
     'between two doors of one floor the 1F and 2F corridors come before a ride round other floors, which stays when a switch is on or there is no corridor');
+  const upstairs = { ...doors, zone_nodes: { P: ['p1', 'p2'], Q: ['q1', 'q2'] } }, walkUp = { data: { edges: [{ from: 'q1', to: 'q2', direction: 'both', type: 'flat', length_m: 10 }] }, anchors: upstairs, zones: oneLift, roamEdges: [], roamAnchors: upstairs };
+  check(routeFor(walkUp, 'p1', 'p2') === null && routeFor(walkUp, 'p1', 'q2')?.filter(s => s.edge.link).length === 1, 'a ride up, a walk on that floor and the same link back down is not a route');
   const parts = routeParts([...zr('a2', 'a1'), ...zr('a1', 'G')]);
   check(parts.length === 2 && parts[0].steps.length === 1 && parts[1].link.edge.link.id === 'k3', 'a route is cut into a corridor stretch and a connector');
   const words = linkLine(routeParts(zr('a2', 'C'))[0].link, { A: '甲', B: '乙' }, true);
@@ -1476,7 +1478,9 @@ function setLayout(layout) {
 // Zone links come in the same way, after the corridors: each costs a fixed 100 m, not a measured length, so beside real corridors a guessed way up and down looked shorter
 // (after the 1F to 3F links of 大阪駅 were added, 297 of 1,110 corridor-to-corridor routes left the drawn corridors).
 function routeFor(w, from, to, ban = []) {
-  const route = (base, anchors) => findRoute(base, from, to, ban) ?? (w.zones ? findRoute([...base, ...zoneEdges(w.zones, anchors, from, to)], from, to, ban) : null);
+  // A route that rides one link twice only goes round a floor the search cannot see into: it is not a route.
+  const once = r => { const ids = r?.filter(s => s.edge.link).map(s => s.edge.link.id) ?? []; return new Set(ids).size < ids.length ? null : r; };
+  const route = (base, anchors) => findRoute(base, from, to, ban) ?? (w.zones ? once(findRoute([...base, ...zoneEdges(w.zones, anchors, from, to)], from, to, ban)) : null);
   const under = route(w.data.edges, w.anchors), links = under?.filter(s => s.edge.link) ?? [];
   // A route whose last link comes back to the zone its first link left is a ride round other floors between two doors of one floor: the 1F and 2F corridors are tried before it.
   const round = links.length && links[0].edge.zoneFrom === links.at(-1).edge.zoneTo;
