@@ -333,11 +333,6 @@
    "floor": "1F"
   },
   {
-   "id": "ekimae1-2f",
-   "facility": "大阪駅前第1ビル",
-   "floor": "2F"
-  },
-  {
    "id": "ekimae2-1f",
    "facility": "大阪駅前第2ビル",
    "floor": "1F"
@@ -1037,158 +1032,6 @@
      "source": "ekimae2-shinkokai",
      "date": "2026-12-04",
      "claim": "東改札口を出てすぐ正面に第2ビル地下2階への階段とバリアフリーのスロープがあると書かれている"
-    }
-   ]
-  },
-  {
-   "id": "v12",
-   "from": "ekimae1-b2",
-   "to": "ekimae1-b1",
-   "type": "館內上下",
-   "name": "第1ビルの館内（地下2階と地下1階の間）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "飲食店は1つ上の地下1階にもあり、見つからないときは上の階を探すよう書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "v10",
-   "from": "ekimae1-b1",
-   "to": "ground",
-   "type": "館內上下",
-   "name": "第1ビルの館内（地下から1階へ）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "どのビルでも、ビルの中で1階に上がれば地上に出られると書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "v22",
-   "from": "ekimae2-b2",
-   "to": "ekimae2-b1",
-   "type": "館內上下",
-   "name": "第2ビルの館内（地下2階と地下1階の間）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "飲食店は1つ上の地下1階にもあり、見つからないときは上の階を探すよう書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "v20",
-   "from": "ekimae2-b1",
-   "to": "ground",
-   "type": "館內上下",
-   "name": "第2ビルの館内（地下から1階へ）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "どのビルでも、ビルの中で1階に上がれば地上に出られると書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "v32",
-   "from": "ekimae3-b2",
-   "to": "ekimae3-b1",
-   "type": "館內上下",
-   "name": "第3ビルの館内（地下2階と地下1階の間）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "飲食店は1つ上の地下1階にもあり、見つからないときは上の階を探すよう書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "v30",
-   "from": "ekimae3-b1",
-   "to": "ground",
-   "type": "館內上下",
-   "name": "第3ビルの館内（地下から1階へ）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "どのビルでも、ビルの中で1階に上がれば地上に出られると書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "v42",
-   "from": "ekimae4-b2",
-   "to": "ekimae4-b1",
-   "type": "館內上下",
-   "name": "第4ビルの館内（地下2階と地下1階の間）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "飲食店は1つ上の地下1階にもあり、見つからないときは上の階を探すよう書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "v40",
-   "from": "ekimae4-b1",
-   "to": "ground",
-   "type": "館內上下",
-   "name": "第4ビルの館内（地下から1階へ）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "どのビルでも、ビルの中で1階に上がれば地上に出られると書かれている。上下の手段と位置は書かれていない"
     }
    ]
   },
@@ -2041,25 +1884,6 @@
    ]
   },
   {
-   "id": "w03",
-   "from": "ekimae1-1f",
-   "to": "ekimae1-2f",
-   "type": "電梯",
-   "name": "第1ビルの乗用エレベーター（1階と2階の間）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "7:00–22:00（1台は終日）",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "ekimae1-tenant-guide",
-     "date": "2026-12-07",
-     "claim": "中央の乗用エレベーター4台は地下2階から屋上まで止まると表に書かれている（3台は7〜22時、1台は終日）。段差の有無は書かれていない。西側と東側のエスカレーターは地下2階から3階までを結ぶ（平日 7:30〜22:00、日祝 8:00〜22:00）"
-    }
-   ]
-  },
-  {
    "id": "w04",
    "from": "ekimae1-1f",
    "to": "ground",
@@ -2174,17 +1998,17 @@
    "from": "ekimae3-b2",
    "to": "ekimae3-b1",
    "type": "電梯",
-   "name": "第3ビルの乗用エレベーター（地下2階と地下1階の間）",
+   "name": "第3ビルの中層用エレベーター（地下2階と地下1階の間）",
    "direction": "both",
    "step_free": "unknown",
-   "hours": "7:00–20:00（平日）",
+   "hours": "unknown",
    "conflict": false,
    "verified": "none",
    "sources": [
     {
      "source": "ekimae3-tenant-guide",
      "date": "2026-12-07",
-     "claim": "中層用エレベーター 8〜11号機は地下2階から18階まで止まると表に書かれている（平日 7〜20時）。段差の有無は書かれていない。エスカレーターは地下2階〜1階（8:30〜23:00）と 1階〜3階（8:30〜20:00）"
+     "claim": "中層用エレベーター 8〜11号機は地下2階から18階まで（平日 7〜20時）、12〜14号機は地下3階から18階まで（平日 7〜24時）止まると表に書かれている。土日祝は 8〜14号機のうち 3〜5機が地下2階から18階で動くと書かれ、時間は書かれていない。段差の有無は書かれていない"
     }
    ]
   },
@@ -2193,17 +2017,17 @@
    "from": "ekimae3-b1",
    "to": "ekimae3-1f",
    "type": "電梯",
-   "name": "第3ビルの乗用エレベーター（地下1階と1階の間）",
+   "name": "第3ビルの中層用エレベーター（地下1階と1階の間）",
    "direction": "both",
    "step_free": "unknown",
-   "hours": "7:00–20:00（平日）",
+   "hours": "unknown",
    "conflict": false,
    "verified": "none",
    "sources": [
     {
      "source": "ekimae3-tenant-guide",
      "date": "2026-12-07",
-     "claim": "中層用エレベーター 8〜11号機は地下2階から18階まで止まると表に書かれている（平日 7〜20時）。段差の有無は書かれていない。エスカレーターは地下2階〜1階（8:30〜23:00）と 1階〜3階（8:30〜20:00）"
+     "claim": "中層用エレベーター 8〜11号機は地下2階から18階まで（平日 7〜20時）、12〜14号機は地下3階から18階まで（平日 7〜24時）止まると表に書かれている。土日祝は 8〜14号機のうち 3〜5機が地下2階から18階で動くと書かれ、時間は書かれていない。段差の有無は書かれていない"
     }
    ]
   },
@@ -2212,17 +2036,17 @@
    "from": "ekimae3-1f",
    "to": "ekimae3-2f",
    "type": "電梯",
-   "name": "第3ビルの乗用エレベーター（1階と2階の間）",
+   "name": "第3ビルの中層用エレベーター（1階と2階の間）",
    "direction": "both",
    "step_free": "unknown",
-   "hours": "7:00–20:00（平日）",
+   "hours": "unknown",
    "conflict": false,
    "verified": "none",
    "sources": [
     {
      "source": "ekimae3-tenant-guide",
      "date": "2026-12-07",
-     "claim": "中層用エレベーター 8〜11号機は地下2階から18階まで止まると表に書かれている（平日 7〜20時）。段差の有無は書かれていない。エスカレーターは地下2階〜1階（8:30〜23:00）と 1階〜3階（8:30〜20:00）"
+     "claim": "中層用エレベーター 8〜11号機は地下2階から18階まで（平日 7〜20時）、12〜14号機は地下3階から18階まで（平日 7〜24時）止まると表に書かれている。土日祝は 8〜14号機のうち 3〜5機が地下2階から18階で動くと書かれ、時間は書かれていない。段差の有無は書かれていない"
     }
    ]
   },
@@ -2250,7 +2074,7 @@
    "from": "ekimae4-b2",
    "to": "ekimae4-b1",
    "type": "電梯",
-   "name": "第4ビルの乗用エレベーター（地下2階と地下1階の間）",
+   "name": "第4ビルの中層階用エレベーター（地下2階と地下1階の間）",
    "direction": "both",
    "step_free": "yes",
    "hours": "7:00–24:00",
@@ -2269,7 +2093,7 @@
    "from": "ekimae4-b1",
    "to": "ekimae4-1f",
    "type": "電梯",
-   "name": "第4ビルの乗用エレベーター（地下1階と1階の間）",
+   "name": "第4ビルの中層階用エレベーター（地下1階と1階の間）",
    "direction": "both",
    "step_free": "yes",
    "hours": "7:00–24:00",
@@ -2288,7 +2112,7 @@
    "from": "ekimae4-1f",
    "to": "ekimae4-2f",
    "type": "電梯",
-   "name": "第4ビルの乗用エレベーター（1階と2階の間）",
+   "name": "第4ビルの中層階用エレベーター（1階と2階の間）",
    "direction": "both",
    "step_free": "yes",
    "hours": "7:00–24:00",
@@ -2388,7 +2212,7 @@
    "step_free": "yes",
    "hours": "unknown",
    "conflict": false,
-   "verified": "none",
+   "verified": "guess",
    "sources": [
     {
      "source": "osaka-info-hep-five",
@@ -2407,7 +2231,7 @@
    "step_free": "yes",
    "hours": "unknown",
    "conflict": false,
-   "verified": "none",
+   "verified": "guess",
    "sources": [
     {
      "source": "osaka-info-hep-five",
@@ -2431,7 +2255,7 @@
    "step_free": "yes",
    "hours": "unknown",
    "conflict": false,
-   "verified": "none",
+   "verified": "guess",
    "sources": [
     {
      "source": "osaka-info-hep-five",
@@ -2455,7 +2279,7 @@
    "step_free": "yes",
    "hours": "unknown",
    "conflict": false,
-   "verified": "none",
+   "verified": "guess",
    "sources": [
     {
      "source": "osaka-info-hep-five",
@@ -2479,7 +2303,7 @@
    "step_free": "yes",
    "hours": "unknown",
    "conflict": false,
-   "verified": "none",
+   "verified": "guess",
    "sources": [
     {
      "source": "osaka-info-hep-five",
@@ -2495,8 +2319,8 @@
   },
   {
    "id": "w25",
-   "from": "osaka-st-1f",
-   "to": "osaka-st-2f",
+   "from": "northgate-1f",
+   "to": "northgate-2f",
    "type": "電扶梯",
    "name": "暁の広場・アトリウム広場のエスカレーター（1階と2階の間）",
    "direction": "both",
@@ -2519,8 +2343,8 @@
   },
   {
    "id": "w26",
-   "from": "osaka-st-2f",
-   "to": "osaka-st-3f",
+   "from": "northgate-2f",
+   "to": "northgate-3f",
    "type": "電扶梯",
    "name": "アトリウム広場のエスカレーター（2階と3階 連絡橋口の間）",
    "direction": "both",
@@ -2720,6 +2544,234 @@
      "source": "lucua-floor-maps",
      "date": "2026-12-07",
      "claim": "ルクア 5F とルクア イーレ 5F の図に、「時空（とき）の広場」と書かれた出口の矢印が描かれている。段差の有無は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w35",
+   "from": "hep5-1f",
+   "to": "ground",
+   "type": "通道",
+   "name": "HEP FIVE 1階の正面入口",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "enjoy-okk-hep-wheel",
+     "date": "2026-12-07",
+     "claim": "1階に正面入口があり、入って左手がインフォメーション、右側がエレベーターと書かれている。段差の有無は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w36",
+   "from": "ekimae1-b2",
+   "to": "ekimae1-b1",
+   "type": "電扶梯",
+   "name": "第1ビルのエスカレーター（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "7:30–22:00（日祝 8:00–22:00）",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae1-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "西側と東側のエスカレーターは地下2階から地上3階までを結ぶと表に書かれている（平日 7:30〜22:00、日祝 8:00〜22:00、1/1〜1/3 は停止）。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w37",
+   "from": "ekimae1-b1",
+   "to": "ekimae1-1f",
+   "type": "電扶梯",
+   "name": "第1ビルのエスカレーター（地下1階と1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "7:30–22:00（日祝 8:00–22:00）",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae1-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "西側と東側のエスカレーターは地下2階から地上3階までを結ぶと表に書かれている（平日 7:30〜22:00、日祝 8:00〜22:00、1/1〜1/3 は停止）。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w38",
+   "from": "ekimae2-b2",
+   "to": "ekimae2-b1",
+   "type": "電扶梯",
+   "name": "第2ビルのエスカレーター（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:00–22:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae2-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーター8台の停止階は地下2階〜3階、8〜22時と表に書かれている。位置と上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w39",
+   "from": "ekimae2-b1",
+   "to": "ekimae2-1f",
+   "type": "電扶梯",
+   "name": "第2ビルのエスカレーター（地下1階と1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:00–22:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae2-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーター8台の停止階は地下2階〜3階、8〜22時と表に書かれている。位置と上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w40",
+   "from": "ekimae2-1f",
+   "to": "ekimae2-2f",
+   "type": "電扶梯",
+   "name": "第2ビルのエスカレーター（1階と2階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:00–22:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae2-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーター8台の停止階は地下2階〜3階、8〜22時と表に書かれている。位置と上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w41",
+   "from": "ekimae3-b2",
+   "to": "ekimae3-b1",
+   "type": "電扶梯",
+   "name": "第3ビルのエスカレーター（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:30–23:00（日祝 9:00–21:00）",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae3-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーターは地下2階〜1階（8:30〜23:00、日祝 9:00〜21:00）と 1階〜3階（8:30〜20:00、日祝 10:00〜20:00）と表に書かれている。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w42",
+   "from": "ekimae3-b1",
+   "to": "ekimae3-1f",
+   "type": "電扶梯",
+   "name": "第3ビルのエスカレーター（地下1階と1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:30–23:00（日祝 9:00–21:00）",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae3-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーターは地下2階〜1階（8:30〜23:00、日祝 9:00〜21:00）と 1階〜3階（8:30〜20:00、日祝 10:00〜20:00）と表に書かれている。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w43",
+   "from": "ekimae3-1f",
+   "to": "ekimae3-2f",
+   "type": "電扶梯",
+   "name": "第3ビルのエスカレーター（1階と2階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:30–20:00（日祝 10:00–20:00）",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae3-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーターは地下2階〜1階（8:30〜23:00、日祝 9:00〜21:00）と 1階〜3階（8:30〜20:00、日祝 10:00〜20:00）と表に書かれている。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w44",
+   "from": "ekimae4-b2",
+   "to": "ekimae4-b1",
+   "type": "電扶梯",
+   "name": "第4ビルのエスカレーター（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:00–22:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae4-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーターは地下2階〜1階（8〜22時）と 1階〜3階（8:30〜20:00）と表に書かれている。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w45",
+   "from": "ekimae4-b1",
+   "to": "ekimae4-1f",
+   "type": "電扶梯",
+   "name": "第4ビルのエスカレーター（地下1階と1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:00–22:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae4-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーターは地下2階〜1階（8〜22時）と 1階〜3階（8:30〜20:00）と表に書かれている。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w46",
+   "from": "ekimae4-1f",
+   "to": "ekimae4-2f",
+   "type": "電扶梯",
+   "name": "第4ビルのエスカレーター（1階と2階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:30–20:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae4-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーターは地下2階〜1階（8〜22時）と 1階〜3階（8:30〜20:00）と表に書かれている。上り下りの向きは書かれていない"
     }
    ]
   }

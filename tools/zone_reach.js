@@ -38,7 +38,7 @@ const badLinks = badConnectors(read('umeda-zones.json')).map(c => c.id);
 if (badLinks.length) { console.error(`zone_reach: connectors the page would leave out: ${badLinks.join(' ')}`); process.exit(1); }
 const guesses = count(false), sourced = count(true);
 // self-check: the top floors that only sourced lifts reach stay routed, and the building shops still land on them
-const mustReach = ['gfo-south-7f', 'gfo-north-9f'].filter(z => !sourced.routed.includes(z) || !sourced.shopsOn(z));
+const mustReach = ['gfo-south-7f', 'gfo-north-9f', 'northgate-10f', 'osaka-st-5f', 'ekimae2-2f', 'ekimae3-2f', 'ekimae4-2f'].filter(z => !sourced.routed.includes(z) || !sourced.shopsOn(z));
 if (mustReach.length) { console.error(`zone_reach: not routed by sourced links, or no shop on it: ${mustReach.join(' ')}`); process.exit(1); }
 // self-check: taking links away can never add a zone
 if (!sourced.routed.every(z => guesses.routed.includes(z))) { console.error('zone_reach: a zone is routed with sourced links only but not with guesses'); process.exit(1); }

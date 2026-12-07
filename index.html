@@ -396,7 +396,7 @@ function linkLine(step, zoneName, stepFree) {
   if (c.verified === 'guess') tags.push('推測'); else if (c.verified === 'none') tags.push('未核對');
   if (loose) tags.push('這一段只知道相連，不知道確切走法');
   if (loose && stepFree) tags.push('這一層內是否無階梯未確認');
-  if (c.type === '電梯' && (c.hours ?? 'unknown') === 'unknown') tags.push('營業時間未確認');
+  if ((c.hours ?? 'unknown') !== 'unknown') tags.push(`來源寫 ${c.hours}`); else if (c.type === '電梯') tags.push('營業時間未確認');
   return { text: `${LINK_VERB[c.type] ?? c.type}：${zoneName[step.edge.zoneFrom]} → ${zoneName[step.edge.zoneTo]}（${c.name}）`, tags };
 }
 
@@ -846,6 +846,7 @@ function selfCheck() {
   check(parts.length === 2 && parts[0].steps.length === 1 && parts[1].link.edge.link.id === 'k3', 'a route is cut into a corridor stretch and a connector');
   const words = linkLine(routeParts(zr('a2', 'C'))[0].link, { A: '甲', B: '乙' }, true);
   check(words.text === '走通道：甲 → 乙（undefined）' && words.tags.includes('這一層內是否無階梯未確認') && !words.tags.includes('營業時間未確認'), 'a zone-level connector says what is not known');
+  check(linkLine({ from: 'A|in', node: 'B|out', edge: { link: { type: '電梯', name: 'L', verified: 'none', hours: '7:00–22:00' }, zoneFrom: 'A', zoneTo: 'B' } }, { A: '甲', B: '乙' }, false).tags.join() === '未核對,這一段只知道相連，不知道確切走法,來源寫 7:00–22:00', 'a connector with known hours shows them in place of the unconfirmed tag');
 
   // The prompt text must stay what it was before nextMove returned fields.
   const n = mark => ({ landmark: { ja: mark }, height_order: -1 });
@@ -1402,7 +1403,7 @@ function paintSteps() {
   }
   if (ui.to.near) add(ui.to.near(world.nodeById[ui.to.node].height_order), ui.to.at.floor);
   else if (ui.to.shop && world.zoneName[ui.to.node]) add(`「${ui.to.name}」在 ${world.zoneName[ui.to.node]} 內。館內的通道還沒有收錄，到了請看現場的樓層指示。`, ui.to.floor);
-  out.append(ol, el('p', { className: 'note', textContent: '每一段的通行時間都還沒確認。' }));
+  out.append(ol, el('p', { className: 'note', textContent: '沒有寫時間的路段，通行時間都還沒確認；有寫的是來源文件上的時間。' }));
 }
 
 function paintCounter() {

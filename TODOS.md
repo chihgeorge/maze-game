@@ -55,6 +55,15 @@ After shops were measured to the corridor itself, 186 shops count as reachable, 
 - `routeFor()` tries underground corridors, underground plus zone links, 1F and 2F corridors, 1F and 2F plus zone links, in that order. So from the two 1F nodes of the underground file (`osm-9014035679`, `osm-8987123750`) a zone link, a guess included, comes before the drawn 1F and 2F corridors: 98 places route over `c37` and `up:osaka-st-b1` (377 m) while the drawn corridors connect at 697 m.
 - With 避開樓梯, corridor-first makes 330 corridor-to-corridor routes ride more escalator edges than before, and some routes that used lift, ramp or passage links are up to 139 m longer (721 m against 582 m). With no switch, 606 have more stairs edges. No connector in the data is checked on site.
 
+## Left open by the review of 2026-12-07 (floor links of six more buildings)
+
+- No source found states which way an escalator runs: `w17`, `w25`–`w27`, `w36`–`w46` and `v72` are all `both`, and `zoneEdges()` adds every connector both ways.
+- The hours on a connector are shown as a tag (「來源寫 …」) but the route search does not read them, and it does not know the day of the week.
+- A step-free route to ノースゲートビルディング 5F–10F rides JR's lifts to 3F and the ルクア lifts above; the walk between the two on 3F has no record.
+- The default route to ノースゲートビルディング B2 goes up to 1F and back down (484 m by the page's count; the way along B1 counts 786 m), because every link costs a fixed 100 m.
+- 大阪駅 5F has no step-free way in: `w27` is an escalator and `w34` is `unknown`.
+- `tools/zone_routes.js` prints its routes and cannot fail; read the four new rows after a data change.
+
 ## Left open by the ship review of 2026-12-07 (floor links of グランフロント)
 
 No connector fails the check today, so none of these shows on the page now.
@@ -88,10 +97,10 @@ No connector fails the check today, so none of these shows on the page now.
 
 All P1. Research stops on 2026-12-10.
 
-- 大阪駅 B1–3F: links between floors (target: 78 shops). Partly done 2026-12-07: `v72` (B1–1F) and the level walks `c37`–`c39`. Added 2026-12-07: escalators 1F–2F–3F (`w25`, `w26`) and 3F–5F 時空の広場 (`w27`), and the city's lift 26 as a second source on `v61` and `v62`. Still missing: the direction of escalator 67 in `v72` (typed 電扶梯 both ways; no source found says which way it runs; the JR premises page returned 403 on 2026-12-07), and a named step-free lift for 3F–5F.
+- 大阪駅 B1–3F: links between floors (target: 78 shops). Partly done 2026-12-07: `v72` (B1–1F) and the level walks `c37`–`c39`. Added 2026-12-07: escalators 1F–2F–3F at the atrium (`w25`, `w26`, entered on ノースゲートビルディング where the maps draw them) and 3F–5F 時空の広場 (`w27`), and the city's lift 26 as a second source on `v61` and `v62`. Still missing: the direction of escalator 67 in `v72` (typed 電扶梯 both ways; no source found says which way it runs; the JR premises page returned 403 on 2026-12-07), and a named step-free lift for 3F–5F.
 - グランフロント南館・北館: done 2026-12-07 for 南館 B1–7F (`v80`–`v86`) and 北館 B1–6F and 9F (`v87`–`v93`), from the official floor maps. The maps show which lifts are drawn on each floor, not a written list of stops. `v93` (北館 6F to 9F) is not marked step-free: no map of 7F and 8F is published. Still missing: 南館 11F (the data has no shop on 8F and 9F), the link from うめきた広場, and a node on the drawn corridors for each floor. Rule decided 2026-12-07 (in the zone file `note`): a lift of the same name drawn on the official floor maps of both floors counts as step-free, `verified: none`.
-- 大阪駅前第1〜第4ビル: done 2026-12-07 for B2–2F (`w01`–`w16`), from each building's tenant guide (a table of lift and escalator stops). 第2 and 第4 are marked step-free (a wheelchair lift is stated); 第1 and 第3 are `unknown`. The hours come from guides of 2021 to 2024. Still missing: where the lifts are on each floor, and a node on the drawn corridors for 1F and 2F.
-- HEP FIVE: done 2026-12-07 for B1–7F (`w20`–`w24`) from the tourism bureau's accessibility page, which says every shop is reached by lift with no step but lists no stops. The official site did not load, so no floor map was read. Still open: one guide site says the ホワイティうめだ entrance is HEP FIVE B2F, and `g08` assumes B1.
+- 大阪駅前第1〜第4ビル: done 2026-12-07 for B2–2F (第1: B2–1F; the data has no shop on its 2F), lifts `w01`–`w15` and escalators `w36`–`w46`, from each building's tenant guide (a table of lift and escalator stops as a range, not floor by floor). The lifts of 第2 and 第4 are marked step-free (a wheelchair lift is stated), those of 第1 and 第3 are `unknown`. With 完全無階梯 only 第2 has a way in (`c23`); 第4 has none yet (`g04`, `c17`, `c18`, `w16` are `unknown`). The hours come from guides of 2021 to 2024; the 第3 lifts have none recorded because the guide gives no weekend hours. The old 館內上下 records `v10`–`v42` were removed. Still missing: where the lifts and escalators are on each floor, and a node on the drawn corridors for 1F and 2F.
+- HEP FIVE: entered 2026-12-07 as guesses for B1–7F (`w20`–`w24`) and the 1F front entrance (`w35`) from the tourism bureau's accessibility page, which says every shop is reached by lift with no step but lists no stops. The official site did not load, so no floor map was read. Still open: one guide site says the ホワイティうめだ entrance is HEP FIVE B2F, and `g08` assumes B1.
 - 大阪富国生命ビル: done 2026-12-07 for B2–1F (`w17`–`w19`) from the official floor maps. The escalator is labelled on both maps; the lift is an unnamed symbol at the same place on both, so `w18` is a guess.
 - ノースゲートビルディング: B1–3F is done (`v60`, `v61`, `v62`). B2, 5F and 7F–10F done 2026-12-07 (`w28`–`w33`) from the ルクア floor maps, which print a name beside each lift; `w34` joins 5F to 時空の広場. Not known: which ルクア lift names are JR's lifts A, B and J, and how 11F is reached.
 - Group A: search for a source for the 10 buildings.
