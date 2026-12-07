@@ -47,6 +47,14 @@ After shops were measured to the corridor itself, 186 shops count as reachable, 
 - `tools/coverage.py` has two fixed numbers in its text (「10 棟」 and 「94」).
 - `v51` in `data/umeda-zones.json` is typed 電梯 between 1F and 2F while its source says the ride changes at 3F. This follows decision D4; a 1F to 3F connector would say it better.
 
+## Left open by the review of 2026-12-07 (floor links of 大阪駅)
+
+- `zoneEdges()` in `index.html` adds every connector both ways and does not read `direction`; `roamLinks()` does. All 63 connectors are `both` today. `v72` (階段・エスカレーター 67) is typed 電扶梯 and `both`: the data cannot say "escalator one way, stairs the other".
+- With 完全無階梯, 大阪駅 3F is reached over `c26 > v50 > v51 > v52 > c28`, and ノースゲートビルディング 2F and 3F over `v60 > v61 > v62`. Every hop is 未核對 and the walk between two lifts inside a zone is not typed. The page says 「部分未確認」.
+- `routeFor()` now tries the corridors alone first. A destination that is a zone, not a corridor node, still competes on the fixed 100 m per link: from the default start the route to 大阪駅 1F takes the guessed `up:osaka-st-b1` (277 m) though `c26 > v72` has a source (358 m). With 避開樓梯 on it is the same, because 館內上下 is typed `unsure` and that switch bans only stairs. A search without guess links before the one with them would change this; the order is the owner's call.
+- `routeFor()` tries underground corridors, underground plus zone links, 1F and 2F corridors, 1F and 2F plus zone links, in that order. So from the two 1F nodes of the underground file (`osm-9014035679`, `osm-8987123750`) a zone link, a guess included, comes before the drawn 1F and 2F corridors: 98 places route over `c37` and `up:osaka-st-b1` (377 m) while the drawn corridors connect at 697 m.
+- With 避開樓梯, corridor-first makes 330 corridor-to-corridor routes ride more escalator edges than before, and some routes that used lift, ramp or passage links are up to 139 m longer (721 m against 582 m). With no switch, 606 have more stairs edges. No connector in the data is checked on site.
+
 ## Left open by the ship review of 2026-12-06
 
 - With the step-free or no-stairs switch on, a route no longer falls back to the 1F and 2F corridors (owner's decision of 2026-12-06): it says 「沒有符合條件的路線」. To offer these corridors again under the switches, each `upper.edges` entry first needs a checked type.

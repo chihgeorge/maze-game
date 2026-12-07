@@ -326,7 +326,7 @@ function joinMap(joins, nodeById) {
   return out;
 }
 // From a 1F or 2F corridor node: the nearest node along the corridors that lies in a zone, and the metres to it.
-// null when no zone can be walked to. This only picks where a route starts; plan() uses these corridors only when the underground gives no route.
+// null when no zone can be walked to. This only picks where a route starts; routeFor() uses these corridors only when the underground gives no route.
 function nearestZoned(next, from, zoneOf) {
   const dist = { [from]: 0 }, done = new Set();
   for (;;) {
@@ -829,6 +829,8 @@ function selfCheck() {
   check(total(zr('a1', 'G')) === 60, 'a connector end on a corridor node starts from that node');
   check(zr('a1', 'D') === null, 'a conflict connector and one already in the corridor data are not used');
   check(total(zr('A', 'a2')) === 0, 'a route that starts at a zone reaches its corridor nodes for free');
+  const esc = (step, ban) => findRoute(zoneEdges({ zones: [{ id: 'P' }, { id: 'Q' }], connectors: [{ id: 'e1', from: 'P', to: 'Q', type: '電扶梯', step_free: step }] }, { zone_nodes: { P: ['p1'] }, connector_nodes: {}, in_osm: [] }, 'p1', 'Q'), 'p1', 'Q', ban);
+  check(esc('no', ['stairs'])?.find(s => s.edge.link).edge.type === 'escalator' && esc('no', STEP_FREE_BAN) === null && esc('yes', STEP_FREE_BAN) === null, 'an escalator between zones is used when avoiding stairs and never on a step-free route');
   const parts = routeParts([...zr('a2', 'a1'), ...zr('a1', 'G')]);
   check(parts.length === 2 && parts[0].steps.length === 1 && parts[1].link.edge.link.id === 'k3', 'a route is cut into a corridor stretch and a connector');
   const words = linkLine(routeParts(zr('a2', 'C'))[0].link, { A: '甲', B: '乙' }, true);
@@ -882,6 +884,13 @@ function selfCheck() {
     const w = edges => ({ zones: null, data: { edges }, roamEdges: [...edges, ...up] });
     check(routeFor(w(under), 'a', 'b').every(s => s.edge.source === 'under') && routeFor(w([]), 'a', 'b')?.length === 2 && routeFor({ zones: null, data: { edges: [] }, roamEdges: [] }, 'a', 'b') === null, 'a route uses the 1F and 2F corridors only when the underground gives none');
     check(routeFor(w([]), 'a', 'b', ['stairs']) === null, 'with the step-free or no-stairs switch on, a route does not fall back to the 1F and 2F corridors');
+    const hop = { zones: { zones: [{ id: 'P' }, { id: 'Q' }], connectors: [{ id: 'h', from: 'P', to: 'Q', type: '通道', step_free: 'unknown' }] }, anchors: { zone_nodes: { P: ['a'], Q: ['b'] }, connector_nodes: {}, in_osm: [] }, roamEdges: [] };
+    check(routeFor({ ...hop, data: { edges: [e('a', 'b', 500, 'under')] } }, 'a', 'b').every(s => s.edge.source === 'under') && routeFor({ ...hop, data: { edges: [] } }, 'a', 'b')?.some(s => s.edge.link?.id === 'h'),
+      'between two corridor nodes a zone link is used only when the corridors alone give no route');
+    const lift = { ...hop, zones: { zones: hop.zones.zones, connectors: [{ id: 'h', from: 'P', to: 'Q', type: '電梯', step_free: 'yes' }] } };
+    check(routeFor({ ...hop, anchors: { ...hop.anchors, zone_nodes: {} }, roamAnchors: hop.anchors, data: { edges: [] }, roamEdges: [e('a', 'b', 500, 'up')] }, 'a', 'b').every(s => s.edge.source === 'up')
+      && routeFor({ ...lift, data: { edges: [{ ...e('a', 'b', 10, 'under'), type: 'stairs' }] } }, 'a', 'b', ['stairs'])?.some(s => s.edge.link?.id === 'h'),
+      'the 1F and 2F corridors alone also come before a zone link, and a zone link is used when the only corridor is banned');
   }
 
   const K = 'umeda.confirm.selfcheck';
@@ -1440,8 +1449,10 @@ function setLayout(layout) {
 // The route between two nodes. Underground first. The 1F and 2F corridors come from OpenStreetMap and nobody has checked them on site, so a route uses them
 // only when the underground network alone gives none (design decision D8; always using them rerouted 429 of 1,056 routes over guesses).
 // With the step-free or no-stairs switch on (ban not empty) it does not use them at all: all of them are typed flat, so the switch cannot tell which have steps.
+// Zone links come in the same way, after the corridors: each costs a fixed 100 m, not a measured length, so beside real corridors a guessed way up and down looked shorter
+// (after the 1F to 3F links of 大阪駅 were added, 297 of 1,110 corridor-to-corridor routes left the drawn corridors).
 function routeFor(w, from, to, ban = []) {
-  const route = (base, anchors) => findRoute(w.zones ? [...base, ...zoneEdges(w.zones, anchors, from, to)] : base, from, to, ban);
+  const route = (base, anchors) => findRoute(base, from, to, ban) ?? (w.zones ? findRoute([...base, ...zoneEdges(w.zones, anchors, from, to)], from, to, ban) : null);
   return route(w.data.edges, w.anchors) ?? (ban.length ? null : route(w.roamEdges, w.roamAnchors));
 }
 // Works out the route from the chosen start, destination and switches, and shows it from 0 metres in the plan layout.
@@ -1857,6 +1868,13 @@ function begin(data, zones, anchors, buildings, outlines) {
   }
   if (zones && anchors) Object.assign(world, { zones, anchors, zoneName: Object.fromEntries(zones.zones.map(z => [z.id, `${z.facility} ${z.floor}`])) });
   if (world.zones) world.links = roamLinks(zones, world.roamAnchors);
+  if (world.zones) {
+    check(zones.connectors.every(c => LINK_TYPE[c.type] || c.type === '館內上下'), 'a connector has a type the route search does not know; it would be routed as unsure');
+    // A floor label floorNum cannot read counts as no floor, so it fails here and is not taken for 1F. Zone nodes come from the anchors file and from building outlines.
+    const floorOf = Object.fromEntries(zones.zones.filter(z => /^(B\d+|\d+F)$/.test(z.floor)).map(z => [z.id, floorNum(z.floor)]));
+    const ends = [...Object.entries(world.roamAnchors.zone_nodes).flatMap(([z, ids]) => ids.map(id => [z, id])), ...Object.values(anchors.connector_nodes).flatMap(c => Object.entries(c))];
+    check(ends.every(([z, id]) => world.nodeById[id]?.height_order === floorOf[z]), 'a zone or a connector end sits on a corridor node of another floor');
+  }
   // Marks on the map: a connector with a known spot, and a join. A connector known only by its zone has no mark.
   world.marks = [...new Set([...Object.keys(world.links.byNode).filter(id => world.links.byNode[id].some(l => !l.loose)), ...Object.keys(world.joins)])].filter(id => world.N[id]);
   for (const x of data.exits) (world.exitsAt[x.nearest_node] ??= []).push(x);
