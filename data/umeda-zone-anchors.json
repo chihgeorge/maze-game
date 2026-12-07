@@ -1,6 +1,6 @@
 {
  "licence": "ODbL: this file refers to OpenStreetMap node ids. © OpenStreetMap contributors",
- "note": "Hand-made on 2026-12-03 by comparing the OSM corridor network with the Osaka city barrier-free map. Not checked on site.",
+ "note": "Hand-made on 2026-12-03 by comparing the OSM corridor network with the Osaka city barrier-free map. Not checked on site. 2026-12-06: daimaru-front-passage-b1 added the same way (map 05-3, photo 1: the single corridor from the round plaza of ディアモール north-west to the station; node at exit D-13).",
  "zone_nodes": {
   "kitashinchi-b1": [
    "osm-9320740012",
@@ -31,6 +31,9 @@
   ],
   "nishi-umeda-b1": [
    "osm-12215302936"
+  ],
+  "daimaru-front-passage-b1": [
+   "osm-9320747518"
   ]
  },
  "connector_nodes": {

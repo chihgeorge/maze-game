@@ -10,7 +10,7 @@ if (a < 0 || b < a) { console.error('zone_reach: the slice markers are not in in
 const { findRoute, zoneEdges, buildingZones } = new Function(page.slice(a, b) + '; return { findRoute, zoneEdges, buildingZones };')();
 const read = f => JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8'));
 const data = read('umeda-underground.json'), buildings = read('umeda-buildings.json').buildings;
-// The corridor edges a route may use: underground, 1F and 2F, and the joins between them, as the second try of plan() in index.html (world.roamEdges). Its first try, underground only, reaches a part of the same zones.
+// The corridor edges a route may use: underground, 1F and 2F, and the joins between them, as the 1F and 2F tries of routeFor() in index.html (world.roamEdges). Its underground tries reach a part of the same zones.
 const up = data.upper ?? { edges: [], joins: [] }, ids = new Set([...data.nodes, ...(up.nodes ?? [])].map(n => n.id));
 const corridors = [...data.edges, ...up.edges, ...up.joins.filter(([a, b]) => ids.has(a) && ids.has(b)).map(([from, to]) => ({ from, to, direction: 'both', length_m: 0, type: 'flat', source: 'join' }))];
 // One fixed start on the underground network: the node the drawing counts from.
