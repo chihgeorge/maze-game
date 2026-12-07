@@ -76,12 +76,12 @@ After shops were measured to the corridor itself, 186 shops count as reachable, 
 
 All P1. Research stops on 2026-12-10.
 
-- 大阪駅 B1–3F: links between floors (target: 78 shops).
+- 大阪駅 B1–3F: links between floors (target: 78 shops). Partly done 2026-12-07: `v72` (B1–1F) and the level walks `c37`–`c39`. Still missing: a sourced 1F–2F and 2F–3F link, and the direction of escalator 67 in `v72` (typed 電扶梯 both ways; the source does not say which way it runs).
 - グランフロント南館・北館: links between floors.
 - 大阪駅前第1〜第4ビル: 1F and 2F links.
 - HEP FIVE: links between floors.
 - 大阪富国生命ビル: links between floors.
-- ノースゲートビルディング: only B1–1F is done.
+- ノースゲートビルディング: B1–3F is done (`v60`, `v61`, `v62`). 5F and 7F–10F have no zone yet.
 - Group A: search for a source for the 10 buildings.
 - Group B: a second source for the 19 unplaced shops; zones ガーデンアベニュー and 阪急サン広場地下通り.
 - Group C: place the 6 OpenStreetMap nodes shared with the underground; link component 6.
