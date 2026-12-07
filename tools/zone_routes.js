@@ -11,6 +11,7 @@ const TESTS = [  // from, to, step-free only
   ['ground', 'whity-b1'], ['kitashinchi-b1', 'hanshin-east-b2'], ['ground', 'diamor-b1', true],
   ['diamor-b1', 'ekimae1-b1'], ['ekimae4-b2', 'ekimae3-b2'], ['whity-b1', 'ekimae3-b2'], ['kitashinchi-b1', 'ekimae2-b2', true],
   ['ground', 'northgate-10f'], ['kitashinchi-b1', 'ekimae2-2f', true], ['whity-b1', 'osaka-st-5f'], ['ground', 'hep5-7f'],
+  ['twin-south-b1', 'twin-south-9f'], ['midosuji-north-b1', 'hankyu-st-1f', true], ['midosuji-north-b1', 'yodobashi-2f'], ['ground', 'yodobashi-deck-2f', true],
 ];
 for (const [from, to, stepFree] of TESTS) {
   const steps = findRoute([...data.edges, ...zoneEdges(zones, anchors, from, to)], from, to, stepFree ? STEP_FREE_BAN : []);

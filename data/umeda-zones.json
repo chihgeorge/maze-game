@@ -465,6 +465,11 @@
    "floor": "1F"
   },
   {
+   "id": "twin-south-2f",
+   "facility": "大阪梅田ツインタワーズ・サウス",
+   "floor": "2F"
+  },
+  {
    "id": "twin-south-3f",
    "facility": "大阪梅田ツインタワーズ・サウス",
    "floor": "3F"
@@ -2945,58 +2950,29 @@
   },
   {
    "id": "x05",
-   "from": "yodobashi-deck-2f",
-   "to": "northgate-2f",
-   "type": "通道",
-   "name": "上空デッキからルクア・大阪駅側へ（駅側の階は推測）",
+   "from": "ground",
+   "to": "yodobashi-deck-2f",
+   "type": "電梯",
+   "name": "大阪市の図のエレベーター28（地上〜上空デッキ2階）",
    "direction": "both",
-   "step_free": "unknown",
+   "step_free": "yes",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "none",
    "sources": [
     {
-     "source": "osaka-city-bf-umeda05-3",
+     "source": "osaka-city-bf-umeda02-3",
      "date": "2026-12-07",
-     "claim": "デッキがヨドバシカメラからルクア・JR大阪駅へ描かれている。駅側が何階かは書かれていない（2階というのは推測）"
-    },
-    {
-     "source": "avwatch-yodobashi-2017",
-     "date": "2026-12-07",
-     "claim": "大阪駅（カリヨン広場）とビルの2階レベルでつながると書かれている。駅側の階は書かれていない"
+     "claim": "エレベーター28は上空デッキ2階・地上・地下1階（大阪メトロ梅田駅北改札方面）を結ぶと表に書かれている。運転時間は書かれていない"
     }
    ]
   },
   {
    "id": "x06",
-   "from": "yodobashi-deck-2f",
-   "to": "gfo-south-2f",
-   "type": "通道",
-   "name": "上空デッキからグランフロント大阪 南館へ（南館側の階は推測）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "guess",
-   "sources": [
-    {
-     "source": "osaka-city-bf-umeda05-3",
-     "date": "2026-12-07",
-     "claim": "デッキがグランフロント大阪 南館へ描かれている。南館側が何階かは書かれていない（2階というのは推測）"
-    },
-    {
-     "source": "avwatch-yodobashi-2017",
-     "date": "2026-12-07",
-     "claim": "グランフロント大阪（うめきた広場）とビルの2階レベルでつながると書かれている。相手側の階は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "x07",
-   "from": "twin-south-b1",
-   "to": "twin-south-1f",
+   "from": "twin-south-2f",
+   "to": "twin-south-3f",
    "type": "電梯",
-   "name": "阪神梅田本店の車いす優先エレベーター（B1と1Fの間）",
+   "name": "阪神梅田本店の車いす優先エレベーター（2Fと3Fの間）",
    "direction": "both",
    "step_free": "yes",
    "hours": "unknown",
@@ -3011,11 +2987,30 @@
    ]
   },
   {
+   "id": "x07",
+   "from": "twin-south-b1",
+   "to": "twin-south-1f",
+   "type": "電梯",
+   "name": "阪神梅田本店の車いす優先エレベーター（B1と1Fの間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "hanshin-dept-service",
+     "date": "2026-12-07",
+     "claim": "車いす優先エレベーターの東側C号機は地下1階から9階の各階と11・12階に、中央7号機は地下2階から9階の各階に止まると書かれている。運転時間は書かれていない"
+    }
+   ]
+  },
+  {
    "id": "x08",
    "from": "twin-south-1f",
-   "to": "twin-south-3f",
+   "to": "twin-south-2f",
    "type": "電梯",
-   "name": "阪神梅田本店の車いす優先エレベーター（1Fと3Fの間）",
+   "name": "阪神梅田本店の車いす優先エレベーター（1Fと2Fの間）",
    "direction": "both",
    "step_free": "yes",
    "hours": "unknown",
