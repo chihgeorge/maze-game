@@ -194,20 +194,19 @@ const CONFIRM_KEY = 'umeda.confirm.v1', WALKED_KEY = 'umeda.walked.v1', LINK_KEY
 
 // Shortest route over the edges. ban lists edge types that must not be used.
 // No zone link is ridden twice: such a route only goes round a floor the search cannot see into. The search runs again while its answer rides a link twice, each time watching one more link.
-// shortcut: gives no route past 16 watched links and says so in the console (a sample of the 2026-12-07 data needed 5 at most); a search that keeps the ridden links in its state has no such limit.
+// Each pass watches a new link (a watched link is never ridden twice), so the loop ends; a sample of the 2026-12-07 data needed 5 passes at most.
 function findRoute(edges, from, to, ban = []) {
   const next = nextOf(edges, ban);
   for (const watch = []; ;) {
     const steps = search(next, from, to, watch), ids = steps?.filter(s => s.edge.link).map(s => s.edge.link.id) ?? [];
     const twice = ids.findIndex((id, i) => ids.indexOf(id) < i);
     if (twice < 0) return steps;
-    if (watch.length === 16) { console.warn(`findRoute: no route from ${from} to ${to} that rides each link once within 16 watched links`); return null; }
     watch.push(ids[twice]);
   }
 }
-// Dijkstra over (node, which watched links are ridden): a watched link is ridden once at most. With nothing watched the key is the node id.
+// Dijkstra over (node, which watched links are ridden, as a BigInt bit mask with no width limit): a watched link is ridden once at most. With nothing watched the key is the node id.
 function search(next, from, to, watch) {
-  const best = { [from]: 0 }, at = { [from]: [from, 0] }, prev = {}, todo = new Set([from]);
+  const best = { [from]: 0 }, at = { [from]: [from, 0n] }, prev = {}, todo = new Set([from]);
   while (todo.size) {
     const u = [...todo].reduce((a, b) => best[a] <= best[b] ? a : b), [n, rode] = at[u];
     todo.delete(u);
@@ -217,7 +216,7 @@ function search(next, from, to, watch) {
       return steps;
     }
     for (const step of next[n] ?? []) {
-      const i = step.edge.link ? watch.indexOf(step.edge.link.id) : -1, bit = i < 0 ? 0 : 1 << i;
+      const i = step.edge.link ? watch.indexOf(step.edge.link.id) : -1, bit = i < 0 ? 0n : 1n << BigInt(i);
       if (rode & bit) continue;
       const v = rode | bit ? `${step.node}\t${rode | bit}` : step.node, d = best[u] + step.edge.length_m;
       if (d < (best[v] ?? Infinity)) { best[v] = d; at[v] = [step.node, rode | bit]; prev[v] = { step: { ...step, from: n }, key: u }; todo.add(v); }
@@ -889,16 +888,14 @@ function selfCheck() {
   const far = { zones: ['P', 'T', 'U'].map(id => ({ id })), connectors: [lift('e3', 'P', 'T'), lift('e4', 'U', 'P')] }, farDoors = { ...doors, zone_nodes: { P: ['p1', 'p2'], T: ['t1'], U: ['u1'] } };
   check(findRoute([{ from: 't1', to: 'u1', direction: 'both', type: 'flat', length_m: 500 }, ...zoneEdges(far, farDoors, 'p1', 'p2')], 'p1', 'p2')?.filter(s => s.edge.link).map(s => s.edge.link.id).join() === 'e3,e4', 'a ride up, a walk to another zone and a different link down is a route');
   // Value: protects=when the shortest way rides one link twice, a longer way that rides each link once is the answer, also with a switch on; fails_when=findRoute() gives up after the first answer that rides a link twice;
-  //   why_new=the case above has no other way, so null is right there; seam=none; no_claim=more than 16 watched links (the search then gives no route)
+  //   why_new=the case above has no other way, so null is right there; seam=none; no_claim=many watched links (the next case)
   const ring4 = { zones: ['P', 'Q', 'R', 'V', 'W', 'X'].map(id => ({ id })), connectors: [lift('e1', 'P', 'Q'), lift('e2', 'Q', 'R'), lift('e5', 'P', 'V'), lift('e6', 'V', 'W'), lift('e7', 'W', 'X'), lift('e8', 'X', 'P')] };
   check(routeFor({ ...twice, zones: ring4 }, 'p1', 'p2', ['stairs'])?.filter(s => s.edge.link).map(s => s.edge.link.id).join() === 'e5,e6,e7,e8', 'a longer ride that uses each link once is kept when the shortest rides one link twice');
-  // Value: protects=the watch limit of findRoute() is a recorded decision: 16 cheaper detours that each ride a link twice still give the ring route, 17 give no route; fails_when=the limit is lowered, or the search stops looking before it;
-  //   why_new=no case above needs more than 2 watched links; seam=none; no_claim=that 16 is enough for every real route (a sample of the 2026-12-07 data needed 5 at most)
+  // Value: protects=findRoute() has no watch limit: 40 cheaper detours that each ride a link twice still give the ring route; fails_when=a limit on watched links comes back (checked: a limit of 16 fails it);
+  //   why_new=no case above needs more than 2 watched links; seam=none; no_claim=a mask that wraps past 32 links (it only merges states here, so the route survives), or how long a dense real case takes (a sample of the 2026-12-07 data needed 5 passes, 5 ms at most)
   const qs = n => Array.from({ length: n }, (_, i) => `Q${i}`), capZones = n => ({ zones: ['P', 'V', 'W', 'X', ...qs(n)].map(id => ({ id })), connectors: [...qs(n).map((q, i) => lift(`d${i}`, 'P', q)), lift('r1', 'P', 'V'), lift('r2', 'V', 'W'), lift('r3', 'W', 'X'), lift('r4', 'X', 'P')] });
   const capRoute = n => findRoute([...qs(n).map(q => ({ from: `${q}a`, to: `${q}b`, direction: 'both', type: 'flat', length_m: 10 })), ...zoneEdges(capZones(n), { ...doors, zone_nodes: { P: ['p1', 'p2'], ...Object.fromEntries(qs(n).map(q => [q, [`${q}a`, `${q}b`]])) } }, 'p1', 'p2')], 'p1', 'p2');
-  const warn = console.warn; console.warn = () => {};  // the 17-detour case reaches the limit on purpose
-  check(capRoute(16)?.filter(s => s.edge.link).map(s => s.edge.link.id).join() === 'r1,r2,r3,r4' && capRoute(17) === null, 'the search finds the ring past 16 detours that ride a link twice, and gives no route past 17 (known limit)');
-  console.warn = warn;
+  check(capRoute(40)?.filter(s => s.edge.link).map(s => s.edge.link.id).join() === 'r1,r2,r3,r4', 'the search finds the ring past 40 detours that ride a link twice');
   const parts = routeParts([...zr('a2', 'a1'), ...zr('a1', 'G')]);
   check(parts.length === 2 && parts[0].steps.length === 1 && parts[1].link.edge.link.id === 'k3', 'a route is cut into a corridor stretch and a connector');
   const words = linkLine(routeParts(zr('a2', 'C'))[0].link, { A: '甲', B: '乙' }, true);
