@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path'), root = path.join(__dirname, '.
 const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const a = page.indexOf('// Shortest route over the edges'), b = page.indexOf('// One instruction per landmark');
 if (a < 0 || b < a) { console.error('zone_reach: the slice markers are not in index.html'); process.exit(1); }
-const { findRoute, zoneEdges, buildingZones, badConnectors } = new Function(page.slice(a, b) + '; return { findRoute, zoneEdges, buildingZones, badConnectors };')();
+const { findRoute, zoneEdges, buildingZones, badConnectors, STEP_FREE_BAN } = new Function(page.slice(a, b) + '; return { findRoute, zoneEdges, buildingZones, badConnectors, STEP_FREE_BAN };')();
 const read = f => JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8'));
 const data = read('umeda-underground.json'), buildings = read('umeda-buildings.json').buildings;
 // The corridor edges a route may use: underground, 1F and 2F, and the joins between them, as the 1F and 2F tries of routeFor() in index.html (world.roamEdges). Its underground tries reach a part of the same zones.
@@ -17,7 +17,7 @@ const corridors = [...data.edges, ...up.edges, ...up.joins.filter(([a, b]) => id
 const start = data.nodes.find(n => n.draw.x === 0 && n.draw.y === 0)?.id;
 if (!start) { console.error('zone_reach: no node at draw 0,0 to start from'); process.exit(1); }
 
-function count(sourcedOnly) {
+function count(sourcedOnly, ban) {
   const zones = read('umeda-zones.json'), anchors = read('umeda-zone-anchors.json'), made = buildingZones(zones, buildings);
   zones.zones.push(...made.zones);
   if (sourcedOnly) zones.connectors = zones.connectors.filter(c => c.verified !== 'guess');
@@ -25,7 +25,7 @@ function count(sourcedOnly) {
     zones.connectors.push(...made.connectors);
     for (const [z, ids] of Object.entries(made.nodes)) anchors.zone_nodes[z] = [...new Set([...(anchors.zone_nodes[z] ?? []), ...ids])];
   }
-  const routed = zones.zones.map(z => z.id).filter(z => z !== 'ground' && findRoute([...corridors, ...zoneEdges(zones, anchors, start, z)], start, z));
+  const routed = zones.zones.map(z => z.id).filter(z => z !== 'ground' && findRoute([...corridors, ...zoneEdges(zones, anchors, start, z)], start, z, ban));
   const shops = z => made.shops[z]?.length ?? 0, all = zones.zones.filter(z => z.id !== 'ground');
   return { zones: routed.length, of_zones: all.length, shops: routed.reduce((n, z) => n + shops(z), 0), of_shops: all.reduce((n, z) => n + shops(z.id), 0), routed, shopsOn: shops };
 }
@@ -38,8 +38,15 @@ const badLinks = badConnectors(read('umeda-zones.json')).map(c => c.id);
 if (badLinks.length) { console.error(`zone_reach: connectors the page would leave out: ${badLinks.join(' ')}`); process.exit(1); }
 const guesses = count(false), sourced = count(true);
 // self-check: the top floors that only sourced lifts reach stay routed, and the building shops still land on them
-const mustReach = ['gfo-south-7f', 'gfo-north-9f', 'northgate-10f', 'osaka-st-5f', 'ekimae2-2f', 'ekimae3-2f', 'ekimae4-2f'].filter(z => !sourced.routed.includes(z) || !sourced.shopsOn(z));
+// Value: protects=第1ビル 1F and ノースゲート B2 stay routed by sourced links with their shops; fails_when=their lift or entrance links are dropped, marked guess, or the zone id stops matching the building floor;
+//   why_new=neither floor is on the way to a zone already listed here; seam=none; no_claim=that the links are right on site (unverified sources), or step-free reach
+const mustReach = ['gfo-south-7f', 'gfo-north-9f', 'northgate-10f', 'northgate-b2', 'osaka-st-5f', 'ekimae1-1f', 'ekimae2-2f', 'ekimae3-2f', 'ekimae4-2f'].filter(z => !sourced.routed.includes(z) || !sourced.shopsOn(z));
 if (mustReach.length) { console.error(`zone_reach: not routed by sourced links, or no shop on it: ${mustReach.join(' ')}`); process.exit(1); }
+// self-check: the upper floor that sourced step-free lifts reach stays on a step-free route
+// Value: protects=第2ビル 2F stays reachable with no steps by sourced lifts; fails_when=one of its lifts loses step_free yes, is dropped, or is marked guess;
+//   why_new=the list above routes with stairs and escalators allowed, and zone_routes.js only prints its step-free route; seam=none; no_claim=that the lifts are step-free on site
+const noSteps = ['ekimae2-2f'].filter(z => !count(true, STEP_FREE_BAN).routed.includes(z));
+if (noSteps.length) { console.error(`zone_reach: not on a step-free route by sourced links: ${noSteps.join(' ')}`); process.exit(1); }
 // self-check: taking links away can never add a zone
 if (!sourced.routed.every(z => guesses.routed.includes(z))) { console.error('zone_reach: a zone is routed with sourced links only but not with guesses'); process.exit(1); }
 if (process.argv.includes('--json')) console.log(JSON.stringify({ start, guesses: { ...guesses, routed: undefined, shopsOn: undefined }, sourced: { ...sourced, routed: undefined, shopsOn: undefined } }));

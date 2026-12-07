@@ -396,7 +396,9 @@ function linkLine(step, zoneName, stepFree) {
   if (c.verified === 'guess') tags.push('推測'); else if (c.verified === 'none') tags.push('未核對');
   if (loose) tags.push('這一段只知道相連，不知道確切走法');
   if (loose && stepFree) tags.push('這一層內是否無階梯未確認');
-  if ((c.hours ?? 'unknown') !== 'unknown') tags.push(`來源寫 ${c.hours}`); else if (c.type === '電梯') tags.push('營業時間未確認');
+  // shortcut: no connector has a source for which way its escalator runs, so every escalator step says so; read a field for it once one has.
+  if (c.type === '電扶梯') tags.push('方向未確認');
+  if ((c.hours || 'unknown') !== 'unknown') tags.push(`來源寫 ${c.hours}`); else if (c.type === '電梯') tags.push('營業時間未確認');
   return { text: `${LINK_VERB[c.type] ?? c.type}：${zoneName[step.edge.zoneFrom]} → ${zoneName[step.edge.zoneTo]}（${c.name}）`, tags };
 }
 
@@ -847,6 +849,9 @@ function selfCheck() {
   const words = linkLine(routeParts(zr('a2', 'C'))[0].link, { A: '甲', B: '乙' }, true);
   check(words.text === '走通道：甲 → 乙（undefined）' && words.tags.includes('這一層內是否無階梯未確認') && !words.tags.includes('營業時間未確認'), 'a zone-level connector says what is not known');
   check(linkLine({ from: 'A|in', node: 'B|out', edge: { link: { type: '電梯', name: 'L', verified: 'none', hours: '7:00–22:00' }, zoneFrom: 'A', zoneTo: 'B' } }, { A: '甲', B: '乙' }, false).tags.join() === '未核對,這一段只知道相連，不知道確切走法,來源寫 7:00–22:00', 'a connector with known hours shows them in place of the unconfirmed tag');
+  // Value: protects=a lift with no hours keeps 營業時間未確認, and an escalator shows 來源寫 only when hours are given; fails_when=the hours test is inverted, tied to lifts only, or the lift fallback is dropped;
+  //   why_new=the line above has one lift with hours, the line before it one corridor without; no lift without hours and no non-lift with hours; seam=none; no_claim=that the step list paints the tags (no browser run)
+  check([{ type: '電梯' }, { type: '電梯', hours: '' }, { type: '電扶梯', hours: '8:00–22:00' }, { type: '電扶梯', hours: 'unknown' }].map(link => linkLine({ from: 'a', node: 'b', edge: { link } }, {}, false).tags.join()).join('|') === '營業時間未確認|營業時間未確認|方向未確認,來源寫 8:00–22:00|方向未確認', 'a lift without hours stays marked unconfirmed, any other connector shows hours only when the source gives them, and an escalator says its direction is not known');
 
   // The prompt text must stay what it was before nextMove returned fields.
   const n = mark => ({ landmark: { ja: mark }, height_order: -1 });
@@ -1623,7 +1628,7 @@ function paintRoam() {
   if (!node) say1('這一區的通道還沒有收錄，只知道它和下面這些地方相連。', now);
   for (const x of roam.exits) moves.append(row(exitText(x), () => roamGo(x)));
   for (const l of (node ? world.links.byNode[roam.at] : world.links.byZone[roam.zone]) ?? []) {
-    const c = l.link, tags = [{ guess: '推測', none: '未核對' }[c.verified], l.loose && node ? '確切位置不明，只知道在這一區' : ''].filter(Boolean);
+    const c = l.link, tags = [{ guess: '推測', none: '未核對' }[c.verified], l.loose && node ? '確切位置不明，只知道在這一區' : '', c.type === '電扶梯' ? '方向未確認' : '', (c.hours || 'unknown') !== 'unknown' ? `來源寫 ${c.hours}` : ''].filter(Boolean);
     const b = row(`${LINK_VERB[c.type] ?? c.type}到 ${world.zoneName[l.there]}（${c.name}）`, () => roamTake(l), el('span', { className: `floor f${zoneFloor(l.there)}`, textContent: floorName(zoneFloor(l.there)) }));
     if (tags.length) b.lastChild.append(el('span', { className: 'tags', textContent: tags.join('・') }));
     links.append(b);

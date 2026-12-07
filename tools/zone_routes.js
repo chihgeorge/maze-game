@@ -15,7 +15,7 @@ const TESTS = [  // from, to, step-free only
 for (const [from, to, stepFree] of TESTS) {
   const steps = findRoute([...data.edges, ...zoneEdges(zones, anchors, from, to)], from, to, stepFree ? STEP_FREE_BAN : []);
   console.log(`\n${nameOf[from]} → ${nameOf[to]}${stepFree ? '（完全無階梯）' : ''}`);
-  if (!steps) { console.log('  沒有路線'); continue; }
+  if (!steps) { console.log('  沒有路線'); process.exitCode = 1; continue; }
   const parts = []; let m = 0;
   for (const { edge } of steps) {
     if (!edge.link) { m += edge.length_m; continue; }
