@@ -218,6 +218,14 @@ function findRoute(edges, from, to, ban = []) {
 // shortcut: lengths are estimates (20 m a connector, 40 m for each end that sits on a zone), only for comparing routes; replace when measured.
 const LINK_M = 20, ZONE_END_M = 40, LINK_TYPE = { 樓梯: 'stairs', 電扶梯: 'escalator', 電梯: 'elevator', 坡道: 'ramp', 通道: 'flat' };
 const STEP_FREE_BAN = ['stairs', 'escalator', 'unsure'];
+// The connectors the route search must not get: one that names an unknown zone or source key, has no source of its own, or repeats an id. zoneEdges() throws on an unknown zone.
+function badConnectors(zones) {
+  const known = new Set(zones.zones.map(z => z.id)), seen = new Set();
+  return zones.connectors.filter(c => {
+    const again = seen.has(c.id); seen.add(c.id);
+    return again || !known.has(c.from) || !known.has(c.to) || !Array.isArray(c.sources) || !(c.generated || c.sources.length) || !c.sources.every(s => Object.hasOwn(zones.sources ?? {}, s?.source));
+  });
+}
 function zoneEdges(zones, anchors, from, to) {
   const out = [], zoneById = Object.fromEntries(zones.zones.map(z => [z.id, z]));
   const add = (a, b, m, more) => out.push({ from: a, to: b, direction: 'one_way', type: 'zone', length_m: m, ...more });
@@ -819,6 +827,9 @@ function selfCheck() {
     [{ name: 'X', floors: { 1: [{ source: 'n3' }], '-2': [{ source: 'n1' }], '-1': [{ source: 'n2' }] }, corridor_nodes: { '-1': ['n9'] } }]);
   check(bz.nodes.e1.join() === 'n9' && bz.zones.map(z => z.id).join() === 'bld:X:-2,bld:X:1' && bz.connectors.map(c => c.from + '>' + c.to).join() === 'e1>bld:X:1,bld:X:1>e3' && bz.shops.e1[0].floor === -1 && bz.shops.e3.length === 0,
     'building floors: a known floor keeps its zone, a floor without shops still joins, neighbours are joined once');
+  const src = [{ source: 's1' }], badIds = cs => badConnectors({ sources: { s1: 'x' }, zones: [{ id: 'A' }, { id: 'B' }], connectors: cs.map((c, i) => ({ id: 'c' + i, from: 'A', to: 'B', sources: src, ...c })) }).map(c => c.id).join();
+  check(badIds([{}, { to: 'Z' }, { sources: [{ source: 'toString' }] }, { sources: undefined }, { sources: [null] }, { sources: [] }, { sources: [], generated: true }, { id: 'c0' }]) === 'c1,c2,c3,c4,c5,c0',
+    'bad connectors: unknown zone, unknown source key, no sources, an empty source entry, no source on a hand-written one, a repeated id; a generated one needs no source');
   const walkway = [{ from: 'a1', to: 'a2', direction: 'both', type: 'flat', length_m: 500 }];
   const zr = (from, to, ban) => findRoute([...walkway, ...zoneEdges(zs, an, from, to)], from, to, ban);
   const total = steps => steps.reduce((m, s) => m + s.edge.length_m, 0);
@@ -1824,6 +1835,9 @@ function begin(data, zones, anchors, buildings, outlines) {
   if (zones && anchors && buildings) {
     const b = buildingZones(zones, buildings.buildings);
     zones.zones.push(...b.zones); zones.connectors.push(...b.connectors); world.zoneShops = b.shops;
+    const bad = badConnectors(zones);
+    check(!bad.length && new Set(zones.zones.map(z => z.id)).size === zones.zones.length, 'a zone id is used twice, or a connector is left out of routing: it names a zone or a source key the zone file does not have, has no source, or repeats an id');
+    zones.connectors = zones.connectors.filter(c => !bad.includes(c));
     // shortcut: a corridor node inside a building's outline counts as that floor of the building (from OSM shapes, no source says so), confirm on site.
     for (const [z, ids] of Object.entries(b.nodes)) anchors.zone_nodes[z] = [...new Set([...(anchors.zone_nodes[z] ?? []), ...ids])];
   }
@@ -1870,8 +1884,6 @@ function begin(data, zones, anchors, buildings, outlines) {
   if (world.zones) world.links = roamLinks(zones, world.roamAnchors);
   if (world.zones) {
     check(zones.connectors.every(c => LINK_TYPE[c.type] || c.type === '館內上下'), 'a connector has a type the route search does not know; it would be routed as unsure');
-    const zoneIds = new Set(zones.zones.map(z => z.id));
-    check(zones.connectors.every(c => zoneIds.has(c.from) && zoneIds.has(c.to) && Array.isArray(c.sources) && c.sources.every(s => s.source in (zones.sources ?? {}))), 'a connector names a zone or a source key that the zone file does not have');
     // A floor label floorNum cannot read counts as no floor, so it fails here and is not taken for 1F. Zone nodes come from the anchors file and from building outlines.
     const floorOf = Object.fromEntries(zones.zones.filter(z => /^(B\d+|\d+F)$/.test(z.floor)).map(z => [z.id, floorNum(z.floor)]));
     const ends = [...Object.entries(world.roamAnchors.zone_nodes).flatMap(([z, ids]) => ids.map(id => [z, id])), ...Object.values(anchors.connector_nodes).flatMap(c => Object.entries(c))];

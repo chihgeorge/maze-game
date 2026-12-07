@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path'), root = path.join(__dirname, '.
 const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const a = page.indexOf('// Shortest route over the edges'), b = page.indexOf('// One instruction per landmark');
 if (a < 0 || b < a) { console.error('zone_reach: the slice markers are not in index.html'); process.exit(1); }
-const { findRoute, zoneEdges, buildingZones } = new Function(page.slice(a, b) + '; return { findRoute, zoneEdges, buildingZones };')();
+const { findRoute, zoneEdges, buildingZones, badConnectors } = new Function(page.slice(a, b) + '; return { findRoute, zoneEdges, buildingZones, badConnectors };')();
 const read = f => JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8'));
 const data = read('umeda-underground.json'), buildings = read('umeda-buildings.json').buildings;
 // The corridor edges a route may use: underground, 1F and 2F, and the joins between them, as the 1F and 2F tries of routeFor() in index.html (world.roamEdges). Its underground tries reach a part of the same zones.
@@ -27,15 +27,21 @@ function count(sourcedOnly) {
   }
   const routed = zones.zones.map(z => z.id).filter(z => z !== 'ground' && findRoute([...corridors, ...zoneEdges(zones, anchors, start, z)], start, z));
   const shops = z => made.shops[z]?.length ?? 0, all = zones.zones.filter(z => z.id !== 'ground');
-  return { zones: routed.length, of_zones: all.length, shops: routed.reduce((n, z) => n + shops(z), 0), of_shops: all.reduce((n, z) => n + shops(z.id), 0), routed };
+  return { zones: routed.length, of_zones: all.length, shops: routed.reduce((n, z) => n + shops(z), 0), of_shops: all.reduce((n, z) => n + shops(z.id), 0), routed, shopsOn: shops };
 }
 // self-check: the data files the page reads, the files the service worker saves and the files deploy.sh copies are the same list
 const names = (text, re) => [...text.matchAll(re)].map(m => m[1]).sort().join(' '), sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), sh = fs.readFileSync(path.join(root, 'tools', 'deploy.sh'), 'utf8');
 const read_ = names(page, /(?:readData|optional)\('([\w-]+)'\)/g), saved = names(sw, /'data\/([\w-]+)\.json'/g), sent = names(sh, /data\/([\w-]+)\.json/g);
 if (!read_ || read_ !== saved || read_ !== sent) { console.error(`zone_reach: the data file lists differ\n  index.html: ${read_}\n  sw.js:      ${saved}\n  deploy.sh:  ${sent}`); process.exit(1); }
+// self-check: the zone file as written has no connector the page would leave out (the same rule as begin() in index.html)
+const badLinks = badConnectors(read('umeda-zones.json')).map(c => c.id);
+if (badLinks.length) { console.error(`zone_reach: connectors the page would leave out: ${badLinks.join(' ')}`); process.exit(1); }
 const guesses = count(false), sourced = count(true);
+// self-check: the top floors that only sourced lifts reach stay routed, and the building shops still land on them
+const mustReach = ['gfo-south-7f', 'gfo-north-9f'].filter(z => !sourced.routed.includes(z) || !sourced.shopsOn(z));
+if (mustReach.length) { console.error(`zone_reach: not routed by sourced links, or no shop on it: ${mustReach.join(' ')}`); process.exit(1); }
 // self-check: taking links away can never add a zone
 if (!sourced.routed.every(z => guesses.routed.includes(z))) { console.error('zone_reach: a zone is routed with sourced links only but not with guesses'); process.exit(1); }
-if (process.argv.includes('--json')) console.log(JSON.stringify({ start, guesses: { ...guesses, routed: undefined }, sourced: { ...sourced, routed: undefined } }));
+if (process.argv.includes('--json')) console.log(JSON.stringify({ start, guesses: { ...guesses, routed: undefined, shopsOn: undefined }, sourced: { ...sourced, routed: undefined, shopsOn: undefined } }));
 else for (const [name, c] of [['with guesses', guesses], ['sourced only', sourced]])
   console.log(`${name}: ${c.zones} of ${c.of_zones} zones routed, ${c.shops} of ${c.of_shops} building-floor shops`);
