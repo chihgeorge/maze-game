@@ -77,7 +77,7 @@ After shops were measured to the corridor itself, 186 shops count as reachable, 
 All P1. Research stops on 2026-12-10.
 
 - 大阪駅 B1–3F: links between floors (target: 78 shops). Partly done 2026-12-07: `v72` (B1–1F) and the level walks `c37`–`c39`. Still missing: a sourced 1F–2F and 2F–3F link, and the direction of escalator 67 in `v72` (typed 電扶梯 both ways; the source does not say which way it runs).
-- グランフロント南館・北館: links between floors.
+- グランフロント南館・北館: done 2026-12-07 for 南館 B1–7F (`v80`–`v86`) and 北館 B1–6F and 9F (`v87`–`v93`), from the official floor maps. The maps show which lifts are drawn on each floor, not a written list of stops. Still missing: 南館 8F, 9F and 11F, the link from うめきた広場, and a node on the drawn corridors for each floor.
 - 大阪駅前第1〜第4ビル: 1F and 2F links.
 - HEP FIVE: links between floors.
 - 大阪富国生命ビル: links between floors.
