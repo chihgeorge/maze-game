@@ -219,6 +219,16 @@
    "floor": "1F"
   },
   {
+   "id": "northgate-2f",
+   "facility": "ノースゲートビルディング",
+   "floor": "2F"
+  },
+  {
+   "id": "northgate-3f",
+   "facility": "ノースゲートビルディング",
+   "floor": "3F"
+  },
+  {
    "id": "midosuji-north-b1",
    "facility": "御堂筋線梅田駅 北改札前",
    "floor": "B1"
@@ -1405,6 +1415,120 @@
      "source": "jr-west-osaka-premises",
      "date": "2026-12-04",
      "claim": "エレベーター B（ルクア イーレ側）と J（ルクア・御堂筋北口側）は B1 と 1F の図に描かれている"
+    }
+   ]
+  },
+  {
+   "id": "v61",
+   "from": "northgate-1f",
+   "to": "northgate-2f",
+   "type": "電梯",
+   "name": "ノースゲートビルディングのエレベーター A・B（1階と2階の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "jr-west-osaka-premises",
+     "date": "2026-12-06",
+     "claim": "エレベーター A（ルクア イーレ側）と B（暁の広場・アトリウム広場側）は 1F の図と「2F ノースゲートビル」の図の両方に描かれている。同じ場所にエスカレーター 47・48 も両方の図にある"
+    }
+   ]
+  },
+  {
+   "id": "v62",
+   "from": "northgate-2f",
+   "to": "northgate-3f",
+   "type": "電梯",
+   "name": "ノースゲートビルディングのエレベーター A・B（2階と3階の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "jr-west-osaka-premises",
+     "date": "2026-12-06",
+     "claim": "エレベーター A と B は「2F ノースゲートビル」と「3F ノースゲートビル」の両方の図に描かれている。エスカレーター 2・3 も両方の図にある"
+    }
+   ]
+  },
+  {
+   "id": "v72",
+   "from": "southgate-b1",
+   "to": "osaka-st-1f",
+   "type": "電扶梯",
+   "name": "中央コンコース南端の階段・エスカレーター 67（1階と地下1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "jr-west-osaka-premises",
+     "date": "2026-12-06",
+     "claim": "階段・エスカレーター 67 は 1F の図では中央コンコースの南端（「クロスト（B1F）」の表記の横）、B1F サウスゲートビルの図では北端に描かれている"
+    }
+   ]
+  },
+  {
+   "id": "c37",
+   "from": "northgate-1f",
+   "to": "osaka-st-1f",
+   "type": "通道",
+   "name": "1階のコンコース（エレベーター B・J の乗り場と中央コンコースの間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "jr-west-osaka-premises",
+     "date": "2026-12-06",
+     "claim": "1F の図は1枚で、エレベーター B・J の乗り場、暁の広場、中央コンコース、御堂筋コンコースが同じ階に続けて描かれている。段差の有無は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "c38",
+   "from": "northgate-2f",
+   "to": "osaka-st-2f",
+   "type": "通道",
+   "name": "2階 アトリウム広場と中央北口",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "jr-west-osaka-premises",
+     "date": "2026-12-06",
+     "claim": "「2F ノースゲートビル」の図に、アトリウム広場と中央北口、エレベーター A・B が同じ階に続けて描かれている。段差の有無は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "c39",
+   "from": "northgate-3f",
+   "to": "osaka-st-3f",
+   "type": "通道",
+   "name": "3階 ノースゲートビルと南北連絡橋",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "jr-west-osaka-premises",
+     "date": "2026-12-06",
+     "claim": "3F の図で「ノースゲートビル」と「南北連絡橋・連絡橋口」が同じ階に続けて描かれ、エレベーター A・B から連絡橋口まで経路の線が引かれている。段差の有無は書かれていない"
     }
    ]
   }
