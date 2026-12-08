@@ -17,6 +17,8 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 - Chinese names for shops. Left out by the owner's instruction of 2026-12-03; all names are Japanese, so the filter cannot match a Chinese shop name. Since 2026-12-07 it does match a Chinese word for the shop kind (藥妝, 便利商店, 廁所).
 - Browser Back from the walk layout returns to the plan layout. Today Back leaves the page.
 - Tell ramps from flat paths in the extractor. `tools/extract_corridor.py` says to fill this in by hand.
+- Back from free walking with 從這裡找路, the home panel reads 「你在 你現在的位置」: hereAsStart names the start 你現在的位置 and the new start line puts 你在 in front. Found by /qa on 2026-12-08 (low).
+- The canvas credit 「© OpenStreetMap」 at the bottom left of the map draws over exit labels such as 出口D-33, on the home map and the free-walk map. Found by /qa on 2026-12-08 (low).
 
 ## Skipped on purpose
 
