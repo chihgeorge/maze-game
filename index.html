@@ -1348,14 +1348,16 @@ function mapScene(W, H) {
     shops: map.span < 150 ? [...world.data.shops, ...world.street].filter(s => s.floor === f).map(s => ({ ...at(s.draw), shop: s })) : [],
   };
 }
-// Where a place is on the flat map: its own spot, its corridor node, or the label point of its building; null when none is known.
+// Where a place is on the flat map: its own spot, its corridor node, the label point of its building, or the first corridor node of its zone; null when none is known.
 function placePoint(p) {
   if (!p) return null;
   if (p.at) return p.at;
   const n = world.N[p.node];
   if (n) return { x: n.x, y: n.y, floor: Math.round(n.h / FLOOR_H) };
   const z = world.zones?.zones.find(q => q.id === p.node), b = z && world.outlines.find(o => o.label && o.name === z.facility);
-  return b ? { ...b.label, floor: floorNum(z.floor) } : null;
+  if (b) return { ...b.label, floor: floorNum(z.floor) };
+  const a = world.N[world.roamAnchors?.zone_nodes[p.node]?.[0]];  // a mall with no building outline: the corridor node free walking starts it on
+  return a ? { x: a.x, y: a.y, floor: Math.round(a.h / FLOOR_H) } : null;
 }
 // The planned route as runs of map points [{ x, y, floor }]: the start, each corridor stretch, the destination. A zone link lies between two runs.
 function routeRuns() {
@@ -2206,6 +2208,11 @@ function begin(data, zones, anchors, buildings, outlines) {
   const linked = world.places.find(q => q.node !== ui.from.node && placePoint(q) && (ui.parts = routeParts(routeFor(world, ui.from.node, q.node) ?? [])).some(x => x.link) && ui.parts.some(x => x.steps));
   if (linked) { ui.to = linked; const runs = routeRuns(); check(runs.length >= 2 && runs.flat().every(q => Number.isFinite(q.x + q.y) && Number.isInteger(q.floor)), 'a route over a zone link draws as two or more runs of real map points'); }
   ui.to = null; ui.parts = [];
+  // Regression: ISSUE-002 — a start in a mall zone with no building outline (ホワイティうめだ B1) had no map point, so the home map showed nothing for it
+  // Found by /qa on 2026-12-08. Report: .gstack/qa-reports/run-20261208T053951Z/
+  // Value: protects=every start zone that free walking can enter gets a dot on the home map; fails_when=placePoint loses its anchor fallback; seam=none
+  const bare = world.places.filter(q => !world.N[q.node] && world.roamAnchors?.zone_nodes[q.node]?.length);
+  check(bare.every(q => placePoint(q)), `a start zone with corridor anchors has a map point (${bare.filter(q => !placePoint(q)).length} without)`);
   paintCounter();
   plan();
 }
