@@ -521,7 +521,7 @@ const KIND_ZH = {
   art: '藝術品', pet: '寵物', bank: '銀行', atm: 'ATM', post_office: '郵局', ticket: '售票', lottery: '彩券', travel_agency: '旅行社', pawnbroker: '當鋪',
   gold_buyer: '收購金飾', repair: '修理', psychic: '占卜', tobacco: '菸', erotic: '成人用品', toilets: '廁所',
 };
-const kindZh = shop => KIND_ZH[shop.kind] ?? '';
+const kindZh = shop => Object.hasOwn(KIND_ZH, shop.kind) ? KIND_ZH[shop.kind] : '';  // own keys only: a kind named 'constructor' must not return a function
 // Places a walker can reach to the door come first, then name order. At most MAX_ROWS rows.
 // The text matches the name, the Chinese kind word, or a chip's label (「吃的」 lists what the chip lists).
 function matchRows(list, chip, text) {
@@ -958,7 +958,7 @@ function selfCheck() {
   check(matchRows(list, CHIPS[0], '').rows.length === 1, 'the exit chip lists exits only');
   const cats = setLabels([pl('オーエスドラッグ', { cat: kindZh({ kind: 'chemist' }) }), pl('トイレ', { type: 'toilet', cat: kindZh({ kind: 'toilets' }) }), pl('ローソン', { cat: kindZh({ kind: 'convenience' }) }), pl('謎', { cat: kindZh({ kind: 'yes' }) })], false);
   check(matchRows(cats, null, '藥妝').rows.map(p => p.label).join() === 'オーエスドラッグ' && matchRows(cats, null, '廁所').rows[0]?.label === 'トイレ', 'a Chinese kind word finds the shop; 廁所 finds a toilet');
-  check(matchRows(cats, null, '便利').rows[0]?.label === 'ローソン' && !matchRows(cats, null, 'ATM').rows.length && cats[3].cat === '', 'part of a kind word matches; an unknown kind has no word and matches nothing');
+  check(matchRows(cats, null, '便利').rows[0]?.label === 'ローソン' && !matchRows(cats, null, 'ATM').rows.length && cats[3].cat === '' && kindZh({ kind: 'constructor' }) === '', 'part of a kind word matches; an unknown kind, even one named like a built-in key, has no word');
   check(matchRows(setLabels([pl('X', { shop: shop({ kind: 'cosmetics' }), cat: '化妝品' })], false), null, '藥妝').rows.length === 1, 'typing a chip label lists what the chip lists');
   const many = setLabels(Array.from({ length: 35 }, (_, i) => pl(`店${i}`)), false);
   check(matchRows(many, null, '店').rows.length === MAX_ROWS && matchRows(many, null, '店').more === 5, 'at most 30 rows, and the rest are counted');
