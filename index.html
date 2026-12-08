@@ -755,7 +755,7 @@ function gesture(st, ev, mode) {
   return [next, null];
 }
 
-let checkFailed = false;
+let checkFailed = false, screenChecksRan = false;  // screenChecksRan: begin()'s deferred screen checks have run (the self-check lanes wait for it)
 function check(condition, message) { if (!condition) { checkFailed = true; console.error('自我檢查沒過：' + message); } }
 function fakeStorage(fail) {
   const m = new Map();
@@ -1664,7 +1664,10 @@ function plan(count) {  // count: tally() only counts outcomes, so no fit, paint
   $('start').scrollIntoView({ block: 'nearest' });  // the next step, 開始走, sits below the fold of the bottom panel
 }
 // A route on the home screen: the map shows all of it, start and destination, 80 px clear of the floor buttons, the zoom buttons and the top line.
-function fitRoute() { const [W, H] = viewSize(), m = fitMap(map, W, H, routeRuns().flat(), ROUTE_MIN_M, 80); Object.assign(map, m, { fit: { cx: m.cx, cy: m.cy, span: m.span } }); }
+function fitRoute([W, H] = viewSize()) {
+  const m = fitMap(map, W, H, routeRuns().flat(), ROUTE_MIN_M, Math.min(80, Math.min(W, H) / 4));  // 80 px clears the buttons; a turned phone's short map (under 320 px) keeps half of it for the route instead of ~1 px (rv17 adversarial-native#1)
+  Object.assign(map, m, { fit: { cx: m.cx, cy: m.cy, span: m.span } });
+}
 function pickTo(p) { ui.to = p; ui.chip = null; ui.text = $('q').value = p.label; plan(); }
 function pickFrom(p) { ui.from = p; ui.fromText = $('fromQ').value = p.label; plan(); }
 function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('plan'); if (ui.route === 'ok') { fitRoute(); render(); }  // the phone may have turned during the walk
@@ -2227,8 +2230,15 @@ function begin(data, zones, anchors, buildings, outlines) {
   });
   $('records').addEventListener('toggle', e => { if (!e.target.open) $('copy').textContent = '複製我的確認紀錄'; });
   for (const id of ['q', 'fromQ', 'noStairs', 'stepFree']) $(id).disabled = false;
-  const opened = ui.to, mapAt = { ...map };  // what the code above set for the first screen, before the checks below borrow ui and map
-  const uiAt = { ...ui }, roamAt = { ...roam }, boxesAt = ['q', 'fromQ'].map(id => $(id).value), switchesAt = ['noStairs', 'stepFree'].map(id => $(id).checked);
+  paintCounter(); plan();  // paint the first screen (the code above set ui and map but drew no plan)
+  // Value: protects=a first visit opens on the home map round the guessed start, about 350 m across, with no destination and no route (owner's map-first choice, 2026-12-08); fails_when=a default destination comes back (set before or after the checks above), or the code above leaves a route, map or start other than the first screen's; why_new=no check read the state the page opens in;  extended: the 你在 line says the start is a guess, and 第一人稱 is hidden with no route to stand on; extended: the top line asks where to go; seam=none; no_claim=what the canvas draws there
+  check(ui.layout === 'plan' && ui.view === 'top' && ui.route === 'pick' && !ui.to && ui.from?.name === START_NAME && map.follow && !map.pin && map.span === HOME_SPAN && $('planUi').scrollTop === 0 && $('live').textContent === ''
+    && $('hereText').textContent.includes('（猜的') && !$('hereFloor').hidden && $('viewMode').hidden && $('hudText').textContent === '你想去哪？在下面選', `the first screen is the home map round the start, with no route${ui.to ? ` (a destination was set on load: ${ui.to.label})` : ''}`);
+  // The screen checks below drive the page (taps, resizes, renders) and took most of begin() (rv17 adversarial-native#2, red-team#1): they run once the first screen is usable, on every load.
+  // Being one synchronous block, nothing the player does runs in the middle of it; it borrows ui, map and the boxes and hands them back as it found them.
+  const screenChecks = () => {
+  const mapAt = { ...map }, uiAt = { ...ui }, roamAt = { ...roam }, boxesAt = ['q', 'fromQ'].map(id => $(id).value), switchesAt = ['noStairs', 'stepFree'].map(id => $(id).checked);
+  const scrollAt = $('planUi').scrollTop, focusAt = document.activeElement;
   try {  // the checks below stay at this indent; the finally gives a check that throws the first screen back, not the state it borrowed
   // Value: protects=the page opens in the home screen's full-screen layout before the data arrives (no jump, and 重試 shows in it); fails_when=<body> loses class="full" (rv13 adversarial-native#5); why_new=every layout check runs after setLayout; seam=none; no_claim=the paint before this script runs
   check(/\bfull\b/.test(firstClass), `the page opens in the full-screen layout before the data arrives (body class "${firstClass}")`);
@@ -2268,6 +2278,9 @@ function begin(data, zones, anchors, buildings, outlines) {
     $('viewMode').click(); const shown = ui.view === 'top' && inView();  // 地圖 fits it on the way back
     Object.assign(map, { cx: world.box.x1, cy: world.box.y1 }); render(); $('noStairs').dispatchEvent(new Event('change')); const switched = inView();  // extended: a switch change fits the route like a pick (the listener must not hand plan() its event)
     check(fitted && named && edgeIn && refit && first && foot && back && held && shown && switched && ui.layout === 'plan' && ui.view === 'top', `the home map fits a picked route and names it on the top line, also one to the edge of the map, fits it again on a turn but not on a keyboard, the walk opens in first person, 改 fits it again, a turn in first person waits for 地圖 to fit it, a switch change fits it, and the step list follows the screen (fit ${fitted}, top line ${named}, edge ${edge?.label ?? 'none'} ${edgeIn}, resize ${refit}, walk ${first}, back ${back}, first-person turn ${held}, 地圖 ${shown}, switch ${switched}, foot ${foot})`);
+    // Value: protects=a turned phone's short map (162 px tall, as a 700x300 landscape view leaves under the home panel) still shows the picked route at a usable scale; fails_when=fitRoute keeps its 80 px pad there (the fit leaves ~1 px for the route and zooms out to 13-21 km, rv17 adversarial-native#1); why_new=the fit check above skips views under 320 px; seam=none; no_claim=a real rotation, the clamp once the map moves
+    const turnedSpan = ([W, H]) => { fitRoute([W, H]); return map.span / fitSpan(W, H, world.box); }, wide = turnedSpan([700, 162]), tall = turnedSpan([162, 700]);
+    check(wide <= 2 && tall <= 2, `a picked route on a short map (700x162 and 162x700) fits at most twice as wide as the whole map (${wide.toFixed(1)}x and ${tall.toFixed(1)}x, to ${ui.to?.label})`);
     ui.to = null; Object.assign(map, keep); $('planUi').scrollTop = 0;  // plan() scrolled 開始走 into view
     ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
   }
@@ -2341,7 +2354,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   if (ex) { Object.assign(ui, { from: ex, to: null }); plan(); const exF = Math.round(world.N[ex.node].h / FLOOR_H); check(map.floor === exF && $('hereFloor').textContent === floorName(exF), `the home map and the 你在 badge for the exit start ${ex.label} show the floor below it (map ${map.floor}, badge ${$('hereFloor').textContent})`); ui.from = keepFrom; }
   // Value: protects=a start with no map point (11 zones, TODOS) draws no 你在這裡 on the home map, while a start with one still does; fails_when=render falls back to the walk's pose on the home screen again (fixed in 6e52df1); extended: fails_when paintPlan stops saying on the 你在 line that the start has no map point, or says it for a start that has one; why_new=the exit check reads map.floor only; no check read the words the map draws; seam=none; no_claim=the green dot, the arrow, where the words sit
   const lost = world.places.find(q => !placePoint(q) && routeParts(routeFor(world, q.node, keepFrom.node) ?? []).some(x => x.steps?.length));
-  const words = () => { const cx = $('view').getContext('2d'), out = []; cx.fillText = function (t, ...r) { out.push(t); return CanvasRenderingContext2D.prototype.fillText.call(this, t, ...r); }; render(); delete cx.fillText; return out; };
+  const words = () => { const cx = $('view').getContext('2d'), out = []; cx.fillText = function (t, ...r) { out.push(t); return CanvasRenderingContext2D.prototype.fillText.call(this, t, ...r); }; try { render(); } finally { delete cx.fillText; } return out; };
   if (lost) {
     const told = () => $('hereText').textContent.includes('還沒有地圖位置');  // extended: the 你在 line says the start has no map point (rv16 outside-voice#1)
     Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan(); const guessed = words().some(t => t.startsWith('你在這裡')) && !told();
@@ -2472,10 +2485,14 @@ function begin(data, zones, anchors, buildings, outlines) {
     say('');  // the taps above spoke into the live region; a screen reader must not read them on load
     paintCounter();
     plan();
+    $('planUi').scrollTop = scrollAt; if (focusAt !== document.activeElement) focusAt?.focus?.();
   }
-  // Value: protects=a first visit opens on the home map round the guessed start, about 350 m across, with no destination and no route (owner's map-first choice, 2026-12-08); fails_when=a default destination comes back (set before or after the checks above), or a load-time check above leaks its route, map or start into the first screen; why_new=no check read the state the page opens in; strengthened: it also reads ui.to as it was before the checks borrowed it; extended: the 你在 line says the start is a guess, and 第一人稱 is hidden with no route to stand on; extended: the top line asks where to go; seam=none; no_claim=what the canvas draws there
-  check(!opened && ui.layout === 'plan' && ui.view === 'top' && ui.route === 'pick' && !ui.to && ui.from?.name === START_NAME && map.follow && !map.pin && map.span === HOME_SPAN && $('planUi').scrollTop === 0 && $('live').textContent === ''
-    && $('hereText').textContent.includes('（猜的') && !$('hereFloor').hidden && $('viewMode').hidden && $('hudText').textContent === '你想去哪？在下面選', `the first screen is the home map round the start, with no route${opened ? ` (a destination was set on load: ${opened.label})` : ''}`);
+  // Value: protects=the deferred screen checks hand back the screen they found (the first screen, or what the player set before they ran); fails_when=the finally stops clearing the live region (the taps' words would be read on load), or a check leaks its route, start, view, scroll or map past its own restore and the finally's; why_new=the first-screen check now runs before these checks, so it no longer reads what they leave; seam=none; no_claim=what the canvas draws
+  check(ui.layout === uiAt.layout && ui.view === uiAt.view && ui.to === uiAt.to && ui.from === uiAt.from && ui.route === uiAt.route && $('planUi').scrollTop === scrollAt && $('live').textContent === '' && (ui.route === 'ok' || map.span === mapAt.span && map.cx === mapAt.cx && map.cy === mapAt.cy && map.follow === mapAt.follow),
+    `the screen checks hand the screen back as they found it (layout ${ui.layout}, view ${ui.view}, route ${ui.route}, scroll ${$('planUi').scrollTop}/${scrollAt}, span ${map.span}/${mapAt.span})`);
+  };
+  const runScreenChecks = () => { try { screenChecks(); } catch (err) { checkFailed = true; console.error(err); } screenChecksRan = true; credit(); };  // credit() again: a failure here still shows 自我檢查沒過
+  (window.requestIdleCallback ?? (f => setTimeout(f, 1)))(runScreenChecks, { timeout: 1500 });
 }
 
 function credit(extra = '') {
