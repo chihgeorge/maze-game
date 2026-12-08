@@ -2244,12 +2244,14 @@ function begin(data, zones, anchors, buildings, outlines) {
     ui.to = null; Object.assign(map, keep); $('planUi').scrollTop = 0;  // plan() scrolled 開始走 into view
     ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
   }
-  // Value: protects=a + or - pressed while a home-panel button has focus stays with the panel and leaves the map zoom alone; fails_when=the keydown handler stops skipping keys from inside #planUi; why_new=no check sent a key; seam=none; no_claim=keys from the map buttons and the walk screen, real focus moves
+  // Value: protects=a + on a home-panel button leaves the map zoom alone; extended: a + pressed outside the panel zooms the home map; fails_when=keydown stops skipping #planUi keys, or skips every non-roam key again; why_new=no check sent a key; seam=none; no_claim=keys from the map buttons and the walk screen, real focus moves
   {
+    const mapWas = { ...map }; plan();  // extended: the fit check above left ui.route 'ok' with ui.to null; plan() makes the home screen whole, so a zoom can draw it
     const btn = $('planUi').querySelector('button:not([disabled])'), span = map.span, onMap = mapOn();
-    btn.dispatchEvent(new KeyboardEvent('keydown', { key: '+', bubbles: true }));
-    check(onMap && map.span === span, `a + pressed on a home-panel button leaves the map zoom alone (map on ${onMap}, span ${span} → ${map.span})`);
-    map.span = span;  // no render here: the fit check above leaves ui.route 'ok' with ui.to null until plan() runs again
+    btn.dispatchEvent(new KeyboardEvent('keydown', { key: '+', bubbles: true })); const kept = map.span;
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '+', bubbles: true })); const zoomed = map.span;  // extended: no field or panel has focus
+    check(onMap && kept === span && zoomed < span, `a + pressed on a home-panel button leaves the map zoom alone, and one pressed outside the panel zooms the home map (map on ${onMap}, span ${span} → ${kept} → ${zoomed})`);
+    Object.assign(map, mapWas);
   }
   // Value: protects=a start set on the map (a tap or 定位我) keeps its dot on the corridor node it was put on, and a 1F or 2F node routes from the zone round it; fails_when=startAt drops ui.from.at (the dot jumps to the building's label point, fixed in 2846aab), placePoint stops reading .at first, or the start keeps a 1F/2F node the route search cannot use; why_new=no check called startAt; extended: fails_when the 自由逛 button reads ui.from.node again (it starts in the zone, not on the node), or startAt writes roam again; seam=none; no_claim=which corridor a tap or a reading picks (planTap, findMe), and the note for a node outside every building (none in today's data)
   const zoneOf = id => nearestZoned(world.next, id, world.upZone)?.zone;  // not the zone's first anchor: 自由逛 from the zone would land there too
@@ -2316,6 +2318,15 @@ function begin(data, zones, anchors, buildings, outlines) {
     check(guessed && routed && !borrowed, `a start with no map point (${lost.label}) draws no 你在這裡 on the home map, and a start with one does (guess ${guessed}, route ${routed}, borrowed ${borrowed})`);
     Object.assign(ui, { from: keepFrom, to: null }); $('planUi').scrollTop = 0;  // plan() scrolled 開始走 into view
   }
+  // Value: protects=the home map tags the destination 目的地（floor） when it is on another floor, and the guessed start 你在這裡？（估計）; fails_when=drawMap drops the floor from the 目的地 tag or the guess mark; why_new=the check above reads only that a 你在這裡 tag is drawn; seam=none; no_claim=the pin, where the tags sit, the same-floor tag
+  const sf = placePoint(keepFrom)?.floor, other = sf === undefined ? null : world.places.find(q => placePoint(q) && placePoint(q).floor !== sf && routeParts(routeFor(world, keepFrom.node, q.node) ?? []).some(x => x.steps?.length));
+  if (other) {
+    const on = ['noStairs', 'stepFree'].map(id => $(id).checked); $('noStairs').checked = $('stepFree').checked = false;  // other was picked with no switch on
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: other }); plan(); const said = words(), gf = placePoint(other).floor;
+    ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
+    check(ui.route === 'ok' && map.floor !== gf && said.includes(`目的地（${floorName(gf)}）`) && said.includes('你在這裡？（估計）'), `the home map tags ${other.label} on another floor as 目的地（${floorName(gf)}） and the guessed start as 你在這裡？（估計） (route ${ui.route}, map ${floorName(map.floor)}, tags ${said.filter(t => /^(目的地|你在這裡)/.test(t)).join('/')})`);
+    Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); $('planUi').scrollTop = 0;
+  }
   // Value: protects=a 定位我 reading moves the home start to the corridor it read, unless the start was set by hand while the reading was on its way; fails_when=findMe drops its ui.from !== from guard, or stops calling startAt on a moved fix; why_new=no check called findMe; the placeFromFix check covers only the decision; seam=none; no_claim=a real GPS fix, the poor/none/outside notes, a change of screen mid-flight
   const geo = navigator.geolocation, fixAt = world.origin && geo && Object.keys(world.N).find(id => world.nodeById[id].height_order === mapAt.floor && world.nodeById[id].piece === undefined);
   if (fixAt) {
@@ -2360,6 +2371,31 @@ function begin(data, zones, anchors, buildings, outlines) {
     check(ok, `in free walking 定位我 waits while walking, and a late reading only draws the dot (asked ${asked})`);
     plan(); Object.assign(roam, keepRoam); Object.assign(map, mapAt);
   }
+  // Value: protects=a second 定位我 press drops the first press's reading and error still on their way, and its own reading still moves the start; fails_when=findMe stops numbering each press (++gpsPress), so the older reading moves the start; why_new=the late-reading check makes a reading stale only by a change of screen; seam=none; no_claim=readings that land in press order
+  if (fixAt) {
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan();
+    const asks = [], n = world.N[fixAt]; let first = false, moved = false; geo.getCurrentPosition = (ok, err) => { asks.push([ok, err]); };  // the readings are still on their way
+    try {
+      $('hereFind').click(); $('hereFind').click();  // pressed twice before the first reading landed
+      asks[0]?.[0](readingAt(fixAt)); asks[0]?.[1]({ code: 3 });  // then the first press's reading and an error land
+      first = asks.length === 2 && ui.from === keepFrom && $('planNote').textContent === GPS_WAIT;
+      asks[1]?.[0](readingAt(fixAt));
+      moved = ui.from !== keepFrom && Math.hypot((ui.from?.at?.x ?? NaN) - n.x, (ui.from?.at?.y ?? NaN) - n.y) < 0.5;
+    } finally { delete geo.getCurrentPosition; }
+    check(first && moved, `a second 定位我 press drops the first press's reading and error, and its own reading moves the start (asked ${asks.length}, first dropped ${first}, moved ${moved}, note「${$('planNote').textContent}」)`);
+    Object.assign(roam, { at: null, zone: null }); Object.assign(map, mapAt); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
+  }
+  // Value: protects=a poor or outside 定位我 reading on the home screen leaves the start alone and says why in the panel; fails_when=findMe moves the home start on any reading, or its notes stop reaching #planNote; why_new=the 定位我 checks above use readings that move the start; seam=none; no_claim=the none-nearby note, where the map centres
+  if (fixAt) {
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan();
+    let pos = null, poor = false, out = false; geo.getCurrentPosition = ok => { ok(pos); };  // each reading answers at once
+    try {
+      pos = { coords: { ...readingAt(fixAt).coords, accuracy: 100 } }; findMe(); poor = ui.from === keepFrom && $('planNote').textContent.startsWith('定位不準');
+      pos = readingAt(null); findMe(); out = ui.from === keepFrom && $('planNote').textContent === '你不在梅田的地圖範圍內。' && map.fix === null;  // no node: a reading far outside the map
+    } finally { delete geo.getCurrentPosition; }
+    check(poor && out, `a poor or outside 定位我 reading on the home screen leaves the start alone and says why (poor ${poor}, outside ${out}, note「${$('planNote').textContent}」)`);
+    Object.assign(map, mapAt); ui.from = keepFrom; plan();
+  }
   // Value: protects=tapping a row of the destination list picks it: the chip let go, its name in the box, the route planned; fails_when=pickTo stops clearing the chip, filling #q or calling plan(); why_new=the checks above set ui.to and call plan() directly; seam=none; no_claim=typing in the box, row order
   const chipB = $('chips').children[0], qWas = $('q').value, textWas = ui.text;
   if (chipB) {
@@ -2371,12 +2407,13 @@ function begin(data, zones, anchors, buildings, outlines) {
     Object.assign(ui, { to: null, chip: null, text: textWas }); $('q').value = qWas; Object.assign(map, mapAt); $('planUi').scrollTop = 0;
     ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
   }
-  // Value: protects=typing over the start box lets the start go: the home map still draws (no 你在這裡, no throw), the top line asks for a start, 自由逛 is off; fails_when=placePoint or render stops handling a null start (begin throws), or the top line or 自由逛 stop reading it; why_new=every check above keeps a start; seam=none; no_claim=the start rows the box then lists, an input method mid-word
+  // Value: protects=a start typed away: map draws with no 你在這裡, top line asks for a start, 自由逛 off; extended: the 你在 line asks where you are, no badge; fails_when=render throws on a null start, or these stop reading it; why_new=every check above keeps a start; seam=none; no_claim=the start rows the box then lists, an input method mid-word
   {
     Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan();
     const box = $('fromQ'), was = box.value; box.value = was + 'x'; box.dispatchEvent(new Event('input'));
     const drawn = ui.from === null ? words() : ['(start kept)'];
-    check(ui.from === null && !drawn.some(t => t.startsWith('你在這裡')) && $('hudText').textContent === '先選出發地' && $('roam').disabled, `typing over the start box lets the start go: no 你在這裡, the top line asks for a start, 自由逛 is off (top line ${$('hudText').textContent})`);
+    const asks = $('hereText').textContent === '你在哪？在地圖上點你的位置' && $('hereFloor').hidden;  // extended: the panel's first line
+    check(ui.from === null && !drawn.some(t => t.startsWith('你在這裡')) && $('hudText').textContent === '先選出發地' && $('roam').disabled && asks, `typing over the start box lets the start go: no 你在這裡, the top line asks for a start, 自由逛 is off, the 你在 line asks (top line ${$('hudText').textContent}, 你在 line ${$('hereText').textContent})`);
     box.value = was; Object.assign(ui, { from: keepFrom, fromText: was }); plan();
   }
   } finally {
