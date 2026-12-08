@@ -103,7 +103,7 @@
   [hidden] { display: none !important; }
 </style>
 </head>
-<body>
+<body class="full">  <!-- the home screen's layout from the first paint: no jump when the data arrives, and 重試 on a failed load shows in it too -->
 <h1>梅田地下街導航（原型）</h1>
 <div id="stage">
   <canvas id="view" role="img" aria-label="走廊畫面：路線的文字說明在下方"></canvas>
@@ -1364,7 +1364,11 @@ function placePoint(p) {
 // The planned route as runs of map points [{ x, y, floor }]: the start, each corridor stretch, the destination. A zone link lies between two runs.
 function routeRuns() {
   const pt = id => { const n = world.N[id]; return { x: n.x, y: n.y, floor: Math.round(n.h / FLOOR_H) }; };
-  const runs = ui.parts.filter(p => p.steps?.length).map(p => [pt(p.steps[0].from), ...p.steps.map(s => pt(s.node))]);
+  const runs = [];
+  ui.parts.forEach((p, i) => {
+    if (p.steps?.length) runs.push([pt(p.steps[0].from), ...p.steps.map(s => pt(s.node))]);
+    else if (p.link && ui.parts[i + 1]?.link) { const q = placePoint({ node: p.link.edge.zoneTo }); if (q) runs.push([q]); }  // a building passed through between two links: its own point, so the map goes by way of it
+  });
   const start = placePoint(ui.from), goal = placePoint(ui.to), far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) > 15;  // closer than 15 m: the same spot
   if (start && (!runs.length || far(start, runs[0][0]))) runs.unshift([start]);
   if (goal && (!runs.length || far(goal, runs.at(-1).at(-1)))) runs.push([goal]);
@@ -1379,7 +1383,8 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
   const spot = cam ? null : world.outlines.find(b => b.label && b.name === world.zones?.zones.find(z => z.id === zone)?.facility)?.label ?? null;
   const centre = cam ?? spot;
   if (centre && map.follow) { map.cx = centre.x; map.cy = centre.y; }
-  Object.assign(map, clampMap(map, W, H, world.box));
+  const fitted = home && map.fit && !map.follow && map.cx === map.fit.cx && map.cy === map.fit.cy && map.span === map.fit.span;  // a route fit stays as fitRoute set it until the map moves: the clamp would pull an end at the edge of the box under the buttons
+  if (!fitted) Object.assign(map, clampMap(map, W, H, world.box));
   paintTools();
   ctx.fillStyle = '#f8f6ef'; ctx.fillRect(0, 0, W, full);
   const k = mapScale(map, W, H), wide = Math.max(2, Math.min(10, 3 * k)), at = id => toScreen(map, W, H, world.N[id]);
@@ -1430,7 +1435,7 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
     dot({ x: p.x, y: p.y - 18 }, 9, '#c0392b', '#fff'); dot({ x: p.x, y: p.y - 18 }, 3, '#fff');
     ctx.globalAlpha = 1;
   }
-  if (cam?.dot) dot(toScreen(map, W, H, cam), 9, '#2e7d32', '#fff');  // the start, before a route gives it a heading
+  if (cam?.dot) { ctx.globalAlpha = camFloor === map.floor ? 1 : 0.5; dot(toScreen(map, W, H, cam), 9, '#2e7d32', '#fff'); ctx.globalAlpha = 1; }  // the start, before a route gives it a heading; faint on another floor, like the pin
   else if (cam) {  // the walker: an arrow along the heading, faint when the map shows another floor
     const p = toScreen(map, W, H, cam), ang = map.heading === null ? cam.ang + walk.look : (map.heading - 90) * Math.PI / 180;  // north is up
     ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(ang); ctx.globalAlpha = camFloor === map.floor ? 1 : 0.45;
@@ -1447,7 +1452,7 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
   const me = centre ? toScreen(map, W, H, centre) : null, taken = me ? [{ x: me.x - 14, y: me.y - 14, w: 28, h: 28 }] : [];
   // On the home screen the start and the destination carry words, and the names round them make room.
   const tag = (p, text, color, dy) => { ctx.font = `700 13px ${FONT}`; const w = ctx.measureText(text).width; label(ctx, text, p.x, p.y + dy, 13, color); taken.push({ x: p.x - w / 2 - 3, y: p.y + dy - 13, w: w + 6, h: 18 }); };
-  if (home && me) tag(me, ui.from?.name === START_NAME ? '你在這裡？（估計）' : '你在這裡', '#2e7d32', 26);
+  if (home && me) tag(me, (ui.from?.name === START_NAME ? '你在這裡？（估計）' : '你在這裡') + (camFloor !== null && camFloor !== map.floor ? `（${floorName(camFloor)}）` : ''), '#2e7d32', 26);
   if (goal) { const p = toScreen(map, W, H, goal); taken.push({ x: p.x - 10, y: p.y - 28, w: 20, h: 28 }); tag(p, goal.floor === map.floor ? '目的地' : `目的地（${floorName(goal.floor)}）`, '#c0392b', -32); }
   const names = (list, max, size, color) => {  // list: [{ x, y, text }], the first gets room first
     ctx.font = `700 ${size}px ${FONT}`;
@@ -1658,7 +1663,7 @@ function plan(count) {  // count: tally() only counts outcomes, so no fit, paint
   $('start').scrollIntoView({ block: 'nearest' });  // the next step, 開始走, sits below the fold of the bottom panel
 }
 // A route on the home screen: the map shows all of it, start and destination, 80 px clear of the floor buttons, the zoom buttons and the top line.
-function fitRoute() { const [W, H] = viewSize(); Object.assign(map, fitMap(map, W, H, routeRuns().flat(), ROUTE_MIN_M, 80)); }
+function fitRoute() { const [W, H] = viewSize(), m = fitMap(map, W, H, routeRuns().flat(), ROUTE_MIN_M, 80); Object.assign(map, m, { fit: { cx: m.cx, cy: m.cy, span: m.span } }); }
 function pickTo(p) { ui.to = p; ui.chip = null; ui.text = $('q').value = p.label; plan(); }
 function pickFrom(p) { ui.from = p; ui.fromText = $('fromQ').value = p.label; plan(); }
 function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('plan'); if (ui.route === 'ok') { fitRoute(); render(); }  // the phone may have turned during the walk
@@ -2219,12 +2224,18 @@ function begin(data, zones, anchors, buildings, outlines) {
   const opened = ui.to, mapAt = { ...map };  // what the code above set for the first screen, before the checks below borrow ui and map
   const uiAt = { ...ui }, roamAt = { ...roam }, boxesAt = ['q', 'fromQ'].map(id => $(id).value), switchesAt = ['noStairs', 'stepFree'].map(id => $(id).checked);
   try {  // the checks below stay at this indent; the finally gives a check that throws the first screen back, not the state it borrowed
+  // Value: protects=the page opens in the home screen's full-screen layout before the data arrives (no jump, and 重試 shows in it); fails_when=<body> loses class="full" (rv13 adversarial-native#5); why_new=every layout check runs after setLayout; seam=none; no_claim=the paint before this script runs
+  check(/\bfull\b/.test(firstClass), `the page opens in the full-screen layout before the data arrives (body class "${firstClass}")`);
   // Value: protects=a route over a zone link is drawn and fitted as runs of real map points that begin at the start's dot and end at the destination's pin; fails_when=routeRuns or placePoint drop a part, or routeRuns stops adding the start or the destination when it lies past a zone link; why_new=extended: the old check read only the run count and finite points; seam=none; no_claim=the drawing itself
   const linked = world.places.find(q => q.node !== ui.from.node && placePoint(q) && (ui.parts = routeParts(routeFor(world, ui.from.node, q.node) ?? [])).some(x => x.link) && ui.parts.some(x => x.steps));
   const same = (a, b) => !!a && !!b && Math.hypot(a.x - b.x, a.y - b.y) <= 15;  // routeRuns' own same-spot rule
   if (linked) { ui.to = linked; const runs = routeRuns(); check(runs.length >= 2 && runs.flat().every(q => Number.isFinite(q.x + q.y) && Number.isInteger(q.floor)) && same(runs[0][0], placePoint(ui.from)) && same(runs.at(-1).at(-1), placePoint(linked)), 'a route over a zone link draws as two or more runs of real map points, from the start to the destination'); }
+  // Value: protects=a route through a building with no corridors (two zone links in a row) is drawn by way of that building's point; fails_when=routeRuns keeps only the corridor stretches again and draws one dash past the building (rv13 outside-voice#1), or takes the zone a link leaves; why_new=the check above reads only the first and last points; seam=none; no_claim=the dashes themselves
+  const between = q => { const ps = routeParts(routeFor(world, ui.from.node, q.node) ?? []), i = ps.findIndex((x, j) => x.link && ps[j + 1]?.link && placePoint({ node: x.link.edge.zoneTo })); return i < 0 ? null : { ps, zone: ps[i].link.edge.zoneTo }; };
+  let through = null; const via = world.places.find(q => q.node !== ui.from.node && placePoint(q) && (through = between(q)));
+  if (via) { ui.to = via; ui.parts = through.ps; const p = placePoint({ node: through.zone }); check(routeRuns().some(r => r.some(q => same(q, p))), `a route through a building with no corridors goes by way of it on the map (${via.label} via ${through.zone})`); }
   ui.to = null; ui.parts = [];
-  // Value: protects=picking a destination fits the whole route inside the home map 80 px clear of its buttons, a turned phone fits it again, 開始走 opens the walk in first person and 改 comes back to the map; fails_when=plan() stops calling fitRoute or leaves map.follow on (the map snaps back to the start), the resize handler drops fitRoute on a new width or refits on a height-only change (a keyboard), or setLayout stops giving each screen its own view; why_new=the zone-link check reads routeRuns only and tally() counts route outcomes, neither reads the map or the view; extended: the step list, counter and records scroll in the home panel and show under the walk panel in the walk; extended: fails_when toPlan stops refitting a route or the walk's view button stops saying 俯視; extended: fails_when the resize handler fits the route while the home screen is in first person, or 地圖 stops fitting it; extended: fails_when viewSize measures the free-walking panel (hidden here), so the route fits under the home panel; extended: fails_when a 避開樓梯/完全無階梯 change hands plan() its event, which reads as tally's count and skips the fit; seam=none; no_claim=canvas pixels, the scroll to 開始走, real touch input
+  // Value: protects=picking a destination fits the whole route inside the home map 80 px clear of its buttons, a turned phone fits it again, 開始走 opens the walk in first person and 改 comes back to the map; fails_when=plan() stops calling fitRoute or leaves map.follow on (the map snaps back to the start), the resize handler drops fitRoute on a new width or refits on a height-only change (a keyboard), or setLayout stops giving each screen its own view; why_new=the zone-link check reads routeRuns only and tally() counts route outcomes, neither reads the map or the view; extended: the step list, counter and records scroll in the home panel and show under the walk panel in the walk; extended: fails_when toPlan stops refitting a route or the walk's view button stops saying 俯視; extended: fails_when the resize handler fits the route while the home screen is in first person, or 地圖 stops fitting it; extended: fails_when viewSize measures the free-walking panel (hidden here), so the route fits under the home panel; extended: fails_when a 避開樓梯/完全無階梯 change hands plan() its event, which reads as tally's count and skips the fit; extended: fails_when render clamps a fitted route to the edge of the box under the buttons (rv13 outside-voice#2; a phone-size view, 375x812, catches it: a desktop-size window leaves those routes alone); seam=none; no_claim=canvas pixels, the scroll to 開始走, real touch input
   if (linked) {
     // shortcut: a view under 320 px (a turned phone) has no room for the 80 px margins, so only the walk part is checked there; check it too once rotated phones get their own layout (TODOS)
     const keep = { ...map }, inView = () => { render(); const [W, H] = viewSize(); return Math.min(W, H) < 320 || routeRuns().flat().every(q => { const s = toScreen(map, W, H, q); return s.x >= 79 && s.x <= W - 79 && s.y >= 79 && s.y <= H - 79; }); };
@@ -2232,6 +2243,9 @@ function begin(data, zones, anchors, buildings, outlines) {
     ui.to = linked; plan();
     const fitted = ui.route === 'ok' && !map.follow && inView() && !$('viewMode').hidden  // extended: with a route, 第一人稱 is offered on the home map
       && viewSize()[1] < $('view').clientHeight;  // extended: the fit leaves out the part of the view under the home panel
+    const west = world.places.filter(q => placePoint(q)).sort((a, b) => placePoint(a).x - placePoint(b).x).slice(0, 5);  // extended: a destination at the west edge of the box, where render's clamp pulled the fitted end under the floor buttons (rv13 outside-voice#2)
+    const edge = west.find(q => { ui.to = q; plan(); return ui.route === 'ok'; }), edgeIn = !edge || inView();
+    ui.to = linked; plan();
     Object.assign(map, { cx: world.box.x1, cy: world.box.y1 }); render(); const panned = [map.cx, map.cy];  // render clamps the corner into the box
     dispatchEvent(new Event('resize'));  // same width: a keyboard opening keeps the user's pan
     const stay = map.cx === panned[0] && map.cy === panned[1];
@@ -2246,7 +2260,7 @@ function begin(data, zones, anchors, buildings, outlines) {
     fitW = -1; dispatchEvent(new Event('resize')); const held = map.cx === away[0] && map.cy === away[1];  // a turn there does not fit the hidden map to the wrong height
     $('viewMode').click(); const shown = ui.view === 'top' && inView();  // 地圖 fits it on the way back
     Object.assign(map, { cx: world.box.x1, cy: world.box.y1 }); render(); $('noStairs').dispatchEvent(new Event('change')); const switched = inView();  // extended: a switch change fits the route like a pick (the listener must not hand plan() its event)
-    check(fitted && refit && first && foot && back && held && shown && switched && ui.layout === 'plan' && ui.view === 'top', `the home map fits a picked route, fits it again on a turn but not on a keyboard, the walk opens in first person, 改 fits it again, a turn in first person waits for 地圖 to fit it, a switch change fits it, and the step list follows the screen (fit ${fitted}, resize ${refit}, walk ${first}, back ${back}, first-person turn ${held}, 地圖 ${shown}, switch ${switched}, foot ${foot})`);
+    check(fitted && edgeIn && refit && first && foot && back && held && shown && switched && ui.layout === 'plan' && ui.view === 'top', `the home map fits a picked route, also one to the edge of the map, fits it again on a turn but not on a keyboard, the walk opens in first person, 改 fits it again, a turn in first person waits for 地圖 to fit it, a switch change fits it, and the step list follows the screen (fit ${fitted}, edge ${edge?.label ?? 'none'} ${edgeIn}, resize ${refit}, walk ${first}, back ${back}, first-person turn ${held}, 地圖 ${shown}, switch ${switched}, foot ${foot})`);
     ui.to = null; Object.assign(map, keep); $('planUi').scrollTop = 0;  // plan() scrolled 開始走 into view
     ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
   }
@@ -2423,12 +2437,13 @@ function begin(data, zones, anchors, buildings, outlines) {
     Object.assign(ui, { to: null, chip: null, text: textWas }); $('q').value = qWas; Object.assign(map, mapAt); $('planUi').scrollTop = 0;
     ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
   }
-  // Value: protects=a start on a floor with no corridors (3F and up) opens the home map on the nearest floor that has corridors and a button, and the top line still names the start's own floor; fails_when=drawMap sets map.floor to a floor no node has; why_new=every check above starts on a floor with corridors; seam=none; no_claim=which floor is best for a given building, where the dot sits
+  // Value: protects=a start on a floor with no corridors (3F and up) opens the home map on the nearest floor that has corridors and a button, and the top line still names the start's own floor; fails_when=drawMap sets map.floor to a floor no node has; extended: fails_when the 你在這裡 tag drops the start's floor when the map shows another (rv13 adversarial-native#2); why_new=every check above starts on a floor with corridors; seam=none; no_claim=which floor is best for a given building, where the dot sits
   {
     const high = world.starts.find(p => { const q = placePoint(p); return q && !world.floors.includes(q.floor); });
     if (high) {
       Object.assign(map, mapAt, { pin: false }); Object.assign(ui, { from: high, to: null }); plan(); render(); const hf = placePoint(high).floor;
-      check(world.floors.includes(map.floor) && $('hudFloor').textContent === floorName(hf), `a start on ${floorName(hf)} (${high.label}) opens the home map on a floor with corridors (map ${floorName(map.floor)}, badge ${$('hudFloor').textContent})`);
+      const said = words().filter(t => t.startsWith('你在這裡'));  // extended: the tag names the start's own floor, as 目的地 does
+      check(world.floors.includes(map.floor) && $('hudFloor').textContent === floorName(hf) && said.includes(`你在這裡（${floorName(hf)}）`), `a start on ${floorName(hf)} (${high.label}) opens the home map on a floor with corridors and is tagged with its floor (map ${floorName(map.floor)}, badge ${$('hudFloor').textContent}, tag ${said.join('/')})`);
       Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan();
     }
   }
@@ -2469,6 +2484,7 @@ selfCheck();
 }
 addEventListener('online', () => sendLinks());
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(err => console.error(err));  // offline copy; needs https or localhost
+const firstClass = document.body.className;  // the layout the HTML opens in, read before the data arrives and setLayout sets one
 const readData = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
 const optional = name => readData(name).catch(err => { console.error(err); return null; });  // without the zone graph the page still routes over the corridors
 Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('umeda-zone-anchors'), optional('umeda-buildings'), optional('umeda-outlines')])
