@@ -1877,12 +1877,12 @@ function startAt(node, text) {
 }
 let gpsPress = 0; const GPS_WAIT = '定位中…位置只在這台裝置上使用，不會送出。';  // a new press, or a change of screen, makes a reading still on its way stale
 function findMe() {
-  const layout = ui.layout, from = ui.from, press = ++gpsPress, live = () => press === gpsPress && layout !== 'walk';
+  const layout = ui.layout, from = ui.from, press = ++gpsPress, live = () => press === gpsPress;
   if (layout === 'roam' && (walk.playing || roam.scrub || roam.held)) return;
   if (!navigator.geolocation) return gpsSay('這台裝置不能定位。');
   gpsSay(GPS_WAIT);
   navigator.geolocation.getCurrentPosition(pos => {
-    if (!live()) return;  // pressed again, or the player changed screens (開始走 then 改 too) while the reading was on its way: it must not touch the route
+    if (!live() || layout === 'walk') return;  // a reading must not touch the walk's route; pressed again, or the player changed screens (開始走 then 改 too) while the reading was on its way: it must not touch the route
     const at = drawAt(world.origin, pos.coords.latitude, pos.coords.longitude), acc = pos.coords.accuracy, f = map.floor;
     const nodes = Object.keys(world.N).filter(id => world.nodeById[id].height_order === f).map(id => ({ id, ...world.N[id] }));
     const r = placeFromFix(at, acc, nodes, world.box);
@@ -2266,7 +2266,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   const missed = !off || ui.from === keepFrom && $('planNote').textContent.startsWith('那裡沒有收錄的通道');
   check(near1 && near2 && at1?.x === near1.x && at1?.y === near1.y && at2?.x === near2.x && at2?.y === near2.y && missed, `a tap on the home map starts at the nearer end of the corridor line, and a tap off every line changes nothing (ends ${!!near1}/${!!near2}, miss ${missed})`);
   Object.assign(roam, { at: null, zone: null }); Object.assign(map, mapAt); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
-  // Value: protects=a re-plan on the same screen (a switch change, a new destination) keeps the view the player chose with 第一人稱; fails_when=setLayout resets ui.view on every call, not only when the screen changes; why_new=the fit check covers a change of screen only; seam=none; no_claim=the 第一人稱 button's label
+  // Value: protects=a re-plan on the same screen (a switch change, a new destination) keeps the view the player chose with 第一人稱; fails_when=setLayout resets ui.view on every call, not only when the screen changes; why_new=the fit check covers a change of screen only; strengthened: the view button then says 地圖, not 俯視; seam=none; no_claim=the button's label in the walk
   ui.view = 'first'; plan(); check(ui.view === 'first' && $('viewMode').textContent === '地圖', 'a re-plan on the home screen keeps the first-person view the player chose, and its view button says 地圖'); ui.view = 'top';
   // Value: protects=a station exit picked as the start opens the home map on the floor its routes leave from, not on the street (98 of 365 starts); fails_when=render takes the camera floor from the exit's street point again; seam=none; no_claim=the exit dot's position
   const ex = world.places.find(q => q.type === 'exit' && world.N[q.node] && Math.round(world.N[q.node].h / FLOOR_H) !== 0);
