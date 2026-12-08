@@ -1966,8 +1966,8 @@ function mapTap(x, y, W, H) {
 function planTap(x, y, W, H) {
   const segs = mapScene(W, H).segs, hit = pickOnEdges({ x, y }, segs, EDGE_PX);
   if (!hit) return gpsSay('那裡沒有收錄的通道。請點在灰色的通道線上。');
-  const e = segs[hit.i].edge;
-  startAt(hit.f < 0.5 ? e.from : e.to, `出發地改成你點的位置（${floorName(map.floor)}）。`);  // the end of the line nearer the tap
+  const e = segs[hit.i].edge, id = hit.f < 0.5 ? e.from : e.to;  // the end of the line nearer the tap
+  startAt(id, `出發地改成你點的位置（${floorName(Math.round(world.N[id].h / FLOOR_H))}）。`);  // a stair line's far end is on another floor
 }
 // The flat map uses the part of the view that the panel does not cover: the panel's real height, at most 45 % of the view.
 const viewSize = () => { const v = $('view'), h = v.clientHeight; return [v.clientWidth, h - (mapOn() ? Math.min(sheet().offsetHeight, h * 0.46) : 0)]; };
@@ -2284,6 +2284,20 @@ function begin(data, zones, anchors, buildings, outlines) {
   // Value: protects=a re-plan on the same screen (a switch change, a new destination) keeps the view the player chose with 第一人稱; fails_when=setLayout resets ui.view on every call, not only when the screen changes; why_new=the fit check covers a change of screen only; strengthened: the view button then says 地圖, not 俯視; seam=none; no_claim=the button's label in the walk
   ui.view = 'first'; plan(); check(ui.view === 'first' && $('viewMode').textContent === '地圖', 'a re-plan on the home screen keeps the first-person view the player chose, and its view button says 地圖'); ui.view = 'top';
   // Value: protects=a station exit picked as the start opens the home map on the floor its routes leave from, not on the street (98 of 365 starts); fails_when=render takes the camera floor from the exit's street point again; seam=none; no_claim=the exit dot's position
+  // Value: protects=a tap near the far end of a line that joins two floors names the floor the start moved to; fails_when=planTap builds its note from the shown floor again; why_new=the tap check above reads the start, not the note; seam=none; no_claim=lines that join floors over a zone link
+  {
+    const fl = id => Math.round(world.N[id].h / FLOOR_H);
+    let tapped = null;
+    for (const e of world.edges.filter(e => fl(e.from) !== fl(e.to))) {
+      const a = world.N[e.from], b = world.N[e.to];
+      Object.assign(map, { floor: fl(e.from), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, span: 60 });
+      const [W, H] = viewSize(), segs = mapScene(W, H).segs, i = segs.findIndex(s => s.edge === e), s = segs[i];
+      const p = s && { x: s.a.x + 0.9 * (s.b.x - s.a.x), y: s.a.y + 0.9 * (s.b.y - s.a.y) };
+      if (!p || pickOnEdges(p, segs, EDGE_PX)?.i !== i) continue;
+      planTap(p.x, p.y, W, H); tapped = { shown: fl(e.from), moved: fl(e.to), note: $('planNote').textContent }; break;
+    }
+    check(tapped && tapped.shown !== tapped.moved && tapped.note.includes(`（${floorName(tapped.moved)}）`), `a tap near the far end of a line joining two floors names the floor the start moved to (${tapped ? `${floorName(tapped.shown)} → ${tapped.note}` : 'no such line'})`);
+  }
   const ex = world.places.find(q => q.type === 'exit' && world.N[q.node] && Math.round(world.N[q.node].h / FLOOR_H) !== 0);
   if (ex) { Object.assign(ui, { from: ex, to: null }); plan(); const exF = Math.round(world.N[ex.node].h / FLOOR_H); check(map.floor === exF && $('hereFloor').textContent === floorName(exF), `the home map and the 你在 badge for the exit start ${ex.label} show the floor below it (map ${map.floor}, badge ${$('hereFloor').textContent})`); ui.from = keepFrom; }
   // Value: protects=a start with no map point (11 zones, TODOS) draws no 你在這裡 on the home map, while a start with one still does; fails_when=render falls back to the walk's pose on the home screen again (fixed in 6e52df1); why_new=the exit check reads map.floor only; no check read the words the map draws; seam=none; no_claim=the green dot, the arrow, where the words sit
