@@ -66,7 +66,7 @@ n_shops = sum(len(f) for b in B["buildings"] for f in b["floors"].values())
 noroute = collections.OrderedDict()  # (building, floor label) -> count of shops with no route
 for b in B["buildings"]:
     for f, sh in b["floors"].items():
-        zid = zone_by_bf.get((b["name"], label(f)))
+        zid = zone_by_bf.get((b["name"], label(f)), f"bld:{b['name']}:{int(f)}")  # buildingZones() in index.html names a floor with no zone so
         if zid in reach:
             continue
         k = sum(1 for s in sh if s["source"] not in usrc)
@@ -187,7 +187,7 @@ for q in dead_zones:
 w("")
 w("### D　沒有路線的店（建物樓層，共 %d 間）" % sum(noroute.values()))
 w("")
-w("算法：該建物樓層沒有區塊，或區塊走不到（見 C），且該店不在地下通道網的店單裡。頁面寫的 94 個地點用的是頁面自己的算法，這裡沒有重現。")
+w("算法：頁面排不到該建物樓層（手寫的區塊，或頁面替沒有區塊的樓層產生的 `bld:` 區塊；同 C 的判斷法），且該店不在地下通道網的店單裡。頁面寫的 94 個地點用的是頁面自己的算法，這裡沒有重現。")
 w("")
 for (bn, fl), k in noroute.items():
     w(f"- {bn} {fl}：{k} 間")
