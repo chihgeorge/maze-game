@@ -41,6 +41,8 @@ def shop_line(shops):
 R = json.loads(subprocess.run(["node", str(ROOT / "tools" / "zone_reach.js"), "--json"], check=True, stdout=subprocess.PIPE, text=True).stdout)
 conns = Z["connectors"]
 reach = set(R["guesses"]["routed"]) | {"ground"}  # ground is an end point, not a place to route to
+# section D builds `bld:<building>:<level>` ids the way buildingZones() in index.html does; stop if the page stops making them
+assert any(z.startswith("bld:") for z in reach), "coverage.py: no bld: zone routed; did buildingZones() in index.html rename its zones?"
 touched = {c[k] for c in conns for k in ("from", "to")}
 
 by_zone = collections.defaultdict(list)
@@ -181,7 +183,7 @@ w("")
 for q in dead_zones:
     own = [c["id"] for c in by_zone.get(q["id"], [])]
     tag = ("完全沒有連接器" if not own else
-           "連接器都已畫在地下通道網裡（`in_osm`），但這個區塊沒有通道節點，頁面不能把它當目的地" if set(own) <= set(A["in_osm"]) else
+           "連接器都已畫在地下通道網裡（`in_osm`），但這個區塊沒有通道節點，頁面不能把它當目的地" if set(own) <= set(A["in_osm"]) and q["id"] not in A["zone_nodes"] else
            "有連接器但連不到地下通道網")
     w(f"- {link(q['facility'])} {q['floor']}（`{q['id']}`）：{tag}；{conn_text(q['id'])}")
 w("")
