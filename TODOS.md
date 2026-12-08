@@ -19,6 +19,7 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 - Tell ramps from flat paths in the extractor. `tools/extract_corridor.py` says to fill this in by hand.
 - Back from free walking with 從這裡找路, the home panel reads 「你在 你現在的位置」: hereAsStart names the start 你現在的位置 and the new start line puts 你在 in front. Found by /qa on 2026-12-08 (low).
 - The canvas credit 「© OpenStreetMap」 at the bottom left of the map draws over exit labels such as 出口D-33, on the home map and the free-walk map. Found by /qa on 2026-12-08 (low).
+- 11 of 365 starts have no point on the home map, so picking one draws no green dot and the map stays where it was. They are zones joined only by connectors, with no corridor node and no building outline (for example 地上 1F, 阪神大阪梅田駅 東口 B2, 御堂筋線梅田駅 北改札前 B1). Borrowing a neighbour's point would put 你在這裡 in the wrong place; the fix is a sourced point for each zone. Found by the /gstack-ship coverage audit on 2026-12-08.
 
 ## Skipped on purpose
 
