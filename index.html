@@ -1164,7 +1164,7 @@ function render() {
     const below = ui.from?.type === 'exit' ? world.N[ui.from.node] : null;  // a station exit's dot is on the street, but its routes start underground: show that floor
     const cam = at ? { ...at, h: below?.h ?? at.floor * FLOOR_H, ang: 0, i: 0, dot: true } : ui.layout === 'plan' ? null : still ?? (walk.pts.length > 1 ? pose(walk.t) : null);  // a start with no map point gets no 你在這裡, not the walk's pose at the far end of a zone link
     drawMap(ctx, W, viewSize()[1], cam, H);
-    return paintHud(cam ?? { h: (ui.layout === 'plan' ? ui.from?.floor ?? 0 : zoneFloor(roam.zone)) * FLOOR_H });
+    return paintHud(cam ?? (ui.layout !== 'plan' ? { h: zoneFloor(roam.zone) * FLOOR_H } : ui.from ? { h: (ui.from.floor ?? 0) * FLOOR_H } : null));  // no start: no floor badge
   }
   if (!still && walk.pts.length < 2) {
     ctx.fillStyle = '#f8f6ef'; ctx.fillRect(0, 0, W, H);
@@ -1888,9 +1888,9 @@ function findMe() {
     const nodes = Object.keys(world.N).filter(id => world.nodeById[id].height_order === f).map(id => ({ id, ...world.N[id] }));
     const r = placeFromFix(at, acc, nodes, world.box);
     map.fix = r.type === 'outside' ? null : { ...at, acc };
+    if (layout === 'plan' && ui.from !== from) return render();  // the start was set by hand while the reading was on its way: only the dot is drawn, the map and the note stay
     if (r.type === 'outside') return gpsSay('你不在梅田的地圖範圍內。');
     if (layout === 'plan' && r.type === 'moved') {
-      if (ui.from !== from) return render();  // the start was set by hand while the reading was on its way: only the dot is drawn
       map.floor = f; return startAt(r.node, `出發地已改到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以地圖上選的為準。`); }
     if (layout === 'roam' && (walk.playing || roam.scrub || roam.held)) return render();  // the walker set off, or stands held on its route, while the reading was on its way: only the dot is drawn
     if (r.type === 'moved') { Object.assign(map, { follow: true, floor: f }); return roamPut(r.node, null, `已移到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以你選的為準。`); }
@@ -2385,15 +2385,19 @@ function begin(data, zones, anchors, buildings, outlines) {
     check(first && moved, `a second 定位我 press drops the first press's reading and error, and its own reading moves the start (asked ${asks.length}, first dropped ${first}, moved ${moved}, note「${$('planNote').textContent}」)`);
     Object.assign(roam, { at: null, zone: null }); Object.assign(map, mapAt); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
   }
-  // Value: protects=a poor or outside 定位我 reading on the home screen leaves the start alone and says why in the panel; fails_when=findMe moves the home start on any reading, or its notes stop reaching #planNote; why_new=the 定位我 checks above use readings that move the start; seam=none; no_claim=the none-nearby note, where the map centres
+  // Value: protects=a poor or outside 定位我 reading on the home screen leaves the start alone and says why in the panel; extended: a poor reading that lands after the start was set by hand leaves the map and the hand-set note alone; fails_when=findMe moves the home start on any reading, its notes stop reaching #planNote, or the hand-set guard covers only a reading that moves the start; why_new=the 定位我 checks above use readings that move the start; seam=none; no_claim=the none-nearby note, where the map centres
   if (fixAt) {
     Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan();
-    let pos = null, poor = false, out = false; geo.getCurrentPosition = ok => { ok(pos); };  // each reading answers at once
+    let pos = null, poor = false, out = false, hand = false, before = null; geo.getCurrentPosition = ok => { before?.(); ok(pos); };  // each reading answers at once
     try {
       pos = { coords: { ...readingAt(fixAt).coords, accuracy: 100 } }; findMe(); poor = ui.from === keepFrom && $('planNote').textContent.startsWith('定位不準');
       pos = readingAt(null); findMe(); out = ui.from === keepFrom && $('planNote').textContent === '你不在梅田的地圖範圍內。' && map.fix === null;  // no node: a reading far outside the map
+      const mine = { ...keepFrom }, view = { cx: map.cx, cy: map.cy };
+      before = () => { ui.from = mine; gpsSay('出發地改成你點的位置。'); };  // the start is set by hand while the reading is on its way
+      pos = { coords: { ...readingAt(fixAt).coords, accuracy: 100 } }; findMe();
+      hand = ui.from === mine && $('planNote').textContent === '出發地改成你點的位置。' && map.cx === view.cx && map.cy === view.cy;
     } finally { delete geo.getCurrentPosition; }
-    check(poor && out, `a poor or outside 定位我 reading on the home screen leaves the start alone and says why (poor ${poor}, outside ${out}, note「${$('planNote').textContent}」)`);
+    check(poor && out && hand, `a poor or outside 定位我 reading on the home screen leaves the start alone and says why, and one after a hand-set start leaves the map and its note (poor ${poor}, outside ${out}, hand ${hand}, note「${$('planNote').textContent}」)`);
     Object.assign(map, mapAt); ui.from = keepFrom; plan();
   }
   // Value: protects=tapping a row of the destination list picks it: the chip let go, its name in the box, the route planned; fails_when=pickTo stops clearing the chip, filling #q or calling plan(); why_new=the checks above set ui.to and call plan() directly; seam=none; no_claim=typing in the box, row order
@@ -2407,12 +2411,12 @@ function begin(data, zones, anchors, buildings, outlines) {
     Object.assign(ui, { to: null, chip: null, text: textWas }); $('q').value = qWas; Object.assign(map, mapAt); $('planUi').scrollTop = 0;
     ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
   }
-  // Value: protects=a start typed away: map draws with no 你在這裡, top line asks for a start, 自由逛 off; extended: the 你在 line asks where you are, no badge; fails_when=render throws on a null start, or these stop reading it; why_new=every check above keeps a start; seam=none; no_claim=the start rows the box then lists, an input method mid-word
+  // Value: protects=a start typed away: map draws with no 你在這裡, top line asks for a start, 自由逛 off; extended: the 你在 line asks where you are, no badge; extended: no floor badge on the top line; fails_when=render throws on a null start, render gives the top line a floor with no start, or these stop reading it; why_new=every check above keeps a start; seam=none; no_claim=the start rows the box then lists, an input method mid-word
   {
     Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan();
     const box = $('fromQ'), was = box.value; box.value = was + 'x'; box.dispatchEvent(new Event('input'));
     const drawn = ui.from === null ? words() : ['(start kept)'];
-    const asks = $('hereText').textContent === '你在哪？在地圖上點你的位置' && $('hereFloor').hidden;  // extended: the panel's first line
+    const asks = $('hereText').textContent === '你在哪？在地圖上點你的位置' && $('hereFloor').hidden && $('hudFloor').hidden;  // extended: the panel's first line; extended: no floor badge on the top line either
     check(ui.from === null && !drawn.some(t => t.startsWith('你在這裡')) && $('hudText').textContent === '先選出發地' && $('roam').disabled && asks, `typing over the start box lets the start go: no 你在這裡, the top line asks for a start, 自由逛 is off, the 你在 line asks (top line ${$('hudText').textContent}, 你在 line ${$('hereText').textContent})`);
     box.value = was; Object.assign(ui, { from: keepFrom, fromText: was }); plan();
   }
