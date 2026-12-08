@@ -90,7 +90,7 @@ No connector fails the check today, so none of these shows on the page now.
 - `tools/deploy.sh` does not run `node tools/zone_reach.js` before it deploys.
 - The same building name on two outlines shares one outline lookup (`drawMap`).
 - A view of zero size gives NaN in `clampMap` and `fitSpan`. No known trigger.
-- A late 定位我 reading can arrive after the player left free walking and came back.
+- Fixed 2026-12-08: a late 定位我 reading can no longer arrive after the player left free walking and came back. Each press gets a number; a newer press or any change of screen drops a reading still on its way (`findMe`, `setLayout`).
 - `paintTools` writes the DOM and reads `offsetHeight` on every frame. Not measured.
 - `tools/coverage.py` writes names into markdown unescaped, and stops with IndexError if a `PLAN.md` heading is renamed.
 - The plan summary says 「・無樓梯」 for a route that runs only over an unchecked 1F corridor with no connector (大阪駅 1F ↔ イノゲート大阪 1F, 24 m; 2 of 119,852 pairs). Leave the words out when a corridor step ends on a node with `piece` set.
