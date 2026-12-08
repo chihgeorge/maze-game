@@ -121,7 +121,7 @@
 <div id="live" class="sr" aria-live="polite"></div>
 
 <section id="planUi" aria-label="找路">
-  <p id="here"><span class="floor" id="hereFloor"></span><span id="hereText"></span><button type="button" id="hereFind">定位我</button></p>
+  <p id="here"><span class="floor" id="hereFloor"></span><span id="hereText"></span><button type="button" id="hereFind" hidden>定位我</button></p>
   <p id="planNote" class="note"></p>
   <label class="ask" for="q">你想去哪？</label>
   <input type="search" id="q" placeholder="店名或類別（例：藥妝、廁所）" autocomplete="off" disabled>
@@ -612,7 +612,7 @@ function cameraOf(at, ang, top) {
 }
 
 // ---- The flat map of free walking. A map is { cx, cy, span }: its centre in draw units, and the metres across the short side of the view. ----
-const MAP_MIN = 40, ROUTE_MIN_M = 120, HOME_SPAN = 350, TAP_START_PX = 40;  // a short route still shows its surroundings; the home screen opens wide enough for building names
+const MAP_MIN = 40, ROUTE_MIN_M = 120, HOME_SPAN = 350;  // a short route still shows its surroundings; the home screen opens wide enough for building names
 const mapScale = (map, w, h) => Math.min(w, h) / map.span;  // pixels for one metre
 const toScreen = (map, w, h, p) => { const k = mapScale(map, w, h); return { x: w / 2 + (p.x - map.cx) * k, y: h / 2 + (p.y - map.cy) * k }; };
 const toWorld = (map, w, h, s) => { const k = mapScale(map, w, h); return { x: map.cx + (s.x - w / 2) / k, y: map.cy + (s.y - h / 2) / k }; };
@@ -624,7 +624,7 @@ const boxOf = pts => pts.length ? { x0: Math.min(...pts.map(p => p.x)), y0: Math
 const fitMap = (map, w, h, pts, min, pad = 0) => {
   const b = boxOf(pts);
   if (!b) return map;
-  const k = Math.min((w - 2 * pad) / Math.max(1, b.x1 - b.x0), (h - 2 * pad) / Math.max(1, b.y1 - b.y0));
+  const k = Math.min(Math.max(1, w - 2 * pad) / Math.max(1, b.x1 - b.x0), Math.max(1, h - 2 * pad) / Math.max(1, b.y1 - b.y0));
   return { ...map, cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2, span: Math.max(min, Math.min(w, h) / k), follow: false };
 };
 function clampMap(map, w, h, box) {
@@ -1159,8 +1159,8 @@ function render() {
   const still = roaming && roam.at ? { ...world.N[roam.at], ang: roam.ang, i: 0 } : null;  // free walking, standing on a node
   paintTools();
   if (mapOn() && world.data) {
-    const start = ui.layout === 'plan' && world.N[ui.from?.node] ? { ...world.N[ui.from.node], ang: 0, i: 0, dot: true } : null;  // the home screen with no route: a dot where you start, no heading
-    const cam = still ?? (walk.pts.length > 1 ? pose(walk.t) : start);
+    const at = ui.layout === 'plan' ? placePoint(ui.from) : null;  // the home screen: a dot where you start, with or without a route (a route may begin with a zone link, away from its first corridor)
+    const cam = at ? { ...at, h: at.floor * FLOOR_H, ang: 0, i: 0, dot: true } : still ?? (walk.pts.length > 1 ? pose(walk.t) : null);
     drawMap(ctx, W, viewSize()[1], cam, H);
     return paintHud(cam ?? { h: (ui.layout === 'plan' ? ui.from?.floor ?? 0 : zoneFloor(roam.zone)) * FLOOR_H });
   }
@@ -1332,6 +1332,7 @@ function drawScene(ctx, W, H, cam, top) {
 function paintTools() {
   const on = mapOn() && !!world.data;
   $('floors').hidden = $('mapTools').hidden = !on;
+  $('viewMode').hidden = ui.layout === 'plan' && walk.pts.length < 2 && ui.view === 'top';  // first person needs a route to stand on; shown in first person so the way back is there
   $('viewMode').textContent = ui.view === 'top' ? '第一人稱' : ui.layout === 'roam' ? '地圖' : '俯視';
   for (const b of $('floors').children) b.setAttribute('aria-pressed', String(+b.dataset.floor === map.floor));
 }
@@ -1607,6 +1608,7 @@ function paintPanel() {
 
 function setLayout(layout) {
   if (layout === 'walk') scrollTo(0, 0);  // the page did not scroll under the full-screen view
+  if (layout !== ui.layout) ui.view = layout === 'walk' ? 'first' : 'top';  // each screen opens in its own view: the walk in first person (O120), the home screen and free walking on the map
   ui.layout = layout;
   document.body.classList.toggle('walk', layout !== 'plan'); document.body.classList.toggle('roam', layout === 'roam'); document.body.classList.toggle('full', layout !== 'walk');
   $('planUi').hidden = layout !== 'plan'; $('walkUi').hidden = layout !== 'walk'; $('roamUi').hidden = layout !== 'roam';
@@ -1643,22 +1645,22 @@ function plan() {
   map.follow = ui.route !== 'ok'; map.pin = false;  // no route: the map stays on the start
   setLayout('plan');
   if (ui.route !== 'ok') return;
-  const [W, H] = viewSize();  // a route: the map shows all of it, start and destination
-  Object.assign(map, fitMap(map, W, H, routeRuns().flat(), ROUTE_MIN_M, 80));  // 80 px: the floor buttons, the zoom buttons, the top line and the walker's arrow
-  render();
+  fitRoute(); render();
 }
+// A route on the home screen: the map shows all of it, start and destination, 80 px clear of the floor buttons, the zoom buttons and the top line.
+function fitRoute() { const [W, H] = viewSize(); Object.assign(map, fitMap(map, W, H, routeRuns().flat(), ROUTE_MIN_M, 80)); }
 function pickTo(p) { ui.to = p; ui.chip = null; ui.text = $('q').value = p.label; plan(); }
 function pickFrom(p) { ui.from = p; ui.fromText = $('fromQ').value = p.label; plan(); }
 function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('plan'); if (focus) $('q').focus(); }
 // For the console: plans a route from the start place to every place, both switches off, and counts the outcomes.
 // The line must stay the same when a change is not meant to touch routes. The page is put back as it was.
 function tally() {
-  const keep = { from: ui.from, to: ui.to, layout: ui.layout, on: ['noStairs', 'stepFree'].map(id => $(id).checked) }, n = { ok: 0, same: 0, none: 0, error: 0 };
+  const keep = { from: ui.from, to: ui.to, layout: ui.layout, map: { ...map }, on: ['noStairs', 'stepFree'].map(id => $(id).checked) }, n = { ok: 0, same: 0, none: 0, error: 0 };
   $('noStairs').checked = $('stepFree').checked = false;
   ui.from = world.starts.find(p => p.name === START_NAME);
   for (const p of world.places) { ui.to = p; try { plan(); n[ui.route]++; } catch { n.error++; } }
   ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = keep.on[i]; });
-  Object.assign(ui, { from: keep.from, to: keep.to }); plan(); setLayout(keep.layout);
+  Object.assign(ui, { from: keep.from, to: keep.to }); plan(); setLayout(keep.layout); Object.assign(map, keep.map); render();
   const line = `tally: ok ${n.ok} same ${n.same} none ${n.none} error ${n.error}`;
   console.log(line); return line;
 }
@@ -1859,11 +1861,12 @@ function startAt(node, text) {
   Object.assign(roam, { at: node, zone: null });
   const here = hereAsStart();
   if (!here) return gpsSay('這裡不在任何一棟樓裡，還不能從這裡找路。請點地下的通道。');
-  ui.from = { ...here, name: '地圖上的綠點', label: '地圖上的綠點' }; ui.fromText = $('fromQ').value = ui.from.label;
+  const n = world.N[node];  // the dot stays where it was put, even when the route starts from the zone round it
+  ui.from = { ...here, name: '地圖上的綠點', label: '地圖上的綠點', at: { x: n.x, y: n.y, floor: Math.round(n.h / FLOOR_H) } }; ui.fromText = $('fromQ').value = ui.from.label;
   plan(); gpsSay(text);
 }
 function findMe() {
-  const layout = ui.layout;
+  const layout = ui.layout, from = ui.from;
   if (layout === 'roam' && (walk.playing || roam.scrub || roam.held)) return;
   if (!navigator.geolocation) return gpsSay('這台裝置不能定位。');
   gpsSay('定位中…位置只在這台裝置上使用，不會送出。');
@@ -1874,7 +1877,9 @@ function findMe() {
     const r = placeFromFix(at, acc, nodes, world.box);
     map.fix = r.type === 'outside' ? null : { ...at, acc };
     if (r.type === 'outside') return gpsSay('你不在梅田的地圖範圍內。');
-    if (layout === 'plan' && r.type === 'moved') { map.floor = f; return startAt(r.node, `出發地已改到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以地圖上選的為準。`); }
+    if (layout === 'plan' && r.type === 'moved') {
+      if (ui.from !== from) return render();  // the start was set by hand while the reading was on its way: only the dot is drawn
+      map.floor = f; return startAt(r.node, `出發地已改到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以地圖上選的為準。`); }
     if (layout === 'roam' && (walk.playing || roam.scrub || roam.held)) return render();  // the walker set off, or stands held on its route, while the reading was on its way: only the dot is drawn
     if (r.type === 'moved') { Object.assign(map, { follow: true, floor: f }); return roamPut(r.node, null, `已移到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以你選的為準。`); }
     Object.assign(map, { cx: at.x, cy: at.y, follow: false });
@@ -1946,10 +1951,10 @@ function mapTap(x, y, W, H) {
 }
 // A tap on the home screen's map: you are at the nearest corridor node of the shown floor, and the route starts there.
 function planTap(x, y, W, H) {
-  const ids = Object.keys(world.N).filter(id => world.nodeById[id].height_order === map.floor);
-  const hit = nearestPt({ x, y }, ids.map(id => toScreen(map, W, H, world.N[id])), TAP_START_PX);
+  const segs = mapScene(W, H).segs, hit = pickOnEdges({ x, y }, segs, EDGE_PX);
   if (!hit) return gpsSay('那裡沒有收錄的通道。請點在灰色的通道線上。');
-  startAt(ids[hit.i], `出發地改成你點的位置（${floorName(map.floor)}）。`);
+  const e = segs[hit.i].edge;
+  startAt(hit.f < 0.5 ? e.from : e.to, `出發地改成你點的位置（${floorName(map.floor)}）。`);  // the end of the line nearer the tap
 }
 // The flat map uses the part of the view that the panel does not cover: the panel's real height, at most 45 % of the view.
 const viewSize = () => { const v = $('view'), h = v.clientHeight; return [v.clientWidth, h - (mapOn() ? Math.min(sheet().offsetHeight, h * 0.46) : 0)]; };
@@ -2189,7 +2194,7 @@ function begin(data, zones, anchors, buildings, outlines) {
     let a; [touch, a] = gesture(touch, { type, id: e.pointerId, x: e.clientX - box.left, y: e.clientY - box.top, t: e.timeStamp }, gestureMode());
     act(a);
   });
-  window.addEventListener('resize', render);
+  window.addEventListener('resize', () => { if (ui.layout === 'plan' && ui.route === 'ok') fitRoute(); render(); });  // a turned phone: the route fits again
   $('copy').addEventListener('click', async () => {
     const text = JSON.stringify({ [CONFIRM_KEY]: loadRecords(store, CONFIRM_KEY), [WALKED_KEY]: [...loadWalked(store, WALKED_KEY)] });
     try { await navigator.clipboard.writeText(text); $('copy').textContent = '已複製'; say('已複製'); }
@@ -2197,6 +2202,10 @@ function begin(data, zones, anchors, buildings, outlines) {
   });
   $('records').addEventListener('toggle', e => { if (!e.target.open) $('copy').textContent = '複製我的確認紀錄'; });
   for (const id of ['q', 'fromQ', 'noStairs', 'stepFree']) $(id).disabled = false;
+  // Value: protects=a route over a zone link is drawn and fitted as runs of real map points, start and destination included; fails_when=routeRuns or placePoint drop a part; seam=none
+  const linked = world.places.find(q => q.node !== ui.from.node && placePoint(q) && (ui.parts = routeParts(routeFor(world, ui.from.node, q.node) ?? [])).some(x => x.link) && ui.parts.some(x => x.steps));
+  if (linked) { ui.to = linked; const runs = routeRuns(); check(runs.length >= 2 && runs.flat().every(q => Number.isFinite(q.x + q.y) && Number.isInteger(q.floor)), 'a route over a zone link draws as two or more runs of real map points'); }
+  ui.to = null; ui.parts = [];
   paintCounter();
   plan();
 }

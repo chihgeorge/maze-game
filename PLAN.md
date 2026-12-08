@@ -32,7 +32,7 @@ On 2026-12-03:
 On 2026-12-04, at the final gate:
 
 5. Art direction "走過就上色" (mock-up E): a quiet world of a few soft colours, shops as floating round signs, progress painted onto the paths the traveller has walked, rounded controls. (O116 to O119)
-6. A view from above is added as a second view behind a switch. This supersedes the earlier rejection of a tilted overview. First-person stays the main view and is the view on load. (O120)
+6. A view from above is added as a second view behind a switch. This supersedes the earlier rejection of a tilted overview. First-person stays the main view and is the view on load. (O120) Since 2026-12-08 this holds for the walk view; the home screen and free walking open on the flat map.
 7. All gate items: the Success Line gate is lifted (UC1); unconfirmed shops are grey with a "?" (UC2); taste decisions D1 to D9 are accepted as recommended.
 
 ## Hard constraints (unchanged)
@@ -201,7 +201,7 @@ Both layouts:
 ### 7. Prompt bar and announcements
 
 - While the data loads the prompt bar reads "載入地圖中…". (O72)
-- Plan layout: the floor badge and "示範路線" while the destination is the one set on load; otherwise the floor badge and "到 {destination name}". No turn instruction. (O72, D6)
+- Plan layout: the floor badge and "你想去哪？在下面選" while no destination is picked (no route is set on load since 2026-12-08); otherwise the floor badge and "到 {destination name}". No turn instruction. (O72, D6)
 - Walk layout: the floor badge and the turn instruction as today. (O72)
 - The floor badge is the existing `.floor` element with its colour per floor (B1, B2, 地面). It is shown in both layouts. No floor is written as a text prefix. (O72)
 - `#hud` has no `aria-live`. A visually hidden live region holds the announced string. (O42)
@@ -1041,7 +1041,7 @@ Evidence. 1: the page title is "梅田地下街導航（原型）" in 18 px; not
 
 Gap: no screen had an order. With the view at 58vh and O35 placing the walk controls below the question, the view and "下一段" could not be on one phone screen.
 
-Plan layout (before "開始走"), 375 px wide:
+Plan layout (before "開始走"), 375 px wide. Superseded 2026-12-08 by the map-first home (section 5, "Map-first home"); kept as the record of the first design:
 
 ```
 ┌─────────────────────────────────────┐
@@ -1099,7 +1099,7 @@ Size check at 375 by 553 CSS px (a small phone with the browser bar showing). Wa
 
 | Feature | Loading | Empty | Error | Success | Partial |
 |---|---|---|---|---|---|
-| Data file | Prompt bar "載入地圖中…"; field, chips and "開始走" disabled | n/a | "資料檔讀不到。" plus a "重試" button that reloads the page | The demo route is drawn; prompt bar "示範路線" | n/a |
+| Data file | Prompt bar "載入地圖中…"; field, chips and "開始走" disabled | n/a | "資料檔讀不到。" plus a "重試" button that reloads the page | The map round the start is drawn; prompt bar "你想去哪？在下面選" (before 2026-12-08: the demo route and "示範路線") | n/a |
 | Destination filter | n/a | "找不到。店名是招牌上的字（日文）；也可以點上面的分類。" | n/a | The field shows the chosen label; the list closes | More than 30 matches: 30 rows, then "還有 N 個，再打幾個字" |
 | Result row | n/a | n/a | n/a | Picture, name, floor badge | Far shop: "只到附近・還差 N 公尺". Other floor: "只到附近・店在 B2" |
 | Route | n/a | Start equals destination: existing sentence, "開始走" disabled | No route under the switches: existing sentence in the `.none` box, "開始走" disabled | Summary line; "開始走" enabled | Far shop: the summary line repeats the row's note |
@@ -1155,7 +1155,7 @@ Added: the layouts are designed for a phone held upright, 320 to 430 px wide; wi
 | Decision | If deferred, what happens |
 |---|---|
 | UC2: unconfirmed shops grey with "?" (O2), or confirmed shops get a "✓" and the rest stay normal | The build follows O2; the 79 best-located shops look the least reliable |
-| D6: a labelled demo route on load, or no route until the visitor picks one | Demo route is built |
+| D6: a labelled demo route on load, or no route until the visitor picks one | Demo route is built; replaced on 2026-12-08 by no route until a pick (map-first home) |
 | D7: target for criterion 1 (30 seconds, 3 taps) | The 30-second figure is an estimate nobody measured |
 | D8: short answer labels 「在」「不在」「我不在現場」 or the long ones from O3 | Short labels are built |
 | D9: the name 「店家圖鑑」 for a counter with no list behind it | The name stays |
@@ -1239,7 +1239,7 @@ Below 8: Pass 5, because no design system exists. Outside coverage for this phas
 <!-- autoplan-accepted:design -->
 - O70 Two layouts on the one page. Plan layout, from load until "開始走" is pressed: title; the view at 38dvh (minimum 220 px) with the prompt bar over it; the label "你想去哪？" and the destination field; the chips; the result rows; the start line "從哪裡出發？"; the two switches; one caveat line (O84); the summary line (O74); "開始走" at full width and 48 px high; the step list; the credit line. Walk layout, from "開始走" until O86 ends it: title; the view at 56dvh (minimum 280 px) with the prompt bar over it; one line "→ {destination label}" with a "改" button; "上一段", the play button and "下一段", each 48 px high; the look buttons; the slider; the arrival panel when it is open; the step list; the counter and the records disclosure when A is built; the credit line. This replaces O35 and the placement in O25. Check: at 375 by 553 CSS px the view, the prompt bar and the three walk buttons are inside the viewport in the walk layout, and the view, the field and the chips are inside it in the plan layout.
 - O71 The play button's label: "開始走" at 0 metres in the plan layout; "停" while the walk is moving; "繼續走" when stopped between the start and the end; "從頭再走" at the end. "一路走到底" is no longer used. This replaces the labels in O51.
-- O72 The prompt bar. While the data loads: "載入地圖中…". Plan layout: the floor badge and "示範路線" while the destination is the one set on load, otherwise the floor badge and "到 {destination name}"; no turn instruction. Walk layout: the floor badge and the turn instruction as today. The floor badge is the existing `.floor` element with its colour per floor (B1, B2, 地面); it replaces the "B1｜" text prefix and is shown in both layouts. This replaces the prompt part of O36.
+- O72 The prompt bar. While the data loads: "載入地圖中…". Plan layout: the floor badge and "示範路線" while the destination is the one set on load, otherwise the floor badge and "到 {destination name}"; no turn instruction. Walk layout: the floor badge and the turn instruction as today. The floor badge is the existing `.floor` element with its colour per floor (B1, B2, 地面); it replaces the "B1｜" text prefix and is shown in both layouts. This replaces the prompt part of O36. Superseded 2026-12-08: with no destination the plan prompt is "你想去哪？在下面選", see "Map-first home".
 - O73 Success criterion 1, replacing its text in the plan: a first-time visitor on a phone gets from opening the page to pressing "開始走" on a destination they chose, with the start left as it is, in at most 3 taps and without reading instructions; the time is recorded, and the target is 30 seconds. The 30-second figure is an estimate (taste decision D7).
 - O74 The summary line reads "從 {start name} 出發・約 N 公尺", then "・無樓梯" when O18 allows it, then the note from O76 when the destination has one. While the start is "梅田駅 南改札付近" the start line shows "（估計位置）" after the name.
 - O75 Result rows. They appear under the chips when a chip is chosen or the field holds text. Each row is a button at least 44 px high with the picture, the name, the floor badge and the note from O76 if any. Order: reachable shops, toilets, exits and stations first, then the others; inside each group, data order. At most 30 rows; when more match, a last line says "還有 N 個，再打幾個字". Choosing a row puts its label in the field, closes the list and draws the route. Emptying the field or pressing the chosen chip again clears the list. When the field gets focus the page scrolls so the field is at the top of the screen. Check: a self-check asserts that reachable rows come before far rows.
