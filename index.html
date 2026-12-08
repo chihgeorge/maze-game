@@ -2148,7 +2148,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   // Arrow keys in free walking: up takes the straightest way, left and right the best way on that side, down turns back.
   const KEY = { ArrowUp: t => Math.abs(t) < 60, ArrowDown: t => Math.abs(t) > 150, ArrowLeft: t => t <= -30 && t >= -150, ArrowRight: t => t >= 30 && t <= 150 };
   addEventListener('keydown', e => {
-    if (ui.layout === 'walk' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;  // Ctrl, Cmd and Alt shortcuts stay with the browser
+    if (ui.layout === 'walk' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.target.closest?.('#planUi')) return;  // Ctrl, Cmd and Alt shortcuts stay with the browser; keys pressed in the home panel stay with the panel
     const act = mapOn() && mapKey(e.key, e.shiftKey);
     if (act) {
       e.preventDefault();
@@ -2240,6 +2240,13 @@ function begin(data, zones, anchors, buildings, outlines) {
     check(fitted && refit && first && foot && ui.layout === 'plan' && ui.view === 'top', `the home map fits a picked route, fits it again on a turn but not on a keyboard, the walk opens in first person, and the step list follows the screen (fit ${fitted}, resize ${refit}, walk ${first}, foot ${foot})`);
     ui.to = null; Object.assign(map, keep); $('planUi').scrollTop = 0;  // plan() scrolled 開始走 into view
     ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
+  }
+  // Value: protects=a + or - pressed while a home-panel button has focus stays with the panel and leaves the map zoom alone; fails_when=the keydown handler stops skipping keys from inside #planUi; why_new=no check sent a key; seam=none; no_claim=keys from the map buttons and the walk screen, real focus moves
+  {
+    const btn = $('planUi').querySelector('button:not([disabled])'), span = map.span, onMap = mapOn();
+    btn.dispatchEvent(new KeyboardEvent('keydown', { key: '+', bubbles: true }));
+    check(onMap && map.span === span, `a + pressed on a home-panel button leaves the map zoom alone (map on ${onMap}, span ${span} → ${map.span})`);
+    map.span = span;  // no render here: the fit check above leaves ui.route 'ok' with ui.to null until plan() runs again
   }
   // Value: protects=a start set on the map (a tap or 定位我) keeps its dot on the corridor node it was put on, and a 1F or 2F node routes from the zone round it; fails_when=startAt drops ui.from.at (the dot jumps to the building's label point, fixed in 2846aab), placePoint stops reading .at first, or the start keeps a 1F/2F node the route search cannot use; why_new=no check called startAt; seam=none; no_claim=which corridor a tap or a reading picks (planTap, findMe), and the note for a node outside every building (none in today's data)
   const keepFrom = ui.from, up = Object.keys(world.N).find(id => world.nodeById[id].piece !== undefined && nearestZoned(world.next, id, world.upZone));
