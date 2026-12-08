@@ -756,6 +756,8 @@ function gesture(st, ev, mode) {
 }
 
 let checkFailed = false, screenChecksRan = false;  // screenChecksRan: begin()'s deferred screen checks have run (the self-check lanes wait for it)
+let playerActed = false;  // any real input since load (a tap, a key, the wheel, typing): begin()'s deferred screen checks then skip, as they would undo it (rv19)
+for (const type of ['pointerdown', 'keydown', 'wheel', 'input']) document.addEventListener(type, e => { if (e.isTrusted) playerActed = true; }, { capture: true, passive: true });
 function check(condition, message) { if (!condition) { checkFailed = true; console.error('自我檢查沒過：' + message); } }
 function fakeStorage(fail) {
   const m = new Map();
@@ -2493,13 +2495,14 @@ function begin(data, zones, anchors, buildings, outlines) {
   check(ui.layout === uiAt.layout && ui.view === uiAt.view && ui.to === uiAt.to && ui.from === uiAt.from && ui.route === uiAt.route && $('planUi').scrollTop === scrollAt && $('live').textContent === '' && (ui.route === 'ok' || map.span === mapAt.span && map.cx === mapAt.cx && map.cy === mapAt.cy && map.follow === mapAt.follow),
     `the screen checks hand the screen back as they found it (layout ${ui.layout}, view ${ui.view}, route ${ui.route}, scroll ${$('planUi').scrollTop}/${scrollAt}, span ${map.span}/${mapAt.span})`);
   };
-  // They borrow the home screen, so they run only if the player has not left it, cleared the start, set off, or pressed 定位我 since load (each 定位我 press and each change of screen bumps gpsPress); otherwise they would undo that (rv18 specialist-batched#1).
-  const gpsAt = gpsPress, screenFree = (u, w, press) => u.layout === 'plan' && !!u.from && !w.playing && press === gpsAt;
-  // Value: protects=the deferred screen checks leave a player alone who already left the home screen, cleared the start, set off or pressed 定位我 (QA run-20261208T211744Z: a 自由逛 tap was undone and 自我檢查沒過 shown); fails_when=screenFree stops reading one of the four; why_new=no check read when the deferred checks may run; seam=runScreenChecks's one if; no_claim=what a skipped load would have caught
-  check(screenFree(ui, walk, gpsPress) && !screenFree({ ...ui, layout: 'roam' }, walk, gpsPress) && !screenFree({ ...ui, layout: 'walk' }, walk, gpsPress) && !screenFree({ ...ui, from: null }, walk, gpsPress) && !screenFree(ui, { playing: true }, gpsPress) && !screenFree(ui, walk, gpsPress + 1),
-    'the deferred screen checks run only while the player is still on the untouched home screen with a start');
+  // They borrow the home screen, so they run only if the player has done nothing since load (no tap, key, wheel or typing: a pan, a floor, a start pick and a map tap each broke them, rv19),
+  // and the screen is still the home screen with a start, not walking, no 定位我 since (rv18 specialist-batched#1).
+  const gpsAt = gpsPress, screenFree = (u, w, press, acted) => !acted && u.layout === 'plan' && !!u.from && !w.playing && press === gpsAt;
+  // Value: protects=the deferred screen checks leave a player alone who already left the home screen, cleared the start, set off or pressed 定位我 (QA run-20261208T211744Z: a 自由逛 tap was undone and 自我檢查沒過 shown); fails_when=screenFree stops reading one of the four, or stops reading playerActed (a pan, floor pick, start pick or map tap before them was undone: rv19 specialist-batched#1, outside-voice#1, red-team#1); why_new=no check read when the deferred checks may run; seam=runScreenChecks's one if; no_claim=what a skipped load would have caught
+  check(screenFree(ui, walk, gpsPress, false) && !screenFree(ui, walk, gpsPress, true) && !screenFree({ ...ui, layout: 'roam' }, walk, gpsPress, false) && !screenFree({ ...ui, layout: 'walk' }, walk, gpsPress, false) && !screenFree({ ...ui, from: null }, walk, gpsPress, false) && !screenFree(ui, { playing: true }, gpsPress, false) && !screenFree(ui, walk, gpsPress + 1, false),
+    'the deferred screen checks run only while the player has done nothing since load, on the home screen with a start');
   const runScreenChecks = () => {
-    if (!screenFree(ui, walk, gpsPress)) console.warn('the screen checks were skipped this load: the player acted before they ran');
+    if (!screenFree(ui, walk, gpsPress, playerActed)) console.warn('the screen checks were skipped this load: the player acted before they ran');
     else try { screenChecks(); } catch (err) { checkFailed = true; console.error(err); }
     screenChecksRan = true; credit();  // credit() again: a failure here still shows 自我檢查沒過
   };
