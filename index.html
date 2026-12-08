@@ -1514,7 +1514,8 @@ function paintPlan() {
   const hf = $('hereFloor');
   const below = ui.from?.type === 'exit' ? world.N[ui.from.node] : null, hfFloor = below ? Math.round(below.h / FLOOR_H) : ui.from?.floor;  // an exit start shows the floor its routes start on, as the map does
   hf.hidden = !ui.from; if (ui.from) { hf.className = `floor f${hfFloor}`; hf.textContent = floorName(hfFloor); }
-  $('hereText').textContent = !ui.from ? '你在哪？在地圖上點你的位置' : ui.from.name === START_NAME ? `你在 ${ui.from.name}？（猜的，點地圖可改）` : `你在 ${ui.from.name}`;
+  const unmapped = ui.from && !placePoint(ui.from) ? '（這裡還沒有地圖位置，地圖上不會標出）' : '';  // 11 connector-only zones (TODOS): say so rather than leave the map pointing elsewhere
+  $('hereText').textContent = (!ui.from ? '你在哪？在地圖上點你的位置' : ui.from.name === START_NAME ? `你在 ${ui.from.name}？（猜的，點地圖可改）` : `你在 ${ui.from.name}`) + unmapped;
   const corridor = ui.parts.flatMap(p => p.steps ?? []), links = ui.parts.filter(p => p.link);
   const total = corridor.reduce((m, s) => m + s.edge.length_m, 0), stairs = [...corridor, ...links.map(p => p.link)].some(s => s.edge.type === 'stairs');
   // Zone-level lengths are estimates, so only the corridor metres are shown.
@@ -1776,7 +1777,12 @@ function hereAsStart(at = roam.at, zone = roam.zone) {
   const near = nearestZoned(world.next, at, world.upZone);  // a route starts from a zone: the nearest one along the corridor
   return near && { ...here, type: 'zone', node: near.zone, lead: near.m ? `先沿通道走約 ${near.m} 公尺到 ${world.zoneName[near.zone]}` : '' };
 }
-function roamFrom() { const here = hereAsStart(); if (here) { ui.from = here; ui.fromText = $('fromQ').value = here.label; } }
+function roamFrom() {
+  const here = hereAsStart(), n = roam.at && world.N[roam.at];
+  if (!here) return;
+  ui.from = here.type === 'zone' && n ? { ...here, at: { x: n.x, y: n.y, floor: Math.round(n.h / FLOOR_H), node: roam.at } } : here;  // a 1F/2F node routes from its zone; the dot stays where the walker stood, as startAt does
+  ui.fromText = $('fromQ').value = ui.from.label;
+}
 
 function paintRoam() {
   const held = roam.held && !walk.playing, moving = walk.playing || held, node = roam.at ? world.nodeById[roam.at] : null, floor = node ? node.height_order : zoneFloor(roam.zone);
@@ -2278,13 +2284,14 @@ function begin(data, zones, anchors, buildings, outlines) {
     check(onMap && kept === span && zoomed < span && still, `a + pressed on a home-panel button leaves the map zoom alone, one pressed outside the panel zooms the home map, and an arrow key there walks nowhere (map on ${onMap}, span ${span} → ${kept} → ${zoomed}, arrow ${way} still ${still})`);
     walk.playing = false; Object.assign(roam, { at: null, zone: null }); plan(); Object.assign(map, mapWas);
   }
-  // Value: protects=a start set on the map (a tap or 定位我) keeps its dot on the corridor node it was put on, and a 1F or 2F node routes from the zone round it; fails_when=startAt drops ui.from.at (the dot jumps to the building's label point, fixed in 2846aab), placePoint stops reading .at first, or the start keeps a 1F/2F node the route search cannot use; why_new=no check called startAt; extended: fails_when the 自由逛 button reads ui.from.node again (it starts in the zone, not on the node), or startAt writes roam again; extended: fails_when setLayout leaves the view alone for free walking (自由逛 pressed in first person opens in first person, not on the map); seam=none; no_claim=which corridor a tap or a reading picks (planTap, findMe), and the note for a node outside every building (none in today's data)
+  // Value: protects=a start set on the map (a tap or 定位我) keeps its dot on the corridor node it was put on, and a 1F or 2F node routes from the zone round it; fails_when=startAt drops ui.from.at (the dot jumps to the building's label point, fixed in 2846aab), placePoint stops reading .at first, or the start keeps a 1F/2F node the route search cannot use; why_new=no check called startAt; extended: fails_when the 自由逛 button reads ui.from.node again (it starts in the zone, not on the node), or startAt writes roam again; extended: fails_when setLayout leaves the view alone for free walking (自由逛 pressed in first person opens in first person, not on the map); extended: fails_when roamFrom (從這裡找路, a shop tap) drops .at for a 1F/2F node (the dot jumps to the building's label point); seam=none; no_claim=which corridor a tap or a reading picks (planTap, findMe), and the note for a node outside every building (none in today's data)
   const zoneOf = id => nearestZoned(world.next, id, world.upZone)?.zone;  // not the zone's first anchor: 自由逛 from the zone would land there too
   const keepFrom = ui.from, up = Object.keys(world.N).find(id => world.nodeById[id].piece !== undefined && zoneOf(id) && world.roamAnchors?.zone_nodes[zoneOf(id)]?.[0] !== id);
   if (up && world.zones) {
     const roamWas = roam.at; startAt(up, ''); const n = world.N[up], p = placePoint(ui.from), homeOnly = roam.at === roamWas;  // extended: the home screen leaves free walking's state alone
-    const z = ui.from.node; ui.view = 'first'; $('roam').click(); const roamed = ui.layout === 'roam' && roam.at === up, mapped = ui.view === 'top' && mapOn(); setLayout('plan');  // extended: 自由逛 then starts on that node, not in its zone; extended: pressed in first person, it still opens on the map (setLayout('plan') puts the view back to the map)
-    check(world.zones.zones.some(q => q.id === z) && p.x === n.x && p.y === n.y && ui.from.at.node === up && homeOnly && roamed && mapped && ui.from.label === '地圖上的綠點', `a start put on the 1F/2F node ${up} keeps its dot there, routes from its zone, leaves free walking alone, and 自由逛 starts on the node, on the map (home only ${homeOnly}, roam at ${roam.at}, map ${mapped})`);
+    const z = ui.from.node, lbl = ui.from.label; ui.view = 'first'; $('roam').click(); const roamed = ui.layout === 'roam' && roam.at === up, mapped = ui.view === 'top' && mapOn();
+    roamFrom(); const q = placePoint(ui.from), back = ui.from.type === 'zone' && ui.from.at?.node === up && q.x === n.x && q.y === n.y; setLayout('plan');  // extended: 從這裡找路 from that node keeps the dot on it (rv16 adversarial-native#3)  // extended: 自由逛 then starts on that node, not in its zone; extended: pressed in first person, it still opens on the map (setLayout('plan') puts the view back to the map)
+    check(world.zones.zones.some(q => q.id === z) && p.x === n.x && p.y === n.y && ui.from.at.node === up && homeOnly && roamed && mapped && back && lbl === '地圖上的綠點', `a start put on the 1F/2F node ${up} keeps its dot there, routes from its zone, leaves free walking alone, 自由逛 starts on the node, on the map, and 從這裡找路 from there keeps the dot on it (home only ${homeOnly}, roam at ${roam.at}, map ${mapped}, back ${back})`);
   }
   Object.assign(roam, { at: null, zone: null }); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
   // Regression: ISSUE-002 — a start in a mall zone with no building outline (ホワイティうめだ B1) had no map point, so the home map showed nothing for it
@@ -2332,15 +2339,16 @@ function begin(data, zones, anchors, buildings, outlines) {
   // Value: protects=a station exit picked as the start opens the home map on the floor its routes leave from, not on the street (98 of 365 starts); fails_when=render takes the camera floor from the exit's street point again; seam=none; no_claim=the exit dot's position
   const ex = world.places.find(q => q.type === 'exit' && world.N[q.node] && Math.round(world.N[q.node].h / FLOOR_H) !== 0);
   if (ex) { Object.assign(ui, { from: ex, to: null }); plan(); const exF = Math.round(world.N[ex.node].h / FLOOR_H); check(map.floor === exF && $('hereFloor').textContent === floorName(exF), `the home map and the 你在 badge for the exit start ${ex.label} show the floor below it (map ${map.floor}, badge ${$('hereFloor').textContent})`); ui.from = keepFrom; }
-  // Value: protects=a start with no map point (11 zones, TODOS) draws no 你在這裡 on the home map, while a start with one still does; fails_when=render falls back to the walk's pose on the home screen again (fixed in 6e52df1); why_new=the exit check reads map.floor only; no check read the words the map draws; seam=none; no_claim=the green dot, the arrow, where the words sit
+  // Value: protects=a start with no map point (11 zones, TODOS) draws no 你在這裡 on the home map, while a start with one still does; fails_when=render falls back to the walk's pose on the home screen again (fixed in 6e52df1); extended: fails_when paintPlan stops saying on the 你在 line that the start has no map point, or says it for a start that has one; why_new=the exit check reads map.floor only; no check read the words the map draws; seam=none; no_claim=the green dot, the arrow, where the words sit
   const lost = world.places.find(q => !placePoint(q) && routeParts(routeFor(world, q.node, keepFrom.node) ?? []).some(x => x.steps?.length));
   const words = () => { const cx = $('view').getContext('2d'), out = []; cx.fillText = function (t, ...r) { out.push(t); return CanvasRenderingContext2D.prototype.fillText.call(this, t, ...r); }; render(); delete cx.fillText; return out; };
   if (lost) {
-    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan(); const guessed = words().some(t => t.startsWith('你在這裡'));
+    const told = () => $('hereText').textContent.includes('還沒有地圖位置');  // extended: the 你在 line says the start has no map point (rv16 outside-voice#1)
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan(); const guessed = words().some(t => t.startsWith('你在這裡')) && !told();
     const on = ['noStairs', 'stepFree'].map(id => $(id).checked); $('noStairs').checked = $('stepFree').checked = false;  // lost was picked with no switch on
-    Object.assign(ui, { from: lost, to: keepFrom }); plan(); const routed = ui.route === 'ok' && walk.pts.length > 1, borrowed = words().some(t => t.startsWith('你在這裡'));
+    Object.assign(ui, { from: lost, to: keepFrom }); plan(); const routed = ui.route === 'ok' && walk.pts.length > 1 && told(), borrowed = words().some(t => t.startsWith('你在這裡'));
     ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
-    check(guessed && routed && !borrowed, `a start with no map point (${lost.label}) draws no 你在這裡 on the home map, and a start with one does (guess ${guessed}, route ${routed}, borrowed ${borrowed})`);
+    check(guessed && routed && !borrowed, `a start with no map point (${lost.label}) draws no 你在這裡 on the home map and says so on the 你在 line, and a start with one does neither (guess ${guessed}, route ${routed}, borrowed ${borrowed})`);
     Object.assign(ui, { from: keepFrom, to: null }); $('planUi').scrollTop = 0;  // plan() scrolled 開始走 into view
   }
   // Value: protects=the home map tags the destination 目的地（floor） when it is on another floor, and the guessed start 你在這裡？（估計）; fails_when=drawMap drops the floor from the 目的地 tag or the guess mark; why_new=the check above reads only that a 你在這裡 tag is drawn; seam=none; no_claim=the pin, where the tags sit, the same-floor tag
