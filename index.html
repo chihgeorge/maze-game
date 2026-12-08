@@ -1877,9 +1877,10 @@ function startAt(node, text) {
 }
 let gpsPress = 0; const GPS_WAIT = '定位中…位置只在這台裝置上使用，不會送出。';  // a new press, or a change of screen, makes a reading still on its way stale
 function findMe() {
-  const layout = ui.layout, from = ui.from, press = ++gpsPress, live = () => press === gpsPress;
+  const layout = ui.layout, from = ui.from;
   if (layout === 'roam' && (walk.playing || roam.scrub || roam.held)) return;
   if (!navigator.geolocation) return gpsSay('這台裝置不能定位。');
+  const press = ++gpsPress, live = () => press === gpsPress;  // after the returns above: an ignored press keeps the reading on its way
   gpsSay(GPS_WAIT);
   navigator.geolocation.getCurrentPosition(pos => {
     if (!live() || layout === 'walk') return;  // a reading must not touch the walk's route; pressed again, or the player changed screens (開始走 then 改 too) while the reading was on its way: it must not touch the route
