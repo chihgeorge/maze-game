@@ -27,6 +27,7 @@
   .rows { display: grid; gap: 6px; margin-top: 8px; }
   .rows button { display: flex; align-items: center; gap: 8px; text-align: left; border-radius: 14px; font-weight: 600; width: 100%; }
   .rows canvas { width: 32px; height: 32px; flex: none; }
+  .cat { font-size: 13px; font-weight: 400; color: var(--small); white-space: nowrap; }
   .rows .why { font-size: 13px; font-weight: 400; color: var(--small); margin-left: auto; }
   .toggles label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
   .toggles input { width: 22px; height: 22px; flex: none; }
@@ -113,7 +114,7 @@
 
 <section id="planUi">
   <label class="ask" for="q">你想去哪？</label>
-  <input type="search" id="q" placeholder="店名（照招牌上的字）" autocomplete="off" disabled>
+  <input type="search" id="q" placeholder="店名或類別（例：藥妝、廁所）" autocomplete="off" disabled>
   <div id="chips"></div>
   <div id="rows" class="rows"></div>
   <label class="ask" for="fromQ">從哪裡出發？ <small id="fromNote"></small></label>
@@ -507,10 +508,25 @@ const CHIPS = [
   { label: '藥妝', test: p => p.type === 'shop' && /^(pharmacy|chemist|cosmetics)$/.test(p.shop.kind) },
   { label: '找店', test: p => p.type === 'shop' },
 ];
+// A Chinese word for the OpenStreetMap shop kind, shown beside the Japanese name and searchable. Not a translation of the name.
+const KIND_ZH = {
+  restaurant: '餐廳', pasta: '義大利麵', seafood: '海鮮', deli: '熟食', fast_food: '速食', pub: '居酒屋', bar: '酒吧', cafe: '咖啡', coffee: '咖啡豆', tea: '茶',
+  bakery: '麵包', pastry: '甜點', confectionery: '甜點', honey: '蜂蜜', health_food: '健康食品', beverages: '飲料', alcohol: '酒', wine: '酒', butcher: '肉店', greengrocer: '蔬果',
+  convenience: '便利商店', supermarket: '超市', department_store: '百貨公司', variety_store: '雜貨', general: '雜貨', kiosk: '小賣店',
+  clothes: '服飾', boutique: '服飾', fashion_accessories: '配件', shoes: '鞋', bag: '包包', jewelry: '珠寶', watches: '手錶', sunglasses: '眼鏡', optician: '眼鏡',
+  second_hand: '二手', tailor: '修改衣服', sewing: '手藝', fabric: '布料', pharmacy: '藥局', chemist: '藥妝', cosmetics: '化妝品', perfumery: '香水',
+  beauty: '美容', hairdresser: '美髮', massage: '按摩', gift: '禮品', florist: '花店', books: '書店', newsagent: '書報', stationery: '文具', toys: '玩具',
+  hobby: '模型', model: '模型', games: '遊戲', anime: '動漫', music: '唱片', musical_instrument: '樂器', hifi: '音響', electronics: '電器', computer: '電腦',
+  mobile_phone: '手機', sports: '運動用品', outdoor: '戶外用品', fishing: '釣具', houseware: '生活用品', furniture: '家具', interior_decoration: '家飾', pottery: '陶器',
+  art: '藝術品', pet: '寵物', bank: '銀行', atm: 'ATM', post_office: '郵局', ticket: '售票', lottery: '彩券', travel_agency: '旅行社', pawnbroker: '當鋪',
+  gold_buyer: '收購金飾', repair: '修理', psychic: '占卜', tobacco: '菸', erotic: '成人用品', toilets: '廁所',
+};
+const kindZh = shop => KIND_ZH[shop.kind] ?? '';
 // Places a walker can reach to the door come first, then name order. At most MAX_ROWS rows.
+// The text matches the name, the Chinese kind word, or a chip's label (「吃的」 lists what the chip lists).
 function matchRows(list, chip, text) {
-  const t = norm(text.trim());
-  const hit = list.filter(p => (!chip || chip.test(p)) && (!t || norm(p.label).includes(t)))
+  const t = norm(text.trim()), asChip = CHIPS.find(c => c.label === t);
+  const hit = list.filter(p => (!chip || chip.test(p)) && (!t || norm(p.label).includes(t) || (p.cat && norm(p.cat).includes(t)) || asChip?.test(p)))
     .sort((a, b) => (b.first - a.first) || byName(a, b));
   return { rows: hit.slice(0, MAX_ROWS), more: Math.max(0, hit.length - MAX_ROWS) };
 }
@@ -940,6 +956,10 @@ function selfCheck() {
   check(matchRows(list, null, '６').rows[0]?.type === 'exit', 'a full-width digit matches a half-width one');
   check(matchRows(list, null, 'abc').rows[0]?.label === 'ABC Mart', 'a lower-case query matches an upper-case name');
   check(matchRows(list, CHIPS[0], '').rows.length === 1, 'the exit chip lists exits only');
+  const cats = setLabels([pl('オーエスドラッグ', { cat: kindZh({ kind: 'chemist' }) }), pl('トイレ', { type: 'toilet', cat: kindZh({ kind: 'toilets' }) }), pl('ローソン', { cat: kindZh({ kind: 'convenience' }) }), pl('謎', { cat: kindZh({ kind: 'yes' }) })], false);
+  check(matchRows(cats, null, '藥妝').rows.map(p => p.label).join() === 'オーエスドラッグ' && matchRows(cats, null, '廁所').rows[0]?.label === 'トイレ', 'a Chinese kind word finds the shop; 廁所 finds a toilet');
+  check(matchRows(cats, null, '便利').rows[0]?.label === 'ローソン' && !matchRows(cats, null, 'ATM').rows.length && cats[3].cat === '', 'part of a kind word matches; an unknown kind has no word and matches nothing');
+  check(matchRows(setLabels([pl('X', { shop: shop({ kind: 'cosmetics' }), cat: '化妝品' })], false), null, '藥妝').rows.length === 1, 'typing a chip label lists what the chip lists');
   const many = setLabels(Array.from({ length: 35 }, (_, i) => pl(`店${i}`)), false);
   check(matchRows(many, null, '店').rows.length === MAX_ROWS && matchRows(many, null, '店').more === 5, 'at most 30 rows, and the rest are counted');
 
@@ -1396,13 +1416,14 @@ function paintRows(box, list, chip, text, onPick) {
     const pic = el('canvas', { width: 64, height: 64 });
     pic.getContext('2d').drawImage(tokenImage(placeStyle(p)), 0, 0, 64, 64);
     const row = el('button', { type: 'button' }, pic, el('span', { textContent: p.label }));
+    if (p.cat) row.append(el('span', { className: 'cat', textContent: p.cat }));
     if (p.type !== 'shop' && p.type !== 'toilet') row.append(el('span', { className: `floor f${p.floor}`, textContent: floorName(p.floor) }));
     if (p.note) row.append(el('span', { className: 'why', textContent: p.note }));
     row.addEventListener('click', () => onPick(p));
     box.append(row);
   }
   if (more) box.append(el('p', { className: 'note', textContent: `還有 ${more} 個，再打幾個字` }));
-  if (!rows.length) { const none = '找不到。店名是招牌上的字（日文）；也可以點上面的分類。'; box.append(el('p', { className: 'none', textContent: none })); say(none); }
+  if (!rows.length) { const none = '找不到。可以打中文類別（例：餐廳、藥妝、便利商店、廁所），或點上面的分類。店名是招牌上的字（日文）。'; box.append(el('p', { className: 'none', textContent: none })); say(none); }
 }
 
 function paintPlan() {
@@ -1703,7 +1724,7 @@ function paintRoam() {
   $('roamLinksHead').hidden = !links.children.length;
   if (!node || up) {
     if (!node && !links.children.length) now.append(el('p', { className: 'none', textContent: '這一區沒有已知的連接。' }));
-    for (const shop of inZone) near.append(el('p', { className: 'line' }, token(shop), el('span', { textContent: shop.name.ja })));
+    for (const shop of inZone) near.append(el('p', { className: 'line' }, token(shop), el('span', { textContent: shop.name.ja }), el('span', { className: 'cat', textContent: kindZh(shop) })));
     if (inZone.length) near.append(el('p', { className: 'note', textContent: '店的名單來自 OpenStreetMap，可能不全，也可能已經換店。' }));
     return;
   }
@@ -1712,7 +1733,7 @@ function paintRoam() {
   const all = nearby(world.data.shops, world.N[roam.at], NEAR_M);
   for (const { shop, m } of all.slice(0, 12)) {
     const b = row(shop.name.ja, () => toShop(shop), token(shop));
-    b.append(el('span', { className: `floor f${shop.floor}`, textContent: floorName(shop.floor) }), el('span', { className: 'why', textContent: `約 ${m} 公尺${shop.floor === floor ? '' : '・不同樓層'}${shop.osmFloor === undefined ? '' : '・樓層為推測'}` }));
+    b.append(el('span', { className: 'cat', textContent: kindZh(shop) }), el('span', { className: `floor f${shop.floor}`, textContent: floorName(shop.floor) }), el('span', { className: 'why', textContent: `約 ${m} 公尺${shop.floor === floor ? '' : '・不同樓層'}${shop.osmFloor === undefined ? '' : '・樓層為推測'}` }));
     near.append(b);
   }
   near.append(el('p', { className: 'note', textContent: all.length ? `${NEAR_M} 公尺內有 ${all.length} 家${all.length > 12 ? '，列出最近的 12 家' : ''}。按店名可以從這裡找路過去。` : `${NEAR_M} 公尺內沒有收錄的店。` }));
@@ -1876,13 +1897,13 @@ function buildPlaces(data) {
   const inside = z => linked.has(z) ? `在 ${world.zoneName[z]} 內` : '從地下通道過去的路還沒有收錄';
   const shops = setLabels([...data.shops.map(s => {
     const nf = floorOf(s.nearest_node), reach = isReachable(s, nf), z = zoneOf[s.source];
-    const p = { type: isShop(s) ? 'shop' : 'toilet', node: s.nearest_node, name: s.name.ja, base: `${s.name.ja}（${floorName(s.floor)}）`, mark: world.nodeById[s.nearest_node].landmark.ja,
+    const p = { type: isShop(s) ? 'shop' : 'toilet', node: s.nearest_node, name: s.name.ja, base: `${s.name.ja}（${floorName(s.floor)}）`, cat: kindZh(s), mark: world.nodeById[s.nearest_node].landmark.ja,
       floor: s.floor, shop: s, reach, note: reach && s.osmFloor !== undefined ? `地圖標在 ${floorName(s.osmFloor)}，推測和通道同一層` : reachNote(s, nf),
       first: reach || !isShop(s), at: { ...s.draw, floor: s.floor }, near: shopNear(s) };
     if (z && linked.has(z) && !(s.off_path_m <= NEAR_M && s.floor === nf)) { Object.assign(p, { node: z, note: inside(z), first: false }); delete p.at; delete p.near; }
     return p;
   }), ...Object.entries(world.zoneShops).flatMap(([z, list]) => list.filter(s => !known.has(s.source)).map(s => ({ type: isShop(s) ? 'shop' : 'toilet', node: z, name: s.name.ja,
-    base: `${s.name.ja}（${world.zoneName[z]}）`, mark: '', floor: s.floor, shop: s, reach: false, note: inside(z), first: false })))], true);
+    base: `${s.name.ja}（${world.zoneName[z]}）`, cat: kindZh(s), mark: '', floor: s.floor, shop: s, reach: false, note: inside(z), first: false })))], true);
   // A zone is offered only when a route can reach it: it has corridor nodes or a connector that routing uses.
   const usable = new Set(world.zones ? [...Object.keys(world.anchors.zone_nodes), ...world.zones.connectors.filter(c => !c.conflict && !world.anchors.in_osm.includes(c.id)).flatMap(c => [c.from, c.to])] : []);
   const zones = setLabels((world.zones?.zones ?? []).filter(z => usable.has(z.id)).map(z => ({ type: 'zone', node: z.id, name: world.zoneName[z.id], base: world.zoneName[z.id], floor: floorNum(z.floor), first: false })), false);
