@@ -162,9 +162,15 @@ Shown from load until "開始走" is pressed. From top to bottom: (O70)
 11. The step list.
 12. The credit line.
 
-On load: the start is "梅田駅 南改札付近"; the destination is "青山フラワーマーケット" (a reachable shop, 7 m from a mapped path, one of the 10 with its own hand-drawn subject), named by a constant in the code; the route is drawn; nothing moves until "開始走" is pressed; the destination field is empty. (O12, O36, D6)
+On load: the start is "梅田駅 南改札付近", marked as a guess; there is no destination and no route. The home screen is a full-screen flat map round the start, about 350 m across, with "你想去哪？" in a panel over its lower part. (O12, O36, D6; changed 2026-12-08, see "Map-first home" below. O114's default destination is gone.)
 
-The default destination is found by name. If it is not in the loaded data, the destination is "東梅田駅" and a self-check reports it. (O114)
+**Map-first home (2026-12-08).** The owner chose a map-first home screen for first-time users (option A), over a smaller fix that kept the old layout.
+
+- The map shows a green dot at the start with "你在這裡？（估計）" while the start is the guessed one, and "你在這裡" once it is set. The panel's first line says "你在 <start>" with a 定位我 button.
+- A tap on a corridor line of the shown floor sets the start there (named 地圖上的綠點). 定位我 does the same with the nearest corridor within the reading. A tap off every corridor leaves the start and says why.
+- Once a destination is picked, the map fits the whole route, 80 px clear of the buttons: thick orange along corridors, thin dashed orange across a zone link (only its two ends are known), and a red pin with "目的地" (and its floor when that is another floor).
+- The map is always north up, marked "北 ↑". 第一人稱 switches the home screen to the first-person view.
+- The step list scrolls in the panel. 開始走 still opens the walk view.
 
 Check: at 375 by 553 CSS px the view, the field and the chips are inside the viewport. (O70)
 
@@ -933,7 +939,7 @@ Unresolved: UC1, the Success Line gate. Taste decisions for the gate: D1 order, 
 - O33 After a stored answer the panel closes, both counters update and the shop's picture updates. When the destination already has a record, the panel shows "你上次答：店在這裡" or "你上次答：店不在這裡" above the three answers.
 - O34 A stored value that is valid JSON but not a plain object (null, an array, a string, a number) is treated as empty.
 - O35 The text list of steps and the walk controls stay, below the question.
-- O36 On load: the start is "梅田駅 南改札付近"; the destination is "青山フラワーマーケット" (pixel image, 7 m from a mapped path), named by a constant in the code; the route is drawn and nothing moves until "開始走" is pressed; the question field is empty.
+- O36 On load: the start is "梅田駅 南改札付近"; the destination is "青山フラワーマーケット" (pixel image, 7 m from a mapped path), named by a constant in the code; the route is drawn and nothing moves until "開始走" is pressed; the question field is empty. Superseded 2026-12-08: no destination on load, see "Map-first home".
 - O37 `.gitignore` also lists `osm.json`. The dump of 2026-12-03 is kept as `osm.json` in the project folder, not committed. The numbers in O6, O8, O16 and O32 (124, 80, 44, 276, 9, 6) hold with that dump; the extractor is run on that file for this change, not on a fresh download.
 - O38 Success criterion 4, replacing its text in the plan and O10: the owner watches 5 arrivals at a reachable shop, on site or off; it passes when at least 1 ends with a tap on any of the three answers. O27's limits apply. O14's superseded list includes the criterion text and O10.
 - O39 The second half of O2's test uses a reachable shop that is not the destination: its picture is the unconfirmed one before a 對 record and the normal one right after.
