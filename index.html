@@ -1994,6 +1994,8 @@ function begin(data, zones, anchors, buildings, outlines) {
   buildPlaces(data);
   check(world.reach.size > 0 && world.reach.size === data.checks.reachable_shops + moved, `reachable shops: the page counts ${world.reach.size}, the data file says ${data.checks.reachable_shops} and ${moved} were moved to their passage's floor`);
   for (const list of [world.places, world.starts]) check(new Set(list.map(p => p.label)).size === list.length, 'two places in one list share a label');
+  // Value: protects=typing a Chinese kind word finds real shops (OSM and zone-only); fails_when=buildPlaces drops cat; seam=none
+  check(world.places.every(p => !p.shop || p.cat === kindZh(p.shop)) && world.places.some(p => p.cat === '便利商店'), 'every shop place carries its Chinese kind word');
   ui.from = world.starts.find(p => p.name === START_NAME) ?? world.starts[0];
   ui.to = world.places.find(p => p.name === DEFAULT_TO);
   check(!!ui.to, `the default destination ${DEFAULT_TO} is not in the data`);
