@@ -1161,7 +1161,8 @@ function render() {
   paintTools();
   if (mapOn() && world.data) {
     const at = ui.layout === 'plan' ? placePoint(ui.from) : null;  // the home screen: a dot where you start, with or without a route (a route may begin with a zone link, away from its first corridor)
-    const cam = at ? { ...at, h: at.floor * FLOOR_H, ang: 0, i: 0, dot: true } : still ?? (walk.pts.length > 1 ? pose(walk.t) : null);
+    const below = ui.from?.type === 'exit' ? world.N[ui.from.node] : null;  // a station exit's dot is on the street, but its routes start underground: show that floor
+    const cam = at ? { ...at, h: below?.h ?? at.floor * FLOOR_H, ang: 0, i: 0, dot: true } : ui.layout === 'plan' ? null : still ?? (walk.pts.length > 1 ? pose(walk.t) : null);  // a start with no map point gets no 你在這裡, not the walk's pose at the far end of a zone link
     drawMap(ctx, W, viewSize()[1], cam, H);
     return paintHud(cam ?? { h: (ui.layout === 'plan' ? ui.from?.floor ?? 0 : zoneFloor(roam.zone)) * FLOOR_H });
   }
@@ -2262,6 +2263,9 @@ function begin(data, zones, anchors, buildings, outlines) {
   Object.assign(roam, { at: null, zone: null }); Object.assign(map, mapAt); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
   // Value: protects=a re-plan on the same screen (a switch change, a new destination) keeps the view the player chose with 第一人稱; fails_when=setLayout resets ui.view on every call, not only when the screen changes; why_new=the fit check covers a change of screen only; seam=none; no_claim=the 第一人稱 button's label
   ui.view = 'first'; plan(); check(ui.view === 'first', 'a re-plan on the home screen keeps the first-person view the player chose'); ui.view = 'top';
+  // Value: protects=a station exit picked as the start opens the home map on the floor its routes leave from, not on the street (98 of 365 starts); fails_when=render takes the camera floor from the exit's street point again; seam=none; no_claim=the exit dot's position
+  const ex = world.places.find(q => q.type === 'exit' && world.N[q.node] && Math.round(world.N[q.node].h / FLOOR_H) !== 0);
+  if (ex) { Object.assign(ui, { from: ex, to: null }); plan(); check(map.floor === Math.round(world.N[ex.node].h / FLOOR_H), `the home map for the exit start ${ex.label} shows the floor below it (shows ${map.floor})`); ui.from = keepFrom; }
   Object.assign(ui, { to: opened, parts: [] }); Object.assign(map, mapAt); say('');  // the taps above spoke into the live region; a screen reader must not read them on load
   paintCounter();
   plan();
