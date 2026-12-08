@@ -96,6 +96,18 @@ No connector fails the check today, so none of these shows on the page now.
 - The plan summary says 「・無樓梯」 for a route that runs only over an unchecked 1F corridor with no connector (大阪駅 1F ↔ イノゲート大阪 1F, 24 m; 2 of 119,852 pairs). Leave the words out when a corridor step ends on a node with `piece` set.
 - The step list's handling of join steps (`paintSteps`: skip them, and say so when the floor changes) has no check in `selfCheck()`; it was looked at in a browser on 2026-12-06.
 
+## Left open by the ship review of 2026-12-08 (map-first home)
+
+The owner chose to ship with these open. None fails the load-time check today.
+
+- `setLayout('plan')` puts `#result`, `#counter` and `#records` back into the panel on every `plan()`, so keyboard and screen-reader focus inside them is lost after each pick.
+- On a turned phone the fitted route can span up to twice `fitSpan`, so the zoom jumps back on the first pan.
+- `playerActed` hears pointer, key, wheel, input and click events only. A VoiceOver swipe sends none of them, so the deferred screen checks still run. They rebuild `#rows`, and the screen-reader cursor can be left on an element that no longer exists. Fix: also count a trusted `focusin`.
+- `fitRoute()` measures the panel height when `plan()` runs. If the panel grows later (for example when the answers arrive and `paintSteps()` adds text), the end of the route can sit under the panel until the next resize or re-plan. Fix: a `ResizeObserver` on `#planUi` that fits again while `map.fit` still matches.
+- The deferred screen checks put `map` back with `Object.assign`, which cannot remove the `map.fit` key that `fitRoute()` added. Harmless today, because `drawMap` also needs `!map.follow` and an exact match. A later handler that writes state the restore list does not cover would leak into a real session in the same way.
+- `#hereFloor` starts without `hidden`, so an empty grey floor pill shows at the top of the home panel before the data arrives. On a failed load it stays. Fix: add `hidden` to the markup; `paintPlan()` already sets it.
+- At 375 px, a route fitted toward the west draws the 目的地（地面） tag partly under the B1/B2 floor buttons. `fitRoute()` keeps the route points 80 px clear, but not the tag text. Found by /qa (low).
+
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
 All P1. Research stops on 2026-12-10.
