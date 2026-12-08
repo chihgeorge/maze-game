@@ -1422,7 +1422,7 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
     runs.forEach((run, r) => { for (let i = 1; i < run.length; i++) line(run[i - 1], run[i], true); if (r) line(runs[r - 1].at(-1), run[0], false); });
     ctx.setLineDash([]); ctx.globalAlpha = 1;
   }
-  const scene = mapScene(W, H), dot =(p, r, fill, line) => { ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); if (line) { ctx.lineWidth = 2.5; ctx.strokeStyle = line; ctx.stroke(); } };
+  const scene = mapScene(W, H), dot = (p, r, fill, line) => { ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); if (line) { ctx.lineWidth = 2.5; ctx.strokeStyle = line; ctx.stroke(); } };
   for (const s of scene.shops) dot(s, 4, styleOf(s.shop)[0]);
   for (const m of scene.marks) { dot(m, 8, '#fff', '#33402c'); dot(m, 3, '#33402c'); }
   if (!home && roam.shop && roam.shop.floor === map.floor) dot(toScreen(map, W, H, roam.shop.draw), 9, 'rgba(0,0,0,0)', '#33402c');
@@ -2501,6 +2501,7 @@ Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('u
     $('hudText').textContent = '資料檔讀不到。';
     const retry = el('button', { type: 'button', textContent: '重試' });
     retry.addEventListener('click', () => location.reload());
+    $('planUi').prepend($('result'));  // the full-screen view covers the page flow, so the message and 重試 go to the top of the home panel
     $('result').append(el('p', { className: 'none', textContent: '資料檔讀不到。' }), retry);
     credit();
   });
