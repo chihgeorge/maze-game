@@ -1354,7 +1354,7 @@ function mapScene(W, H) {
 function placePoint(p) {
   if (!p) return null;
   if (p.at) return p.at;
-  const n = world.N[p.node];
+  const n = world.N[p.node] ?? world.N[world.anchors?.zone_points?.[p.node]?.node];  // zone_points: a sourced map point for a zone with no corridor node and no outline
   if (n) return { x: n.x, y: n.y, floor: Math.round(n.h / FLOOR_H) };
   const z = world.zones?.zones.find(q => q.id === p.node), b = z && world.outlines.find(o => o.label && o.name === z.facility);
   if (b) return { ...b.label, floor: floorNum(z.floor) };
