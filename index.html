@@ -756,8 +756,8 @@ function gesture(st, ev, mode) {
 }
 
 let checkFailed = false, screenChecksRan = false;  // screenChecksRan: begin()'s deferred screen checks have run (the self-check lanes wait for it)
-let playerActed = false;  // any real input since load (a tap, a key, the wheel, typing): begin()'s deferred screen checks then skip, as they would undo it (rv19)
-for (const type of ['pointerdown', 'keydown', 'wheel', 'input']) document.addEventListener(type, e => { if (e.isTrusted) playerActed = true; }, { capture: true, passive: true });
+let playerActed = document.getElementById('planUi')?.scrollTop > 0;  // a panel already scrolled before this script ran (a slow page download) counts too; any real input since load (a tap, a key, the wheel, typing, a click alone as a screen reader or switch sends it): begin()'s deferred screen checks then skip, as they would undo it (rv19, rv20)
+for (const type of ['pointerdown', 'keydown', 'wheel', 'input', 'click']) document.addEventListener(type, e => { if (e.isTrusted) playerActed = true; }, { capture: true, passive: true });
 function check(condition, message) { if (!condition) { checkFailed = true; console.error('自我檢查沒過：' + message); } }
 function fakeStorage(fail) {
   const m = new Map();
@@ -2234,8 +2234,8 @@ function begin(data, zones, anchors, buildings, outlines) {
   $('records').addEventListener('toggle', e => { if (!e.target.open) $('copy').textContent = '複製我的確認紀錄'; });
   for (const id of ['q', 'fromQ', 'noStairs', 'stepFree']) $(id).disabled = false;
   paintCounter(); plan();  // paint the first screen (the code above set ui and map but drew no plan)
-  // Value: protects=a first visit opens on the home map round the guessed start, about 350 m across, with no destination and no route (owner's map-first choice, 2026-12-08); fails_when=a default destination comes back (set before or after the checks above), or the code above leaves a route, map or start other than the first screen's; why_new=no check read the state the page opens in;  extended: the 你在 line says the start is a guess, and 第一人稱 is hidden with no route to stand on; extended: the top line asks where to go; seam=none; no_claim=what the canvas draws there
-  check(ui.layout === 'plan' && ui.view === 'top' && ui.route === 'pick' && !ui.to && ui.from?.name === START_NAME && map.follow && !map.pin && map.span === HOME_SPAN && $('planUi').scrollTop === 0 && $('live').textContent === ''
+  // Value: protects=a first visit opens on the home map round the guessed start, about 350 m across, with no destination and no route (owner's map-first choice, 2026-12-08); fails_when=a default destination comes back (set before or after the checks above), or the code above leaves a route, map or start other than the first screen's; why_new=no check read the state the page opens in;  extended: the 你在 line says the start is a guess, and 第一人稱 is hidden with no route to stand on; extended: the top line asks where to go; extended: the panel's scroll counts only if the player has not touched the page (a scroll while the data loads gave a false failure, rv20 red-team#1); seam=none; no_claim=what the canvas draws there
+  check(ui.layout === 'plan' && ui.view === 'top' && ui.route === 'pick' && !ui.to && ui.from?.name === START_NAME && map.follow && !map.pin && map.span === HOME_SPAN && (playerActed || $('planUi').scrollTop === 0) && $('live').textContent === ''
     && $('hereText').textContent.includes('（猜的') && !$('hereFloor').hidden && $('viewMode').hidden && $('hudText').textContent === '你想去哪？在下面選', `the first screen is the home map round the start, with no route${ui.to ? ` (a destination was set on load: ${ui.to.label})` : ''}`);
   // The screen checks below drive the page (taps, resizes, renders) and took most of begin() (rv17 adversarial-native#2, red-team#1): they run once the first screen is usable, on every load.
   // Being one synchronous block, nothing the player does runs in the middle of it; it borrows ui, map and the boxes and hands them back as it found them.
