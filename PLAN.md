@@ -168,7 +168,7 @@ On load: the start is "梅田駅 南改札付近", marked as a guess; there is n
 
 - The map shows a green dot at the start with "你在這裡？（估計）" while the start is the guessed one, and "你在這裡" once it is set. The panel's first line says "你在 <start>" with a 定位我 button.
 - A tap on a corridor line of the shown floor sets the start there (named 地圖上的綠點). 定位我 does the same with the nearest corridor within the reading. A tap off every corridor leaves the start and says why.
-- Once a destination is picked, the map fits the whole route, 80 px clear of the buttons: thick orange along corridors, thin dashed orange across a zone link (only its two ends are known), and a red pin with "目的地" (and its floor when that is another floor).
+- Once a destination is picked, the map fits the whole route, 80 px clear of the buttons (on a short map, such as a phone held sideways, a quarter of the map's short side when that is less): thick orange along corridors, thin dashed orange across a zone link (only its two ends are known), and a red pin with "目的地" (and its floor when that is another floor).
 - The map is always north up, marked "北 ↑". 第一人稱 switches the home screen to the first-person view.
 - The step list scrolls in the panel. 開始走 still opens the walk view.
 

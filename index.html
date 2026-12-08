@@ -1669,7 +1669,8 @@ function fitRoute([W, H] = viewSize()) {
   Object.assign(map, m, { fit: { cx: m.cx, cy: m.cy, span: m.span } });
 }
 function pickTo(p) { ui.to = p; ui.chip = null; ui.text = $('q').value = p.label; plan(); }
-function pickFrom(p) { ui.from = p; ui.fromText = $('fromQ').value = p.label; plan(); }
+let fromPicks = 0;  // counts starts picked from the list: picking the same start again keeps ui.from the same object, so findMe cannot tell by identity alone
+function pickFrom(p) { fromPicks++; ui.from = p;ui.fromText = $('fromQ').value = p.label; plan(); }
 function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('plan'); if (ui.route === 'ok') { fitRoute(); render(); }  // the phone may have turned during the walk
   if (focus) $('q').focus(); }
 // For the console: plans a route from the start place to every place, both switches off, and counts the outcomes.
@@ -1891,7 +1892,7 @@ function startAt(node, text) {
 }
 let gpsPress = 0; const GPS_WAIT = '定位中…位置只在這台裝置上使用，不會送出。';  // a new press, or a change of screen, makes a reading still on its way stale
 function findMe() {
-  const layout = ui.layout, from = ui.from;
+  const layout = ui.layout, from = ui.from, picks = fromPicks, byHand = () => layout === 'plan' && (ui.from !== from || fromPicks !== picks);  // the start was set by hand while the reading was on its way (picking the same start again too)
   if (layout === 'roam' && (walk.playing || roam.scrub || roam.held)) return;
   if (!navigator.geolocation) return gpsSay('這台裝置不能定位。');
   const press = ++gpsPress, live = () => press === gpsPress;  // after the returns above: an ignored press keeps the reading on its way
@@ -1902,7 +1903,7 @@ function findMe() {
     const nodes = Object.keys(world.N).filter(id => world.nodeById[id].height_order === f).map(id => ({ id, ...world.N[id] }));
     const r = placeFromFix(at, acc, nodes, world.box);
     map.fix = r.type === 'outside' ? null : { ...at, acc };
-    if (layout === 'plan' && ui.from !== from) return render();  // the start was set by hand while the reading was on its way: only the dot is drawn, the map and the note stay
+    if (byHand()) return render();  // only the dot is drawn, the map and the note stay
     if (r.type === 'outside') return gpsSay('你不在梅田的地圖範圍內。');
     if (layout === 'plan' && r.type === 'moved') {
       map.floor = f; return startAt(r.node, `出發地已改到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以地圖上選的為準。`); }
@@ -1911,7 +1912,7 @@ function findMe() {
     Object.assign(map, { cx: at.x, cy: at.y, follow: false });
     gpsSay(r.type === 'poor' ? `定位不準（約 ${r.acc} 公尺），請在地圖上點你的位置。` : `附近 ${GPS_NEAR_M} 公尺內沒有收錄的通道（定位誤差約 ${r.acc} 公尺）。`);
     render();
-  }, err => live() && !(layout === 'plan' && ui.from !== from) && gpsSay(err.code === 1 ? '沒有定位的權限。其他功能照常可用。' : err.code === 3 ? '定位逾時，請再按一次。' : '現在定位不到。'),
+  }, err => live() && !byHand() && gpsSay(err.code === 1 ? '沒有定位的權限。其他功能照常可用。' : err.code === 3 ? '定位逾時，請再按一次。' : '現在定位不到。'),
   { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
 }
 // The compass turns the walker's arrow on the map. Steel and trains disturb it underground, so it is marked as a rough guide.
@@ -2373,17 +2374,18 @@ function begin(data, zones, anchors, buildings, outlines) {
     check(ui.route === 'ok' && map.floor !== gf && said.includes(`目的地（${floorName(gf)}）`) && said.includes('你在這裡？（估計）'), `the home map tags ${other.label} on another floor as 目的地（${floorName(gf)}） and the guessed start as 你在這裡？（估計） (route ${ui.route}, map ${floorName(map.floor)}, tags ${said.filter(t => /^(目的地|你在這裡)/.test(t)).join('/')})`);
     Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); $('planUi').scrollTop = 0;
   }
-  // Value: protects=a 定位我 reading moves the home start to the corridor it read, unless the start was set by hand while the reading was on its way; fails_when=findMe drops its ui.from !== from guard, or stops calling startAt on a moved fix; why_new=no check called findMe; the placeFromFix check covers only the decision; seam=none; no_claim=a real GPS fix, the poor/none/outside notes, a change of screen mid-flight
+  // Value: protects=a 定位我 reading moves the home start to the corridor it read, unless the start was set by hand while the reading was on its way; fails_when=findMe drops its ui.from !== from guard, or stops calling startAt on a moved fix; extended: fails_when findMe stops counting list picks (fromPicks), so picking the same start again while the reading is on its way lets the reading move it (rv18 adversarial-native#2); why_new=no check called findMe; the placeFromFix check covers only the decision; seam=none; no_claim=a real GPS fix, the poor/none/outside notes, a change of screen mid-flight
   const geo = navigator.geolocation, fixAt = world.origin && geo && Object.keys(world.N).find(id => world.nodeById[id].height_order === mapAt.floor && world.nodeById[id].piece === undefined);
   if (fixAt) {
     Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan();
     const n = world.N[fixAt], o = world.origin, pos = { coords: { latitude: o.lat - n.y / 111320, longitude: o.lon + n.x / (111320 * Math.cos(o.lat * Math.PI / 180)), accuracy: 10 } };  // drawAt() turned back: a reading on that node
-    let hand = world.starts.find(p => p !== keepFrom), kept = false, moved = false; geo.getCurrentPosition = ok => { if (hand) ui.from = hand; ok(pos); };  // the reading answers at once; hand: a start picked while it was on its way
+    let hand = world.starts.find(p => p !== keepFrom), again = false, kept = false, repicked = false, moved = false; geo.getCurrentPosition = ok => { if (again) pickFrom(keepFrom); else if (hand) ui.from = hand; ok(pos); };  // the reading answers at once; hand: a start picked while it was on its way
     try {
       findMe(); kept = ui.from === hand;
-      hand = null; ui.from = keepFrom; findMe(); moved = Math.hypot((ui.from.at?.x ?? NaN) - n.x, (ui.from.at?.y ?? NaN) - n.y) < 0.5 && $('planNote').textContent.startsWith('出發地已改到');
+      hand = null; ui.from = keepFrom; again = true; findMe(); repicked = ui.from === keepFrom && !$('planNote').textContent.startsWith('出發地已改到'); again = false;
+      ui.from = keepFrom; findMe(); moved = Math.hypot((ui.from.at?.x ?? NaN) - n.x, (ui.from.at?.y ?? NaN) - n.y) < 0.5 && $('planNote').textContent.startsWith('出發地已改到');
     } finally { delete geo.getCurrentPosition; }
-    check(kept && moved, `定位我 on the home screen moves the start to the corridor it read, unless the start was set by hand meanwhile (kept ${kept}, moved ${moved})`);
+    check(kept && repicked && moved, `定位我 on the home screen moves the start to the corridor it read, unless the start was set by hand meanwhile, the same start picked again too (kept ${kept}, repicked ${repicked}, moved ${moved})`);
     Object.assign(roam, { at: null, zone: null }); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
   }
   const readingAt = id => { const n = world.N[id] ?? { x: 1e6, y: 1e6 }, o = world.origin;  // no node: a reading far outside, so the check fails instead of throwing in begin()
@@ -2491,7 +2493,16 @@ function begin(data, zones, anchors, buildings, outlines) {
   check(ui.layout === uiAt.layout && ui.view === uiAt.view && ui.to === uiAt.to && ui.from === uiAt.from && ui.route === uiAt.route && $('planUi').scrollTop === scrollAt && $('live').textContent === '' && (ui.route === 'ok' || map.span === mapAt.span && map.cx === mapAt.cx && map.cy === mapAt.cy && map.follow === mapAt.follow),
     `the screen checks hand the screen back as they found it (layout ${ui.layout}, view ${ui.view}, route ${ui.route}, scroll ${$('planUi').scrollTop}/${scrollAt}, span ${map.span}/${mapAt.span})`);
   };
-  const runScreenChecks = () => { try { screenChecks(); } catch (err) { checkFailed = true; console.error(err); } screenChecksRan = true; credit(); };  // credit() again: a failure here still shows 自我檢查沒過
+  // They borrow the home screen, so they run only if the player has not left it, cleared the start, set off, or pressed 定位我 since load (each 定位我 press and each change of screen bumps gpsPress); otherwise they would undo that (rv18 specialist-batched#1).
+  const gpsAt = gpsPress, screenFree = (u, w, press) => u.layout === 'plan' && !!u.from && !w.playing && press === gpsAt;
+  // Value: protects=the deferred screen checks leave a player alone who already left the home screen, cleared the start, set off or pressed 定位我 (QA run-20261208T211744Z: a 自由逛 tap was undone and 自我檢查沒過 shown); fails_when=screenFree stops reading one of the four; why_new=no check read when the deferred checks may run; seam=runScreenChecks's one if; no_claim=what a skipped load would have caught
+  check(screenFree(ui, walk, gpsPress) && !screenFree({ ...ui, layout: 'roam' }, walk, gpsPress) && !screenFree({ ...ui, layout: 'walk' }, walk, gpsPress) && !screenFree({ ...ui, from: null }, walk, gpsPress) && !screenFree(ui, { playing: true }, gpsPress) && !screenFree(ui, walk, gpsPress + 1),
+    'the deferred screen checks run only while the player is still on the untouched home screen with a start');
+  const runScreenChecks = () => {
+    if (!screenFree(ui, walk, gpsPress)) console.warn('the screen checks were skipped this load: the player acted before they ran');
+    else try { screenChecks(); } catch (err) { checkFailed = true; console.error(err); }
+    screenChecksRan = true; credit();  // credit() again: a failure here still shows 自我檢查沒過
+  };
   (window.requestIdleCallback ?? (f => setTimeout(f, 1)))(runScreenChecks, { timeout: 1500 });
 }
 
