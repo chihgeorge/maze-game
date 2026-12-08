@@ -1335,7 +1335,7 @@ function paintTools() {
   const on = mapOn() && !!world.data;
   $('floors').hidden = $('mapTools').hidden = !on;
   $('viewMode').hidden = ui.layout === 'plan' && walk.pts.length < 2 && ui.view === 'top';  // first person needs a route to stand on; shown in first person so the way back is there
-  $('viewMode').textContent = ui.view === 'top' ? '第一人稱' : ui.layout === 'roam' ? '地圖' : '俯視';
+  $('viewMode').textContent = ui.view === 'top' ? '第一人稱' : ui.layout === 'walk' ? '俯視' : '地圖';  // the home screen and free walking open the flat map
   for (const b of $('floors').children) b.setAttribute('aria-pressed', String(+b.dataset.floor === map.floor));
 }
 // An edge between two floors (stairs, an escalator) belongs to both.
@@ -1612,7 +1612,10 @@ function paintPanel() {
 
 function setLayout(layout) {
   if (layout === 'walk') scrollTo(0, 0);  // the page did not scroll under the full-screen view
-  if (layout !== ui.layout) ui.view = layout === 'walk' ? 'first' : 'top';  // each screen opens in its own view: the walk in first person (O120), the home screen and free walking on the map
+  if (layout !== ui.layout) {
+    ui.view = layout === 'walk' ? 'first' : 'top';  // each screen opens in its own view: the walk in first person (O120), the home screen and free walking on the map
+    gpsPress++; if ($('planNote').textContent === GPS_WAIT) $('planNote').textContent = '';  // a 定位我 reading on its way is dropped, and its waiting note with it
+  }
   ui.layout = layout;
   document.body.classList.toggle('walk', layout !== 'plan'); document.body.classList.toggle('roam', layout === 'roam'); document.body.classList.toggle('full', layout !== 'walk');
   $('planUi').hidden = layout !== 'plan'; $('walkUi').hidden = layout !== 'walk'; $('roamUi').hidden = layout !== 'roam';
@@ -1657,7 +1660,8 @@ function plan() {
 function fitRoute() { const [W, H] = viewSize(); Object.assign(map, fitMap(map, W, H, routeRuns().flat(), ROUTE_MIN_M, 80)); }
 function pickTo(p) { ui.to = p; ui.chip = null; ui.text = $('q').value = p.label; plan(); }
 function pickFrom(p) { ui.from = p; ui.fromText = $('fromQ').value = p.label; plan(); }
-function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('plan'); if (focus) $('q').focus(); }
+function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('plan'); if (ui.route === 'ok') { fitRoute(); render(); }  // the phone may have turned during the walk
+  if (focus) $('q').focus(); }
 // For the console: plans a route from the start place to every place, both switches off, and counts the outcomes.
 // The line must stay the same when a change is not meant to touch routes. The page is put back as it was.
 function tally() {
@@ -1759,11 +1763,11 @@ function exitText(x) {
   const mark = x.end.name.ja || x.end.landmark.ja, deadEnd = (world.next[x.end.id] ?? []).length < 2;
   return `${arrow} ${word}${how}・約 ${x.metres} 公尺${mark ? `・到「${mark}」` : deadEnd ? '・到盡頭' : ''}`;
 }
-function hereAsStart() {
-  if (!roam.at) return world.starts.find(p => p.node === roam.zone);
-  const n = world.nodeById[roam.at], here = { type: 'station', node: roam.at, name: '你現在的位置', label: '你現在的位置', floor: n.height_order };
+function hereAsStart(at = roam.at, zone = roam.zone) {
+  if (!at) return world.starts.find(p => p.node === zone);
+  const n = world.nodeById[at], here = { type: 'station', node: at, name: '你現在的位置', label: '你現在的位置', floor: n.height_order };
   if (n.piece === undefined) return here;
-  const near = nearestZoned(world.next, roam.at, world.upZone);  // a route starts from a zone: the nearest one along the corridor
+  const near = nearestZoned(world.next, at, world.upZone);  // a route starts from a zone: the nearest one along the corridor
   return near && { ...here, type: 'zone', node: near.zone, lead: near.m ? `先沿通道走約 ${near.m} 公尺到 ${world.zoneName[near.zone]}` : '' };
 }
 function roamFrom() { const here = hereAsStart(); if (here) { ui.from = here; ui.fromText = $('fromQ').value = here.label; } }
@@ -1864,20 +1868,21 @@ function roamTake(l) {
 function gpsSay(text) { if (ui.layout === 'plan') $('planNote').textContent = text; else { roam.note = text; paintRoam(); } say(text); }
 // On the home screen the start moves to a corridor node: the one 「定位我」 found, or the one tapped on the map.
 function startAt(node, text) {
-  Object.assign(roam, { at: node, zone: null });
-  const here = hereAsStart();
+  const here = hereAsStart(node, null);
   if (!here) return gpsSay('這裡不在任何一棟樓裡，還不能從這裡找路。請點地下的通道。');
-  const n = world.N[node];  // the dot stays where it was put, even when the route starts from the zone round it
-  ui.from = { ...here, name: '地圖上的綠點', label: '地圖上的綠點', at: { x: n.x, y: n.y, floor: Math.round(n.h / FLOOR_H) } }; ui.fromText = $('fromQ').value = ui.from.label;
+  Object.assign(roam, { at: node, zone: null });
+  const n = world.N[node];  // the dot stays where it was put, even when the route starts from the zone round it; at.node is where 自由逛 starts
+  ui.from = { ...here, name: '地圖上的綠點', label: '地圖上的綠點', at: { x: n.x, y: n.y, floor: Math.round(n.h / FLOOR_H), node } }; ui.fromText = $('fromQ').value = ui.from.label;
   plan(); gpsSay(text);
 }
+let gpsPress = 0; const GPS_WAIT = '定位中…位置只在這台裝置上使用，不會送出。';  // a new press, or a change of screen, makes a reading still on its way stale
 function findMe() {
-  const layout = ui.layout, from = ui.from;
+  const layout = ui.layout, from = ui.from, press = ++gpsPress, live = () => press === gpsPress && layout !== 'walk';
   if (layout === 'roam' && (walk.playing || roam.scrub || roam.held)) return;
   if (!navigator.geolocation) return gpsSay('這台裝置不能定位。');
-  gpsSay('定位中…位置只在這台裝置上使用，不會送出。');
+  gpsSay(GPS_WAIT);
   navigator.geolocation.getCurrentPosition(pos => {
-    if (ui.layout !== layout || layout === 'walk') return;  // the player changed screens while the reading was on its way: it must not touch the route
+    if (!live()) return;  // pressed again, or the player changed screens (開始走 then 改 too) while the reading was on its way: it must not touch the route
     const at = drawAt(world.origin, pos.coords.latitude, pos.coords.longitude), acc = pos.coords.accuracy, f = map.floor;
     const nodes = Object.keys(world.N).filter(id => world.nodeById[id].height_order === f).map(id => ({ id, ...world.N[id] }));
     const r = placeFromFix(at, acc, nodes, world.box);
@@ -1891,7 +1896,7 @@ function findMe() {
     Object.assign(map, { cx: at.x, cy: at.y, follow: false });
     gpsSay(r.type === 'poor' ? `定位不準（約 ${r.acc} 公尺），請在地圖上點你的位置。` : `附近 ${GPS_NEAR_M} 公尺內沒有收錄的通道（定位誤差約 ${r.acc} 公尺）。`);
     render();
-  }, err => gpsSay(err.code === 1 ? '沒有定位的權限。其他功能照常可用。' : err.code === 3 ? '定位逾時，請再按一次。' : '現在定位不到。'),
+  }, err => live() && gpsSay(err.code === 1 ? '沒有定位的權限。其他功能照常可用。' : err.code === 3 ? '定位逾時，請再按一次。' : '現在定位不到。'),
   { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
 }
 // The compass turns the walker's arrow on the map. Steel and trains disturb it underground, so it is marked as a rough guide.
@@ -2125,7 +2130,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   for (const id of ['noStairs', 'stepFree']) $(id).addEventListener('change', plan);
   $('start').addEventListener('click', () => { setLayout('walk'); if (!calm()) walkTo(walk.total); });
   $('change').addEventListener('click', () => toPlan(true));
-  $('roam').addEventListener('click', () => roamStart(ui.from.node));
+  $('roam').addEventListener('click', () => roamStart(ui.from.at?.node ?? ui.from.node));
   $('roamHere').addEventListener('click', () => { if (walk.pts.length > 1) roamStart(walk.pts[pose(walk.t).i].node.id); });
   $('roamStop').addEventListener('click', roamHold);
   $('roamL').addEventListener('click', () => lookBy(-Math.PI / 6));
@@ -2232,7 +2237,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   const keepFrom = ui.from, up = Object.keys(world.N).find(id => world.nodeById[id].piece !== undefined && nearestZoned(world.next, id, world.upZone));
   if (up && world.zones) {
     startAt(up, ''); const n = world.N[up], p = placePoint(ui.from);
-    check(world.zones.zones.some(z => z.id === ui.from.node) && p.x === n.x && p.y === n.y && ui.from.label === '地圖上的綠點', `a start put on the 1F/2F node ${up} keeps its dot there and routes from its zone`);
+    check(world.zones.zones.some(z => z.id === ui.from.node) && p.x === n.x && p.y === n.y && ui.from.at.node === up && ui.from.label === '地圖上的綠點', `a start put on the 1F/2F node ${up} keeps its dot there, routes from its zone, and keeps the node for 自由逛`);
   }
   Object.assign(roam, { at: null, zone: null }); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
   // Regression: ISSUE-002 — a start in a mall zone with no building outline (ホワイティうめだ B1) had no map point, so the home map showed nothing for it
@@ -2262,7 +2267,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   check(near1 && near2 && at1?.x === near1.x && at1?.y === near1.y && at2?.x === near2.x && at2?.y === near2.y && missed, `a tap on the home map starts at the nearer end of the corridor line, and a tap off every line changes nothing (ends ${!!near1}/${!!near2}, miss ${missed})`);
   Object.assign(roam, { at: null, zone: null }); Object.assign(map, mapAt); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
   // Value: protects=a re-plan on the same screen (a switch change, a new destination) keeps the view the player chose with 第一人稱; fails_when=setLayout resets ui.view on every call, not only when the screen changes; why_new=the fit check covers a change of screen only; seam=none; no_claim=the 第一人稱 button's label
-  ui.view = 'first'; plan(); check(ui.view === 'first', 'a re-plan on the home screen keeps the first-person view the player chose'); ui.view = 'top';
+  ui.view = 'first'; plan(); check(ui.view === 'first' && $('viewMode').textContent === '地圖', 'a re-plan on the home screen keeps the first-person view the player chose, and its view button says 地圖'); ui.view = 'top';
   // Value: protects=a station exit picked as the start opens the home map on the floor its routes leave from, not on the street (98 of 365 starts); fails_when=render takes the camera floor from the exit's street point again; seam=none; no_claim=the exit dot's position
   const ex = world.places.find(q => q.type === 'exit' && world.N[q.node] && Math.round(world.N[q.node].h / FLOOR_H) !== 0);
   if (ex) { Object.assign(ui, { from: ex, to: null }); plan(); check(map.floor === Math.round(world.N[ex.node].h / FLOOR_H), `the home map for the exit start ${ex.label} shows the floor below it (shows ${map.floor})`); ui.from = keepFrom; }
