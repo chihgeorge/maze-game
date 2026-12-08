@@ -1648,6 +1648,7 @@ function plan() {
   setLayout('plan');
   if (ui.route !== 'ok') return;
   fitRoute(); render();
+  $('start').scrollIntoView({ block: 'nearest' });  // the next step, 開始走, sits below the fold of the bottom panel
 }
 // A route on the home screen: the map shows all of it, start and destination, 80 px clear of the floor buttons, the zoom buttons and the top line.
 function fitRoute() { const [W, H] = viewSize(); Object.assign(map, fitMap(map, W, H, routeRuns().flat(), ROUTE_MIN_M, 80)); }
