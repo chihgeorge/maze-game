@@ -2116,8 +2116,8 @@ function begin(data, zones, anchors, buildings, outlines) {
   for (const list of [world.places, world.starts]) check(new Set(list.map(p => p.label)).size === list.length, 'two places in one list share a label');
   // Value: protects=typing a Chinese kind word finds real shops (OSM and zone-only); fails_when=buildPlaces drops cat; seam=none
   check(world.places.every(p => !p.shop || p.cat === kindZh(p.shop)) && world.places.some(p => p.cat === '便利商店'), 'every shop place carries its Chinese kind word');
-  // Value: protects=typing a name a visitor knows (大丸) finds the building that holds it; fails_when=a facility in ALIASES is renamed in the zones file or matchRows stops reading aka; seam=none
-  check(Object.values(ALIASES).every(names => world.starts.some(p => p.aka === names)) && matchRows(world.starts, null, '大丸').rows.some(p => p.name.startsWith('サウスゲートビルディング')), 'every alias names a building on the start list, and 大丸 finds サウスゲートビルディング');
+  // Value: protects=typing a name a visitor knows (大丸) finds the building that holds it; fails_when=a facility in ALIASES is renamed in the zones file or matchRows stops reading aka; skipped when the zone file did not load; seam=none
+  check(!world.zones || Object.values(ALIASES).every(names => world.starts.some(p => p.aka === names)) && matchRows(world.starts, null, '大丸').rows.some(p => p.name.startsWith('サウスゲートビルディング')), 'every alias names a building on the start list, and 大丸 finds サウスゲートビルディング');
   ui.from = world.starts.find(p => p.name === START_NAME) ?? world.starts[0];
   ui.to = null;  // a first visit opens on the map round the start, with no route: the newcomer picks where to go
   ui.fromText = $('fromQ').value = ui.from.label;
