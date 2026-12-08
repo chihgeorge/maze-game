@@ -2217,6 +2217,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   if (linked) {
     // shortcut: a view under 320 px (a turned phone) has no room for the 80 px margins, so only the walk part is checked there; check it too once rotated phones get their own layout (TODOS)
     const keep = { ...map }, inView = () => { render(); const [W, H] = viewSize(); return Math.min(W, H) < 320 || routeRuns().flat().every(q => { const s = toScreen(map, W, H, q); return s.x >= 79 && s.x <= W - 79 && s.y >= 79 && s.y <= H - 79; }); };
+    const on = ['noStairs', 'stepFree'].map(id => $(id).checked); $('noStairs').checked = $('stepFree').checked = false;  // linked was picked with no switch on; a browser may bring a checked switch back on reload (as tally() does)
     ui.to = linked; plan();
     const fitted = ui.route === 'ok' && !map.follow && inView();
     Object.assign(map, { cx: world.box.x1, cy: world.box.y1 }); dispatchEvent(new Event('resize'));
@@ -2224,6 +2225,7 @@ function begin(data, zones, anchors, buildings, outlines) {
     setLayout('walk'); const first = ui.view === 'first'; toPlan();
     check(fitted && refit && first && ui.layout === 'plan' && ui.view === 'top', `the home map fits a picked route, fits it again on resize, and the walk opens in first person (fit ${fitted}, resize ${refit}, walk ${first})`);
     ui.to = null; Object.assign(map, keep); $('planUi').scrollTop = 0;  // plan() scrolled 開始走 into view
+    ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
   }
   // Value: protects=a start set on the map (a tap or 定位我) keeps its dot on the corridor node it was put on, and a 1F or 2F node routes from the zone round it; fails_when=startAt drops ui.from.at (the dot jumps to the building's label point, fixed in 2846aab), placePoint stops reading .at first, or the start keeps a 1F/2F node the route search cannot use; why_new=no check called startAt; seam=none; no_claim=which corridor a tap or a reading picks (planTap, findMe), and the note for a node outside every building (none in today's data)
   const keepFrom = ui.from, up = Object.keys(world.N).find(id => world.nodeById[id].piece !== undefined && nearestZoned(world.next, id, world.upZone));
