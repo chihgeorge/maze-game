@@ -14,7 +14,7 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 - A layout for rotated phones. Today the page only promises that nothing is cut off and every control can be reached by scrolling.
 - A list behind 「店家圖鑑」. The counter has no list to open.
 - A written design system (DESIGN.md). None exists; the colours and sizes live only in the plan and the page.
-- Chinese names for shops. Left out by the owner's instruction of 2026-12-03; all names are Japanese, so the filter cannot match Chinese typing.
+- Chinese names for shops. Left out by the owner's instruction of 2026-12-03; all names are Japanese, so the filter cannot match a Chinese shop name. Since 2026-12-07 it does match a Chinese word for the shop kind (藥妝, 便利商店, 廁所).
 - Browser Back from the walk layout returns to the plan layout. Today Back leaves the page.
 - Tell ramps from flat paths in the extractor. `tools/extract_corridor.py` says to fill this in by hand.
 
