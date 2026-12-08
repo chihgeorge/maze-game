@@ -1871,7 +1871,6 @@ function gpsSay(text) { if (ui.layout === 'plan') $('planNote').textContent = te
 function startAt(node, text) {
   const here = hereAsStart(node, null);
   if (!here) return gpsSay('這裡不在任何一棟樓裡，還不能從這裡找路。請點地下的通道。');
-  Object.assign(roam, { at: node, zone: null });
   const n = world.N[node];  // the dot stays where it was put, even when the route starts from the zone round it; at.node is where 自由逛 starts
   ui.from = { ...here, name: '地圖上的綠點', label: '地圖上的綠點', at: { x: n.x, y: n.y, floor: Math.round(n.h / FLOOR_H), node } }; ui.fromText = $('fromQ').value = ui.from.label;
   plan(); gpsSay(text);
@@ -2217,6 +2216,8 @@ function begin(data, zones, anchors, buildings, outlines) {
   $('records').addEventListener('toggle', e => { if (!e.target.open) $('copy').textContent = '複製我的確認紀錄'; });
   for (const id of ['q', 'fromQ', 'noStairs', 'stepFree']) $(id).disabled = false;
   const opened = ui.to, mapAt = { ...map };  // what the code above set for the first screen, before the checks below borrow ui and map
+  const uiAt = { ...ui }, roamAt = { ...roam }, boxesAt = ['q', 'fromQ'].map(id => $(id).value), switchesAt = ['noStairs', 'stepFree'].map(id => $(id).checked);
+  try {  // the checks below stay at this indent; the finally gives a check that throws the first screen back, not the state it borrowed
   // Value: protects=a route over a zone link is drawn and fitted as runs of real map points that begin at the start's dot and end at the destination's pin; fails_when=routeRuns or placePoint drop a part, or routeRuns stops adding the start or the destination when it lies past a zone link; why_new=extended: the old check read only the run count and finite points; seam=none; no_claim=the drawing itself
   const linked = world.places.find(q => q.node !== ui.from.node && placePoint(q) && (ui.parts = routeParts(routeFor(world, ui.from.node, q.node) ?? [])).some(x => x.link) && ui.parts.some(x => x.steps));
   const same = (a, b) => !!a && !!b && Math.hypot(a.x - b.x, a.y - b.y) <= 15;  // routeRuns' own same-spot rule
@@ -2250,13 +2251,13 @@ function begin(data, zones, anchors, buildings, outlines) {
     check(onMap && map.span === span, `a + pressed on a home-panel button leaves the map zoom alone (map on ${onMap}, span ${span} → ${map.span})`);
     map.span = span;  // no render here: the fit check above leaves ui.route 'ok' with ui.to null until plan() runs again
   }
-  // Value: protects=a start set on the map (a tap or 定位我) keeps its dot on the corridor node it was put on, and a 1F or 2F node routes from the zone round it; fails_when=startAt drops ui.from.at (the dot jumps to the building's label point, fixed in 2846aab), placePoint stops reading .at first, or the start keeps a 1F/2F node the route search cannot use; why_new=no check called startAt; extended: fails_when the 自由逛 button reads ui.from.node again (it starts in the zone, not on the node); seam=none; no_claim=which corridor a tap or a reading picks (planTap, findMe), and the note for a node outside every building (none in today's data)
+  // Value: protects=a start set on the map (a tap or 定位我) keeps its dot on the corridor node it was put on, and a 1F or 2F node routes from the zone round it; fails_when=startAt drops ui.from.at (the dot jumps to the building's label point, fixed in 2846aab), placePoint stops reading .at first, or the start keeps a 1F/2F node the route search cannot use; why_new=no check called startAt; extended: fails_when the 自由逛 button reads ui.from.node again (it starts in the zone, not on the node), or startAt writes roam again; seam=none; no_claim=which corridor a tap or a reading picks (planTap, findMe), and the note for a node outside every building (none in today's data)
   const zoneOf = id => nearestZoned(world.next, id, world.upZone)?.zone;  // not the zone's first anchor: 自由逛 from the zone would land there too
   const keepFrom = ui.from, up = Object.keys(world.N).find(id => world.nodeById[id].piece !== undefined && zoneOf(id) && world.roamAnchors?.zone_nodes[zoneOf(id)]?.[0] !== id);
   if (up && world.zones) {
-    startAt(up, ''); const n = world.N[up], p = placePoint(ui.from);
+    const roamWas = roam.at; startAt(up, ''); const n = world.N[up], p = placePoint(ui.from), homeOnly = roam.at === roamWas;  // extended: the home screen leaves free walking's state alone
     const z = ui.from.node; $('roam').click(); const roamed = ui.layout === 'roam' && roam.at === up; setLayout('plan');  // extended: 自由逛 then starts on that node, not in its zone
-    check(world.zones.zones.some(q => q.id === z) && p.x === n.x && p.y === n.y && ui.from.at.node === up && roamed && ui.from.label === '地圖上的綠點', `a start put on the 1F/2F node ${up} keeps its dot there, routes from its zone, and 自由逛 starts on the node (roam at ${roam.at})`);
+    check(world.zones.zones.some(q => q.id === z) && p.x === n.x && p.y === n.y && ui.from.at.node === up && homeOnly && roamed && ui.from.label === '地圖上的綠點', `a start put on the 1F/2F node ${up} keeps its dot there, routes from its zone, leaves free walking alone, and 自由逛 starts on the node (home only ${homeOnly}, roam at ${roam.at})`);
   }
   Object.assign(roam, { at: null, zone: null }); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
   // Regression: ISSUE-002 — a start in a mall zone with no building outline (ホワイティうめだ B1) had no map point, so the home map showed nothing for it
@@ -2378,9 +2379,14 @@ function begin(data, zones, anchors, buildings, outlines) {
     check(ui.from === null && !drawn.some(t => t.startsWith('你在這裡')) && $('hudText').textContent === '先選出發地' && $('roam').disabled, `typing over the start box lets the start go: no 你在這裡, the top line asks for a start, 自由逛 is off (top line ${$('hudText').textContent})`);
     box.value = was; Object.assign(ui, { from: keepFrom, fromText: was }); plan();
   }
-  Object.assign(ui, { to: opened, parts: [] }); Object.assign(map, mapAt); say('');  // the taps above spoke into the live region; a screen reader must not read them on load
-  paintCounter();
-  plan();
+  } finally {
+    if (ui.layout !== 'plan') setLayout('plan');
+    Object.assign(ui, uiAt, { parts: [] }); Object.assign(roam, roamAt); Object.assign(map, mapAt);
+    ['q', 'fromQ'].forEach((id, i) => { $(id).value = boxesAt[i]; }); ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = switchesAt[i]; });
+    say('');  // the taps above spoke into the live region; a screen reader must not read them on load
+    paintCounter();
+    plan();
+  }
   // Value: protects=a first visit opens on the home map round the guessed start, about 350 m across, with no destination and no route (owner's map-first choice, 2026-12-08); fails_when=a default destination comes back (set before or after the checks above), or a load-time check above leaks its route, map or start into the first screen; why_new=no check read the state the page opens in; strengthened: it also reads ui.to as it was before the checks borrowed it; extended: the 你在 line says the start is a guess, and 第一人稱 is hidden with no route to stand on; extended: the top line asks where to go; seam=none; no_claim=what the canvas draws there
   check(!opened && ui.layout === 'plan' && ui.view === 'top' && ui.route === 'pick' && !ui.to && ui.from?.name === START_NAME && map.follow && !map.pin && map.span === HOME_SPAN && $('planUi').scrollTop === 0 && $('live').textContent === ''
     && $('hereText').textContent.includes('（猜的') && !$('hereFloor').hidden && $('viewMode').hidden && $('hudText').textContent === '你想去哪？在下面選', `the first screen is the home map round the start, with no route${opened ? ` (a destination was set on load: ${opened.label})` : ''}`);
