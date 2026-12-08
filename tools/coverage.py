@@ -36,21 +36,11 @@ def shop_line(shops):
     return "、".join(out) or "（沒有店）"
 
 
-# ---- connectivity: reachable from zones that have underground corridor nodes
-zones = {q["id"]: q for q in Z["zones"]}
+# ---- connectivity: what the page's own route finder reaches (tools/zone_reach.js runs the code of index.html).
+# check=True: a failed run stops this script.
+R = json.loads(subprocess.run(["node", str(ROOT / "tools" / "zone_reach.js"), "--json"], check=True, stdout=subprocess.PIPE, text=True).stdout)
 conns = Z["connectors"]
-adj = collections.defaultdict(set)
-for c in conns:
-    if not c["conflict"]:
-        adj[c["from"]].add(c["to"]); adj[c["to"]].add(c["from"])
-reach = set(A["zone_nodes"]); stack = list(reach)
-while stack:
-    x = stack.pop()
-    if zones.get(x, {}).get("through") is False:  # ground: an end point, never a pass-through
-        continue
-    for y in adj[x]:
-        if y not in reach:
-            reach.add(y); stack.append(y)
+reach = set(R["guesses"]["routed"]) | {"ground"}  # ground is an end point, not a place to route to
 touched = {c[k] for c in conns for k in ("from", "to")}
 
 by_zone = collections.defaultdict(list)
@@ -131,8 +121,6 @@ w(f"- 連接器（connector）：{len(conns)} 條（推測 {sum(c['verified']=='
 w(f"- 還沒找到：{missing_items} 項（PLAN 表 {len(plan_rows)}、unplaced {len(unplaced)}、"
   f"接不到地下通道網的區塊 {len(dead_zones)}、不在資料裡的設施 {len(cands)}）")
 w(f"- 沒有路線的店：{sum(noroute.values())} 間，分布在 {len(noroute)} 個建物樓層（見第 2 部分 D；頁面顯示的 94 與這個算法不同，見該節說明）")
-# What the page's own route finder reaches (tools/zone_reach.js runs the code of index.html). check=True: a failed run stops this script.
-R = json.loads(subprocess.run(["node", str(ROOT / "tools" / "zone_reach.js"), "--json"], check=True, stdout=subprocess.PIPE, text=True).stdout)
 w(f"- 頁面排得出路線的建物樓層店家（`tools/zone_reach.js`，用頁面自己的找路程式，從地下通道一個固定起點排到每個區塊）："
   f"含推測 {R['guesses']['shops']} / {R['guesses']['of_shops']} 間（區塊 {R['guesses']['zones']} / {R['guesses']['of_zones']}）；"
   f"只算有來源 {R['sourced']['shops']} / {R['sourced']['of_shops']} 間（區塊 {R['sourced']['zones']} / {R['sourced']['of_zones']}）。"
@@ -188,10 +176,13 @@ for u in unplaced:
 w("")
 w(f"### C　接不到地下通道網的區塊（{len(dead_zones)} 個；其中完全沒有連接器 {len(no_conn)} 個）")
 w("")
-w("判斷法：從有地下通道節點的區塊出發，沿非衝突連接器（推測也算）走不到。`ground`（地上）只當終點不當通道。")
+w(f"判斷法：頁面自己的找路程式（`tools/zone_reach.js`，推測的連接和建物外框推出的落點也算）從地下通道固定起點 `{R['start']}` 排不到路線。")
 w("")
 for q in dead_zones:
-    tag = "完全沒有連接器" if q["id"] not in touched else "有連接器但連不到地下通道網"
+    own = [c["id"] for c in by_zone.get(q["id"], [])]
+    tag = ("完全沒有連接器" if not own else
+           "連接器都已畫在地下通道網裡（`in_osm`），但這個區塊沒有通道節點，頁面不能把它當目的地" if set(own) <= set(A["in_osm"]) else
+           "有連接器但連不到地下通道網")
     w(f"- {link(q['facility'])} {q['floor']}（`{q['id']}`）：{tag}；{conn_text(q['id'])}")
 w("")
 w("### D　沒有路線的店（建物樓層，共 %d 間）" % sum(noroute.values()))
