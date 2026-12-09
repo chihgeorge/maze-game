@@ -146,6 +146,23 @@ The owner chose to ship with these open. None fails the load-time check on a pho
 - `tools/deploy.sh` does not run `node tools/zone_reach.js`, so its self-checks (a mistyped `zone_points` id among them) stop a release only when someone runs the tool. True before this branch (low).
 - A `zone_points` entry that is `null` or not an object throws in the load-time check (自我檢查沒過 shows and the later screen checks are skipped) and in `tools/zone_reach.js` (a stack trace, not the message). `pt?.node` and `p?.node` would fix it; the final review was read-only, so it was left (low).
 
+## Follow-ups to "Shops a visitor can recognise" (2026-12-08)
+
+Left out of that change on purpose. `PLAN.md` section 5 has what was built.
+
+- Readings for shop names with kanji (770 of 1,675 entries). Needs a sourced reading, for example OpenStreetMap `name:en` or `name:ja-Latn` tags (ODbL) or Wikidata labels (CC0); the page cannot work one out from kanji.
+- Search by romaji. The filter matches the Japanese name and the Chinese kind word only; typing "sutaba" finds nothing.
+- Pictograms for public facilities (lifts, escalators, lockers, information desks). The data has toilets only.
+- Station numbers and line colour chips for the stations and their exits.
+- Drawings of landmarks a visitor can see from far off.
+- `romaji()` reads は and へ as ha and he and hiragana おう as ō everywhere, and splits words only where the script changes (ドトールコーヒーショップ is one word). A sourced reading fixes each.
+- The flat map names fewer shops by their Japanese name than before in a crowded view (6 or 7 where it named 11 to 16 in the densest B1 view at 375 px), because a name is no longer drawn over an icon.
+- The reading is drawn by CSS from a `data-yomi` attribute, so it cannot be selected or found with the browser's find-in-page.
+- No check reads where the destination's kind word is drawn: it moves over the 目的地 tag when the start's tag is under the pin (seen once by hand: セブン-イレブン B1 from Holly's Café). A check needs the text positions and a start close to a shop at every window size. The upper place can also fall under the top line or off the map when the pin is within about 72 px of the top edge (review rv2 red-team#1, worked out from the numbers, not seen).
+- On a short or landscape window the map names few shops or none: icons stay 22 px and a name may not cover an icon (review rv1 adversarial-native#2). The zoom check skips its name clause under 400 px of window height for that reason. The skip reads the window's height, not the map's free height: 19 window sizes from 568x193 to 2000x405 load clean, but a window just over 400 px with a taller panel is not ruled out (review rv2 adversarial-native#3).
+- Shop icons are drawn after the corridor lines and can cover parts of them (review rv1 adversarial-native#3). The route is drawn over the icons since the owner's ruling on review rv4.
+- Shop icons on the home map look tappable, but a tap there still moves the start to the nearest corridor (older behaviour; review rv1 adversarial-native#5).
+
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
 All P1. Research stops on 2026-12-10.

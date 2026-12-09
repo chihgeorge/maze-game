@@ -146,7 +146,7 @@ Licence and privacy:
 - The font stack starts with `ui-rounded` and ends with `system-ui`. No web font is used: a Chinese and Japanese web font would break the owner's rule of a light page. (O88, O116)
 - Controls are rounded: fields and buttons have a 24 px radius. (O116)
 - Signs are round tokens on a thin stem, facing the camera: a white disc with a ring in the colour of the shop's kind, a flat icon of what the shop sells, and the name on a white label under it. (O117)
-- Icons are flat and drawn with canvas shapes. The 10 hand-drawn shops keep their own subject as a flat icon. No logo and no brand colour is used. (O117)
+- Icons are flat and drawn with canvas shapes. The 10 hand-drawn shops keep their own subject as a flat icon. No logo and no brand colour is used. (O117) (Added 2026-12-08: the flat map draws the same tokens, 22 px across, where it drew a dot. No new icon was drawn. See "Shops a visitor can recognise".)
 - The route arrows are drawn on top of the floor and are always visible. (O118)
 
 ### 5. Plan layout
@@ -178,6 +178,21 @@ On load: the start is "梅田駅 南改札付近", marked as a guess; there is n
 - The map is always north up, marked "北 ↑". 第一人稱 switches the home screen to the first-person view.
 - The step list scrolls in the panel. 開始走 still opens the walk view.
 
+**Shops a visitor can recognise (2026-12-08).** The owner asked how a visitor who does not read Japanese can recognise places, and chose: the kind's icon and a Chinese word for the kind on the map, and a romaji reading for a shop name written only in kana.
+
+Measured in `data/` on 2026-12-08: 1,675 shop entries; 404 names are Latin letters only, 501 are kana only, 770 have kanji. 682 entries have a point on the flat map (414 underground, 268 on the street); the 993 building-floor entries are in lists only.
+
+- The flat map (home and free walking) draws a shop as the token of what it sells, 22 px across, from 160 m across (was a 4 px dot from 150 m). 160 m is two presses of ＋ from the home map (350, 233, 156); at 150 m the second press showed no shop.
+- Where shops crowd, a shop whose icon would cover an icon already drawn stays a dot. In the densest B1 view at 375 px, 21 of the 35 shops in sight at 156 m get the icon. (Added 2026-12-08, owner ruling on review rv4: a shop whose icon would sit under a station, building or exit name or a tag on the map also stays a dot; those names are placed before the shops and written after them. The counts in this bullet and the next were measured before this rule.)
+- From 110 m across (the third press, 104 m) an icon also carries the Chinese word for its kind from `KIND_ZH`, under the icon, when no other label is in the way. The Japanese name stays above the icon and gets room first: it is what the sign says, and the icon already shows the kind. A word or a shop name is not drawn over an icon (tried: names drawn over icons hid the icons in a crowded alley). (Added 2026-12-08, reviews rv4 and rv5: the route is painted over the shop icons, and a shop name or kind word is not drawn over the route of the shown floor, across the route's full width.) In the densest B1 view the map now names 6 or 7 shops where it named 11 to 16 before; one more press of ＋ names 10.
+- The picked destination keeps its icon and its kind word at any zoom: on the home map the icon is the head of the red pin and the word sits under the pin's point, or over the 目的地 tag when the start's tag is in the way; in free walking the tapped shop keeps its icon, its ring and its word when the map is too wide to draw the other shops.
+- Every entry has an icon: 1,480 have their kind's own icon or one of the 10 hand-drawn subjects, and the other 195 keep the general shop bag. 1,671 have a kind word; the 4 of kind `yes` or `vacant` have none.
+- A name written only in kana (Latin letters, digits, ー, ・ and spaces may be mixed in) gets a reading in Latin letters, worked out in the page by `romaji()`: 500 of the 1,675 entries, 270 different names. (The count of 501 kana-only names includes 「S・Fle'」, which has no kana.) Names with kanji get none: there is no source for their readings yet (TODOS). Names in Latin letters need none.
+- The variant is Modified Hepburn with macrons, because the macron keeps ビル and ビール apart and one letter stands for one sound: ー is a macron, hiragana おう and おお are ō, ん is n (n' before a vowel or y), っ doubles the next consonant (tch before ch). A doubled う is written uu: the one case in the data, はなまるうどん, is two words. Hiragana, katakana and Latin runs are split by a space (ニューすしセンター is "nyū sushi sentā"). Known limit: は and へ are always ha and he.
+- The reading is small text under the Japanese name, which stays first and unchanged, because the visitor matches the name against the sign. It shows in the destination and start rows, on the top line ("到 {name}"), on the walk's destination line, in the arrival heading and in the shop rows of free walking. It is not drawn on the map. It is a reading, not an English name; the credit line says so. No name is translated. (Added 2026-12-08, review rv4: the reading is CSS alt text "", so a screen reader reads the Japanese name alone.)
+- Render time, 375 by 812 at 2 device pixels per CSS pixel on the desktop, densest B1 and street views at 156, 104 and 69 m across: the page's own drawing calls take 0.1 to 0.3 ms before and after. With the pixels read back after each draw, which forces the picture to be made at once: 0.6 to 1.0 ms before, 3.6 to 5.3 ms after (95th percentile 6.3 ms); with the processor slowed 4 times, 3.2 to 4.3 ms before and 13.1 to 17.0 ms after (95th percentile 19.4 ms). The budget is 33 ms. The cost is one picture per icon, as in the first-person view. The reading on the owner's phone is still the owner's step (section 19).
+- No logo, brand colour, outside image, font or icon set was added, and no data file or network request.
+
 Check: at 375 by 553 CSS px the view, the field and the chips are inside the viewport. (O70)
 
 ### 6. Walk layout
@@ -208,7 +223,7 @@ Both layouts:
 ### 7. Prompt bar and announcements
 
 - While the data loads the prompt bar reads "載入地圖中…". (O72)
-- Plan layout: the floor badge and "你想去哪？在下面選" while no destination is picked (no route is set on load since 2026-12-08); otherwise the floor badge and "到 {destination name}". No turn instruction. (O72, D6) With no start: "先選出發地" and no floor badge.
+- Plan layout: the floor badge and "你想去哪？在下面選" while no destination is picked (no route is set on load since 2026-12-08); otherwise the floor badge and "到 {destination name}". No turn instruction. (O72, D6) With no start: "先選出發地" and no floor badge. (Added 2026-12-08: a destination name written only in kana has its romaji reading in small text under it.)
 - Walk layout: the floor badge and the turn instruction as today. (O72)
 - The floor badge is the existing `.floor` element with its colour per floor (B1, B2, 地面). It is shown in both layouts. No floor is written as a text prefix. (O72)
 - `#hud` has no `aria-live`. A visually hidden live region holds the announced string. (O42)
@@ -244,7 +259,7 @@ The chips, in this order, 出口 first: (O22, D4)
 The result rows:
 
 - They appear under the chips when a chip is chosen or the field holds text. (O75)
-- Each row is a `button` at least 44 px high with the place's token icon, the name, the floor badge and the reach note if any. (O75, O93, O117) (Changed 2026-12-07: a shop or toilet row also shows its Chinese kind word after the name when its kind has one. The shop lines of free walking show it too.) (Changed 2026-12-08: the row of a building or station floor that has other names shows the first of them after the name, in the same small grey text: the row LUCUA finds shows ルクア大阪. It is the first name whichever one was typed.)
+- Each row is a `button` at least 44 px high with the place's token icon, the name, the floor badge and the reach note if any. (O75, O93, O117) (Changed 2026-12-07: a shop or toilet row also shows its Chinese kind word after the name when its kind has one. The shop lines of free walking show it too.) (Changed 2026-12-08: the row of a building or station floor that has other names shows the first of them after the name, in the same small grey text: the row LUCUA finds shows ルクア大阪. It is the first name whichever one was typed.) (Added 2026-12-08: a name written only in kana has its romaji reading in small text under it, in these rows and in the shop lines of free walking. The filter does not search the reading.)
 - Order: reachable shops, toilets, exits and stations first, then the others. Inside each group, the page's existing name order (`byName`). (O75, O113)
 - At most 30 rows. When more match, a last line says "還有 N 個，再打幾個字". (O75)
 - Choosing a row puts its label in the field, closes the list and draws the route. (O75)
@@ -312,7 +327,7 @@ Opening and closing:
 Content for a reachable shop: (O79, O117, D8)
 
 - The shop's token at 96 CSS px.
-- The heading "到了：{name}".
+- The heading "到了：{name}". (Added 2026-12-08: a name written only in kana has its romaji reading in small text under the heading.)
 - When this shop already has a record: "你上次答：店在這裡" or "你上次答：店不在這裡", above the answers. (O33)
 - The question "店在這裡嗎？".
 - Three buttons of equal width: 「在」「不在」「我不在現場」.
@@ -429,6 +444,7 @@ Each of these has a check:
 - The four labels of the play button. (O71, O108)
 - The default destination: when it is missing from the data, the fallback is used and reported. (O108, O114) (Removed 2026-12-08 with the default destination. The check now asserts that the first screen is the home map round the guessed start, with no destination and no route.)
 - The home map (added 2026-12-08): a picked route fits inside the map clear of the buttons, and again after a turn of the phone, and when the home panel changes height while the map still shows the fit; a map the player has moved is left alone when the panel changes height or when only the window's height changes (a keyboard opening); a tap on a corridor line or a 定位我 reading moves the start, and a reading that lands after a change of screen, a second press or a hand-set start does not; a tap on the prompt bar is not a map tap on the home screen, while free walking still takes it; the home screen shows neither 指南針 nor the map's own 定位我; a start with no map point says so on the "你在" line, and a destination with none in the summary line; the screen checks run only while the player has not acted since load, and hand the screen back as they found it.
+- Shops a visitor can recognise (added 2026-12-08): a table of names and their readings, with a name with kanji, one without kana and one with an unknown kana getting none; a row carries the reading on the name, the style rule draws it, and a reused element drops an old one; the flat map draws icons with kind words after three presses of ＋ (104 m across), icons alone after two (156 m) and no shop at 200 m, and writes a shop's name by its icon; a picked shop shows its icon and word on the wide home map and its reading on the top line and the arrival heading, and a shop tapped in free walking keeps all three. (Added 2026-12-08, reviews rv4 and rv5: in the six most crowded views with a route, at three presses of ＋, the shop icons are painted under the route, no icon sits under a station, building or exit name, and no shop name or kind word covers the route's full width; the stylesheet gives the reading CSS alt text "".) (Added 2026-12-08: at 80 m across, a picked shop on the home map is drawn once, as the pin head, with no map icon or dot under its pin, and no station, building or exit name or red tag sits on the pin head; a shop tapped in free walking is drawn once, one icon and no dot; the home panel's credit line says the small Latin text is the kana reading, not an English name.)
 - Walked paths: a walked edge is stored once and survives a reload; a corrupt `umeda.walked.v1` is treated as empty; the flower rule gives the same result for the same edge id. (O122)
 - The real place (added 2026-12-08): the street link's form, coordinates and heading; which place the link and the photo belong to; the 64 px rule; a picture stored, read, replaced and deleted in a made-up store, never `umeda.shots.v1`; a full or missing store; the block shows in the walk and in free walking only; 刪掉 taken and refused by a made-up store; a message about another place; a playing walk stopped by 刪掉照片; made-up canvas pixels. (O124 to O128)
 - Regression check for the rewritten `nextMove`: for a made-up route of three points with one left turn and a landmark, the prompt text equals today's strings: "N 公尺後左轉（mark）", "現在左轉（mark）" within 4 metres, "直走 N 公尺到達", "到了". (O68, O108)
