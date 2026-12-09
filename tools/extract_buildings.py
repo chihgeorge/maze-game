@@ -48,20 +48,23 @@ def named_buildings(dump):  # [(name, source, outline rings)], rings as (lat, lo
 
 def keep_official(out, old_buildings):
     """Shops taken by hand from an official floor guide carry "url"; a new run from OSM puts them back on their building floor.
-    A building is matched by its OSM id (source), which a rename does not change. A hand shop whose name OSM now has in the
-    same building is left out (dropped): the OSM entry is kept, as when the shops were added. Returns (kept, lost, dropped)."""
+    A building is matched by its OSM id (source), which a rename does not change. A hand shop whose name OSM now has on the
+    same floor is left out (dropped, and named on stderr): the OSM entry is kept. The same brand on another floor is a second branch, so it stays. Returns (kept, lost, dropped)."""
     by_source = {b["source"]: b for b in out}
     key = lambda s: re.sub(r"\s+", "", unicodedata.normalize("NFKC", s["name"]["ja"]))
     kept = lost = dropped = 0
     for ob in old_buildings:
         b = by_source.get(ob.get("source"))
-        osm = {key(s) for shops in (b["floors"].values() if b else []) for s in shops if "url" not in s}
         for level, shops in ob.get("floors", {}).items():
             hand = [s for s in shops if "url" in s]
             if not b:
                 lost += len(hand)
                 continue
+            osm = {key(s) for s in b["floors"].get(level, []) if "url" not in s}
             new = [s for s in hand if key(s) not in osm]
+            for s in hand:
+                if key(s) in osm:
+                    print(f"left out, OSM now has it on floor {level}: {s['name']['ja']}", file=sys.stderr)
             dropped += len(hand) - len(new)
             if new or level in b["floors"]:  # no empty floor the page would turn into a guessed zone
                 b["floors"][level] = sorted(b["floors"].get(level, []) + new, key=lambda s: s["name"]["ja"])
@@ -71,14 +74,14 @@ def keep_official(out, old_buildings):
     return kept, lost, dropped
 
 
-def _check_keep_official():  # self-check on a tiny fixture: kept, renamed, dropped as a duplicate, lost with its building, floor order
+def _check_keep_official():  # self-check on a tiny fixture: kept, renamed, dropped as a duplicate on its floor, kept on another floor, lost with its building, floor order
     shop = lambda name, url=None: {"name": {"ja": name}, **({"url": url} if url else {})}
     out = [{"name": "A2", "source": "s1", "floors": {"1": [shop("b"), shop("ﾛ ｰ")]}}]
     old = [{"name": "A", "source": "s1", "floors": {"10": [shop("z", "u")], "-1": [shop("x", "u")], "1": [shop("a", "u"), shop("ロー", "u")],
                                                        "2": [shop("ロー", "u")], "-2": [shop("w", "u")]}},
            {"name": "Gone", "source": "s2", "floors": {"1": [shop("y", "u")]}}]
-    assert keep_official(out, old) == (4, 1, 2), "keep_official counts"
-    assert list(out[0]["floors"]) == ["-2", "-1", "1", "10"] and [s["name"]["ja"] for s in out[0]["floors"]["1"]] == ["a", "b", "ﾛ ｰ"], "keep_official places"
+    assert keep_official(out, old) == (5, 1, 1), "keep_official counts"
+    assert list(out[0]["floors"]) == ["-2", "-1", "1", "2", "10"] and [s["name"]["ja"] for s in out[0]["floors"]["1"]] == ["a", "b", "ﾛ ｰ"], "keep_official places"
 
 
 def main(src, dst, corridors="data/umeda-underground.json"):
@@ -151,7 +154,7 @@ def main(src, dst, corridors="data/umeda-underground.json"):
     except FileNotFoundError:
         old = []
     kept, lost, dropped = keep_official(out, old)
-    print(f"official shops kept {kept}, left out because OSM now has the name {dropped}")
+    print(f"official shops kept {kept}, left out because OSM now has the name on that floor {dropped}")
     if lost:
         sys.exit(f"{lost} official shops would be lost: their building (by OSM id) is gone from the OSM list. {dst} was not written.")
 
