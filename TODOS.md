@@ -175,6 +175,13 @@ Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 - The load-time check searches for one guide shop per zone; a non-array `shops` value would stop the rest of begin().
 - `docs/coverage.md` counts the 86 guide shops in 建物樓層店家 (zone_reach), including the ones the page hides because OSM has them; `tools/coverage.py` D does not count guide shops at all.
 
+## Left open by the review of 2026-12-09 (ホワイティうめだ guide shops)
+
+- Branch suffixes keep a second row: 37 guide names end in a branch name such as `ホワイティうめだ店`, so OSM `スターバックス` and guide `スターバックスコーヒー ホワイティうめだ店`, OSM `すし金` and `梅田酒場 すし金 ホワイティうめだ店`, OSM `BREAK` and `CAFE BREAK` each show twice. B1 OSM shops whose nearest node is in no zone (中央軒, 丼丼亭, 屋台餃子 あらき and others) also show next to their guide row, because `whity-b1` has only 4 corridor nodes. Same open rule as the near-duplicate names above.
+- OpenStreetMap puts Histoire, tutuanna and DoCLASSE nearest to `diamor-b1` nodes, while the ホワイティうめだ guide lists them in ホワイティ; both rows stay. One source is wrong or these are two branches: settle it from the mall floor maps, not by guessing.
+- A broad kind word (餐廳, 居酒屋) reaches the 30-row cap before most guide shops; worse with each mall added.
+- One guide category ends in `、` as the guide writes it (`クツ修理、カバン修理、合鍵、時計電池交換、`); `zh-Hant` is empty on every guide shop, so a later `?? name.ja` fallback would show blanks.
+
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
 All P1. Research stops on 2026-12-10.
