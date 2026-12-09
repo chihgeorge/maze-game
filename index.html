@@ -2392,12 +2392,12 @@ function begin(data, zones, anchors, buildings, outlines) {
   if (catShop) paintRows(catBox, [catShop], null, catShop.label, () => {});
   check(catBox.querySelector('.cat')?.textContent === '便利商店', 'a shop row shows its Chinese kind word');
   // Value: protects=each shop taken from an official floor guide (it carries url in data/umeda-buildings.json) is a place on its building floor, found by its name and by its Chinese kind word;
-  //   fails_when=buildingZones or buildPlaces drops an entry, its kind has no KIND_ZH word, or matchRows stops reading the name or cat; why_new=the kind-word checks above test OSM shops only and zone_reach.js counts shops but never searches;
+  //   fails_when=buildingZones or buildPlaces drops an entry, its kind has no KIND_ZH word, an entry lacks its guide heading (category) or read date (seen), or matchRows stops reading the name or cat; why_new=the kind-word checks above test OSM shops only and zone_reach.js counts shops but never searches;
   //   seam=none; no_claim=that the shop is still there, or where on the floor it is (these entries have no point); an older saved buildings file has no such entry, and then nothing is tested
   //   Each place is searched on its own: on the full list a broad word such as 甜點 has more matches than the 30 rows shown.
   const official = (buildings?.buildings ?? []).flatMap(b => Object.values(b.floors).flat()).filter(s => s.url), officialPlaces = world.places.filter(p => p.shop?.url);
   const placed = new Set(officialPlaces.map(p => p.shop.source));
-  check(!world.zones || officialPlaces.length === official.length && official.every(s => placed.has(s.source)) && officialPlaces.every(p => p.cat && matchRows([p], null, p.name).rows.length && matchRows([p], null, p.cat).rows.length), 'every shop from an official floor guide is a place, and its name and its Chinese kind word find it');
+  check(!world.zones || officialPlaces.length === official.length && official.every(s => placed.has(s.source) && s.category && /^\d{4}-\d\d-\d\d$/.test(s.seen)) && officialPlaces.every(p => p.cat && matchRows([p], null, p.name).rows.length && matchRows([p], null, p.cat).rows.length), 'every shop from an official floor guide is a place, and its name and its Chinese kind word find it');
   ui.from = world.starts.find(p => p.name === START_NAME) ?? world.starts[0];
   ui.to = null;  // a first visit opens on the map round the start, with no route: the newcomer picks where to go
   ui.fromText = $('fromQ').value = ui.from.label;
