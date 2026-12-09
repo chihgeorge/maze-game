@@ -1,0 +1,56 @@
+// Opens index.html in headless Chromium and fails when the page's own self-check fails.
+// Run from the repo root: node tools/page_check.mjs  (needs: npm i --no-save playwright && npx playwright install chromium)
+// It serves the repo on a local port, waits for begin()'s deferred screen checks (screenChecksRan), then reads
+// checkFailed, tally() and console errors. api/answers is not served here, so the page runs without shared answers.
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import { chromium } from 'playwright';
+
+const root = process.cwd();
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const server = createServer(async (req, res) => {
+  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '');
+  if (path.split(/[\\/]/).some(seg => seg.startsWith('.'))) { res.writeHead(403).end(); return; }  // no .git, .github or ../: page JavaScript in a pull request must not read the checkout
+  try {
+    const body = await readFile(join(root, path || 'index.html'));
+    res.writeHead(200, { 'Content-Type': types[extname(path || 'index.html')] ?? 'application/octet-stream' }).end(body);
+  } catch { res.writeHead(404).end(); }
+});
+await new Promise(ok => server.listen(0, '127.0.0.1', ok));
+const url = `http://127.0.0.1:${server.address().port}/`;
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+const errors = [];
+page.on('console', m => {
+  if (m.type() === 'error') errors.push(m.text());
+  if (m.type() === 'warning' && /screen checks were skipped/.test(m.text())) errors.push(m.text());  // screenChecksRan is set on a skip too
+});
+page.on('pageerror', e => errors.push('uncaught: ' + e.message));
+const missing = [];  // every failed load except api/answers: a missing data file would make the page skip the checks that need it
+page.on('response', r => { if (r.status() >= 400 && !new URL(r.url()).pathname.endsWith('/api/answers')) missing.push(`${r.status()} ${r.url()}`); });
+page.on('requestfailed', r => { if (!new URL(r.url()).pathname.endsWith('/api/answers')) missing.push(`${r.failure()?.errorText ?? 'failed'} ${r.url()}`); });  // a network-level failure has no response
+let result;
+try {
+  await page.goto(url);
+  await page.waitForFunction(() => typeof screenChecksRan !== 'undefined' && screenChecksRan, null, { timeout: 90000 });
+  result = await page.evaluate(() => ({ checkFailed, tally: tally() }));
+} catch (e) {  // e.g. the page died before its deferred checks: show what it logged, not only the timeout
+  console.error(`page check failed: ${e.message.split('\n')[0]}`);
+  for (const line of errors.concat(missing)) console.error('  ' + line);
+} finally {
+  await browser.close();
+  server.close();
+}
+if (!result) process.exit(1);
+// The browser logs every failed load as a console error without its URL; failed loads are judged by URL in missing instead.
+const real = errors.filter(e => !/^Failed to load resource/.test(e)).concat(missing);
+console.log(result.tally);
+const tallyErrors = Number(/error (\d+)/.exec(result.tally)?.[1] ?? NaN);
+if (result.checkFailed || tallyErrors !== 0 || real.length) {
+  console.error(`page check failed: checkFailed=${result.checkFailed}, tally errors=${tallyErrors}`);
+  for (const e of real) console.error('  ' + e);
+  process.exit(1);
+}
+console.log('page check passed');
