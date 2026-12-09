@@ -120,6 +120,10 @@ Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 - `romaji()` reads は and へ as ha and he and hiragana おう as ō everywhere, and splits words only where the script changes (ドトールコーヒーショップ is one word). A sourced reading fixes each.
 - The flat map names fewer shops by their Japanese name than before in a crowded view (6 or 7 where it named 11 to 16 in the densest B1 view at 375 px), because a name is no longer drawn over an icon.
 - The reading is drawn by CSS from a `data-yomi` attribute, so it cannot be selected or found with the browser's find-in-page.
+- No check reads where the destination's kind word is drawn: it moves over the 目的地 tag when the start's tag is under the pin (seen once by hand: セブン-イレブン B1 from Holly's Café). A check needs the text positions and a start close to a shop at every window size.
+- On a short or landscape window the map names few shops or none: icons stay 22 px and a name may not cover an icon (review rv1 adversarial-native#2). The zoom check skips its name clause under 400 px of window height for that reason.
+- Shop icons are drawn after the route and the corridor lines and can cover parts of them (review rv1 adversarial-native#3).
+- Shop icons on the home map look tappable, but a tap there still moves the start to the nearest corridor (older behaviour; review rv1 adversarial-native#5).
 
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
