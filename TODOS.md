@@ -163,6 +163,25 @@ Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 - Shop icons are drawn after the corridor lines and can cover parts of them (review rv1 adversarial-native#3). The route is drawn over the icons since the owner's ruling on review rv4.
 - Shop icons on the home map look tappable, but a tap there still moves the start to the nearest corridor (older behaviour; review rv1 adversarial-native#5).
 
+## Left open by the review of 2026-12-09 (ディアモール大阪 guide shops)
+
+- Floor of ディアモール大阪: OpenStreetMap puts 12 of the shops that stand for guide shops on level -2 (B2), while the mall's own guide and the zone say B1. One side is wrong. Look for leads anywhere (Google Maps may be used as a lead only), then settle it from the mall's floor map or the Osaka City barrier-free map before changing any floor in `data/`. A guide row is hidden only by an OSM shop on the same floor of the zone (the floor the page uses), so a shop the two sides put on different floors shows twice until this is settled.
+- When an OSM row stands for a guide shop, the guide's mall section (`area`) is not shown on the OSM row.
+- Near-duplicate names still show twice (DoCLASSE / DoCLASSE ディアモール大阪メンズ店, そじ坊 / 信州そば処そじ坊, ace / ace.BAGS&LUGGAGE, 12 TWELVE AGENDA / TWELVE AGENDA). Looser matching could merge different shops; decide a rule before changing it.
+- Before guide shops go on a zone that is also a building floor: count that floor's OSM shops from the buildings file in `osmLeft` and in the load-time check, or both copies show.
+- Guide shops need the buildings and anchors files to load; if either fails offline, all of them drop without a message.
+- An OSM shop counts in its buildings-file zone and in its nearest corridor node's zone, so one OSM row can stand for a guide shop in each of two zones (the load-time check uses the same rule and cannot catch it). Count only the buildings-file zone when there is one, after checking which shops that moves.
+- When two guide shops share a name, which one OSM stands for follows list order, not where the OSM shop is.
+- The load-time check searches for one guide shop per zone; a non-array `shops` value would stop the rest of begin().
+- `docs/coverage.md` counts the 256 guide shops (86 of ディアモール, 170 of ホワイティうめだ) in 建物樓層店家 (zone_reach), including the ones the page hides because OSM has them; `tools/coverage.py` D does not count guide shops at all.
+
+## Left open by the review of 2026-12-09 (ホワイティうめだ guide shops)
+
+- Branch suffixes keep a second row: 37 guide names end in a branch name such as `ホワイティうめだ店`, so OSM `スターバックス` and guide `スターバックスコーヒー ホワイティうめだ店`, OSM `すし金` and `梅田酒場 すし金 ホワイティうめだ店`, OSM `BREAK` and `CAFE BREAK` each show twice. B1 OSM shops whose nearest node is in no zone (中央軒, 丼丼亭, 屋台餃子 あらき and others) also show next to their guide row, because `whity-b1` has only 4 corridor nodes. Same open rule as the near-duplicate names above.
+- OpenStreetMap puts Histoire, tutuanna and DoCLASSE nearest to `diamor-b1` nodes, while the ホワイティうめだ guide lists them in ホワイティ; both rows stay. One source is wrong or these are two branches: settle it from the mall floor maps, not by guessing.
+- A broad kind word (餐廳, 居酒屋) reaches the 30-row cap before most guide shops; worse with each mall added.
+- One guide category ends in `、` as the guide writes it (`クツ修理、カバン修理、合鍵、時計電池交換、`); `zh-Hant` is empty on every guide shop, so a later `?? name.ja` fallback would show blanks.
+
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
 All P1. Research stops on 2026-12-10.
