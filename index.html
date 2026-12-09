@@ -428,7 +428,7 @@ function buildingZones(zones, buildings) {
     });
   }
   // A mall's own shop guide (the shops list of a zone): the shop is known by zone and floor only, with no point.
-  for (const z of zones.zones) if (z.shops) (shops[z.id] ??= []).push(...z.shops.map(x => ({ ...x, floor: floorNum(z.floor) })));
+  for (const z of zones.zones) if (z.shops) (shops[z.id] ??= []).push(...z.shops.map(x => ({ ...x, floor: floorNum(z.floor), guide: true })));
   return { zones: added, connectors, shops, nodes };
 }
 // Zones a route can reach from the drawn corridors: a zone with corridor nodes, or one that a chain of connectors leads to.
@@ -2275,13 +2275,13 @@ function buildPlaces(data) {
   const linked = world.zones ? linkedZones(world.zones, world.anchors) : new Set(), zoneOf = {};
   for (const [z, list] of Object.entries(world.zoneShops)) for (const s of list) zoneOf[s.source] = z;
   const known = new Set(data.shops.map(s => s.source));
-  // A guide shop that OSM already has in the same zone (same name, ignoring case and spaces) keeps only the OSM row, which routes to its door.
-  // One OSM shop stands for one guide shop: the guide's second ファミリーマート stays when OSM has only one.
+  // A guide shop that OSM already has in the same zone on the same floor (same name, ignoring case and spaces) keeps only the OSM row, which routes to its door.
+  // One OSM shop stands for one guide shop: the guide's second ファミリーマート stays when OSM has only one. On another floor both rows stay (OSM and the guide disagree; TODOS).
   const nodeZones = {};
   for (const [z, ids] of Object.entries(world.anchors?.zone_nodes ?? {})) for (const id of ids) (nodeZones[id] ??= []).push(z);
-  const osmLeft = new Map();
-  for (const s of data.shops) for (const z of new Set([zoneOf[s.source], ...nodeZones[s.nearest_node] ?? []].filter(Boolean))) { const k = `${z}|${nameKey(s.name.ja)}`; osmLeft.set(k, (osmLeft.get(k) ?? 0) + 1); }
-  const osmTakes = (z, s) => { const k = `${z}|${nameKey(s.name.ja)}`, n = osmLeft.get(k); if (n) osmLeft.set(k, n - 1); return !!n; };
+  const osmLeft = new Map(), osmKey = (z, s) => `${z}|${s.floor}|${nameKey(s.name.ja)}`;
+  for (const s of data.shops) for (const z of new Set([zoneOf[s.source], ...nodeZones[s.nearest_node] ?? []].filter(Boolean))) osmLeft.set(osmKey(z, s), (osmLeft.get(osmKey(z, s)) ?? 0) + 1);
+  const osmTakes = (z, s) => { const k = osmKey(z, s), n = osmLeft.get(k); if (n) osmLeft.set(k, n - 1); return !!n; };
   const inside = z => linked.has(z) ? `在 ${world.zoneName[z]} 內` : '從地下通道過去的路還沒有收錄';
   const shops = setLabels([...data.shops.map(s => {
     const nf = floorOf(s.nearest_node), reach = isReachable(s, nf), z = zoneOf[s.source];
@@ -2290,7 +2290,7 @@ function buildPlaces(data) {
       first: reach || !isShop(s), at: { ...s.draw, floor: s.floor }, near: shopNear(s) };
     if (z && linked.has(z) && !(s.off_path_m <= NEAR_M && s.floor === nf)) { Object.assign(p, { node: z, note: inside(z), first: false }); delete p.at; delete p.near; }
     return p;
-  }), ...Object.entries(world.zoneShops).flatMap(([z, list]) => list.filter(s => !known.has(s.source) && !osmTakes(z, s)).map(s => ({ type: isShop(s) ? 'shop' : 'toilet', node: z, name: s.name.ja,
+  }), ...Object.entries(world.zoneShops).flatMap(([z, list]) => list.filter(s => !known.has(s.source) && !(s.guide && osmTakes(z, s))).map(s => ({ type: isShop(s) ? 'shop' : 'toilet', node: z, name: s.name.ja,
     base: `${s.name.ja}（${world.zoneName[z]}）`, cat: kindZh(s), mark: '', floor: s.floor, shop: s, reach: false, note: inside(z) + (s.area ? `，商場分區：${s.area}` : ''), first: false })))], true);
   // A zone is offered only when a route can reach it: it has corridor nodes or a connector that routing uses.
   const usable = new Set(world.zones ? [...Object.keys(world.anchors.zone_nodes), ...world.zones.connectors.filter(c => !c.conflict && !world.anchors.in_osm.includes(c.id)).flatMap(c => [c.from, c.to])] : []);
@@ -2392,8 +2392,8 @@ function begin(data, zones, anchors, buildings, outlines) {
   const countBy = (list, key) => list.reduce((m, x) => m.set(key(x), (m.get(key(x)) ?? 0) + 1), new Map());
   const guide = (world.zones?.zones ?? []).filter(z => z.shops?.length).map(z => {
     const s = z.shops.find(x => placeOf.has(x.source));
-    // per name in this zone: OSM shops buildPlaces counts here (by nearest corridor node or the zone's own list), and guide rows hidden for them
-    const osmHere = countBy(world.data.shops.filter(q => world.anchors.zone_nodes[z.id]?.includes(q.nearest_node) || world.zoneShops[z.id]?.some(x => x.source === q.source)), q => nameKey(q.name.ja));
+    // per name in this zone on its floor: OSM shops buildPlaces counts here (by nearest corridor node or the zone's own list), and guide rows hidden for them
+    const osmHere = countBy(world.data.shops.filter(q => q.floor === floorNum(z.floor) && (world.anchors.zone_nodes[z.id]?.includes(q.nearest_node) || world.zoneShops[z.id]?.some(x => x.source === q.source))), q => nameKey(q.name.ja));
     const hidden = countBy(z.shops.filter(x => !placeOf.has(x.source)), x => nameKey(x.name.ja));
     return { z, s, p: placeOf.get(s?.source), osmHere, hidden };
   });
