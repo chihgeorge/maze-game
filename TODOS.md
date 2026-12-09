@@ -108,6 +108,13 @@ The owner chose to ship with these open. None fails the load-time check today.
 - `#hereFloor` starts without `hidden`, so an empty grey floor pill shows at the top of the home panel before the data arrives. On a failed load it stays. Fix: add `hidden` to the markup; `paintPlan()` already sets it.
 - At 375 px, a route fitted toward the west draws the 目的地（地面） tag partly under the B1/B2 floor buttons. `fitRoute()` keeps the route points 80 px clear, but not the tag text. Found by /qa (low).
 
+## Left open by the ship review of 2026-12-08 (a home-map point for the Yodobashi deck)
+
+- The home-map point of ヨドバシ梅田タワー周りの上空デッキ 2F is corridor node `up-5203859254`, the tower's 2F door. The page also counts that node as ヨドバシ梅田タワー 2F, so a tap on the deck's dot, or free walking on it, says ヨドバシ梅田タワー 2F. Routes are the same. `up-5178011606`, 3 m away on the same Bデッキ way and in no zone's list, is the other candidate. Owner's choice (low).
+- 自由逛 from the deck start still shows the 「這一區的通道還沒有收錄」 card and no walker: only the home map reads `zone_points`. Giving the deck corridor nodes would make it walkable; not decided (low).
+- `tools/deploy.sh` does not run `node tools/zone_reach.js`, so its self-checks (a mistyped `zone_points` id among them) stop a release only when someone runs the tool. True before this branch (low).
+- A `zone_points` entry that is `null` or not an object throws in the load-time check (自我檢查沒過 shows and the later screen checks are skipped) and in `tools/zone_reach.js` (a stack trace, not the message). `pt?.node` and `p?.node` would fix it; the final review was read-only, so it was left (low).
+
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
 All P1. Research stops on 2026-12-10.
