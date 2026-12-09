@@ -163,6 +163,18 @@ Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 - Shop icons are drawn after the corridor lines and can cover parts of them (review rv1 adversarial-native#3). The route is drawn over the icons since the owner's ruling on review rv4.
 - Shop icons on the home map look tappable, but a tap there still moves the start to the nearest corridor (older behaviour; review rv1 adversarial-native#5).
 
+## Left open by the review of 2026-12-09 (ディアモール大阪 guide shops)
+
+- Floor of ディアモール大阪: OpenStreetMap puts 12 of the shops that stand for guide shops on level -2 (B2), while the mall's own guide and the zone say B1. One side is wrong. Look for leads anywhere (Google Maps may be used as a lead only), then settle it from the mall's floor map or the Osaka City barrier-free map before changing any floor in `data/`. A guide row is hidden only by an OSM shop on the same floor of the zone (the floor the page uses), so a shop the two sides put on different floors shows twice until this is settled.
+- When an OSM row stands for a guide shop, the guide's mall section (`area`) is not shown on the OSM row.
+- Near-duplicate names still show twice (DoCLASSE / DoCLASSE ディアモール大阪メンズ店, そじ坊 / 信州そば処そじ坊, ace / ace.BAGS&LUGGAGE, 12 TWELVE AGENDA / TWELVE AGENDA). Looser matching could merge different shops; decide a rule before changing it.
+- Before guide shops go on a zone that is also a building floor: count that floor's OSM shops from the buildings file in `osmLeft` and in the load-time check, or both copies show.
+- Guide shops need the buildings and anchors files to load; if either fails offline, all of them drop without a message.
+- An OSM shop counts in its buildings-file zone and in its nearest corridor node's zone, so one OSM row can stand for a guide shop in each of two zones (the load-time check uses the same rule and cannot catch it). Count only the buildings-file zone when there is one, after checking which shops that moves.
+- When two guide shops share a name, which one OSM stands for follows list order, not where the OSM shop is.
+- The load-time check searches for one guide shop per zone; a non-array `shops` value would stop the rest of begin().
+- `docs/coverage.md` counts the 86 guide shops in 建物樓層店家 (zone_reach), including the ones the page hides because OSM has them; `tools/coverage.py` D does not count guide shops at all.
+
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
 All P1. Research stops on 2026-12-10.

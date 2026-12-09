@@ -428,7 +428,7 @@ function buildingZones(zones, buildings) {
     });
   }
   // A mall's own shop guide (the shops list of a zone): the shop is known by zone and floor only, with no point.
-  for (const z of zones.zones) if (z.shops) (shops[z.id] ??= []).push(...z.shops.map(x => ({ ...x, floor: floorNum(z.floor) })));
+  for (const z of zones.zones) if (z.shops) (shops[z.id] ??= []).push(...z.shops.map(x => ({ ...x, floor: floorNum(z.floor), guide: true })));
   return { zones: added, connectors, shops, nodes };
 }
 // Zones a route can reach from the drawn corridors: a zone with corridor nodes, or one that a chain of connectors leads to.
@@ -538,6 +538,7 @@ function setLabels(list, useMark) {
 }
 
 const norm = s => s.normalize('NFKC').toLowerCase();
+const nameKey = s => norm(s).replace(/\s/g, '');  // one shop written with or without spaces (GINZA Global Style / GINZA GlobalStyle)
 const byName = (a, b) => a.label.localeCompare(b.label, 'ja', { numeric: true });
 const CHIPS = [
   { label: '出口', test: p => p.type === 'exit' },
@@ -557,6 +558,7 @@ const KIND_ZH = {
   beauty: '美容', hairdresser: '美髮', massage: '按摩', gift: '禮品', florist: '花店', books: '書店', newsagent: '書報', stationery: '文具', toys: '玩具',
   hobby: '模型', model: '模型', games: '遊戲', anime: '動漫', music: '唱片', musical_instrument: '樂器', hifi: '音響', electronics: '電器', computer: '電腦',
   mobile_phone: '手機', sports: '運動用品', outdoor: '戶外用品', fishing: '釣具', houseware: '生活用品', furniture: '家具', interior_decoration: '家飾', pottery: '陶器',
+  government: '行政服務',
   art: '藝術品', pet: '寵物', bank: '銀行', atm: 'ATM', post_office: '郵局', ticket: '售票', lottery: '彩券', travel_agency: '旅行社', pawnbroker: '當鋪',
   gold_buyer: '收購金飾', repair: '修理', psychic: '占卜', tobacco: '菸', erotic: '成人用品', doctors: '診所', insurance: '保險', toilets: '廁所',
 };
@@ -2273,6 +2275,13 @@ function buildPlaces(data) {
   const linked = world.zones ? linkedZones(world.zones, world.anchors) : new Set(), zoneOf = {};
   for (const [z, list] of Object.entries(world.zoneShops)) for (const s of list) zoneOf[s.source] = z;
   const known = new Set(data.shops.map(s => s.source));
+  // A guide shop that OSM already has in the same zone on the same floor (same name, ignoring case and spaces) keeps only the OSM row, which routes to its door.
+  // One OSM shop stands for one guide shop: the guide's second ファミリーマート stays when OSM has only one. On another floor both rows stay (OSM and the guide disagree; TODOS).
+  const nodeZones = {};
+  for (const [z, ids] of Object.entries(world.anchors?.zone_nodes ?? {})) for (const id of ids) (nodeZones[id] ??= []).push(z);
+  const osmLeft = new Map(), osmKey = (z, s) => `${z}|${s.floor}|${nameKey(s.name.ja)}`;
+  for (const s of data.shops) for (const z of new Set([zoneOf[s.source], ...nodeZones[s.nearest_node] ?? []].filter(Boolean))) osmLeft.set(osmKey(z, s), (osmLeft.get(osmKey(z, s)) ?? 0) + 1);
+  const osmTakes = (z, s) => { const k = osmKey(z, s), n = osmLeft.get(k); if (n) osmLeft.set(k, n - 1); return !!n; };
   const inside = z => linked.has(z) ? `在 ${world.zoneName[z]} 內` : '從地下通道過去的路還沒有收錄';
   const shops = setLabels([...data.shops.map(s => {
     const nf = floorOf(s.nearest_node), reach = isReachable(s, nf), z = zoneOf[s.source];
@@ -2281,7 +2290,7 @@ function buildPlaces(data) {
       first: reach || !isShop(s), at: { ...s.draw, floor: s.floor }, near: shopNear(s) };
     if (z && linked.has(z) && !(s.off_path_m <= NEAR_M && s.floor === nf)) { Object.assign(p, { node: z, note: inside(z), first: false }); delete p.at; delete p.near; }
     return p;
-  }), ...Object.entries(world.zoneShops).flatMap(([z, list]) => list.filter(s => !known.has(s.source)).map(s => ({ type: isShop(s) ? 'shop' : 'toilet', node: z, name: s.name.ja,
+  }), ...Object.entries(world.zoneShops).flatMap(([z, list]) => list.filter(s => !known.has(s.source) && !(s.guide && osmTakes(z, s))).map(s => ({ type: isShop(s) ? 'shop' : 'toilet', node: z, name: s.name.ja,
     base: `${s.name.ja}（${world.zoneName[z]}）`, cat: kindZh(s), mark: '', floor: s.floor, shop: s, reach: false, note: inside(z) + (s.area ? `，商場分區：${s.area}` : ''), first: false })))], true);
   // A zone is offered only when a route can reach it: it has corridor nodes or a connector that routing uses.
   const usable = new Set(world.zones ? [...Object.keys(world.anchors.zone_nodes), ...world.zones.connectors.filter(c => !c.conflict && !world.anchors.in_osm.includes(c.id)).flatMap(c => [c.from, c.to])] : []);
@@ -2376,14 +2385,23 @@ function begin(data, zones, anchors, buildings, outlines) {
   for (const list of [world.places, world.starts]) check(new Set(list.map(p => p.label)).size === list.length, 'two places in one list share a label');
   // Value: protects=typing a Chinese kind word finds real shops (OSM and zone-only); fails_when=buildPlaces drops cat; seam=none
   check(world.places.every(p => !p.shop || p.cat === kindZh(p.shop)) && world.places.some(p => p.cat === '便利商店'), 'every shop place carries its Chinese kind word');
-  // Value: protects=the shops of a mall's own shop guide load and are found by name, in their mall zone, with a way there; fails_when=buildingZones stops reading a zone's shops, buildPlaces drops any of them or its mall section, a shop has no kind word, or the mall zone loses its route;
+  // Value: protects=the shops of a mall's own shop guide load and are found by name, in their mall zone, with a way there; fails_when=buildingZones stops reading a zone's shops, buildPlaces drops any of them or its mall section, or keeps a second row for a shop OSM already has in that zone, a shop has no kind word, or the mall zone loses its route;
   //   why_new=the kind-word check above passes on OSM shops alone; seam=none; skipped when the zone or buildings file did not load, and a saved zone file with no shops passes (an old copy may answer offline);
   //   no_claim=that a shop is still open, where in the mall it stands, or that every guide shop survives the 30-row cap of a broad word
-  const guide = (world.zones?.zones ?? []).filter(z => z.shops?.length).map(z => [z, z.shops[0], world.places.find(p => p.shop?.source === z.shops[0].source)]);
   const placeOf = new Map(world.places.filter(p => p.shop).map(p => [p.shop.source, p]));
-  check(!world.zones || !buildings || guide.every(([z, s, p]) => z.shops.every(kindZh) && p?.node === z.id && matchRows(world.places, null, s.name.ja).rows.includes(p)
-    && z.shops.every(x => placeOf.get(x.source)?.note === `在 ${world.zoneName[z.id]} 內${x.area ? `，商場分區：${x.area}` : ''}`)),
-    'a mall\'s guide shops each have a kind word, are each a place in their zone with a route and their mall section, and typing a shop\'s name finds it');
+  const countBy = (list, key) => list.reduce((m, x) => m.set(key(x), (m.get(key(x)) ?? 0) + 1), new Map());
+  const guide = (world.zones?.zones ?? []).filter(z => z.shops?.length).map(z => {
+    const s = z.shops.find(x => placeOf.has(x.source));
+    // per name in this zone on its floor: OSM shops buildPlaces counts here (by nearest corridor node or the zone's own list), and guide rows hidden for them
+    const osmHere = countBy(world.data.shops.filter(q => q.floor === floorNum(z.floor) && (world.anchors.zone_nodes[z.id]?.includes(q.nearest_node) || world.zoneShops[z.id]?.some(x => x.source === q.source))), q => nameKey(q.name.ja));
+    const hidden = countBy(z.shops.filter(x => !placeOf.has(x.source)), x => nameKey(x.name.ja));
+    return { z, s, p: placeOf.get(s?.source), osmHere, hidden };
+  });
+  check(!world.zones || !buildings || guide.every(({ z, s, p, osmHere, hidden }) => z.shops.every(kindZh) && (!s || p.node === z.id && matchRows(world.places.filter(q => q.node === z.id), null, s.name.ja).rows.includes(p))
+    && z.shops.every(x => !placeOf.has(x.source) || placeOf.get(x.source).note === `在 ${world.zoneName[z.id]} 內${x.area ? `，商場分區：${x.area}` : ''}`)
+    && [...hidden].every(([k, n]) => n <= (osmHere.get(k) ?? 0))
+    && z.shops.every(x => !placeOf.has(x.source) || (osmHere.get(nameKey(x.name.ja)) ?? 0) <= (hidden.get(nameKey(x.name.ja)) ?? 0))),
+    'a mall\'s guide shops each have a kind word, are each a place in their zone with a route and their mall section, or are stood for by an OSM shop of the same name in that zone (one OSM shop for one guide shop), and typing a shop\'s name finds it');
   // Value: protects=typing a name a visitor knows (大丸) finds the building that holds it; fails_when=a facility in ALIASES is renamed in the zones file or matchRows stops reading aka; skipped when the zone file did not load; seam=none
   const akaList = world.starts.filter(p => p.aka);  // the aliased places alone: the 30-row cap must not fail these checks when a data refresh adds other matches
   check(!world.zones || Object.values(ALIASES).every(names => akaList.some(p => p.aka === names)) && matchRows(akaList, null, '大丸').rows.some(p => p.name.startsWith('サウスゲートビルディング')), 'every alias names a building on the start list, and 大丸 finds サウスゲートビルディング');
