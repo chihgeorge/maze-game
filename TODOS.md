@@ -33,6 +33,7 @@ Not in that change; each needs its own decision.
 - Layout, the owner's call: at 375x812 the free-walking low panel is 162 px without the block, 246 px with it and 376 px with a picture (46% of the screen); on a 553 px tall screen the picture is reached by scrolling the panel. In a playing walk the list under the block moves when the walk passes a place with a picture. Options: a 44 px thumbnail; no picture while the walk plays. (review rv-real1: specialist-batched#1, adversarial-native#4)
 - Try 看附近街景 and 拍這裡 once on a real phone before 2026-12-19: whether the link opens the Google Maps app, and whether the page is still there when the camera closes. A phone short of memory may reload the page; the walk is not stored, so the player would be back on the home screen without the photo. (review rv-real1: adversarial-native#6)
 - The wait for a photo (`takeShot`) and the file input's handler have no load-time check: the checks do not wait. (review rv-real1: specialist-batched#2)
+- Two tabs saving a photo within milliseconds can lose one: `saveShot` reads the whole store and writes it back, as `saveRecord` does. One person on one phone is very unlikely to hit it; the owner ruled it a note (2026-12-08). A fix needs a merge on the `storage` event or a lock. (review rv-real5: outside-voice#1, `index.html:2083:race`)
 
 ## Skipped on purpose
 
