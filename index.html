@@ -2376,12 +2376,14 @@ function begin(data, zones, anchors, buildings, outlines) {
   for (const list of [world.places, world.starts]) check(new Set(list.map(p => p.label)).size === list.length, 'two places in one list share a label');
   // Value: protects=typing a Chinese kind word finds real shops (OSM and zone-only); fails_when=buildPlaces drops cat; seam=none
   check(world.places.every(p => !p.shop || p.cat === kindZh(p.shop)) && world.places.some(p => p.cat === '便利商店'), 'every shop place carries its Chinese kind word');
-  // Value: protects=the shops of a mall's own shop guide load and are found by name, in their mall zone, with a way there; fails_when=buildingZones stops reading a zone's shops, buildPlaces drops them, a shop has no kind word, or the mall zone loses its route;
+  // Value: protects=the shops of a mall's own shop guide load and are found by name, in their mall zone, with a way there; fails_when=buildingZones stops reading a zone's shops, buildPlaces drops any of them or its mall section, a shop has no kind word, or the mall zone loses its route;
   //   why_new=the kind-word check above passes on OSM shops alone; seam=none; skipped when the zone or buildings file did not load, and a saved zone file with no shops passes (an old copy may answer offline);
   //   no_claim=that a shop is still open, where in the mall it stands, or that every guide shop survives the 30-row cap of a broad word
   const guide = (world.zones?.zones ?? []).filter(z => z.shops?.length).map(z => [z, z.shops[0], world.places.find(p => p.shop?.source === z.shops[0].source)]);
-  check(!world.zones || !buildings || guide.every(([z, s, p]) => z.shops.every(kindZh) && p?.node === z.id && p.note.startsWith(`在 ${world.zoneName[z.id]} 內`) && matchRows(world.places, null, s.name.ja).rows.includes(p)),
-    'a mall\'s guide shops each have a kind word, are places in their zone with a route, and typing a shop\'s name finds it');
+  const placeOf = new Map(world.places.filter(p => p.shop).map(p => [p.shop.source, p]));
+  check(!world.zones || !buildings || guide.every(([z, s, p]) => z.shops.every(kindZh) && p?.node === z.id && matchRows(world.places, null, s.name.ja).rows.includes(p)
+    && z.shops.every(x => placeOf.get(x.source)?.note === `在 ${world.zoneName[z.id]} 內${x.area ? `，商場分區：${x.area}` : ''}`)),
+    'a mall\'s guide shops each have a kind word, are each a place in their zone with a route and their mall section, and typing a shop\'s name finds it');
   // Value: protects=typing a name a visitor knows (大丸) finds the building that holds it; fails_when=a facility in ALIASES is renamed in the zones file or matchRows stops reading aka; skipped when the zone file did not load; seam=none
   const akaList = world.starts.filter(p => p.aka);  // the aliased places alone: the 30-row cap must not fail these checks when a data refresh adds other matches
   check(!world.zones || Object.values(ALIASES).every(names => akaList.some(p => p.aka === names)) && matchRows(akaList, null, '大丸').rows.some(p => p.name.startsWith('サウスゲートビルディング')), 'every alias names a building on the start list, and 大丸 finds サウスゲートビルディング');
@@ -2953,7 +2955,10 @@ Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('u
     try { begin(data, zones, anchors, buildings, outlines); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
     credit();
     // Value: protects=the home panel carries the OpenStreetMap attribution, while body.full hides #credit on that screen; fails_when=credit() stops writing #planCredit; why_new=no check read any credit line, and begin()'s checks run before credit(); seam=none; no_claim=the canvas © OpenStreetMap line, the zone attribution, the credit line shown after a failed load; extended: fails_when credit() drops the sentence that the small Latin text is the kana reading, not an English shop name (no_claim: its wording on a narrow screen)
-    check(!!world.data && $('planCredit').textContent.includes(world.data.licence.openstreetmap) && $('planCredit').textContent.includes('店名下面的小字是假名的讀音（羅馬拼音），不是英文店名。'), 'the home panel carries the OpenStreetMap attribution, and says the small Latin text under a shop name is its kana reading, not an English name');
+    //   extended 2026-12-08: fails_when credit() drops the mall shop-guide credit (shops_attribution in the zones file); no_claim: an old saved zones file without it
+    check(!!world.data && $('planCredit').textContent.includes(world.data.licence.openstreetmap) && $('planCredit').textContent.includes('店名下面的小字是假名的讀音（羅馬拼音），不是英文店名。')
+      && (!world.zones?.shops_attribution || $('planCredit').textContent.includes(world.zones.shops_attribution)),
+      'the home panel carries the OpenStreetMap attribution and the mall shop-guide credit, and says the small Latin text under a shop name is its kana reading, not an English name');
     sendLinks();
     fetch('api/answers').then(r => r.ok ? r.json() : null).then(c => { if (c && typeof c === 'object') { world.counts = c; paintSteps(); } }).catch(() => {});  // other players' answers; the page works without them
   }, err => {
