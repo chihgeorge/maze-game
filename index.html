@@ -1512,7 +1512,10 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
       ctx.globalAlpha = a.floor === map.floor || b.floor === map.floor ? 0.9 : 0.3;
       ctx.lineWidth = solid ? wide * 1.8 : wide; ctx.setLineDash(solid ? [] : [wide * 2, wide * 2]);
       ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
-      for (let d = 0, n = Math.hypot(pb.x - pa.x, pb.y - pa.y); d <= n; d += 6) { const t = n ? d / n : 0; routeBoxes.push({ x: pa.x + (pb.x - pa.x) * t - 3, y: pa.y + (pb.y - pa.y) * t - 3, w: 6, h: 6 }); }  // a shop's name or kind word is not written over the route
+      if (a.floor === map.floor || b.floor === map.floor) for (let d = 0, n = Math.hypot(pb.x - pa.x, pb.y - pa.y), s = ctx.lineWidth; d <= n; d += s / 2) {  // a shop's name or kind word is not written over the route of the shown floor, its full width
+        const x = pa.x + (pb.x - pa.x) * (n ? d / n : 0), y = pa.y + (pb.y - pa.y) * (n ? d / n : 0);
+        if (x > -s && x < W + s && y > -s && y < full + s) routeBoxes.push({ x: x - s / 2, y: y - s / 2, w: s, h: s });
+      }
     };
     ctx.strokeStyle = '#e8730c';
     // A zone link has no drawn path, only its two ends: a thin dashed line joins them, so the direction shows without a made-up path.
@@ -2494,8 +2497,8 @@ function begin(data, zones, anchors, buildings, outlines) {
     check(ok, `a shop on the flat map is an icon with its kind word after three presses of ＋ (${Math.round(thrice)} m across), an icon alone after two (${Math.round(twice)} m), and not drawn at 200 m; a shop's name is written by its icon (${seen.map(z => z.map(v => `${v.pics}${v.word ? '+word' : ''}${v.name ? '+name' : ''}`).join('/')).join(' ')})`);
     Object.assign(map, mapAt); plan();
   }
-  // Value: protects=a screen reader hears the Japanese name alone: the romaji reading under it is CSS alt text "" (rv4 adversarial-native#2); fails_when=the [data-yomi]::after rule loses its "/ ''" alt text; why_new=no check read the accessible name (mutation M4 passed); seam=a browser without alt text in content (the plain declaration before it is its fallback) skips the check; no_claim=what a given screen reader says
-  if (CSS.supports('content', 'attr(data-yomi) / ""')) { const t = document.body.appendChild(Object.assign(document.createElement('span'), { hidden: true })); t.dataset.yomi = 'rōson'; const c = getComputedStyle(t, '::after').content; t.remove(); check(/\/\s*""$/.test(c), `the romaji reading is CSS alt text "", so a screen reader skips it (::after content ${c})`); }
+  // Value: protects=a screen reader hears the Japanese name alone: the romaji reading under it is CSS alt text "" (rv4 adversarial-native#2); fails_when=the [data-yomi]::after rule loses its "/ ''" alt text; why_new=no check read the accessible name (mutation M4 passed); seam=reads the stylesheet text, since browsers serialize the computed content differently and a false fail would show on the phone; no_claim=that a given browser applies alt text (one without it falls back to the plain declaration), what a given screen reader says
+  check([...document.querySelectorAll('style')].some(el => el.textContent.includes("[data-yomi]::after { content: attr(data-yomi); content: attr(data-yomi) / '';")), 'the romaji reading is CSS alt text "", so a screen reader skips it ([data-yomi]::after in the stylesheet)');  // the source, not the computed value: browsers write that value differently (rv5 checklist#1)
   // Value: protects=the route line and the station, building and exit names stay on top of the shop icons: the icons are painted before the route, an icon never sits under one of those names (that shop stays a dot), and no shop name or kind word is written over the route (owner ruling on rv4 adversarial-native#1 and outside-voice#1); fails_when=drawMap paints the icons after the route again, places the icons before those names, or drops the route's boxes from the shop names; why_new=the zoom check counts what is drawn, not what is on top; seam=none; no_claim=the start and destination tags and the pin (drawn over everything), a name cut by the screen edge, names of other floors
   {
     const NAME = new Set(['#2e7d32', '#6b6452', '#8a6d1d']), SHOPWORD = new Set(['#33402c', '#5f6857']), meet = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
@@ -2504,7 +2507,7 @@ function begin(data, zones, anchors, buildings, outlines) {
       cx.drawImage = function (...r) { if (r[3] === SHOP_D) ops.push({ icon: { x: r[1], y: r[2], w: r[3], h: r[4] } }); return CanvasRenderingContext2D.prototype.drawImage.apply(this, r); };
       cx.moveTo = function (x, y) { path = [{ x, y }]; return CanvasRenderingContext2D.prototype.moveTo.call(this, x, y); };
       cx.lineTo = function (x, y) { path.push({ x, y }); return CanvasRenderingContext2D.prototype.lineTo.call(this, x, y); };
-      cx.stroke = function (...r) { if (this.strokeStyle === '#e8730c' && path.length > 1) ops.push({ route: path }); return CanvasRenderingContext2D.prototype.stroke.apply(this, r); };
+      cx.stroke = function (...r) { if (this.strokeStyle === '#e8730c' && path.length > 1) ops.push({ route: path, w: this.lineWidth, shown: this.globalAlpha > 0.5 }); return CanvasRenderingContext2D.prototype.stroke.apply(this, r); };
       cx.fillText = function (t, x, y, ...r) { const size = parseFloat(/(\d+(\.\d+)?)px/.exec(this.font)[1]), w = this.measureText(t).width; ops.push({ text: t, color: this.fillStyle, size, box: { x: x - w / 2, y: y - size + 1, w, h: size } }); return CanvasRenderingContext2D.prototype.fillText.call(this, t, x, y, ...r); };
       try { render(); } finally { ['drawImage', 'moveTo', 'lineTo', 'stroke', 'fillText'].forEach(k => delete cx[k]); }
       return ops;
@@ -2517,7 +2520,7 @@ function begin(data, zones, anchors, buildings, outlines) {
       Object.assign(map, mapAt, { floor: q.shop.floor, cx: q.at.x, cy: q.at.y, span: thrice, follow: false, pin: true });
       const ops = paint(), firstRoute = ops.findIndex(o => o.route), icons = ops.filter(o => o.icon).map(o => o.icon), lastIcon = ops.findLastIndex(o => o.icon);
       const names = ops.filter(o => o.text && NAME.has(o.color) && o.size <= 13 && !/^(你在這裡|目的地)/.test(o.text)), words = ops.filter(o => o.text && SHOPWORD.has(o.color) && o.size === 11);
-      const dots = ops.filter(o => o.route).flatMap(o => o.route.slice(1).flatMap((b, i) => { const a = o.route[i], n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 4); return Array.from({ length: n + 1 }, (_, k) => ({ x: a.x + (b.x - a.x) * k / (n || 1) - 1, y: a.y + (b.y - a.y) * k / (n || 1) - 1, w: 2, h: 2 })); }));
+      const dots = ops.filter(o => o.route && o.shown).flatMap(o => o.route.slice(1).flatMap((b, i) => { const a = o.route[i], n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 2); return Array.from({ length: n + 1 }, (_, k) => ({ x: a.x + (b.x - a.x) * k / (n || 1) - o.w / 2 + 1, y: a.y + (b.y - a.y) * k / (n || 1) - o.w / 2 + 1, w: o.w - 2, h: o.w - 2 })); }));  // the stroke's full width, less 1 px of anti-aliasing a side
       seen.push({ q: q.label, icons: icons.length, route: firstRoute >= 0, names: names.length, under: firstRoute < 0 || lastIcon < firstRoute, covered: icons.filter(b => names.some(n => meet(b, n.box))).length, overRoute: words.filter(w => dots.some(d => meet(w.box, d))).length });
     }
     Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); $('planUi').scrollTop = 0;
