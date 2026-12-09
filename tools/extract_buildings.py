@@ -63,7 +63,8 @@ def keep_official(out, old_buildings):
                 continue
             new = [s for s in hand if key(s) not in osm]
             dropped += len(hand) - len(new)
-            b["floors"][level] = sorted(b["floors"].get(level, []) + new, key=lambda s: s["name"]["ja"])
+            if new or level in b["floors"]:  # no empty floor the page would turn into a guessed zone
+                b["floors"][level] = sorted(b["floors"].get(level, []) + new, key=lambda s: s["name"]["ja"])
             kept += len(new)
     for b in out:
         b["floors"] = dict(sorted(b["floors"].items(), key=lambda kv: int(kv[0])))
@@ -73,9 +74,9 @@ def keep_official(out, old_buildings):
 def _check_keep_official():  # self-check on a tiny fixture: kept, renamed, dropped as a duplicate, lost with its building, floor order
     shop = lambda name, url=None: {"name": {"ja": name}, **({"url": url} if url else {})}
     out = [{"name": "A2", "source": "s1", "floors": {"1": [shop("b"), shop("ﾛ ｰ")]}}]
-    old = [{"name": "A", "source": "s1", "floors": {"-1": [shop("x", "u")], "1": [shop("a", "u"), shop("ロー", "u")]}},
+    old = [{"name": "A", "source": "s1", "floors": {"-1": [shop("x", "u")], "1": [shop("a", "u"), shop("ロー", "u")], "2": [shop("ロー", "u")]}},
            {"name": "Gone", "source": "s2", "floors": {"1": [shop("y", "u")]}}]
-    assert keep_official(out, old) == (2, 1, 1), "keep_official counts"
+    assert keep_official(out, old) == (2, 1, 2), "keep_official counts"
     assert list(out[0]["floors"]) == ["-1", "1"] and [s["name"]["ja"] for s in out[0]["floors"]["1"]] == ["a", "b", "ﾛ ｰ"], "keep_official places"
 
 
