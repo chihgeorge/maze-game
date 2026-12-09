@@ -1964,7 +1964,7 @@ function paintRoam() {
   if (!node || up) {
     if (!node && !links.children.length) now.append(el('p', { className: 'none', textContent: '這一區沒有已知的連接。' }));
     for (const shop of inZone) near.append(el('p', { className: 'line' }, token(shop), yomi(el('span', { textContent: shop.name.ja }), shop.name.ja), el('span', { className: 'cat', textContent: kindZh(shop) })));
-    if (inZone.length) near.append(el('p', { className: 'note', textContent: '店的名單來自 OpenStreetMap，可能不全，也可能已經換店。' }));
+    if (inZone.length) near.append(el('p', { className: 'note', textContent: '店的名單來自 OpenStreetMap 或商場官方的店舖指南，可能不全，也可能已經換店。' }));
     return;
   }
   const ways = world.exitsAt[roam.at];
@@ -2377,9 +2377,10 @@ function begin(data, zones, anchors, buildings, outlines) {
   // Value: protects=typing a Chinese kind word finds real shops (OSM and zone-only); fails_when=buildPlaces drops cat; seam=none
   check(world.places.every(p => !p.shop || p.cat === kindZh(p.shop)) && world.places.some(p => p.cat === '便利商店'), 'every shop place carries its Chinese kind word');
   // Value: protects=the shops of a mall's own shop guide load and are found by name, in their mall zone, with a way there; fails_when=buildingZones stops reading a zone's shops, buildPlaces drops them, a shop has no kind word, or the mall zone loses its route;
-  //   why_new=the kind-word check above passes on OSM shops alone; seam=none; no_claim=that a shop is still open, or where in the mall it stands
+  //   why_new=the kind-word check above passes on OSM shops alone; seam=none; skipped when the zone or buildings file did not load, and a saved zone file with no shops passes (an old copy may answer offline);
+  //   no_claim=that a shop is still open, where in the mall it stands, or that every guide shop survives the 30-row cap of a broad word
   const guide = (world.zones?.zones ?? []).filter(z => z.shops?.length).map(z => [z, z.shops[0], world.places.find(p => p.shop?.source === z.shops[0].source)]);
-  check(!world.zones || guide.length > 0 && guide.every(([z, s, p]) => z.shops.every(kindZh) && p?.node === z.id && p.note.startsWith(`在 ${world.zoneName[z.id]} 內`) && matchRows(world.places, null, s.name.ja).rows.includes(p)),
+  check(!world.zones || !buildings || guide.every(([z, s, p]) => z.shops.every(kindZh) && p?.node === z.id && p.note.startsWith(`在 ${world.zoneName[z.id]} 內`) && matchRows(world.places, null, s.name.ja).rows.includes(p)),
     'a mall\'s guide shops each have a kind word, are places in their zone with a route, and typing a shop\'s name finds it');
   // Value: protects=typing a name a visitor knows (大丸) finds the building that holds it; fails_when=a facility in ALIASES is renamed in the zones file or matchRows stops reading aka; skipped when the zone file did not load; seam=none
   const akaList = world.starts.filter(p => p.aka);  // the aliased places alone: the 30-row cap must not fail these checks when a data refresh adds other matches
@@ -2930,7 +2931,7 @@ function begin(data, zones, anchors, buildings, outlines) {
 }
 
 function credit(extra = '') {
-  $('credit').textContent = $('roamCredit').textContent = $('planCredit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''} 你按的「對／不對」會匿名送出，和其他玩家共用。「定位我」讀到的位置只在這台裝置上使用，不會送出。 店的圖示是依商品類別畫的，不是商標或照片。店名下面的小字是假名的讀音（羅馬拼音），不是英文店名。桌面驗證中，尚未實地校對。` : ''}`;
+  $('credit').textContent = $('roamCredit').textContent = $('planCredit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''}${world.zones?.shops_attribution ? ` ${world.zones.shops_attribution}。` : ''} 你按的「對／不對」會匿名送出，和其他玩家共用。「定位我」讀到的位置只在這台裝置上使用，不會送出。 店的圖示是依商品類別畫的，不是商標或照片。店名下面的小字是假名的讀音（羅馬拼音），不是英文店名。桌面驗證中，尚未實地校對。` : ''}`;
 }
 
 selfCheck();
