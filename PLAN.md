@@ -52,7 +52,7 @@ On 2026-12-08:
 - Chinese names for shops.
 - Textures and device-orientation look-around.
 - On-site verification (planned for the owner's next visit).
-- A test framework or a browser test runner, and a split into separate script and style files.
+- A test framework in the page itself, and a split into separate script and style files. The page has neither. (Changed 2026-12-09: CI, `.github/workflows/checks.yml`, opens `index.html` in headless Chromium with `tools/page_check.mjs` only to read the page's own self-check.)
 - A web font.
 - Deleting a record in the page. Answering again for the same shop replaces the record. (O21)
 - The data fields `last_confirmed` and `confirmations`. They are reserved for shared records in Product 2 and are not read or written. (O21)
@@ -427,6 +427,7 @@ Fog: (O2, O15, O95, O119)
 - When the flag is set the credit line at the bottom of the page shows "自我檢查沒過". The page still runs. (O24, O69, O108)
 - `selfCheck()` uses the storage key `umeda.confirm.selfcheck` and removes it afterwards. It never reads or writes `umeda.confirm.v1`. (O45)
 - The storage and drawing checks run after the data has loaded and use made-up shop objects, not real shops. (O53)
+- Every pull request and every push to `main` runs the route checks (`tools/zone_routes.js`, `tools/zone_reach.js`) and `tools/page_check.mjs`. It waits for the deferred screen checks and fails on `checkFailed`, a tally error, a console error, a failed load other than `api/answers`, or a skipped screen-check run. `tools/page_check.test.mjs` tests page_check itself (added 2026-12-09).
 
 Each of these has a check:
 
