@@ -1000,6 +1000,10 @@ function selfCheck() {
   check(matchRows(setLabels([pl('X', { shop: shop({ kind: 'cosmetics' }), cat: '化妝品' })], false), null, '藥妝').rows.length === 1, 'typing a chip label lists what the chip lists');
   const many = setLabels(Array.from({ length: 35 }, (_, i) => pl(`店${i}`)), false);
   check(matchRows(many, null, '店').rows.length === MAX_ROWS && matchRows(many, null, '店').more === 5, 'at most 30 rows, and the rest are counted');
+  // Value: protects=an alias matches in any case or width, any alias in the list counts, and an aliased place is not returned for other text; fails_when=norm() is dropped on the alias side, only aka[0] is read, or a bare || p.aka matches everything;
+  // why_new=the begin() check asks one real-data hit (大丸) and is skipped with no zone file; these fixtures carried no aka; seam=none; no_claim=real alias data, or names typed without the space (TODOS)
+  const akas = setLabels([pl('北の建物', { aka: ['LUCUA', 'ルクア イーレ'] }), pl('南の建物')], false);
+  check(['lucua', 'ＬＵＣＵＡ', 'イーレ'].every(t => matchRows(akas, null, t).rows.map(p => p.label).join() === '北の建物') && !matchRows(akas, null, '大丸').rows.length, 'an alias matches in any case or width, a later alias counts, and other text finds no aliased place');
 
   check(playLabel(0, 100, false) === '開始走' && playLabel(40, 100, true) === '停' && playLabel(40, 100, false) === '繼續走' && playLabel(100, 100, false) === '從頭再走', 'the four play labels');
   check(holdAt(40, 317) === 40 && holdAt(316.8, 317) === 317 && holdAt(0, 15) === 0, '停 holds the walker where it is, not at the next node');
@@ -2147,6 +2151,11 @@ function begin(data, zones, anchors, buildings, outlines) {
   check(world.places.every(p => !p.shop || p.cat === kindZh(p.shop)) && world.places.some(p => p.cat === '便利商店'), 'every shop place carries its Chinese kind word');
   // Value: protects=typing a name a visitor knows (大丸) finds the building that holds it; fails_when=a facility in ALIASES is renamed in the zones file or matchRows stops reading aka; skipped when the zone file did not load; seam=none
   check(!world.zones || Object.values(ALIASES).every(names => world.starts.some(p => p.aka === names)) && matchRows(world.starts, null, '大丸').rows.some(p => p.name.startsWith('サウスゲートビルディング')), 'every alias names a building on the start list, and 大丸 finds サウスゲートビルディング');
+  // Value: protects=the row for an alias hit shows the real name, the first alias and the floor, so the visitor sees why it matched; fails_when=paintRows drops the aka span, shows another alias or prints undefined;
+  // why_new=no check reads a row's cat span; the row-tap check taps an exit row, which has neither cat nor aka; seam=none; no_claim=layout, wrapping or contrast of the span on a phone screen
+  const akaBox = el('div');  // detached: the live lists are not touched. Painted only when LUCUA has a row, so paintRows cannot reach its 找不到 line, which speaks. LUCUA is the building's third alias: the row must show the first.
+  if (matchRows(world.starts, null, 'LUCUA').rows.length) paintRows(akaBox, world.starts, null, 'LUCUA', () => {});
+  check(!world.zones || [...akaBox.children].some(r => r.querySelector('span')?.textContent.startsWith('ノースゲートビルディング') && r.querySelector('.cat')?.textContent === 'ルクア大阪' && r.querySelector('.floor')), 'the row LUCUA finds shows ノースゲートビルディング, its first alias ルクア大阪 and a floor');
   ui.from = world.starts.find(p => p.name === START_NAME) ?? world.starts[0];
   ui.to = null;  // a first visit opens on the map round the start, with no route: the newcomer picks where to go
   ui.fromText = $('fromQ').value = ui.from.label;
