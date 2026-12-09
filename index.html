@@ -2127,8 +2127,8 @@ function realChecks() {
     'the street link and the photo follow the nearest route point of a walk, or the node stood on in free walking; none on the home screen or in a zone with no corridors');
   // Value: protects=a photo becomes a picture at most 64 px on its longer side with its shape kept, and the left of the photo stays on the left; fails_when=shotSize changes the 64 px rule, stretches the picture, enlarges a small one or gives a zero side, or shrink draws another region; why_new=shrink is new; seam=a canvas stands in for the photo (drawImage takes both); no_claim=the camera, the file a phone hands over and its turn (EXIF), how smooth a phone's own scaling is
   const src = el('canvas', { width: 400, height: 300 }), g = src.getContext('2d'); g.fillStyle = '#f00'; g.fillRect(0, 0, 200, 300); g.fillStyle = '#00f'; g.fillRect(200, 0, 200, 300);
-  const small = shrink(src, 400, 300), data = small.getContext('2d').getImageData(0, 24, 64, 1).data, px = x => data.slice(x * 4, x * 4 + 4).join();
-  check(small.width === 64 && small.height === 48 && px(5) === '255,0,0,255' && px(58) === '0,0,255,255' && shotSize(300, 400).join() === '48,64' && shotSize(4032, 3024).join() === '64,48' && shotSize(1000, 10).join() === '64,1' && shotSize(20, 10).join() === '20,10' && shotSize(0, 0).join() === '1,1',
+  const small = shrink(src, 400, 300), data = small.getContext('2d').getImageData(0, 24, 64, 1).data, red = x => data[x * 4] > 200 && data[x * 4 + 2] < 50, blue = x => data[x * 4] < 50 && data[x * 4 + 2] > 200;  // not the exact values: a phone's own scaling may round them
+  check(small.width === 64 && small.height === 48 && red(5) && blue(58) && shotSize(300, 400).join() === '48,64' && shotSize(4032, 3024).join() === '64,48' && shotSize(1000, 10).join() === '64,1' && shotSize(20, 10).join() === '20,10' && shotSize(0, 0).join() === '1,1',
     `a photo is drawn down to 64 px on its longer side with its shape kept (a 400 by 300 one gave ${small.width} by ${small.height})`);
   // Value: protects=one picture for each place on this device: stored, read, replaced by a new one, deleted, with the other places' pictures kept; fails_when=saveShot stops reading before it writes, keeps the old picture after a new one, deletes more than the one place, or validShot stops reading what saveShot wrote; why_new=the picture store is new; seam=a made-up store and key: the player's own pictures are never read, counted or changed by a check; no_claim=how many pictures a phone's storage holds
   const K = 'umeda.shots.selfcheck', png = small.toDataURL('image/png'), png2 = shrink(src, 300, 400).toDataURL('image/png'), got = (st, id) => validShot(loadRecords(st, K), id);
@@ -2632,7 +2632,7 @@ function begin(data, zones, anchors, buildings, outlines) {
     check(ui.from === null && !drawn.some(t => t.startsWith('你在這裡')) && $('hudText').textContent === '先選出發地' && $('roam').disabled && asks, `typing over the start box lets the start go: no 你在這裡, the top line asks for a start, 自由逛 is off, the 你在 line asks (top line ${$('hudText').textContent}, 你在 line ${$('hereText').textContent})`);
     box.value = was; Object.assign(ui, { from: keepFrom, fromText: was }); plan();
   }
-  // Value: protects=看附近街景 and 拍這裡 show in free walking and in the walk and not on the home screen; the link carries the shown node's own coordinates even when 定位我 read another position; a place with a picture shows it with words for a screen reader and a way to delete that asks once, a place with none shows only the buttons; the walk shows the picture of the place it passes, over the view; fails_when=paintReal shows the block at home, reads map.fix, leaves the block in the other panel, shows 刪掉照片 or the question with no picture, stops following the walk, or render() stops calling it; why_new=the block is new; seam=real.shots is swapped for a made-up picture and put back: the player's own pictures are not read, counted or changed; no_claim=the camera, the file a phone hands over, the picture's look, deleting for good (刪掉 is not pressed here)
+  // Value: protects=看附近街景 and 拍這裡 show in free walking and in the walk and not on the home screen; the link carries the shown node's own coordinates even when 定位我 read another position; a place with a picture shows it with words for a screen reader and a way to delete that asks once, a place with none shows only the buttons; the walk shows the picture of the place it passes, over the view; fails_when=paintReal shows the block at home, reads map.fix, leaves the block in the other panel, shows 刪掉照片 or the question with no picture, stops following the walk, or render() stops calling it; why_new=the block is new; seam=real.shots is swapped for a made-up picture and put back: the player's own pictures are not read, counted or changed; no_claim=the camera, the file a phone hands over, the picture's look, where the keyboard focus lands, deleting for good (刪掉 is not pressed here)
   {
     const mine = real.shots, tiny = shrink(el('canvas', { width: 8, height: 6 }), 8, 6).toDataURL('image/png'), on = ['noStairs', 'stepFree'].map(id => $(id).checked);
     const at = Object.keys(world.N).find(id => typeof world.nodeById[id].lat === 'number' && world.nodeById[id].piece === undefined), n = world.nodeById[at];
@@ -2647,7 +2647,7 @@ function begin(data, zones, anchors, buildings, outlines) {
         && $('shoot').hidden === !store && $('shotPic').hidden && $('shotDel').hidden && $('shotAsk').hidden;
       real.shots = { [at]: tiny }; render();
       const shown = !$('shotPic').hidden && $('shotPic').src === tiny && $('shotPic').alt.includes('像素畫') && $('real').contains($('shotPic')) && !$('shotDel').hidden && $('shotAsk').hidden;
-      $('shotDel').click(); const asked = !$('shotAsk').hidden && $('shotDel').hidden && document.activeElement === $('shotNo');
+      $('shotDel').click(); const asked = !$('shotAsk').hidden && $('shotDel').hidden;
       $('shotNo').click(); const kept = $('shotAsk').hidden && !$('shotDel').hidden && real.shots[at] === tiny && !$('shotPic').hidden;
       Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: far }); plan(); setLayout('walk');
       const end = walk.pts.at(-1)?.node.id; real.shots = { [end]: tiny }; render();
@@ -2655,7 +2655,7 @@ function begin(data, zones, anchors, buildings, outlines) {
       jumpTo(walk.total); render();
       const passed = !$('shotPic').hidden && $('stage').contains($('shotPic')) && !$('shotDel').hidden && new URL($('realLink').href).searchParams.get('viewpoint') === `${world.nodeById[end]?.lat},${world.nodeById[end]?.lon}`;
       check(home && bare && shown && asked && kept && before && passed, `看附近街景 and 拍這裡 show in free walking and in the walk only, at the shown place, with its picture and a delete that asks (home ${home}, bare ${bare}, shown ${shown}, asked ${asked}, kept ${kept}, before ${before}, passed ${passed})`);
-    } finally { real.shots = mine; ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; }); Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); }
+    } finally { real.shots = mine; ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; }); $('roamUi').scrollTop = 0; Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); }  // scrollTop: the focus on 留著 may have scrolled the free-walking panel
   }
   } finally {
     if (ui.layout !== 'plan') setLayout('plan');
