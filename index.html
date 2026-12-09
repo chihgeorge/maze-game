@@ -1535,8 +1535,8 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
   names(seen.filter(b => b.label).map(b => ({ ...toScreen(map, W, H, b.label), text: b.name })), far ? 30 : 60, 12, '#6b6452');
   if (!far) names(world.data.exits.filter(x => map.floor === 0 || world.nodeById[x.nearest_node].height_order === map.floor).map(x => ({ ...toScreen(map, W, H, x.draw), text: x.name.ja })), 40, 11, '#8a6d1d');
   taken.push(...iconBoxes);  // a word or a shop name does not cover an icon
-  if (map.span < WORD_SPAN) names(sight.filter(s => s.icon).map(s => ({ x: s.x, y: s.y + SHOP_D / 2 + 12, text: kindZh(s.shop) })), 40, 11, '#5f6857');  // the word first: a visitor reads it before the Japanese name
-  names(sight.map(s => ({ x: s.x, y: s.y - (s.icon ? SHOP_D / 2 + 6 : 8), text: s.shop.name.ja })), 40, 11, '#33402c');
+  names(sight.map(s => ({ x: s.x, y: s.y - (s.icon ? SHOP_D / 2 + 6 : 8), text: s.shop.name.ja })), 40, 11, '#33402c');  // the name first: it is what the sign says, and the icon already shows the kind
+  if (map.span < WORD_SPAN) names(sight.filter(s => s.icon).map(s => ({ x: s.x, y: s.y + SHOP_D / 2 + 12, text: kindZh(s.shop) })), 40, 11, '#5f6857');
   label(ctx, '北 ↑', W - 26, H - 10, 13, '#33402c');  // the map is always drawn north up
   ctx.font = `11px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = '#5f6857'; ctx.fillText(`© OpenStreetMap${map.heading === null || home ? '' : '・指南針的方向僅供參考'}`, 8, H - 8);
 }
