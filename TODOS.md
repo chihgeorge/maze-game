@@ -130,7 +130,7 @@ Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 - The reading is drawn by CSS from a `data-yomi` attribute, so it cannot be selected or found with the browser's find-in-page.
 - No check reads where the destination's kind word is drawn: it moves over the 目的地 tag when the start's tag is under the pin (seen once by hand: セブン-イレブン B1 from Holly's Café). A check needs the text positions and a start close to a shop at every window size. The upper place can also fall under the top line or off the map when the pin is within about 72 px of the top edge (review rv2 red-team#1, worked out from the numbers, not seen).
 - On a short or landscape window the map names few shops or none: icons stay 22 px and a name may not cover an icon (review rv1 adversarial-native#2). The zoom check skips its name clause under 400 px of window height for that reason. The skip reads the window's height, not the map's free height: 19 window sizes from 568x193 to 2000x405 load clean, but a window just over 400 px with a taller panel is not ruled out (review rv2 adversarial-native#3).
-- Shop icons are drawn after the route and the corridor lines and can cover parts of them (review rv1 adversarial-native#3).
+- Shop icons are drawn after the corridor lines and can cover parts of them (review rv1 adversarial-native#3). The route is drawn over the icons since the owner's ruling on review rv4.
 - Shop icons on the home map look tappable, but a tap there still moves the start to the nearest corridor (older behaviour; review rv1 adversarial-native#5).
 
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
