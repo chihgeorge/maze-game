@@ -1,6 +1,6 @@
 {
  "licence": "ODbL 1.0 (derived from OpenStreetMap). © OpenStreetMap contributors. https://www.openstreetmap.org/copyright",
- "note": "Shops by building and floor. level is the OSM level: 0 is the ground floor (1F), -1 is B1. inside_below lists every underground shop that sits inside a named building, so the page can tell a shop in a building from a shop on a public passage. corridor_nodes: nodes of umeda-underground.json that lie inside the building's outline, by floor; this comes from the shapes in OSM, not from a statement that the floor and the corridor are joined. street: shops with one OSM level that lie outside every named building and are not on the underground passages, with their position.",
+ "note": "Shops by building and floor. level is the OSM level: 0 is the ground floor (1F), -1 is B1. inside_below lists every underground shop that sits inside a named building, so the page can tell a shop in a building from a shop on a public passage. corridor_nodes: nodes of umeda-underground.json that lie inside the building's outline, by floor; this comes from the shapes in OSM, not from a statement that the floor and the corridor are joined. street: shops with one OSM level that lie outside every named building and are not on the underground passages, with their position. A shop with url is not from OSM: it comes from the store's official floor guide (url; seen is the date it was read; category is the guide's own heading). Facts only, and no position: it is on that floor, not on a spot. tools/extract_buildings.py keeps these shops on a new run.",
  "source_date": "2026-12-04",
  "buildings": [
   {
@@ -4934,7 +4934,1790 @@
    "name": "大阪梅田ツインタワーズ・サウス",
    "source": "OpenStreetMap relation 8477476",
    "floors": {
-    "-1": [],
+    "-1": [
+     {
+      "name": {
+       "ja": "551蓬莱",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 551蓬莱",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "RF1",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 RF1",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "あみだ池大黒",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 あみだ池大黒",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "うまかラーメン",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 うまかラーメン",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "えきそば",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 えきそば",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "おさかな弁当 富惣",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 おさかな弁当 富惣",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "お好み焼 おフクさん",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 お好み焼 おフクさん",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "かきたねキッチン",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 かきたねキッチン",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "さかな屋のおかず",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 さかな屋のおかず",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "さかな屋の寿司",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 さかな屋の寿司",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "たごさく",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 たごさく",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "たねや",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 たねや",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "たまご丸",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 たまご丸",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ちきりや",
+       "zh-Hant": ""
+      },
+      "kind": "fine_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 ちきりや",
+      "category": "リカー",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "とらや",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 とらや",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "とり鹿",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 とり鹿",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "とり鹿（焼鳥）",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 とり鹿（焼鳥）",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "とんかつ まい泉",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 とんかつ まい泉",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "とんかつKYK",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 とんかつKYK",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ひげ川",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 ひげ川",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "まつおか",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 まつおか",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "まねき",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 まねき",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "まるこし",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 まるこし",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "もぎたて果実ミズノ",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 もぎたて果実ミズノ",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "わらびの里",
+       "zh-Hant": ""
+      },
+      "kind": "fine_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 わらびの里",
+      "category": "リカー",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "アイズデリ（伊藤ハム）",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 アイズデリ（伊藤ハム）",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "アジアジ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 アジアジ",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "アンテノール",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 アンテノール",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "アンファン",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 アンファン",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "イーション",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 イーション",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "エグジー",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 エグジー",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "エッグデリ 玉子丸",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 エッグデリ 玉子丸",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "カスタ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 カスタ",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "カドヤ食堂",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 カドヤ食堂",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "カレーのくち",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 カレーのくち",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "カンナムデリ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 カンナムデリ",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ガトーフェスタハラダ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 ガトーフェスタハラダ",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "キッチン玄三庵",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 キッチン玄三庵",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "キャラメリオン",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 キャラメリオン",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "クラシカ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 クラシカ",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "クラブハリエ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 クラブハリエ",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ケーニヒスクローネ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 ケーニヒスクローネ",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "コロッケのいろは",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 コロッケのいろは",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "コンビニデリカ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 コンビニデリカ",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ゴディバ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 ゴディバ",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ゴンチャロフ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 ゴンチャロフ",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "サザエ",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 サザエ",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "サブリナ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 サブリナ",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "サブレヤ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 サブレヤ",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "シーキューブ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 シーキューブ",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "スリーピーエム",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 スリーピーエム",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ダイヤ製パン（サンドイッチ）",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 ダイヤ製パン（サンドイッチ）",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "チェディルアン",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 チェディルアン",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "チキンファームデリ＋",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 チキンファームデリ＋",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "チーズハウス",
+       "zh-Hant": ""
+      },
+      "kind": "fine_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 チーズハウス",
+      "category": "リカー",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ドローリー",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 ドローリー",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ドンク",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "阪神梅田本店 公式フロアガイド B1 ドンク",
+      "category": "パン",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ニューミュンヘン",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 ニューミュンヘン",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ハナフル",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 ハナフル",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ハマヤコーヒー",
+       "zh-Hant": ""
+      },
+      "kind": "fine_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 ハマヤコーヒー",
+      "category": "リカー",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "バニ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 バニ",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "パントリー",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 パントリー",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ビー！サンドイッチ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 ビー！サンドイッチ",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ピスタチオマニア",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 ピスタチオマニア",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "フラネル",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 フラネル",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "フリュテリーカノン",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 フリュテリーカノン",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ブリュレメリゼメルチー",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 ブリュレメリゼメルチー",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ホルンマイヤーファインコスト",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 ホルンマイヤーファインコスト",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ホンミドウ",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 ホンミドウ",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ポール",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "阪神梅田本店 公式フロアガイド B1 ポール",
+      "category": "パン",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ミニワン",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "阪神梅田本店 公式フロアガイド B1 ミニワン",
+      "category": "パン",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ミヤコ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 ミヤコ",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ムカシン",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 ムカシン",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "メゾンプラリネ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 メゾンプラリネ",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "メリーチョコレート",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 メリーチョコレート",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "モギタテ（ジューススタンド）",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 モギタテ（ジューススタンド）",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "モロゾフエクラ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 モロゾフエクラ",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "モンロワール",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 モンロワール",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ユーハイム",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 ユーハイム",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ラベイユ",
+       "zh-Hant": ""
+      },
+      "kind": "fine_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 ラベイユ",
+      "category": "リカー",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ラ・スール",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 ラ・スール",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ラ・メゾン白金グラン",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 ラ・メゾン白金グラン",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ル ビアン",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "阪神梅田本店 公式フロアガイド B1 ル ビアン",
+      "category": "パン",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ルピシア",
+       "zh-Hant": ""
+      },
+      "kind": "fine_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 ルピシア",
+      "category": "リカー",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ル・ピノー",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 ル・ピノー",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ロートレシピ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 ロートレシピ",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "ヴィタメール",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 ヴィタメール",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "上海デリ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 上海デリ",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "下鴨茶寮",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 下鴨茶寮",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "串あげ からしな",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 串あげ からしな",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "今川製菓",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 今川製菓",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "伊藤園",
+       "zh-Hant": ""
+      },
+      "kind": "fine_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 伊藤園",
+      "category": "リカー",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "伍魚福",
+       "zh-Hant": ""
+      },
+      "kind": "fine_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 伍魚福",
+      "category": "リカー",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "健康食品（AFC Lab.）",
+       "zh-Hant": ""
+      },
+      "kind": "fine_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 健康食品（AFC Lab.）",
+      "category": "リカー",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "元祖ちょぼ焼き本舗",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 元祖ちょぼ焼き本舗",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "千鳥屋宗家",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 千鳥屋宗家",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "古市庵",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 古市庵",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "四万十ドラマ",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 四万十ドラマ",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "坂角総本舖",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 坂角総本舖",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "塩干ささ木",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 塩干ささ木",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "大井肉店",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 大井肉店",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "大寅",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 大寅",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "大清金田商店",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 大清金田商店",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "大阪本場 中央市場 藤味",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 大阪本場 中央市場 藤味",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "大阪胡椒餅",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 大阪胡椒餅",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "天ぷらの山",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 天ぷらの山",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "太陽ノ塔 洋菓子店",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 太陽ノ塔 洋菓子店",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "宗家 源吉兆庵",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 宗家 源吉兆庵",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "寿司 魚がし日本一",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 寿司 魚がし日本一",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "小倉屋山本",
+       "zh-Hant": ""
+      },
+      "kind": "fine_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 小倉屋山本",
+      "category": "リカー",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "小倉山荘",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 小倉山荘",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "山本山",
+       "zh-Hant": ""
+      },
+      "kind": "fine_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 山本山",
+      "category": "リカー",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "山本海苔店",
+       "zh-Hant": ""
+      },
+      "kind": "fine_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 山本海苔店",
+      "category": "リカー",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "川勝總本家",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 川勝總本家",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "平宗",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 平宗",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "御座候",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 御座候",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "文の助茶屋",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 文の助茶屋",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "新生公司",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 新生公司",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "日本のさらだ いとはん",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 日本のさらだ いとはん",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "明石焼きの店 たこ食堂 ふじたま",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 明石焼きの店 たこ食堂 ふじたま",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "本髙砂屋",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪神梅田本店 公式フロアガイド B1 本髙砂屋",
+      "category": "洋菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "柿安ダイニング",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 柿安ダイニング",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "桂新堂",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 桂新堂",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "梅の花 雫",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 梅の花 雫",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "民生炒飯",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 民生炒飯",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "海鮮丼の駅前",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 海鮮丼の駅前",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "淡路屋",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 淡路屋",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "点天",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 点天",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "焼きスパ ローマ軒",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 焼きスパ ローマ軒",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "牛ノ福・鶏笑",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 牛ノ福・鶏笑",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "牛角焼肉食堂＆ホルモン酒場",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 牛角焼肉食堂＆ホルモン酒場",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "発酵デリカテッセン",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 発酵デリカテッセン",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "神戸コロッケ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 神戸コロッケ",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "福壽堂秀信",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 福壽堂秀信",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "空心",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 空心",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "練りもんや㐂多",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 練りもんや㐂多",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "美噌元",
+       "zh-Hant": ""
+      },
+      "kind": "fine_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 美噌元",
+      "category": "リカー",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "肉の匠いとう",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 肉の匠いとう",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "花ラングガーデン",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 花ラングガーデン",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "菓匠三全",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 菓匠三全",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "菓心 小望月",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 菓心 小望月",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "虎屋ういろ",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 虎屋ういろ",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "融合",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 融合",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "西勝青果",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 西勝青果",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "豆狸",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 豆狸",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "豆腐と麺 こし田",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 豆腐と麺 こし田",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "豆藤",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 豆藤",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "象印銀白おにぎり",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 象印銀白おにぎり",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "赤坂柿山",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 赤坂柿山",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "赤福",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 赤福",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "越前海鮮倶楽部",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 越前海鮮倶楽部",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "遊心亭",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 遊心亭",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "都松庵",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 都松庵",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "阪神ビールスタンド",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 阪神ビールスタンド",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "阪神名物いか焼き",
+       "zh-Hant": ""
+      },
+      "kind": "fast_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 阪神名物いか焼き",
+      "category": "スナックパーク",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "阪神髭定",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 阪神髭定",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "阿波屋（梅干・味噌）",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 阿波屋（梅干・味噌）",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "養老軒",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 養老軒",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "魚くみ",
+       "zh-Hant": ""
+      },
+      "kind": "fresh_food",
+      "source": "阪神梅田本店 公式フロアガイド B1 魚くみ",
+      "category": "生鮮",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "魚伊",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪神梅田本店 公式フロアガイド B1 魚伊",
+      "category": "惣菜",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "鶴屋八幡",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 鶴屋八幡",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     },
+     {
+      "name": {
+       "ja": "鶴屋𠮷信",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪神梅田本店 公式フロアガイド B1 鶴屋𠮷信",
+      "category": "和菓子",
+      "url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+      "seen": "2026-12-08"
+     }
+    ],
     "0": [
      {
       "name": {

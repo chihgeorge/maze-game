@@ -46,6 +46,25 @@ def named_buildings(dump):  # [(name, source, outline rings)], rings as (lat, lo
     return buildings
 
 
+def keep_official(out, old_buildings):
+    """Shops taken by hand from an official floor guide carry "url"; a new run from OSM puts them back on their building floor.
+    shortcut: a building OSM renames or drops loses its official shops (printed below); keep the names in step if that happens."""
+    by_name = {b["name"]: b for b in out}
+    kept = lost = 0
+    for ob in old_buildings:
+        for level, shops in ob["floors"].items():
+            hand = [s for s in shops if "url" in s]
+            if ob["name"] not in by_name:
+                lost += len(hand)
+                continue
+            floors = by_name[ob["name"]]["floors"]
+            floors[level] = sorted(floors.get(level, []) + hand, key=lambda s: s["name"]["ja"])
+            kept += len(hand)
+    for b in by_name.values():
+        b["floors"] = dict(sorted(b["floors"].items(), key=lambda kv: int(kv[0])))
+    return kept, lost
+
+
 def main(src, dst, corridors="data/umeda-underground.json"):
     dump = json.load(open(src))
     corridor = json.load(open(corridors))
@@ -110,6 +129,12 @@ def main(src, dst, corridors="data/umeda-underground.json"):
             b["name"] += f"（{t.get('addr:neighbourhood') or t.get('addr:quarter') or b['source'].replace('OpenStreetMap ', 'OSM ')}）"
     assert len({b["name"] for b in out}) == len(out), "two buildings share a name"
     assert any(b["name"] == "大阪駅前第1ビル" and "-2" in b["floors"] for b in out), "大阪駅前第1ビル B2 is missing"
+    try:
+        old = json.load(open(dst))["buildings"]
+    except (OSError, ValueError, KeyError):
+        old = []
+    kept, lost = keep_official(out, old)
+    print(f"official shops kept {kept}" + (f", LOST {lost}: their building is gone from the OSM list" if lost else ""))
 
     result = {
         "licence": "ODbL 1.0 (derived from OpenStreetMap). © OpenStreetMap contributors. https://www.openstreetmap.org/copyright",
@@ -117,7 +142,9 @@ def main(src, dst, corridors="data/umeda-underground.json"):
                 "inside_below lists every underground shop that sits inside a named building, so the page can tell "
                 "a shop in a building from a shop on a public passage. corridor_nodes: nodes of umeda-underground.json that lie "
                 "inside the building's outline, by floor; this comes from the shapes in OSM, not from a statement that the floor and the corridor are joined. "
-                "street: shops with one OSM level that lie outside every named building and are not on the underground passages, with their position.",
+                "street: shops with one OSM level that lie outside every named building and are not on the underground passages, with their position. "
+                "A shop with url is not from OSM: it comes from the store's official floor guide (url; seen is the date it was read; category is the guide's own heading). "
+                "Facts only, and no position: it is on that floor, not on a spot. tools/extract_buildings.py keeps these shops on a new run.",
         "source_date": datetime.date.today().isoformat(),
         "buildings": out,
         "inside_below": sorted(below),
