@@ -33,3 +33,13 @@ for (const [from, to, stepFree, none] of TESTS) {
   if (m) parts.push(`通道 ${m} m`);
   console.log('  ' + parts.join(' → '));
 }
+// Value: protects=no route over the real data rides one zone link twice, with no switch, no stairs or step-free; fails_when=findRoute() keeps an answer that rides a link twice (checked: returning the first answer gives 4, e.g. g07,w17,w18,g07);
+//   why_new=the selfCheck cases use made-up zones only; seam=none; no_claim=the page's world (no 1F and 2F corridors, no building zones, and no corridors-first try of routeFor()), or that each route is the best one
+const points = [...zones.zones.map(z => z.id), ...new Set([...Object.values(anchors.zone_nodes).flat(), ...Object.values(anchors.connector_nodes).flatMap(Object.values)])];
+let swept = 0, repeats = 0;
+for (const from of points) for (const to of points) for (const ban of from === to ? [] : [[], ['stairs'], STEP_FREE_BAN]) {
+  const ids = findRoute([...data.edges, ...zoneEdges(zones, anchors, from, to)], from, to, ban)?.filter(s => s.edge.link).map(s => s.edge.link.id) ?? [];
+  swept++;
+  if (new Set(ids).size < ids.length) { repeats++; process.exitCode = 1; console.log(`\n同一條連接走了兩次：${from} → ${to} [${ban.join() || '無限制'}] ${ids.join(' → ')}`); }
+}
+console.log(`\n${points.length} 個起訖點、${swept} 次搜尋：${repeats ? `${repeats} 條路線把同一條連接走了兩次` : '沒有路線把同一條連接走兩次'}`);

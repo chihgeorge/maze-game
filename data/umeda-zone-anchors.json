@@ -1,6 +1,6 @@
 {
  "licence": "ODbL: this file refers to OpenStreetMap node ids. © OpenStreetMap contributors",
- "note": "Hand-made on 2026-12-03 by comparing the OSM corridor network with the Osaka city barrier-free map. Not checked on site. 2026-12-06: daimaru-front-passage-b1 added the same way (map 05-3, photo 1: the single corridor from the round plaza of ディアモール north-west to the station; node at exit D-13).",
+ "note": "Hand-made on 2026-12-03 by comparing the OSM corridor network with the Osaka city barrier-free map. Not checked on site. 2026-12-06: daimaru-front-passage-b1 added the same way (map 05-3, photo 1: the single corridor from the round plaza of ディアモール north-west to the station; node at exit D-13). 2026-12-08: zone_points added: a map point (not a route node) for a zone that has no corridor node and no building outline, so the home map can draw its 你在這裡. Routing does not read it.",
  "zone_nodes": {
   "kitashinchi-b1": [
    "osm-9320740012",
@@ -81,5 +81,12 @@
   "c10",
   "c11",
   "c12"
- ]
+ ],
+ "zone_points": {
+  "yodobashi-deck-2f": {
+   "node": "up-5203859254",
+   "source": "OpenStreetMap way 850399264 (Bデッキ, bridge, level 1) and way 788888925 (ヨドバシ梅田タワー) share node 5203859254 (entrance=main, level 1): the deck's end at the tower's 2F door. The city map osaka-city-bf-umeda05-3 draws a deck round the tower. Which point of the deck a player stands on is not known; this is one point on it.",
+   "date": "2026-12-08"
+  }
+ }
 }
