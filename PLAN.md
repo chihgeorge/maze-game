@@ -39,6 +39,10 @@ On 2026-12-08:
 
 8. The walk and free walking get a link out to street-level pictures (看附近街景) and the player's own photo of the place (拍這裡), turned into a small pixel picture on the phone and kept on that phone only. Rule 3 is about pictures the project ships; a player's own picture kept on the player's own phone is outside it, and publishing such pictures is a separate, later decision. (O124 to O128)
 
+On 2026-12-09:
+
+9. The first-person view shows the scenery near the walker, the way a car's driving display shows the road around the car: the shop fronts and their name signs along the corridor, drawn from the shop data the page already has. Drawn, not photographed. No open, continuous imagery or 3D model of the Umeda underground was found on that day. Rule 3 holds: a front has the colour of the shop's kind and the shop's name as text, with no logo, no brand colour and no photo. Design: `docs/designs/scene-shopfronts.md`.
+
 ## Hard constraints (unchanged)
 
 - Do not trace official floor maps. Do not copy mall shop lists, except as facts: since 2026-12-08 (owner's decision) a mall's or store's own official shop guide may be entered as the shop name, the guide's category word and its section or floor, with that guide page as the source; no logos, photos or descriptions. Do not take data from Google Maps.
@@ -50,7 +54,7 @@ On 2026-12-08:
 
 - A server, accounts, sharing confirmations between players, photo upload, monsters, bosses, daily commissions.
 - Chinese names for shops.
-- Textures and device-orientation look-around.
+- Textures and device-orientation look-around. (Changed 2026-12-09, owner's decision 9: the first-person view draws shop fronts and name signs as flat colours and text from the shop data. No picture is loaded or shipped, so image textures stay out of scope, and so does device-orientation look-around.)
 - On-site verification (planned for the owner's next visit).
 - A test framework in the page itself, and a split into separate script and style files. The page has neither. (Changed 2026-12-09: CI, `.github/workflows/checks.yml`, opens `index.html` in headless Chromium with `tools/page_check.mjs` only to read the page's own self-check.)
 - A web font.
@@ -62,7 +66,7 @@ On 2026-12-08:
 
 - OpenStreetMap has no corridors inside most malls: 243 of the 367 named shops are more than 40 m from a mapped path, and B2 has 2 mapped segments.
 - 45 more shops are within 40 m of a mapped path but on another floor than the path's end. The way up or down is not mapped. (O46)
-- Positions are OpenStreetMap points rounded to 1 m; a sign that would stand in the corridor is pushed to the wall, so left and right may be wrong.
+- Positions are OpenStreetMap points rounded to 1 m; a sign that would stand in the corridor is pushed to the wall, so left and right may be wrong. (Changed 2026-12-09: in first person a shop within 15 m of a corridor on its floor has a front on that corridor's wall, on the side of the centre line its point is on, and that side no longer changes when the camera turns. Left and right still come from the same rounded points, and a front's width and look are not the real shop's. A shop with no front is still pushed as before.)
 - The start node "梅田駅 南改札付近" is an estimated position; ticket gates are not mapped.
 - The match between exit names in the data and the signs on site is unverified. (O9)
 - Nothing has been checked on site. No opening hours are known.
@@ -145,9 +149,19 @@ Licence and privacy:
 - The focus ring is 3 px solid in the text colour with a 2 px offset. (O88)
 - The font stack starts with `ui-rounded` and ends with `system-ui`. No web font is used: a Chinese and Japanese web font would break the owner's rule of a light page. (O88, O116)
 - Controls are rounded: fields and buttons have a 24 px radius. (O116)
-- Signs are round tokens on a thin stem, facing the camera: a white disc with a ring in the colour of the shop's kind, a flat icon of what the shop sells, and the name on a white label under it. (O117)
+- Signs are round tokens on a thin stem, facing the camera: a white disc with a ring in the colour of the shop's kind, a flat icon of what the shop sells, and the name on a white label under it. (O117) (Changed 2026-12-09: in first person, the token of a shop with a front has no stem. It hangs before the front, 1.5 m across with its middle 2.2 m over the floor; on a stem it is 2.4 m across. The name is on a white board over the token. See "Shop fronts in the first-person view".)
 - Icons are flat and drawn with canvas shapes. The 10 hand-drawn shops keep their own subject as a flat icon. No logo and no brand colour is used. (O117) (Added 2026-12-08: the flat map draws the same tokens, 22 px across, where it drew a dot. No new icon was drawn. See "Shops a visitor can recognise".)
 - The route arrows are drawn on top of the floor and are always visible. (O118)
+
+**Shop fronts in the first-person view (2026-12-09).** Owner's decision 9. The design note `docs/designs/scene-shopfronts.md` has the measurements, the limits and the open questions. The lane's choices in it have not been through review.
+
+- A shop of `data/umeda-underground.json` whose point is within 15 m of a flat corridor on its floor gets a front on that corridor's wall, on the side of the centre line its point is on: a pale panel under a band, both in the colour of the shop's kind, 4 m wide at most. Two fronts on one wall meet half-way and never overlap. A nearer wall hides a front; a front shows only on the face of the wall that looks into the corridor.
+- Measured on 2026-12-09: 104 of the 414 entries get a front (102 shops and 2 toilets), all on B1. 116 are 15 m to 40 m from a B1 corridor, 75 are farther, and 119 are on B2, where the data has no corridor long enough for a wall. The 256 mall guide shops and the 993 building-floor entries have no point, so they cannot get one. The 268 street shops are not drawn in first person, as before.
+- A front and the edge of its name board take the colour of the kind (`KIND`), never the colour that `OWN_ICON` keeps for one named chain. A front keeps its colour in every state; the token before it still shows the fog (section 14).
+- A name sign is the Japanese name as the data has it, dark on a white board, 12 to 18 px, with the romaji reading under a name written only in kana. It has text only within 30 m of the walker; the destination's sign always has text. A name wider than 24 units is cut with … (a kanji or kana counts 2).
+- Signs get room in this order: the destination, then the nearest. A sign whose board would cover one already placed, or sit under a nearer shop's icon, has no text until the walker is nearer. A board opens away from the middle of the view, so two shops that face each other both keep their text, and it stays inside the view.
+- The flat map and the view from above are unchanged. No data file, picture, dependency or setting was added. The credit line says the fronts are a sketch (店面是示意圖).
+- Draw time in headless Chromium at 375 by 812, 2 device pixels per CSS pixel, at the spot with the most shops ahead, with a one-pixel read-back after each draw: full-screen first person 1.6 ms before and 1.7 ms after (95th percentile at most 1.8 and 2.1); with the processor slowed 4 times, 6.6 to 6.8 ms before and 6.9 to 7.3 ms after (95th percentile at most 8.1 and 8.5). The budget is 33 ms. The reading on the owner's phone is still the owner's step (section 19).
 
 ### 5. Plan layout
 
@@ -395,6 +409,7 @@ Fog: (O2, O15, O95, O119)
 - A reachable shop with a 「在」 record is the coloured token with a ring of petals.
 - The destination of the current route is never grey.
 - Far shops, other-floor shops and toilets are coloured tokens without petals and without a "?" badge.
+- (Added 2026-12-09) A shop front in the first-person view keeps the colour of its kind in every state. The token before it and the edge of its name board follow the rules above: grey until the device has a 「在」 record.
 - Confirmed state is never painted into the cached sign picture. `signImage` and its cache stay as they are; the grey state, the "?" badge and the petals are drawn over the token at draw time. (O95)
 - A shop the device answered 「不在」 for is drawn as unconfirmed; only 「在」 records change the drawing. (O2, O6)
 
@@ -449,6 +464,7 @@ Each of these has a check:
 - Shops a visitor can recognise (added 2026-12-08): a table of names and their readings, with a name with kanji, one without kana and one with an unknown kana getting none; a row carries the reading on the name, the style rule draws it, and a reused element drops an old one; the flat map draws icons with kind words after three presses of ＋ (104 m across), icons alone after two (156 m) and no shop at 200 m, and writes a shop's name by its icon; a picked shop shows its icon and word on the wide home map and its reading on the top line and the arrival heading, and a shop tapped in free walking keeps all three. (Added 2026-12-08, reviews rv4 and rv5: in the six most crowded views with a route, at three presses of ＋, the shop icons are painted under the route, no icon sits under a station, building or exit name, and no shop name or kind word covers the route's full width; the stylesheet gives the reading CSS alt text "".) (Added 2026-12-08: at 80 m across, a picked shop on the home map is drawn once, as the pin head, with no map icon or dot under its pin, and no station, building or exit name or red tag sits on the pin head; a shop tapped in free walking is drawn once, one icon and no dot; the home panel's credit line says the small Latin text is the kana reading, not an English name.)
 - Walked paths: a walked edge is stored once and survives a reload; a corrupt `umeda.walked.v1` is treated as empty; the flower rule gives the same result for the same edge id. (O122)
 - The real place (added 2026-12-08): the street link's form, coordinates and heading; which place the link and the photo belong to; the 64 px rule; a picture stored, read, replaced and deleted in a made-up store, never `umeda.shots.v1`; a full or missing store; the block shows in the walk and in free walking only; 刪掉 taken and refused by a made-up store; a message about another place; a playing walk stopped by 刪掉照片; made-up canvas pixels. (O124 to O128)
+- Shop fronts (added 2026-12-09), with made-up corridors, shops and names: which side of a corridor a shop's front is on, and that the camera agrees from both directions; no front past 15 m, on another floor, on stairs, or beyond a wall's end by more than 15 m; fronts on one wall never overlap and stay inside the wall; a sign has no text past 30 m unless it is the destination, has the reading under a kana-only name, and a long name is cut; a sign that would cover a nearer one has no text, a board stays inside the view, and two shops that face each other both keep their text; a front takes the colour of the kind, not of a named chain. After load, as a rule and not a count: no front in the live data runs backwards, sits on another floor than its shop, or overlaps its neighbour.
 - Regression check for the rewritten `nextMove`: for a made-up route of three points with one left turn and a landmark, the prompt text equals today's strings: "N 公尺後左轉（mark）", "現在左轉（mark）" within 4 metres, "直走 N 公尺到達", "到了". (O68, O108)
 
 ### 19. Performance

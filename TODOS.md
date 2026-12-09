@@ -163,6 +163,20 @@ Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 - Shop icons are drawn after the corridor lines and can cover parts of them (review rv1 adversarial-native#3). The route is drawn over the icons since the owner's ruling on review rv4.
 - Shop icons on the home map look tappable, but a tap there still moves the start to the nearest corridor (older behaviour; review rv1 adversarial-native#5).
 
+## Follow-ups to shop fronts in the first-person view (2026-12-09)
+
+Left out of that change on purpose, or found while building it. `docs/designs/scene-shopfronts.md` has what was built. Nothing here was reviewed: `/review` and `/qa` had not run when this was written.
+
+- Fronts for the 256 mall guide shops. They have a mall section and no point, so ディアモール大阪 and ホワイティうめだ show few fronts. Needs a sourced point for each shop, or the order of the shops along each section; the malls' own floor maps may not be traced.
+- The owner's three choices in the design note: a front keeps its kind's colour while its token is grey; the round sign of a shop with a front is 1.5 m and has no stem; the 15 m limit (104 fronts; 136 at 20 m, 220 at 40 m).
+- The round signs of one wall hang in a line, so past about 12 m a nearer icon partly covers the next, and two or three signs have text at one time. Not tried: hanging neighbours at two heights, or a second row of boards.
+- A round sign still shows through a wall of another corridor, as tokens did before. Only the fronts are hidden by walls.
+- The destination pin (終) floats over the shop's own point, some metres behind the wall that carries the shop's sign.
+- No check draws a frame and reads a front back from the canvas. The rules are checked as functions; the drawing was looked at in screenshots.
+- The draw time was read on a desktop in headless Chromium only. The reading on the Osaka phone before 2026-12-19 is still the owner's step.
+- The street shops (268) have a point but are not drawn in first person, as before: no route reaches them.
+- Older than this change, found while comparing pixels: in the view from above, the pixel row at the horizon (`H * 0.45`) keeps a trace of the frame drawn before it. Measured, not seen: after a switch from first person that row differs between two builds, and it is the same when both start from an empty canvas. Likely cause: `drawScene` fills the sky down to that line and the floor from it, the line is not on a whole pixel, and the canvas is not cleared first. Fix to try: round `HZ` to a device pixel, or fill the whole view first (low).
+
 ## Left open by the review of 2026-12-09 (ディアモール大阪 guide shops)
 
 - Floor of ディアモール大阪: OpenStreetMap puts 12 of the shops that stand for guide shops on level -2 (B2), while the mall's own guide and the zone say B1. One side is wrong. Look for leads anywhere (Google Maps may be used as a lead only), then settle it from the mall's floor map or the Osaka City barrier-free map before changing any floor in `data/`. A guide row is hidden only by an OSM shop on the same floor of the zone (the floor the page uses), so a shop the two sides put on different floors shows twice until this is settled.
