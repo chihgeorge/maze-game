@@ -1036,11 +1036,11 @@ function selfCheck() {
     'ニューすしセンター': 'nyū sushi sentā', 'カフェ de クリエ': 'kafe de kurie', 'ひろしまIPPIN': 'hiroshima IPPIN', 'セブン-イレブン': 'sebun-irebun', 'らーめん　やまちゃん': 'rāmen yamachan', 'ｶﾌｪ': 'kafe', 'CoCo壱番屋': '', 'パン屋': '', 'Tools': '', 'カヶ': '', '': '' };
   const misread = Object.entries(reads).filter(([k, v]) => romaji(k) !== v).map(([k, v]) => `${k} → ${romaji(k)}, not ${v}`);
   check(!misread.length, `the reading of an all-kana name follows the page's Hepburn rules, and a name with kanji or without kana has none (${misread.join('; ')})`);
-  // Value: protects=a row of a place list carries the reading of an all-kana name on the name itself, CSS draws it under the name, and the name's own text stays the Japanese name; a name that has no reading drops one left on a reused element; fails_when=paintRows stops calling yomi, yomi keeps an old reading, or the style rule that draws data-yomi goes; why_new=no row had a second reading; seam=none; no_claim=the top line and the arrival panel (a screen check reads them), how the two lines fit a narrow row
+  // Value: protects=a row of a place list carries the reading of an all-kana name on the name itself, CSS draws it under the name, and the name's own text stays the Japanese name; a name that has no reading drops one left on a reused element; fails_when=paintRows stops calling yomi, yomi keeps an old reading, or the style rule that draws data-yomi goes; why_new=no row had a second reading; seam=none; no_claim=the top line and the arrival panel (a screen check reads them), how the two lines fit a narrow row; extended: fails_when paintRows reads the row's label (the name plus a landmark or a number) and not the name, so a landmark's kanji removes the reading
   {
-    const box = el('div'); paintRows(box, setLabels(['ローソン', '謎'].map(ja => pl(ja, { name: ja, shop: shop({ name: { ja } }) })), false), null, 'ローソン', () => {});
+    const box = el('div'); paintRows(box, setLabels(['ローソン', '謎'].map(ja => pl(`${ja}・北`, { name: ja, shop: shop({ name: { ja } }) })), false), null, 'ローソン', () => {});
     const n = box.querySelector('button span'), had = n?.dataset.yomi, rule = [...document.styleSheets].flatMap(sh => [...sh.cssRules]).find(r => /\[data-yomi\]:+after/.test(r.selectorText));  // read loosely: browsers may write the selector and the value back in their own way
-    check(n?.textContent === 'ローソン' && had === 'rōson' && yomi(n, '謎').dataset.yomi === undefined && rule?.style.content.includes('data-yomi') && rule.style.display === 'block',
+    check(n?.textContent === 'ローソン・北' && had === 'rōson' && yomi(n, '謎').dataset.yomi === undefined && rule?.style.content.includes('data-yomi') && rule.style.display === 'block',
       `a row shows the reading of an all-kana name under the name, and none for a name with kanji (${n?.textContent} / ${had}, left ${n?.dataset.yomi}, rule ${rule?.style.content})`);
   }
   const many = setLabels(Array.from({ length: 35 }, (_, i) => pl(`店${i}`)), false);
@@ -2474,17 +2474,18 @@ function begin(data, zones, anchors, buildings, outlines) {
     check(ui.route === 'ok' && map.floor !== gf && said.includes(`目的地（${floorName(gf)}）`) && said.includes('你在這裡？（估計）'), `the home map tags ${other.label} on another floor as 目的地（${floorName(gf)}） and the guessed start as 你在這裡？（估計） (route ${ui.route}, map ${floorName(map.floor)}, tags ${said.filter(t => /^(目的地|你在這裡)/.test(t)).join('/')})`);
     Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); $('planUi').scrollTop = 0;
   }
-  // Value: protects=on the flat map a shop is the icon of what it sells from 160 m across, with the Chinese word for its kind from 110 m, and neither when zoomed out further; fails_when=drawMap goes back to bare dots, draws the words at every zoom or never, or mapScene shows shops on the wide home map; why_new=no check read what the map draws for a shop; seam=none; no_claim=which shops keep a dot where they crowd (placeLabels has its own check), the Japanese names, the colours, a word that another label leaves no room for (so the near view passes when one of up to 8 shops shows it; the wider views must hold for all 8)
+  // Value: protects=on the flat map a shop is the icon of what it sells from 160 m across, with the Chinese word for its kind from 110 m, and neither when zoomed out further; fails_when=drawMap goes back to bare dots, draws the words at every zoom or never, or mapScene shows shops on the wide home map; why_new=no check read what the map draws for a shop; seam=none; extended: fails_when SHOP_SPAN drops under the second press of ＋ from the home map (156 m) or WORD_SPAN under the third (104 m), or no shop's Japanese name is written by its icon (the name's box clears the icon's by 1 px); no_claim=which shops keep a dot where they crowd (placeLabels has its own check), which names lose to crowding, the colours, a word that another label leaves no room for (so the near view passes when one of up to 8 shops shows it; the wider views must hold for all 8)
   {
     const onMap = [...world.data.shops, ...world.street], names = new Set(onMap.map(q => q.name.ja));  // a kind word that is also a shop's name would be found at every zoom
     const tried = onMap.filter(q => kindZh(q) && !names.has(kindZh(q)) && world.floors.includes(q.floor)).slice(0, 8);
     Object.assign(ui, { from: keepFrom, to: null }); plan();
-    const at = (q, span) => { Object.assign(map, mapAt, { floor: q.floor, cx: q.draw.x, cy: q.draw.y, span, follow: false, pin: true }); const w = words(); return { pics: w.pics, word: w.includes(kindZh(q)) }; };
-    const seen = tried.map(q => [at(q, 60), at(q, 120), at(q, 200)]), ok = seen.some(([near, mid]) => near.pics > 0 && near.word && mid.pics > 0) && seen.every(([, mid, far]) => !mid.word && far.pics === 0 && !far.word);
-    check(ok, `a shop on the flat map is an icon with its kind word at 60 m across, an icon alone at 120 m, and not drawn at 200 m (${seen.map(z => z.map(v => `${v.pics}${v.word ? '+word' : ''}`).join('/')).join(' ')})`);
+    const at = (q, span) => { Object.assign(map, mapAt, { floor: q.floor, cx: q.draw.x, cy: q.draw.y, span, follow: false, pin: true }); const w = words(); return { pics: w.pics, word: w.includes(kindZh(q)), name: w.includes(q.name.ja) }; };
+    const twice = HOME_SPAN / 1.5 / 1.5, thrice = twice / 1.5;  // the map after two and three presses of ＋ from the home map
+    const seen = tried.map(q => [at(q, thrice), at(q, twice), at(q, 200)]), ok = seen.some(([near, mid]) => near.pics > 0 && near.word && mid.pics > 0) && seen.some(([near]) => near.name) && seen.every(([, mid, far]) => !mid.word && far.pics === 0 && !far.word);
+    check(ok, `a shop on the flat map is an icon with its kind word after three presses of ＋ (${Math.round(thrice)} m across), an icon alone after two (${Math.round(twice)} m), and not drawn at 200 m; a shop's name is written by its icon (${seen.map(z => z.map(v => `${v.pics}${v.word ? '+word' : ''}${v.name ? '+name' : ''}`).join('/')).join(' ')})`);
     Object.assign(map, mapAt); plan();
   }
-  // Value: protects=a shop picked as the destination shows the icon of what it sells and its Chinese kind word on the wide home map, where no other shop is drawn; the top line and the arrival panel carry the reading of an all-kana name and drop it for the next name; fails_when=drawMap stops drawing the pin's icon or the word, paintHud or paintPanel stop calling yomi, or a reading stays on the top line after the destination is cleared; extended: fails_when the shop tapped in free walking loses its icon or word on a wide map, or its row loses the reading; why_new=the checks above read the 目的地 tag only, and no check read a reading on the screen; seam=none; no_claim=where the icon and the word sit, the walk layout's destination line, the rows of 附近的店
+  // Value: protects=a shop picked as the destination shows the icon of what it sells and its Chinese kind word on the wide home map, where no other shop is drawn; the top line and the arrival panel carry the reading of an all-kana name and drop it for the next name; fails_when=drawMap stops drawing the pin's icon or the word, paintHud or paintPanel stop calling yomi, or a reading stays on the top line after the destination is cleared; extended: fails_when the shop tapped in free walking loses its icon or word on a wide map, or its row loses the reading; why_new=the checks above read the 目的地 tag only, and no check read a reading on the screen; seam=none; extended: fails_when the walk's destination line loses the reading or keeps it with no destination, the 通道畫到這裡 heading gets one, a shop row or line of free walking loses it or puts it on the kind, floor or distance, or the tapped shop is drawn on another floor; no_claim=where the icon and the word sit, how the reading fits beside 改, the order of the rows (a part with no all-kana shop to read is skipped)
   {
     const dest = world.places.find(q => q.shop && q.at && kindZh(q.shop) && romaji(q.name) && routeParts(routeFor(world, keepFrom.node, q.node) ?? []).length);
     if (dest) {
@@ -2493,15 +2494,24 @@ function begin(data, zones, anchors, buildings, outlines) {
       Object.assign(ui, { from: keepFrom, to: dest }); plan(); Object.assign(map, mapAt, { follow: false }); const said = words(), top = $('hudText');
       const shown = bare.pics === 0 && said.pics === 1 && said.includes(kindZh(dest.shop)) && !bare.includes(kindZh(dest.shop));
       const read = top.textContent === `到 ${dest.name}` && top.dataset.yomi === romaji(dest.name);
-      ui.panel = 'info'; const arrived = paintPanel().dataset.yomi === romaji(dest.name); ui.panel = null; paintPanel();
+      ui.panel = 'info'; const arrived = paintPanel().dataset.yomi === romaji(dest.name); ui.panel = 'more'; const more = paintPanel().dataset.yomi === undefined; ui.panel = null; paintPanel();
+      paintWalk(); const going = $('destText').dataset.yomi === romaji(dest.name);  // extended: the walk's destination line
       ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
       Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); $('planUi').scrollTop = 0;
+      paintWalk(); const walkLine = going && $('destText').dataset.yomi === undefined;
       // extended: a shop tapped in free walking keeps its icon and word on a map too wide to draw shops, and its row in the panel carries the reading
       const keepRoam = { ...roam }; $('roam').click(); roam.shop = dest.shop; paintRoam();
       Object.assign(map, { floor: dest.shop.floor, cx: dest.shop.draw.x, cy: dest.shop.draw.y, span: 300, follow: false, pin: true }); const walked = words();
       const tapped = walked.pics === 1 && walked.includes(kindZh(dest.shop)) && $('roamNow').querySelector('button span:last-child')?.dataset.yomi === romaji(dest.name);
+      map.floor = world.floors.find(f => f !== dest.shop.floor); const away = words().pics;  // extended: the tapped shop is not drawn on another floor
+      // extended: the 附近的店 rows of a corridor point and the shop lines of a zone carry the reading on the name alone
+      const spot = Object.keys(world.N).find(id => world.nodeById[id].piece === undefined && nearby(world.data.shops, world.N[id], NEAR_M).slice(0, 12).some(x => romaji(x.shop.name.ja)));
+      const zone = Object.keys(world.zoneShops).find(z => world.zoneShops[z].some(q => romaji(q.name.ja)));
+      const named = () => { const box = $('roamNear'), ns = [...box.querySelectorAll('span:not([class])')]; return ns.some(n => n.dataset.yomi) && ns.every(n => n.dataset.yomi === (romaji(n.textContent) || undefined)) && !box.querySelector('[class][data-yomi]'); };
+      Object.assign(roam, { shop: null, at: spot, zone: null }); if (spot) paintRoam(); const rows = !spot || named();
+      Object.assign(roam, { at: null, zone }); if (zone) paintRoam(); const lines = !zone || named();
       plan(); Object.assign(roam, keepRoam); Object.assign(map, mapAt); $('planUi').scrollTop = 0;
-      check(ui.route === 'pick' && shown && read && arrived && tapped && top.dataset.yomi === undefined, `the picked shop ${dest.label} shows its icon and 「${kindZh(dest.shop)}」 on the home map, and its reading ${romaji(dest.name)} on the top line and the arrival panel; tapped in free walking it keeps both (icons ${bare.pics}/${said.pics}, word ${said.includes(kindZh(dest.shop))}, top line ${read}, panel ${arrived}, free walking ${tapped} with ${walked.pics} icon, left ${top.dataset.yomi})`);
+      check(ui.route === 'pick' && shown && read && arrived && more && walkLine && tapped && away === 0 && rows && lines && top.dataset.yomi === undefined, `the picked shop ${dest.label} shows its icon and 「${kindZh(dest.shop)}」 on the home map, and its reading ${romaji(dest.name)} on the top line and the arrival panel; tapped in free walking it keeps both (icons ${bare.pics}/${said.pics}, word ${said.includes(kindZh(dest.shop))}, top line ${read}, panel ${arrived}, free walking ${tapped} with ${walked.pics} icon, left ${top.dataset.yomi}; 通道畫到這裡 without one ${more}, walk line ${walkLine}, icons on another floor ${away}, 附近的店 rows ${rows}, zone lines ${lines})`);
     }
   }
   // Value: protects=a 定位我 reading moves the home start to the corridor it read, unless the start was set by hand while the reading was on its way; fails_when=findMe drops its ui.from !== from guard, or stops calling startAt on a moved fix; extended: fails_when findMe stops counting list picks (fromPicks), so picking the same start again while the reading is on its way lets the reading move it (rv18 adversarial-native#2); why_new=no check called findMe; the placeFromFix check covers only the decision; seam=none; no_claim=a real GPS fix, the poor/none/outside notes, a change of screen mid-flight
@@ -2580,14 +2590,15 @@ function begin(data, zones, anchors, buildings, outlines) {
     check(poor && out && timeout && hand && handErr, `a poor or outside 定位我 reading or a timeout on the home screen leaves the start alone and says why, and a reading or an error after a hand-set start leaves the map and its note (poor ${poor}, outside ${out}, timeout ${timeout}, hand ${hand}, error ${handErr}, note「${$('planNote').textContent}」)`);
     Object.assign(map, mapAt); ui.from = keepFrom; plan();
   }
-  // Value: protects=tapping a row of the destination list picks it: the chip let go, its name in the box, the route planned; fails_when=pickTo stops clearing the chip, filling #q or calling plan(); why_new=the checks above set ui.to and call plan() directly; seam=none; no_claim=typing in the box, row order
+  // Value: protects=tapping a row of the destination list picks it: the chip let go, its name in the box, the route planned; fails_when=pickTo stops clearing the chip, filling #q or calling plan(); why_new=the checks above set ui.to and call plan() directly; extended: fails_when drawMap gives a destination that is not a shop the icon head (a picture on the wide home map); seam=none; no_claim=typing in the box, row order, the pin's shape
   const chipB = $('chips').children[0], qWas = $('q').value, textWas = ui.text;
   if (chipB) {
     const on = ['noStairs', 'stepFree'].map(id => $(id).checked); $('noStairs').checked = $('stepFree').checked = false;
     Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null, chip: null }); plan();
     chipB.click(); const row = $('rows').querySelector('button'), name = row?.querySelector('span')?.textContent; row?.click();
-    check(!!row && ui.to?.label === name && ui.chip === null && $('q').value === name && ui.route !== 'pick' && $('rows').textContent === '' && chipB.getAttribute('aria-pressed') === 'false',
-      `a tap on a destination row picks it, lets the chip go and plans the route (${name}, route ${ui.route})`);
+    Object.assign(map, mapAt, { follow: false }); const plain = !ui.to?.shop && words().pics === 0;  // the first chip lists exits
+    check(!!row && plain && ui.to?.label === name && ui.chip === null && $('q').value === name && ui.route !== 'pick' && $('rows').textContent === '' && chipB.getAttribute('aria-pressed') === 'false',
+      `a tap on a destination row picks it, lets the chip go and plans the route, and an exit keeps the plain pin (${name}, route ${ui.route}, plain pin ${plain})`);
     Object.assign(ui, { to: null, chip: null, text: textWas }); $('q').value = qWas; Object.assign(map, mapAt); $('planUi').scrollTop = 0;
     ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
   }
