@@ -6,7 +6,7 @@ Run:
 The third file is the output of extract_corridor.py: its corridor nodes (underground, and the 1F and 2F pieces in "upper")
 that lie inside a building's outline are listed with the building, so the page can join that floor of the building to the drawn corridors.
 """
-import collections, datetime, json, sys
+import collections, datetime, json, re, sys, unicodedata
 from extract_corridor import AMENITIES, clean
 
 MIN_SHOPS = 1  # a building with fewer shops that carry a floor tag is left out (owner, 2026-12-04: keep small buildings too; was 5)
@@ -48,21 +48,35 @@ def named_buildings(dump):  # [(name, source, outline rings)], rings as (lat, lo
 
 def keep_official(out, old_buildings):
     """Shops taken by hand from an official floor guide carry "url"; a new run from OSM puts them back on their building floor.
-    shortcut: a building OSM renames or drops loses its official shops (printed below); keep the names in step if that happens."""
-    by_name = {b["name"]: b for b in out}
-    kept = lost = 0
+    A building is matched by its OSM id (source), which a rename does not change. A hand shop whose name OSM now has in the
+    same building is left out (dropped): the OSM entry is kept, as when the shops were added. Returns (kept, lost, dropped)."""
+    by_source = {b["source"]: b for b in out}
+    key = lambda s: re.sub(r"\s+", "", unicodedata.normalize("NFKC", s["name"]["ja"]))
+    kept = lost = dropped = 0
     for ob in old_buildings:
-        for level, shops in ob["floors"].items():
+        b = by_source.get(ob.get("source"))
+        osm = {key(s) for shops in (b["floors"].values() if b else []) for s in shops if "url" not in s}
+        for level, shops in ob.get("floors", {}).items():
             hand = [s for s in shops if "url" in s]
-            if ob["name"] not in by_name:
+            if not b:
                 lost += len(hand)
                 continue
-            floors = by_name[ob["name"]]["floors"]
-            floors[level] = sorted(floors.get(level, []) + hand, key=lambda s: s["name"]["ja"])
-            kept += len(hand)
-    for b in by_name.values():
+            new = [s for s in hand if key(s) not in osm]
+            dropped += len(hand) - len(new)
+            b["floors"][level] = sorted(b["floors"].get(level, []) + new, key=lambda s: s["name"]["ja"])
+            kept += len(new)
+    for b in out:
         b["floors"] = dict(sorted(b["floors"].items(), key=lambda kv: int(kv[0])))
-    return kept, lost
+    return kept, lost, dropped
+
+
+def _check_keep_official():  # self-check on a tiny fixture: kept, renamed, dropped as a duplicate, lost with its building, floor order
+    shop = lambda name, url=None: {"name": {"ja": name}, **({"url": url} if url else {})}
+    out = [{"name": "A2", "source": "s1", "floors": {"1": [shop("b"), shop("ﾛ ｰ")]}}]
+    old = [{"name": "A", "source": "s1", "floors": {"-1": [shop("x", "u")], "1": [shop("a", "u"), shop("ロー", "u")]}},
+           {"name": "Gone", "source": "s2", "floors": {"1": [shop("y", "u")]}}]
+    assert keep_official(out, old) == (2, 1, 1), "keep_official counts"
+    assert list(out[0]["floors"]) == ["-1", "1"] and [s["name"]["ja"] for s in out[0]["floors"]["1"]] == ["a", "b", "ﾛ ｰ"], "keep_official places"
 
 
 def main(src, dst, corridors="data/umeda-underground.json"):
@@ -129,12 +143,15 @@ def main(src, dst, corridors="data/umeda-underground.json"):
             b["name"] += f"（{t.get('addr:neighbourhood') or t.get('addr:quarter') or b['source'].replace('OpenStreetMap ', 'OSM ')}）"
     assert len({b["name"] for b in out}) == len(out), "two buildings share a name"
     assert any(b["name"] == "大阪駅前第1ビル" and "-2" in b["floors"] for b in out), "大阪駅前第1ビル B2 is missing"
+    _check_keep_official()
     try:
-        old = json.load(open(dst))["buildings"]
-    except (OSError, ValueError, KeyError):
+        old = json.load(open(dst))["buildings"]  # a corrupt or odd file raises: it may hold hand-entered shops
+    except FileNotFoundError:
         old = []
-    kept, lost = keep_official(out, old)
-    print(f"official shops kept {kept}" + (f", LOST {lost}: their building is gone from the OSM list" if lost else ""))
+    kept, lost, dropped = keep_official(out, old)
+    print(f"official shops kept {kept}, left out because OSM now has the name {dropped}")
+    if lost:
+        sys.exit(f"{lost} official shops would be lost: their building (by OSM id) is gone from the OSM list. {dst} was not written.")
 
     result = {
         "licence": "ODbL 1.0 (derived from OpenStreetMap). © OpenStreetMap contributors. https://www.openstreetmap.org/copyright",

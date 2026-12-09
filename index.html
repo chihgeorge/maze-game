@@ -557,7 +557,7 @@ const KIND_ZH = {
   mobile_phone: '手機', sports: '運動用品', outdoor: '戶外用品', fishing: '釣具', houseware: '生活用品', furniture: '家具', interior_decoration: '家飾', pottery: '陶器',
   art: '藝術品', pet: '寵物', bank: '銀行', atm: 'ATM', post_office: '郵局', ticket: '售票', lottery: '彩券', travel_agency: '旅行社', pawnbroker: '當鋪',
   gold_buyer: '收購金飾', repair: '修理', psychic: '占卜', tobacco: '菸', erotic: '成人用品', toilets: '廁所',
-  fresh_food: '生鮮', fine_food: '酒和名產',  // not OSM kinds: two headings of the official food-floor guides (生鮮; リカー・銘店) that no OSM kind covers
+  fresh_food: '生鮮', fine_food: '名店食品',  // not OSM kinds: two headings of the official food-floor guides (生鮮; リカー 和洋酒・銘店・し好品, mostly tea, coffee and other food) that no OSM kind covers
 };
 // Other names visitors type for a building or station, keyed by its zone facility name. Search words only: the row shows the real name and the first of these.
 // Sources: osakastationcity.com/guide/ (大丸梅田店 in South Gate, ルクア in North Gate, the name JR大阪駅); post.japanpost.jp/enjoy/realestate/01.html (KITTE大阪 in JPタワー大阪);
@@ -1962,7 +1962,8 @@ function paintRoam() {
   if (!node || up) {
     if (!node && !links.children.length) now.append(el('p', { className: 'none', textContent: '這一區沒有已知的連接。' }));
     for (const shop of inZone) near.append(el('p', { className: 'line' }, token(shop), yomi(el('span', { textContent: shop.name.ja }), shop.name.ja), el('span', { className: 'cat', textContent: kindZh(shop) })));
-    if (inZone.length) near.append(el('p', { className: 'note', textContent: '店的名單來自 OpenStreetMap，可能不全，也可能已經換店。' }));
+    const fromGuide = inZone.filter(s => s.url).length, from = !fromGuide ? 'OpenStreetMap' : fromGuide === inZone.length ? '店家官網的樓層指南' : 'OpenStreetMap 和店家官網的樓層指南';
+    if (inZone.length) near.append(el('p', { className: 'note', textContent: `店的名單來自 ${from}，可能不全，也可能已經換店。` }));
     return;
   }
   const ways = world.exitsAt[roam.at];
@@ -2393,8 +2394,10 @@ function begin(data, zones, anchors, buildings, outlines) {
   // Value: protects=each shop taken from an official floor guide (it carries url in data/umeda-buildings.json) is a place on its building floor, found by its name and by its Chinese kind word;
   //   fails_when=buildingZones or buildPlaces drops an entry, its kind has no KIND_ZH word, or matchRows stops reading the name or cat; why_new=the kind-word checks above test OSM shops only and zone_reach.js counts shops but never searches;
   //   seam=none; no_claim=that the shop is still there, or where on the floor it is (these entries have no point); an older saved buildings file has no such entry, and then nothing is tested
+  //   Each place is searched on its own: on the full list a broad word such as 甜點 has more matches than the 30 rows shown.
   const official = (buildings?.buildings ?? []).flatMap(b => Object.values(b.floors).flat()).filter(s => s.url), officialPlaces = world.places.filter(p => p.shop?.url);
-  check(!world.zones || officialPlaces.length === official.length && officialPlaces.every(p => p.cat && matchRows([p], null, p.name).rows.length && matchRows([p], null, p.cat).rows.length), 'every shop from an official floor guide is a place, and its name and its Chinese kind word find it');
+  const placed = new Set(officialPlaces.map(p => p.shop.source));
+  check(!world.zones || officialPlaces.length === official.length && official.every(s => placed.has(s.source)) && officialPlaces.every(p => p.cat && matchRows([p], null, p.name).rows.length && matchRows([p], null, p.cat).rows.length), 'every shop from an official floor guide is a place, and its name and its Chinese kind word find it');
   ui.from = world.starts.find(p => p.name === START_NAME) ?? world.starts[0];
   ui.to = null;  // a first visit opens on the map round the start, with no route: the newcomer picks where to go
   ui.fromText = $('fromQ').value = ui.from.label;
