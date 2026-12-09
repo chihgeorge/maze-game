@@ -21,6 +21,15 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 - The canvas credit 「© OpenStreetMap」 at the bottom left of the map draws over exit labels such as 出口D-33, on the home map and the free-walk map. Found by /qa on 2026-12-08 (low).
 - 11 of 365 starts have no point on the home map, so picking one draws no green dot and the map stays where it was. They are zones joined only by connectors, with no corridor node and no building outline (for example 地上 1F, 阪神大阪梅田駅 東口 B2, 御堂筋線梅田駅 北改札前 B1). Borrowing a neighbour's point would put 你在這裡 in the wrong place; the fix is a sourced point for each zone. Found by the /gstack-ship coverage audit on 2026-12-08.
 
+## After 看附近街景 and 拍這裡 (2026-12-08)
+
+Not in that change; each needs its own decision.
+
+- Upload a player's pixel picture and show it to other players. Needs moderation, terms, a takedown contact, and a look at each facility's photo rules; today a picture never leaves the phone.
+- A fixed colour palette for a stronger pixel look. Today the picture keeps the photo's own colours at 64 px.
+- Several pictures for one place, or one for each direction. Today a new photo replaces the old one.
+- Landmark pictures drawn by the project itself. They fall under the rule on shop pictures (no trademark risk); a player's own photo does not.
+
 ## Skipped on purpose
 
 - E11 Vibration at each turn. iOS Safari has no vibration API, so half the phones would get nothing.
