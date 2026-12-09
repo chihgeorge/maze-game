@@ -21,6 +21,20 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 - The canvas credit 「© OpenStreetMap」 at the bottom left of the map draws over exit labels such as 出口D-33, on the home map and the free-walk map. Found by /qa on 2026-12-08 (low).
 - 10 of 365 starts have no point on the home map, so picking one draws no green dot and the map stays where it was. Since 2026-12-08 the 你在 line says so (「這裡還沒有地圖位置」), and the summary says so when such a place is the destination (44 of 1,530 places). They are zones joined only by connectors, with no corridor node and no building outline. Borrowing a neighbour's point would put 你在這裡 in the wrong place; the fix is a sourced point for each zone. Found by the /gstack-ship coverage audit on 2026-12-08. 2026-12-08: ヨドバシ梅田タワー周りの上空デッキ 2F got one (`zone_points` in `data/umeda-zone-anchors.json`: the OSM node where Bデッキ meets the tower). Left, with the reason: 地上 1F is the whole street, not one spot; 御堂筋線梅田駅 北改札前 B1, 阪神大阪梅田駅 東口 B2 and 阪急百貨店への通路 B1 have no OSM feature that names them and no official page that states a position (the city's text version gives only turn-by-turn walks, and live Overpass was down on 2026-12-08, so only the OSM API map call and the local dump were searched); ACTⅢ, 老松ビル and 第二渋観ビル (1F and 2F each) have OSM outlines, but they lie 100 m to 300 m outside the corridor box that the map is held to, so a dot there would be off the map.
 
+## After 看附近街景 and 拍這裡 (2026-12-08)
+
+Not in that change; each needs its own decision.
+
+- Upload a player's pixel picture and show it to other players. Needs moderation, terms, a takedown contact, and a look at each facility's photo rules; today a picture never leaves the phone.
+- A fixed colour palette for a stronger pixel look. Today the picture keeps the photo's own colours at 64 px.
+- Several pictures for one place, or one for each direction. Today a new photo replaces the old one.
+- Landmark pictures drawn by the project itself. They fall under the rule on shop pictures (no trademark risk); a player's own photo does not.
+- Pictures live only in this browser's storage: no list, no export, no delete-all, no cap. They share the storage limit with answers and walked stretches (reviewers estimate that 130 to 230 pictures fill Safari's; not measured), and Safari may clear a site's storage after seven days of use without a visit (from WebKit's notes; not measured). Cheap options: a 存下這張 download link, a cap with a message. (review rv-real1: red-team#1, adversarial-native#2)
+- Layout, the owner's call: at 375x812 the free-walking low panel is 162 px without the block, 246 px with it and 376 px with a picture (46% of the screen); on a 553 px tall screen the picture is reached by scrolling the panel. In a playing walk the list under the block moves when the walk passes a place with a picture. Options: a 44 px thumbnail; no picture while the walk plays. (review rv-real1: specialist-batched#1, adversarial-native#4)
+- Try 看附近街景 and 拍這裡 once on a real phone before 2026-12-19: whether the link opens the Google Maps app, and whether the page is still there when the camera closes. A phone short of memory may reload the page; the walk is not stored, so the player would be back on the home screen without the photo. (review rv-real1: adversarial-native#6)
+- The wait for a photo (`takeShot`) and the file input's handler have no load-time check: the checks do not wait. (review rv-real1: specialist-batched#2)
+- Two tabs saving a photo within milliseconds can lose one: `saveShot` reads the whole store and writes it back, as `saveRecord` does. One person on one phone is very unlikely to hit it; the owner ruled it a note (2026-12-08). A fix needs a merge on the `storage` event or a lock. (review rv-real5: outside-voice#1, `index.html:2083:race`)
+
 ## Skipped on purpose
 
 - E11 Vibration at each turn. iOS Safari has no vibration API, so half the phones would get nothing.
