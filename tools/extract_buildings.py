@@ -6,7 +6,7 @@ Run:
 The third file is the output of extract_corridor.py: its corridor nodes (underground, and the 1F and 2F pieces in "upper")
 that lie inside a building's outline are listed with the building, so the page can join that floor of the building to the drawn corridors.
 """
-import collections, datetime, json, re, sys, unicodedata
+import collections, contextlib, datetime, io, json, re, sys, unicodedata
 from extract_corridor import AMENITIES, clean
 
 MIN_SHOPS = 1  # a building with fewer shops that carry a floor tag is left out (owner, 2026-12-04: keep small buildings too; was 5)
@@ -80,7 +80,9 @@ def _check_keep_official():  # self-check on a tiny fixture: kept, renamed, drop
     old = [{"name": "A", "source": "s1", "floors": {"10": [shop("z", "u")], "-1": [shop("x", "u")], "1": [shop("a", "u"), shop("ロー", "u")],
                                                        "2": [shop("ロー", "u")], "-2": [shop("w", "u")]}},
            {"name": "Gone", "source": "s2", "floors": {"1": [shop("y", "u")]}}]
-    assert keep_official(out, old) == (5, 1, 1), "keep_official counts"
+    with contextlib.redirect_stderr(io.StringIO()):  # the fixture's own drop line is not a real one
+        counts = keep_official(out, old)
+    assert counts == (5, 1, 1), "keep_official counts"
     assert list(out[0]["floors"]) == ["-2", "-1", "1", "2", "10"] and [s["name"]["ja"] for s in out[0]["floors"]["1"]] == ["a", "b", "ﾛ ｰ"], "keep_official places"
 
 
