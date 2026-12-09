@@ -25,6 +25,8 @@ const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
 const errors = [];
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', e => errors.push('uncaught: ' + e.message));
+const missing = [];  // every failed load except api/answers: a missing data file would make the page skip the checks that need it
+page.on('response', r => { if (r.status() >= 400 && !new URL(r.url()).pathname.endsWith('/api/answers')) missing.push(`${r.status()} ${r.url()}`); });
 let result;
 try {
   await page.goto(url);
@@ -34,8 +36,8 @@ try {
   await browser.close();
   server.close();
 }
-// api/answers 404s here (static server); that fetch is caught by the page, but the browser still logs the failed load.
-const real = errors.filter(e => !/Failed to load resource.*404/.test(e));
+// The browser logs every failed load as a console error without its URL; failed loads are judged by URL in missing instead.
+const real = errors.filter(e => !/^Failed to load resource/.test(e)).concat(missing);
 console.log(result.tally);
 const tallyErrors = Number(/error (\d+)/.exec(result.tally)?.[1] ?? NaN);
 if (result.checkFailed || tallyErrors !== 0 || real.length) {
