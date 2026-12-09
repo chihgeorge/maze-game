@@ -1928,7 +1928,7 @@ async function compass() {
   try { if (typeof DeviceOrientationEvent?.requestPermission === 'function' && await DeviceOrientationEvent.requestPermission() !== 'granted') return gpsSay('沒有指南針的權限。其他功能照常可用。'); }
   catch { return gpsSay('這台裝置開不了指南針。'); }
   let drawn = 0;
-  const on = e => { const h = headingOf(e); if (h === null) return; map.heading = h; drawn ||= requestAnimationFrame(() => { drawn = 0; if (mapOn() && !walk.playing) render(); }); };
+  const on = e => { const h = headingOf(e); if (h === null) return; map.heading = h; drawn ||= requestAnimationFrame(() => { drawn = 0; if (mapOn() && !walk.playing && ui.layout !== 'plan') render(); }); };  // the home screen draws no heading
   const names = ['deviceorientationabsolute', 'deviceorientation'];
   for (const n of names) addEventListener(n, on);
   const mine = compassOff = () => { for (const n of names) removeEventListener(n, on); };
@@ -1987,9 +1987,9 @@ function planTap(x, y, W, H) {
   const e = segs[hit.i].edge, id = hit.f < 0.5 ? e.from : e.to;  // the end of the line nearer the tap
   startAt(id, `出發地改成你點的位置（${floorName(Math.round(world.N[id].h / FLOOR_H))}）。`);  // a stair line's far end is on another floor
 }
-// The top line lets every touch through to the map (pointer-events: none), so a pan can start on it; a tap on it is not a tap on the map under it (rv22 adversarial-native#4).
+// The top line lets every touch through to the map (pointer-events: none), so a pan can start on it; on the home screen a tap on it is not a tap on the map under it (rv22 adversarial-native#4). Free walking keeps every tap: one anywhere stops the walker (rv23 specialist-batched#3).
 function onHud(x, y) { const v = $('view').getBoundingClientRect(), h = $('hud').getBoundingClientRect(); return x >= h.left - v.left && x <= h.right - v.left && y >= h.top - v.top && y <= h.bottom - v.top; }
-function viewTap(x, y, W, H) { if (!onHud(x, y)) return ui.layout === 'plan' ? planTap(x, y, W, H) : mapTap(x, y, W, H); }
+function viewTap(x, y, W, H) { if (ui.layout !== 'plan') return mapTap(x, y, W, H); if (!onHud(x, y)) return planTap(x, y, W, H); }
 // The flat map uses the part of the view that the panel does not cover: the panel's real height, at most 45 % of the view.
 const viewSize = () => { const v = $('view'), h = v.clientHeight; return [v.clientWidth, h - (mapOn() ? Math.min(sheet().offsetHeight, h * 0.46) : 0)]; };
 const PANEL = ['low', 'half', 'full'], PANEL_WORD = { low: '低', half: '中', full: '高' };
@@ -2229,7 +2229,7 @@ function begin(data, zones, anchors, buildings, outlines) {
     let a; [touch, a] = gesture(touch, { type, id: e.pointerId, x: e.clientX - box.left, y: e.clientY - box.top, t: e.timeStamp }, gestureMode());
     act(a);
   });
-  if (window.ResizeObserver) new ResizeObserver(refitPanel).observe($('planUi'));
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!refitPanel() && ui.layout === 'plan' && mapOn()) render(); }).observe($('planUi'));  // no fitted route: the map is still drawn again for the height the panel leaves (the credit line arrives after the first draw, rv23 adversarial-native#4)
   let fitW = innerWidth;
   window.addEventListener('resize', () => { if (innerWidth !== fitW && ui.layout === 'plan' && ui.route === 'ok' && mapOn()) fitRoute(); fitW = innerWidth; render(); });  // a turned phone refits the route; a keyboard opening (height only) keeps the user's pan and zoom
   $('copy').addEventListener('click', async () => {
@@ -2246,6 +2246,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   // The screen checks below drive the page (taps, resizes, renders) and took most of begin() (rv17 adversarial-native#2, red-team#1): they run once the first screen is usable, on every load.
   // Being one synchronous block, nothing the player does runs in the middle of it; it borrows ui, map and the boxes and hands them back as it found them.
   const screenChecks = () => {
+  render();  // the panel may have grown since the last draw (the credit line on a tall screen): the checks compare with a drawn screen, or 2560x1440 gave a false 自我檢查沒過 (rv23 adversarial-native#4)
   const mapAt = { ...map }, uiAt = { ...ui }, roamAt = { ...roam }, boxesAt = ['q', 'fromQ'].map(id => $(id).value), switchesAt = ['noStairs', 'stepFree'].map(id => $(id).checked);
   const scrollAt = $('planUi').scrollTop, focusAt = document.activeElement;
   try {  // the checks below stay at this indent; the finally gives a check that throws the first screen back, not the state it borrowed
@@ -2343,13 +2344,15 @@ function begin(data, zones, anchors, buildings, outlines) {
   if (off) planTap(off.x, off.y, tw, th);
   const missed = !off || ui.from === keepFrom && $('planNote').textContent.startsWith('那裡沒有收錄的通道');
   check(near1 && near2 && at1?.x === near1.x && at1?.y === near1.y && at2?.x === near2.x && at2?.y === near2.y && missed, `a tap on the home map starts at the nearer end of the corridor line, and a tap off every line changes nothing (ends ${!!near1}/${!!near2}, miss ${missed})`);
-  // Value: protects=a tap on the top line (「你想去哪？在下面選」) is not a map tap: it neither moves the start nor says the spot has no corridor, while a tap just under the line is still the map's; fails_when=viewTap stops asking onHud, or onHud measures another box; why_new=the tap checks above call planTap directly, and the top line lets every tap through to the map (rv22 adversarial-native#4); seam=none; no_claim=the pointer and gesture path that turns a finger into a tap, free walking's map
+  // Value: protects=a tap on the top line (「你想去哪？在下面選」) is not a map tap: it neither moves the start nor says the spot has no corridor, while a tap just under the line is still the map's; fails_when=viewTap stops asking onHud, or onHud measures another box; extended: fails_when viewTap holds back a tap in free walking (a tap on the 走路中 line stopped the walker before, rv23 specialist-batched#3), or the CSS rule hiding 指南針 on the home screen is dropped (rv23 specialist-batched#2); why_new=the tap checks above call planTap directly, and the top line lets every tap through to the map (rv22 adversarial-native#4); seam=none; no_claim=the pointer and gesture path that turns a finger into a tap, what free walking does with the tap, the compass caption on the canvas
   {
     Object.assign(map, mapAt); ui.from = keepFrom; $('planNote').textContent = '';
     const v = $('view').getBoundingClientRect(), h = $('hud').getBoundingClientRect(), hx = (h.left + h.right) / 2 - v.left, [W, H] = viewSize();
     viewTap(hx, (h.top + h.bottom) / 2 - v.top, W, H); const quiet = ui.from === keepFrom && $('planNote').textContent === '';
     viewTap(hx, h.bottom - v.top + 40, W, H); const under = ui.from !== keepFrom || $('planNote').textContent !== '';
-    check(h.width > 0 && quiet && under, `a tap on the top line leaves the start and the note alone, and a tap 40 px under it is a map tap (line ${Math.round(h.width)}x${Math.round(h.height)}, quiet ${quiet}, under ${under})`);
+    const real = mapTap; let roamTaps = 0; mapTap = () => { roamTaps++; }; ui.layout = 'roam'; try { viewTap(hx, (h.top + h.bottom) / 2 - v.top, W, H); } finally { mapTap = real; ui.layout = 'plan'; }  // extended: free walking still takes a tap on the top line (it stops the walker)
+    const bare = ['compass', 'findMe'].every(id => getComputedStyle($(id)).display === 'none');  // extended: the home screen offers neither 指南針 nor the map's own 定位我
+    check(h.width > 0 && quiet && under && roamTaps === 1 && bare, `a tap on the top line leaves the start and the note alone, a tap 40 px under it is a map tap, free walking takes a tap on the line, and the home screen shows no 指南針 (line ${Math.round(h.width)}x${Math.round(h.height)}, quiet ${quiet}, under ${under}, free walking ${roamTaps}, hidden ${bare})`);
     ui.from = keepFrom; $('planNote').textContent = '';
   }
   // Value: protects=a tap near the far end of a line that joins two floors names the floor the start moved to; fails_when=planTap builds its note from the shown floor again; why_new=the tap check above reads the start, not the note; seam=none; no_claim=lines that join floors over a zone link
