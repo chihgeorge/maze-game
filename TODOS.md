@@ -173,7 +173,7 @@ Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 - An OSM shop counts in its buildings-file zone and in its nearest corridor node's zone, so one OSM row can stand for a guide shop in each of two zones (the load-time check uses the same rule and cannot catch it). Count only the buildings-file zone when there is one, after checking which shops that moves.
 - When two guide shops share a name, which one OSM stands for follows list order, not where the OSM shop is.
 - The load-time check searches for one guide shop per zone; a non-array `shops` value would stop the rest of begin().
-- `docs/coverage.md` counts the 86 guide shops in 建物樓層店家 (zone_reach), including the ones the page hides because OSM has them; `tools/coverage.py` D does not count guide shops at all.
+- `docs/coverage.md` counts the 256 guide shops (86 of ディアモール, 170 of ホワイティうめだ) in 建物樓層店家 (zone_reach), including the ones the page hides because OSM has them; `tools/coverage.py` D does not count guide shops at all.
 
 ## Left open by the review of 2026-12-09 (ホワイティうめだ guide shops)
 
