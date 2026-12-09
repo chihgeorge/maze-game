@@ -34,7 +34,27 @@
   "osakametro-m16-exits": "Osaka Metro 御堂筋線梅田駅 出口案内 (subway.osakametro.co.jp/station_guide/M/m16/map.php)。2026-12-04 閲覧。事実のみ記録",
   "jr-west-osaka-premises": "JR西日本 JRおでかけネット 大阪駅 構内図 (eki.jr-odekake.net/premises?id=0610130、PDF 版は 2026年1月14日時点)。2026-12-04 閲覧。事実のみ記録",
   "daimaru-umeda-floor-maps": "大丸梅田店 フロアマップ B1・1F (daimaru.co.jp/umedamise/floor、2026/12/1時点)。2026-12-04 閲覧。エレベーターの位置と階のみ記録、店舗一覧は写していない",
-  "gfo-sc-floor-maps": "グランフロント大阪 ショップ＆レストラン フロアマップ (gfo-sc.jp/information/floor、南館 B1F〜9F・北館 B1F〜6F と 9F)。2026-12-07 閲覧。エレベーターとエスカレーターの名前と描かれている階のみ記録、店舗一覧は写していない"
+  "gfo-sc-floor-maps": "グランフロント大阪 ショップ＆レストラン フロアマップ (gfo-sc.jp/information/floor、南館 B1F〜9F・北館 B1F〜6F と 9F)。2026-12-07 閲覧。エレベーターとエスカレーターの名前と描かれている階のみ記録、店舗一覧は写していない",
+  "ekimae1-tenant-guide": "大阪駅前第1ビル運営協議会「入居のご案内」(1bld.com/dl/pdf/nyukyo_annai.pdf、令和6年11月改定)。2026-12-07 閲覧。エレベーターとエスカレーターの停止階・運転時間・出入口の時間のみ、自分の言葉で記録",
+  "ekimae2-tenant-guide": "大阪駅前第2ビル管理事務所「入居のご案内」(ekimae2.jp、文書に日付なし、掲載は 2024-11)。2026-12-07 閲覧。エレベーターとエスカレーターの停止階・運転時間のみ、自分の言葉で記録",
+  "ekimae3-tenant-guide": "大阪駅前第3ビル区分所有者協議会「入居のご案内」(ekimae3.jp/pdf/tenant_guide.pdf、文書に日付なし)。2026-12-07 閲覧。エレベーターとエスカレーターの停止階・運転時間のみ、自分の言葉で記録",
+  "ekimae4-tenant-guide": "大阪駅前第4ビル運営協議会「入居のご案内」(ekimae4.jp、2021年9月改定)。2026-12-07 閲覧。エレベーターとエスカレーターの停止階・運転時間のみ、自分の言葉で記録",
+  "heartfulweb-ekimae2": "大阪ハートフルウェブ 施設情報「梅田市税事務所」「総合生涯学習センター」(osaka-heartfulweb.jp)。ページに日付なし。2026-12-07 閲覧。事実のみ記録",
+  "fukoku-floor-maps": "大阪富国生命ビル 公式サイト ショップ＆レストランのフロアマップ B2F・1F (fukoku-fs.jp/shop.html)。2026-12-07 閲覧。エスカレーター・エレベーター・出入口の表記のみ記録、店舗一覧は写していない",
+  "osaka-info-hep-five": "大阪観光局 ユニバーサルツーリズム「HEP FIVE」(osaka-info.jp/special/universal/tourism/hep-five/)。ページに日付なし、計測は HEP FIVE 公式のものではないと書かれている。2026-12-07 閲覧。事実のみ記録",
+  "enjoy-okk-hep-wheel": "Enjoy! OSAKA KYOTO KOBE「HEP FIVE観覧車のレビュー」(enjoy-osaka-kyoto-kobe.com、2026-03-31)。2026-12-07 閲覧。事実のみ、自分の言葉で記録",
+  "yahoo-transit-osaka": "Yahoo!路線情報 大阪駅 駅情報 (transit.yahoo.co.jp/station/top/25853)。ページに日付なし、古い施設名が残っている。2026-12-07 閲覧。事実のみ記録",
+  "osc-floor-guide": "大阪ステーションシティ フロアガイド (osakastationcity.com/guide/、1F・2F・3F・5F の図)。2026-12-07 閲覧。エスカレーター・エレベーターの記号と行き先の表記のみ記録、店舗一覧は写していない",
+  "osaka-city-bf-umeda02-3": "大阪市 梅田地区バリアフリーマップ 駅周辺③（JR大阪駅周辺）(city.osaka.lg.jp、2026年6月更新、CC BY 4.0)。2026-12-07 閲覧。エレベーターの番号と結ぶ階のみ記録",
+  "lucua-floor-maps": "ルクア大阪 フロアマップ (lucua.jp/floormap/、ルクアとルクア イーレの B2F〜10F)。2026-12-07 閲覧。エレベーターの名前と描かれている階のみ記録、店舗一覧は写していない",
+  "osaka-info-lucua": "大阪観光局 ユニバーサルツーリズム「ルクア大阪」(osaka-info.jp/special/universal/tourism/lucua-osaka/)。ページに日付なし。2026-12-07 閲覧。事実のみ記録",
+  "hankyu-umeda-map-2026": "阪急電鉄 大阪梅田駅 構内図 (hankyu.co.jp/station/pdf/map/umeda.pdf、図の日付 2026.09)。2026-12-07 閲覧。エレベーターの番号と図に書かれた停止階のみ記録",
+  "hankyu-umeda-ev-2019": "阪急電鉄「大阪梅田駅 エレベーター乗り場ご案内」(hankyu.co.jp/station/pdf/umed_ev1912.pdf、2019-12)。2026-12-07 閲覧。エレベーターの番号と停止階のみ記録",
+  "hanshin-dept-service": "阪神梅田本店「サービスのご案内」(hanshin-dept.jp/hshonten/service/)。2026-12-07 閲覧。車いす優先エレベーターの号機と停止階のみ、自分の言葉で記録",
+  "avwatch-yodobashi-2017": "AV Watch 記事 (2017-06-14, av.watch.impress.co.jp/docs/news/1065155.html)。事業者発表の報道。2026-12-07 閲覧。事実のみ記録",
+  "osaka-city-bf-umeda05-3": "大阪市 梅田地区バリアフリーマップ 地下ルート及び歩道橋の詳細情報③ (city.osaka.lg.jp、2026年7月更新、CC BY 4.0)。2026-12-07 閲覧。デッキの描かれ方とエレベーターの番号のみ記録",
+  "osakametro-m16-map": "Osaka Metro 御堂筋線梅田駅 駅構内図 PDF (subway.osakametro.co.jp/station_guide/station/、M16 梅田 構内図 1)。2026-12-07 閲覧。北改札コンコースの出口番号と行き先の表示のみ記録",
+  "osaka-city-bf-text-2025": "大阪市 梅田地区バリアフリーマップ テキスト版 (city.osaka.lg.jp、2025-09-03 調査)。2026-12-07 閲覧。経路の手段のみ自分の言葉で記録"
  },
  "zones": [
   {
@@ -312,6 +332,171 @@
   {
    "id": "gfo-north-9f",
    "facility": "グランフロント大阪 北館",
+   "floor": "9F"
+  },
+  {
+   "id": "ekimae1-1f",
+   "facility": "大阪駅前第1ビル",
+   "floor": "1F"
+  },
+  {
+   "id": "ekimae2-1f",
+   "facility": "大阪駅前第2ビル",
+   "floor": "1F"
+  },
+  {
+   "id": "ekimae2-2f",
+   "facility": "大阪駅前第2ビル",
+   "floor": "2F"
+  },
+  {
+   "id": "ekimae3-1f",
+   "facility": "大阪駅前第3ビル",
+   "floor": "1F"
+  },
+  {
+   "id": "ekimae3-2f",
+   "facility": "大阪駅前第3ビル",
+   "floor": "2F"
+  },
+  {
+   "id": "ekimae4-1f",
+   "facility": "大阪駅前第4ビル",
+   "floor": "1F"
+  },
+  {
+   "id": "ekimae4-2f",
+   "facility": "大阪駅前第4ビル",
+   "floor": "2F"
+  },
+  {
+   "id": "fukoku-1f",
+   "facility": "大阪富国生命ビル",
+   "floor": "1F"
+  },
+  {
+   "id": "hep5-1f",
+   "facility": "HEP FIVE",
+   "floor": "1F"
+  },
+  {
+   "id": "hep5-4f",
+   "facility": "HEP FIVE",
+   "floor": "4F"
+  },
+  {
+   "id": "hep5-5f",
+   "facility": "HEP FIVE",
+   "floor": "5F"
+  },
+  {
+   "id": "hep5-6f",
+   "facility": "HEP FIVE",
+   "floor": "6F"
+  },
+  {
+   "id": "hep5-7f",
+   "facility": "HEP FIVE",
+   "floor": "7F"
+  },
+  {
+   "id": "osaka-st-5f",
+   "facility": "大阪駅",
+   "floor": "5F"
+  },
+  {
+   "id": "northgate-b2",
+   "facility": "ノースゲートビルディング",
+   "floor": "B2"
+  },
+  {
+   "id": "northgate-5f",
+   "facility": "ノースゲートビルディング",
+   "floor": "5F"
+  },
+  {
+   "id": "northgate-7f",
+   "facility": "ノースゲートビルディング",
+   "floor": "7F"
+  },
+  {
+   "id": "northgate-8f",
+   "facility": "ノースゲートビルディング",
+   "floor": "8F"
+  },
+  {
+   "id": "northgate-9f",
+   "facility": "ノースゲートビルディング",
+   "floor": "9F"
+  },
+  {
+   "id": "northgate-10f",
+   "facility": "ノースゲートビルディング",
+   "floor": "10F"
+  },
+  {
+   "id": "hankyu-st-1f",
+   "facility": "大阪梅田",
+   "floor": "1F"
+  },
+  {
+   "id": "hankyu-st-2f",
+   "facility": "大阪梅田",
+   "floor": "2F"
+  },
+  {
+   "id": "yodobashi-2f",
+   "facility": "ヨドバシ梅田タワー",
+   "floor": "2F"
+  },
+  {
+   "id": "yodobashi-deck-2f",
+   "facility": "ヨドバシ梅田タワー周りの上空デッキ",
+   "floor": "2F"
+  },
+  {
+   "id": "twin-south-b1",
+   "facility": "大阪梅田ツインタワーズ・サウス",
+   "floor": "B1"
+  },
+  {
+   "id": "twin-south-1f",
+   "facility": "大阪梅田ツインタワーズ・サウス",
+   "floor": "1F"
+  },
+  {
+   "id": "twin-south-2f",
+   "facility": "大阪梅田ツインタワーズ・サウス",
+   "floor": "2F"
+  },
+  {
+   "id": "twin-south-3f",
+   "facility": "大阪梅田ツインタワーズ・サウス",
+   "floor": "3F"
+  },
+  {
+   "id": "twin-south-4f",
+   "facility": "大阪梅田ツインタワーズ・サウス",
+   "floor": "4F"
+  },
+  {
+   "id": "twin-south-5f",
+   "facility": "大阪梅田ツインタワーズ・サウス",
+   "floor": "5F"
+  },
+  {
+   "id": "twin-south-6f",
+   "facility": "大阪梅田ツインタワーズ・サウス",
+   "floor": "6F"
+  },
+  {
+   "id": "twin-south-7f",
+   "facility": "大阪梅田ツインタワーズ・サウス",
+   "floor": "7F"
+  },
+  {
+   "id": "twin-south-9f",
+   "facility": "大阪梅田ツインタワーズ・サウス",
    "floor": "9F"
   }
  ],
@@ -923,158 +1108,6 @@
    ]
   },
   {
-   "id": "v12",
-   "from": "ekimae1-b2",
-   "to": "ekimae1-b1",
-   "type": "館內上下",
-   "name": "第1ビルの館内（地下2階と地下1階の間）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "飲食店は1つ上の地下1階にもあり、見つからないときは上の階を探すよう書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "v10",
-   "from": "ekimae1-b1",
-   "to": "ground",
-   "type": "館內上下",
-   "name": "第1ビルの館内（地下から1階へ）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "どのビルでも、ビルの中で1階に上がれば地上に出られると書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "v22",
-   "from": "ekimae2-b2",
-   "to": "ekimae2-b1",
-   "type": "館內上下",
-   "name": "第2ビルの館内（地下2階と地下1階の間）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "飲食店は1つ上の地下1階にもあり、見つからないときは上の階を探すよう書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "v20",
-   "from": "ekimae2-b1",
-   "to": "ground",
-   "type": "館內上下",
-   "name": "第2ビルの館内（地下から1階へ）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "どのビルでも、ビルの中で1階に上がれば地上に出られると書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "v32",
-   "from": "ekimae3-b2",
-   "to": "ekimae3-b1",
-   "type": "館內上下",
-   "name": "第3ビルの館内（地下2階と地下1階の間）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "飲食店は1つ上の地下1階にもあり、見つからないときは上の階を探すよう書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "v30",
-   "from": "ekimae3-b1",
-   "to": "ground",
-   "type": "館內上下",
-   "name": "第3ビルの館内（地下から1階へ）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "どのビルでも、ビルの中で1階に上がれば地上に出られると書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "v42",
-   "from": "ekimae4-b2",
-   "to": "ekimae4-b1",
-   "type": "館內上下",
-   "name": "第4ビルの館内（地下2階と地下1階の間）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "飲食店は1つ上の地下1階にもあり、見つからないときは上の階を探すよう書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
-   "id": "v40",
-   "from": "ekimae4-b1",
-   "to": "ground",
-   "type": "館內上下",
-   "name": "第4ビルの館内（地下から1階へ）",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "osaka-annai-ekimae",
-     "date": "2026-12-04",
-     "claim": "どのビルでも、ビルの中で1階に上がれば地上に出られると書かれている。上下の手段と位置は書かれていない"
-    }
-   ]
-  },
-  {
    "id": "c24",
    "from": "osaka-st-1f",
    "to": "jptower-1f",
@@ -1322,7 +1355,7 @@
    "from": "midosuji-north-b1",
    "to": "hankyu-st-3f",
    "type": "電梯",
-   "name": "阪急ターミナルビルのエレベーター⑤（3階改札口〜地下1階）",
+   "name": "阪急ターミナルビルのエレベーター（大阪市の図の番号 2、3階改札口〜地下1階）",
    "direction": "both",
    "step_free": "yes",
    "hours": "unknown",
@@ -1333,6 +1366,11 @@
      "source": "osaka-bf-umeda04",
      "date": "2026-12-04",
      "claim": "阪急大阪梅田駅3階改札口から阪急ターミナルビルのエレベーター⑤で地下1階へ下り、御堂筋線梅田駅 北改札へ行くと書かれている。接続部にスロープあり"
+    },
+    {
+     "source": "osaka-city-bf-text-2025",
+     "date": "2026-12-07",
+     "claim": "北改札から2つのスロープ（10mと6m）を通り、つきあたりの阪急ターミナルビルのエレベーターで地下1階と3階の間を移動すると書かれている。umeda04-3 の「⑤」は写真の番号で、エレベーターの番号は 2。低層階用のエレベーターだけが3階に止まると書かれている"
     }
    ]
   },
@@ -1400,6 +1438,11 @@
      "source": "osakametro-m16-exits",
      "date": "2026-12-04",
      "claim": "梅田駅の出口4と5の行き先が「ヨドバシ梅田連絡通路」と書かれている。どの改札の出口か、ヨドバシ側の階は書かれていない"
+    },
+    {
+     "source": "osakametro-m16-map",
+     "date": "2026-12-07",
+     "claim": "北改札コンコースに出口4と5が描かれ、行き先が「ヨドバシカメラ梅田」と書かれている。出口は階段で描かれ、出口5の横にエレベーターの記号がある。ヨドバシ側の階は書かれていない"
     }
    ]
   },
@@ -1500,6 +1543,11 @@
      "source": "jr-west-osaka-premises",
      "date": "2026-12-06",
      "claim": "エレベーター A（ルクア イーレ側）と B（暁の広場・アトリウム広場側）は 1F の図と「2F ノースゲートビル」の図の両方に描かれている。同じ場所にエスカレーター 47・48 も両方の図にある"
+    },
+    {
+     "source": "osaka-city-bf-umeda02-3",
+     "date": "2026-12-07",
+     "claim": "エレベーター26（改札外）は地上・ノースゲートビル2階・連絡橋口3階を結ぶと凡例に書かれている。26 は大阪市の図の番号で、JR 構内図の A・B と同じエレベーターかどうかは書かれていない"
     }
    ]
   },
@@ -1519,6 +1567,11 @@
      "source": "jr-west-osaka-premises",
      "date": "2026-12-06",
      "claim": "エレベーター A と B は「2F ノースゲートビル」と「3F ノースゲートビル」の両方の図に描かれている。エスカレーター 2・3 も両方の図にある"
+    },
+    {
+     "source": "osaka-city-bf-umeda02-3",
+     "date": "2026-12-07",
+     "claim": "エレベーター26（改札外）は地上・ノースゲートビル2階・連絡橋口3階を結ぶと凡例に書かれている。26 は大阪市の図の番号で、JR 構内図の A・B と同じエレベーターかどうかは書かれていない"
     }
    ]
   },
@@ -1871,6 +1924,1198 @@
      "source": "gfo-sc-floor-maps",
      "date": "2026-12-07",
      "claim": "エレベーター「北4」は北館 6F と 9F の両方のフロアマップに描かれている。7F・8F のフロアマップは公開されていない。図は停止階を文章では書いていない"
+    }
+   ]
+  },
+  {
+   "id": "w01",
+   "from": "ekimae1-b2",
+   "to": "ekimae1-b1",
+   "type": "電梯",
+   "name": "第1ビルの乗用エレベーター（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "7:00–22:00（1台は終日）",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae1-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "中央の乗用エレベーター4台は地下2階から屋上まで止まると表に書かれている（3台は7〜22時、1台は終日）。段差の有無は書かれていない。西側と東側のエスカレーターは地下2階から3階までを結ぶ（平日 7:30〜22:00、日祝 8:00〜22:00）"
+    }
+   ]
+  },
+  {
+   "id": "w02",
+   "from": "ekimae1-b1",
+   "to": "ekimae1-1f",
+   "type": "電梯",
+   "name": "第1ビルの乗用エレベーター（地下1階と1階の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "7:00–22:00（1台は終日）",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae1-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "中央の乗用エレベーター4台は地下2階から屋上まで止まると表に書かれている（3台は7〜22時、1台は終日）。段差の有無は書かれていない。西側と東側のエスカレーターは地下2階から3階までを結ぶ（平日 7:30〜22:00、日祝 8:00〜22:00）"
+    }
+   ]
+  },
+  {
+   "id": "w04",
+   "from": "ekimae1-1f",
+   "to": "ground",
+   "type": "通道",
+   "name": "第1ビル 1階の出入口",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "6:45–24:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae1-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "1階廻りの出入口は 6:45〜24:00 と書かれている。段差の有無は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w05",
+   "from": "ekimae2-b2",
+   "to": "ekimae2-b1",
+   "type": "電梯",
+   "name": "第2ビルの乗用エレベーター（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "7:00–22:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae2-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "東と西の乗用エレベーター各3台は地下2階から16階まで止まると表に書かれている（7〜22時）。エスカレーター8台は地下2階から3階の間で動く（8〜22時）"
+    },
+    {
+     "source": "heartfulweb-ekimae2",
+     "date": "2026-12-07",
+     "claim": "第2ビルには車いす対応エレベーターがあり、車いすの人は地下2階からエレベーターで上がると書かれている。どの号機かは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w06",
+   "from": "ekimae2-b1",
+   "to": "ekimae2-1f",
+   "type": "電梯",
+   "name": "第2ビルの乗用エレベーター（地下1階と1階の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "7:00–22:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae2-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "東と西の乗用エレベーター各3台は地下2階から16階まで止まると表に書かれている（7〜22時）。エスカレーター8台は地下2階から3階の間で動く（8〜22時）"
+    },
+    {
+     "source": "heartfulweb-ekimae2",
+     "date": "2026-12-07",
+     "claim": "第2ビルには車いす対応エレベーターがあり、車いすの人は地下2階からエレベーターで上がると書かれている。どの号機かは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w07",
+   "from": "ekimae2-1f",
+   "to": "ekimae2-2f",
+   "type": "電梯",
+   "name": "第2ビルの乗用エレベーター（1階と2階の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "7:00–22:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae2-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "東と西の乗用エレベーター各3台は地下2階から16階まで止まると表に書かれている（7〜22時）。エスカレーター8台は地下2階から3階の間で動く（8〜22時）"
+    },
+    {
+     "source": "heartfulweb-ekimae2",
+     "date": "2026-12-07",
+     "claim": "第2ビルには車いす対応エレベーターがあり、車いすの人は地下2階からエレベーターで上がると書かれている。どの号機かは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w08",
+   "from": "ekimae2-1f",
+   "to": "ground",
+   "type": "通道",
+   "name": "第2ビル 1階の出入口",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "7:00–23:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae2-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "1階周りの出入口は 7〜23時（北側・南側中央は24時まで）と書かれている。段差の有無は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w09",
+   "from": "ekimae3-b2",
+   "to": "ekimae3-b1",
+   "type": "電梯",
+   "name": "第3ビルの中層用エレベーター（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae3-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "中層用エレベーター 8〜11号機は地下2階から18階まで（平日 7〜20時）、12〜14号機は地下3階から18階まで（平日 7〜24時）止まると表に書かれている。土日祝は 8〜14号機のうち 3〜5機が地下2階から18階で動くと書かれ、時間は書かれていない。段差の有無は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w10",
+   "from": "ekimae3-b1",
+   "to": "ekimae3-1f",
+   "type": "電梯",
+   "name": "第3ビルの中層用エレベーター（地下1階と1階の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae3-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "中層用エレベーター 8〜11号機は地下2階から18階まで（平日 7〜20時）、12〜14号機は地下3階から18階まで（平日 7〜24時）止まると表に書かれている。土日祝は 8〜14号機のうち 3〜5機が地下2階から18階で動くと書かれ、時間は書かれていない。段差の有無は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w11",
+   "from": "ekimae3-1f",
+   "to": "ekimae3-2f",
+   "type": "電梯",
+   "name": "第3ビルの中層用エレベーター（1階と2階の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae3-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "中層用エレベーター 8〜11号機は地下2階から18階まで（平日 7〜20時）、12〜14号機は地下3階から18階まで（平日 7〜24時）止まると表に書かれている。土日祝は 8〜14号機のうち 3〜5機が地下2階から18階で動くと書かれ、時間は書かれていない。段差の有無は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w12",
+   "from": "ekimae3-1f",
+   "to": "ground",
+   "type": "通道",
+   "name": "第3ビル 1階の出入口",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "7:00–24:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae3-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "1階回りの出入口は 7〜24時と書かれている。段差の有無は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w13",
+   "from": "ekimae4-b2",
+   "to": "ekimae4-b1",
+   "type": "電梯",
+   "name": "第4ビルの中層階用エレベーター（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "7:00–24:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae4-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "中層階用エレベーター 3〜5号機は地下3階から12階と14階に止まり（7〜24時）、3号機は障がい者対応と表に書かれている。エスカレーターは地下2階〜1階（8〜22時）と 1階〜3階（8:30〜20:00）"
+    }
+   ]
+  },
+  {
+   "id": "w14",
+   "from": "ekimae4-b1",
+   "to": "ekimae4-1f",
+   "type": "電梯",
+   "name": "第4ビルの中層階用エレベーター（地下1階と1階の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "7:00–24:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae4-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "中層階用エレベーター 3〜5号機は地下3階から12階と14階に止まり（7〜24時）、3号機は障がい者対応と表に書かれている。エスカレーターは地下2階〜1階（8〜22時）と 1階〜3階（8:30〜20:00）"
+    }
+   ]
+  },
+  {
+   "id": "w15",
+   "from": "ekimae4-1f",
+   "to": "ekimae4-2f",
+   "type": "電梯",
+   "name": "第4ビルの中層階用エレベーター（1階と2階の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "7:00–24:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae4-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "中層階用エレベーター 3〜5号機は地下3階から12階と14階に止まり（7〜24時）、3号機は障がい者対応と表に書かれている。エスカレーターは地下2階〜1階（8〜22時）と 1階〜3階（8:30〜20:00）"
+    }
+   ]
+  },
+  {
+   "id": "w16",
+   "from": "ekimae4-1f",
+   "to": "ground",
+   "type": "通道",
+   "name": "第4ビル 1階の出入口",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "7:00–24:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae4-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "1階廻りの出入口は 7〜24時と書かれている。段差の有無は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w17",
+   "from": "fukoku-b2",
+   "to": "fukoku-1f",
+   "type": "電扶梯",
+   "name": "フコク生命の森のエスカレーター（地下2階と1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "fukoku-floor-maps",
+     "date": "2026-12-07",
+     "claim": "B2F の図ではエスカレーターの記号に「ここから1Fへ」、1F の図では「ここからB2Fへ」と書かれている。地下1階には止まらない。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w18",
+   "from": "fukoku-b2",
+   "to": "fukoku-1f",
+   "type": "電梯",
+   "name": "フコク生命の森のエスカレーター横のエレベーター（地下2階と1階の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "fukoku-floor-maps",
+     "date": "2026-12-07",
+     "claim": "B2F と 1F の両方の図で、エスカレーター横の同じ位置にエレベーターの記号が描かれている。名前も停止階も書かれていない（同じエレベーターかどうかは推測）"
+    }
+   ]
+  },
+  {
+   "id": "w19",
+   "from": "fukoku-1f",
+   "to": "ground",
+   "type": "通道",
+   "name": "大阪富国生命ビル 1階の出入口（阪急東通商店街側・扇町通側）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "fukoku-floor-maps",
+     "date": "2026-12-07",
+     "claim": "1F の図に、北側の阪急東通商店街と南側の扇町通への出入口が描かれ、店舗へは東通商店街側から入るよう注記されている。段差の有無は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w20",
+   "from": "hep5-b1",
+   "to": "hep5-1f",
+   "type": "電梯",
+   "name": "HEP FIVE のエレベーター（B1 と 1F の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "osaka-info-hep-five",
+     "date": "2026-12-07",
+     "claim": "館内のエレベーターは正面入口側2基と北側2基の計4基で、移動経路は段差なし、各店舗へはエレベーターで移動できると書かれている。各エレベーターの停止階は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w21",
+   "from": "hep5-1f",
+   "to": "hep5-4f",
+   "type": "電梯",
+   "name": "HEP FIVE のエレベーター（1F と 4F の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "osaka-info-hep-five",
+     "date": "2026-12-07",
+     "claim": "館内のエレベーターは正面入口側2基と北側2基の計4基で、移動経路は段差なし、各店舗へはエレベーターで移動できると書かれている。各エレベーターの停止階は書かれていない"
+    },
+    {
+     "source": "enjoy-okk-hep-wheel",
+     "date": "2026-12-07",
+     "claim": "1階正面入口を入って右側に、観覧車乗り場のある7階へ行くエレベーターがあると書かれている。途中の停止階は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w22",
+   "from": "hep5-4f",
+   "to": "hep5-5f",
+   "type": "電梯",
+   "name": "HEP FIVE のエレベーター（4F と 5F の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "osaka-info-hep-five",
+     "date": "2026-12-07",
+     "claim": "館内のエレベーターは正面入口側2基と北側2基の計4基で、移動経路は段差なし、各店舗へはエレベーターで移動できると書かれている。各エレベーターの停止階は書かれていない"
+    },
+    {
+     "source": "enjoy-okk-hep-wheel",
+     "date": "2026-12-07",
+     "claim": "1階正面入口を入って右側に、観覧車乗り場のある7階へ行くエレベーターがあると書かれている。途中の停止階は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w23",
+   "from": "hep5-5f",
+   "to": "hep5-6f",
+   "type": "電梯",
+   "name": "HEP FIVE のエレベーター（5F と 6F の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "osaka-info-hep-five",
+     "date": "2026-12-07",
+     "claim": "館内のエレベーターは正面入口側2基と北側2基の計4基で、移動経路は段差なし、各店舗へはエレベーターで移動できると書かれている。各エレベーターの停止階は書かれていない"
+    },
+    {
+     "source": "enjoy-okk-hep-wheel",
+     "date": "2026-12-07",
+     "claim": "1階正面入口を入って右側に、観覧車乗り場のある7階へ行くエレベーターがあると書かれている。途中の停止階は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w24",
+   "from": "hep5-6f",
+   "to": "hep5-7f",
+   "type": "電梯",
+   "name": "HEP FIVE のエレベーター（6F と 7F の間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "osaka-info-hep-five",
+     "date": "2026-12-07",
+     "claim": "館内のエレベーターは正面入口側2基と北側2基の計4基で、移動経路は段差なし、各店舗へはエレベーターで移動できると書かれている。各エレベーターの停止階は書かれていない"
+    },
+    {
+     "source": "enjoy-okk-hep-wheel",
+     "date": "2026-12-07",
+     "claim": "1階正面入口を入って右側に、観覧車乗り場のある7階へ行くエレベーターがあると書かれている。途中の停止階は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w25",
+   "from": "northgate-1f",
+   "to": "northgate-2f",
+   "type": "電扶梯",
+   "name": "暁の広場・アトリウム広場のエスカレーター（1階と2階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "yahoo-transit-osaka",
+     "date": "2026-12-07",
+     "claim": "連絡橋口（3階）とアトリウム広場（2階）、1階、地下1階はエスカレーターでつながっていると書かれている。向きは書かれていない"
+    },
+    {
+     "source": "osc-floor-guide",
+     "date": "2026-12-07",
+     "claim": "1F の図では暁の広場のエスカレーターに「2F 中央北口」「3F 連絡橋口」の行き先が書かれ、2F・3F の図にもエスカレーターが描かれている"
+    }
+   ]
+  },
+  {
+   "id": "w26",
+   "from": "northgate-2f",
+   "to": "northgate-3f",
+   "type": "電扶梯",
+   "name": "アトリウム広場のエスカレーター（2階と3階 連絡橋口の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "yahoo-transit-osaka",
+     "date": "2026-12-07",
+     "claim": "連絡橋口（3階）とアトリウム広場（2階）、1階、地下1階はエスカレーターでつながっていると書かれている。向きは書かれていない"
+    },
+    {
+     "source": "osc-floor-guide",
+     "date": "2026-12-07",
+     "claim": "1F の図では暁の広場のエスカレーターに「2F 中央北口」「3F 連絡橋口」の行き先が書かれ、2F・3F の図にもエスカレーターが描かれている"
+    }
+   ]
+  },
+  {
+   "id": "w27",
+   "from": "osaka-st-3f",
+   "to": "osaka-st-5f",
+   "type": "電扶梯",
+   "name": "南北連絡橋から時空の広場へのエスカレーター（3階と5階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osc-floor-guide",
+     "date": "2026-12-07",
+     "claim": "3F の図では南北連絡橋の北側と南側のエスカレーターに「時空の広場(5F)」、5F の図では「連絡橋口(3F)」の行き先が書かれている。エレベーターの記号も両方の階にあるが名前はない"
+    }
+   ]
+  },
+  {
+   "id": "w28",
+   "from": "northgate-b2",
+   "to": "northgate-b1",
+   "type": "電梯",
+   "name": "ルクア・ルクア イーレのエレベーター アトリウム側・うめきた側・御堂筋側・ノース中央（B2F と B1F の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "lucua-floor-maps",
+     "date": "2026-12-07",
+     "claim": "B2F の図にはエレベーター「うめきた側」「アトリウム側（ルクア イーレ）」「ノース中央」「アトリウム側（ルクア）」「御堂筋側」が描かれ、B1F の図には「うめきた側」「アトリウム側」「ノース中央」「御堂筋側」が描かれている。図は停止階を文章では書いていない"
+    },
+    {
+     "source": "osaka-info-lucua",
+     "date": "2026-12-07",
+     "claim": "ルクアとルクア イーレの両方にエレベーターがあり、エレベーターで各階に移動できると書かれている。エレベーターごとの停止階は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w29",
+   "from": "northgate-3f",
+   "to": "northgate-5f",
+   "type": "電梯",
+   "name": "ルクア・ルクア イーレのエレベーター アトリウム側・御堂筋側・うめきた側（3F と 5F の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "lucua-floor-maps",
+     "date": "2026-12-07",
+     "claim": "エレベーター「アトリウム側」（両館）と「御堂筋側」（ルクア）、「うめきた側」（ルクア イーレ）は 3F・4F・5F のフロアマップのすべてに描かれている。図は停止階を文章では書いていない"
+    },
+    {
+     "source": "osaka-info-lucua",
+     "date": "2026-12-07",
+     "claim": "ルクアとルクア イーレの両方にエレベーターがあり、エレベーターで各階に移動できると書かれている。エレベーターごとの停止階は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w30",
+   "from": "northgate-5f",
+   "to": "northgate-7f",
+   "type": "電梯",
+   "name": "ルクア・ルクア イーレのエレベーター アトリウム側・御堂筋側・うめきた側（5F と 7F の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "lucua-floor-maps",
+     "date": "2026-12-07",
+     "claim": "エレベーター「アトリウム側」（両館）と「御堂筋側」（ルクア）、「うめきた側」（ルクア イーレ）は 5F・6F・7F のフロアマップのすべてに描かれている。図は停止階を文章では書いていない"
+    },
+    {
+     "source": "osaka-info-lucua",
+     "date": "2026-12-07",
+     "claim": "ルクアとルクア イーレの両方にエレベーターがあり、エレベーターで各階に移動できると書かれている。エレベーターごとの停止階は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w31",
+   "from": "northgate-7f",
+   "to": "northgate-8f",
+   "type": "電梯",
+   "name": "ルクア・ルクア イーレのエレベーター アトリウム側・御堂筋側・うめきた側（7F と 8F の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "lucua-floor-maps",
+     "date": "2026-12-07",
+     "claim": "エレベーター「アトリウム側」（両館）と「御堂筋側」（ルクア）、「うめきた側」（ルクア イーレ）は 7F と 8F のフロアマップのすべてに描かれている。図は停止階を文章では書いていない"
+    },
+    {
+     "source": "osaka-info-lucua",
+     "date": "2026-12-07",
+     "claim": "ルクアとルクア イーレの両方にエレベーターがあり、エレベーターで各階に移動できると書かれている。エレベーターごとの停止階は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w32",
+   "from": "northgate-8f",
+   "to": "northgate-9f",
+   "type": "電梯",
+   "name": "ルクア・ルクア イーレのエレベーター アトリウム側・御堂筋側・うめきた側（8F と 9F の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "lucua-floor-maps",
+     "date": "2026-12-07",
+     "claim": "エレベーター「アトリウム側」（両館）と「御堂筋側」（ルクア）、「うめきた側」（ルクア イーレ）は 8F と 9F のフロアマップのすべてに描かれている。図は停止階を文章では書いていない"
+    },
+    {
+     "source": "osaka-info-lucua",
+     "date": "2026-12-07",
+     "claim": "ルクアとルクア イーレの両方にエレベーターがあり、エレベーターで各階に移動できると書かれている。エレベーターごとの停止階は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w33",
+   "from": "northgate-9f",
+   "to": "northgate-10f",
+   "type": "電梯",
+   "name": "ルクア・ルクア イーレのエレベーター アトリウム側・御堂筋側・うめきた側（9F と 10F の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "lucua-floor-maps",
+     "date": "2026-12-07",
+     "claim": "エレベーター「アトリウム側」（両館）と「御堂筋側」（ルクア）、「うめきた側」（ルクア イーレ）は 9F と 10F のフロアマップのすべてに描かれている。図は停止階を文章では書いていない"
+    },
+    {
+     "source": "osaka-info-lucua",
+     "date": "2026-12-07",
+     "claim": "ルクアとルクア イーレの両方にエレベーターがあり、エレベーターで各階に移動できると書かれている。エレベーターごとの停止階は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w34",
+   "from": "northgate-5f",
+   "to": "osaka-st-5f",
+   "type": "通道",
+   "name": "ルクア・ルクア イーレ 5F から時空の広場への出入口",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "lucua-floor-maps",
+     "date": "2026-12-07",
+     "claim": "ルクア 5F とルクア イーレ 5F の図に、「時空（とき）の広場」と書かれた出口の矢印が描かれている。段差の有無は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w35",
+   "from": "hep5-1f",
+   "to": "ground",
+   "type": "通道",
+   "name": "HEP FIVE 1階の正面入口",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "enjoy-okk-hep-wheel",
+     "date": "2026-12-07",
+     "claim": "1階に正面入口があり、入って左手がインフォメーション、右側がエレベーターと書かれている。段差の有無は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w36",
+   "from": "ekimae1-b2",
+   "to": "ekimae1-b1",
+   "type": "電扶梯",
+   "name": "第1ビルのエスカレーター（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "7:30–22:00（日祝 8:00–22:00）",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae1-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "西側と東側のエスカレーターは地下2階から地上3階までを結ぶと表に書かれている（平日 7:30〜22:00、日祝 8:00〜22:00、1/1〜1/3 は停止）。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w37",
+   "from": "ekimae1-b1",
+   "to": "ekimae1-1f",
+   "type": "電扶梯",
+   "name": "第1ビルのエスカレーター（地下1階と1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "7:30–22:00（日祝 8:00–22:00）",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae1-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "西側と東側のエスカレーターは地下2階から地上3階までを結ぶと表に書かれている（平日 7:30〜22:00、日祝 8:00〜22:00、1/1〜1/3 は停止）。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w38",
+   "from": "ekimae2-b2",
+   "to": "ekimae2-b1",
+   "type": "電扶梯",
+   "name": "第2ビルのエスカレーター（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:00–22:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae2-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーター8台の停止階は地下2階〜3階、8〜22時と表に書かれている。位置と上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w39",
+   "from": "ekimae2-b1",
+   "to": "ekimae2-1f",
+   "type": "電扶梯",
+   "name": "第2ビルのエスカレーター（地下1階と1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:00–22:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae2-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーター8台の停止階は地下2階〜3階、8〜22時と表に書かれている。位置と上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w40",
+   "from": "ekimae2-1f",
+   "to": "ekimae2-2f",
+   "type": "電扶梯",
+   "name": "第2ビルのエスカレーター（1階と2階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:00–22:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae2-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーター8台の停止階は地下2階〜3階、8〜22時と表に書かれている。位置と上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w41",
+   "from": "ekimae3-b2",
+   "to": "ekimae3-b1",
+   "type": "電扶梯",
+   "name": "第3ビルのエスカレーター（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:30–23:00（日祝 9:00–21:00）",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae3-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーターは地下2階〜1階（8:30〜23:00、日祝 9:00〜21:00）と 1階〜3階（8:30〜20:00、日祝 10:00〜20:00）と表に書かれている。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w42",
+   "from": "ekimae3-b1",
+   "to": "ekimae3-1f",
+   "type": "電扶梯",
+   "name": "第3ビルのエスカレーター（地下1階と1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:30–23:00（日祝 9:00–21:00）",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae3-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーターは地下2階〜1階（8:30〜23:00、日祝 9:00〜21:00）と 1階〜3階（8:30〜20:00、日祝 10:00〜20:00）と表に書かれている。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w43",
+   "from": "ekimae3-1f",
+   "to": "ekimae3-2f",
+   "type": "電扶梯",
+   "name": "第3ビルのエスカレーター（1階と2階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:30–20:00（日祝 10:00–20:00）",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae3-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーターは地下2階〜1階（8:30〜23:00、日祝 9:00〜21:00）と 1階〜3階（8:30〜20:00、日祝 10:00〜20:00）と表に書かれている。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w44",
+   "from": "ekimae4-b2",
+   "to": "ekimae4-b1",
+   "type": "電扶梯",
+   "name": "第4ビルのエスカレーター（地下2階と地下1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:00–22:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae4-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーターは地下2階〜1階（8〜22時）と 1階〜3階（8:30〜20:00）と表に書かれている。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w45",
+   "from": "ekimae4-b1",
+   "to": "ekimae4-1f",
+   "type": "電扶梯",
+   "name": "第4ビルのエスカレーター（地下1階と1階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:00–22:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae4-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーターは地下2階〜1階（8〜22時）と 1階〜3階（8:30〜20:00）と表に書かれている。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "w46",
+   "from": "ekimae4-1f",
+   "to": "ekimae4-2f",
+   "type": "電扶梯",
+   "name": "第4ビルのエスカレーター（1階と2階の間）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "8:30–20:00",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "ekimae4-tenant-guide",
+     "date": "2026-12-07",
+     "claim": "エスカレーターは地下2階〜1階（8〜22時）と 1階〜3階（8:30〜20:00）と表に書かれている。上り下りの向きは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "x01",
+   "from": "hankyu-st-1f",
+   "to": "hankyu-st-2f",
+   "type": "電梯",
+   "name": "阪急ターミナルビルのエレベーター❷（1階と2階の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "hankyu-umeda-map-2026",
+     "date": "2026-12-07",
+     "claim": "エレベーター❷（阪急ターミナルビル）は「B1F〜10F」と書かれ、3階・2階・1階の図に描かれている。バリアフリールートの線がこのエレベーターを通る"
+    },
+    {
+     "source": "hankyu-umeda-ev-2019",
+     "date": "2026-12-07",
+     "claim": "エレベーター❷は B1F〜10F と書かれ、3階・2階・1階の乗り場の写真がある"
+    }
+   ]
+  },
+  {
+   "id": "x02",
+   "from": "hankyu-st-2f",
+   "to": "hankyu-st-3f",
+   "type": "電梯",
+   "name": "阪急ターミナルビルのエレベーター❷（2階と3階の間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "hankyu-umeda-map-2026",
+     "date": "2026-12-07",
+     "claim": "エレベーター❷（阪急ターミナルビル）は「B1F〜10F」と書かれ、3階・2階・1階の図に描かれている。バリアフリールートの線がこのエレベーターを通る"
+    },
+    {
+     "source": "hankyu-umeda-ev-2019",
+     "date": "2026-12-07",
+     "claim": "エレベーター❷は B1F〜10F と書かれ、3階・2階・1階の乗り場の写真がある"
+    }
+   ]
+  },
+  {
+   "id": "x03",
+   "from": "midosuji-north-b1",
+   "to": "yodobashi-deck-2f",
+   "type": "電梯",
+   "name": "大阪市の図のエレベーター28（北改札前 地下1階〜地上〜上空デッキ2階）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-city-bf-umeda02-3",
+     "date": "2026-12-07",
+     "claim": "エレベーター28は上空デッキ2階・地上・地下1階（大阪メトロ梅田駅北改札方面）を結ぶと表に書かれている。運転時間は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "x04",
+   "from": "yodobashi-deck-2f",
+   "to": "yodobashi-2f",
+   "type": "通道",
+   "name": "上空デッキからヨドバシ梅田タワー2階へ",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "avwatch-yodobashi-2017",
+     "date": "2026-12-07",
+     "claim": "デッキはビルの2階レベルで周りの施設とつながると書かれている。段差の有無は書かれていない"
+    },
+    {
+     "source": "osaka-city-bf-umeda05-3",
+     "date": "2026-12-07",
+     "claim": "ヨドバシカメラ／リンクス梅田の周りに上空デッキが描かれている。階は図に書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "x05",
+   "from": "ground",
+   "to": "yodobashi-deck-2f",
+   "type": "電梯",
+   "name": "大阪市の図のエレベーター28（地上〜上空デッキ2階）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "osaka-city-bf-umeda02-3",
+     "date": "2026-12-07",
+     "claim": "エレベーター28は上空デッキ2階・地上・地下1階（大阪メトロ梅田駅北改札方面）を結ぶと表に書かれている。運転時間は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "x06",
+   "from": "twin-south-2f",
+   "to": "twin-south-3f",
+   "type": "電梯",
+   "name": "阪神梅田本店の車いす優先エレベーター（2Fと3Fの間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "hanshin-dept-service",
+     "date": "2026-12-07",
+     "claim": "車いす優先エレベーターの東側C号機は地下1階から9階の各階と11・12階に、中央7号機は地下2階から9階の各階に止まると書かれている。運転時間は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "x07",
+   "from": "twin-south-b1",
+   "to": "twin-south-1f",
+   "type": "電梯",
+   "name": "阪神梅田本店の車いす優先エレベーター（B1と1Fの間）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "hanshin-dept-service",
+     "date": "2026-12-07",
+     "claim": "車いす優先エレベーターの東側C号機は地下1階から9階の各階と11・12階に、中央7号機は地下2階から9階の各階に止まると書かれている。運転時間は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "x08",
+   "from": "twin-south-1f",
+   "to": "twin-south-2f",
+   "type": "電梯",
+   "name": "阪神梅田本店の車いす優先エレベーター（1Fと2Fの間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "hanshin-dept-service",
+     "date": "2026-12-07",
+     "claim": "車いす優先エレベーターの東側C号機は地下1階から9階の各階と11・12階に、中央7号機は地下2階から9階の各階に止まると書かれている。運転時間は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "x09",
+   "from": "twin-south-3f",
+   "to": "twin-south-4f",
+   "type": "電梯",
+   "name": "阪神梅田本店の車いす優先エレベーター（3Fと4Fの間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "hanshin-dept-service",
+     "date": "2026-12-07",
+     "claim": "車いす優先エレベーターの東側C号機は地下1階から9階の各階と11・12階に、中央7号機は地下2階から9階の各階に止まると書かれている。運転時間は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "x10",
+   "from": "twin-south-4f",
+   "to": "twin-south-5f",
+   "type": "電梯",
+   "name": "阪神梅田本店の車いす優先エレベーター（4Fと5Fの間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "hanshin-dept-service",
+     "date": "2026-12-07",
+     "claim": "車いす優先エレベーターの東側C号機は地下1階から9階の各階と11・12階に、中央7号機は地下2階から9階の各階に止まると書かれている。運転時間は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "x11",
+   "from": "twin-south-5f",
+   "to": "twin-south-6f",
+   "type": "電梯",
+   "name": "阪神梅田本店の車いす優先エレベーター（5Fと6Fの間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "hanshin-dept-service",
+     "date": "2026-12-07",
+     "claim": "車いす優先エレベーターの東側C号機は地下1階から9階の各階と11・12階に、中央7号機は地下2階から9階の各階に止まると書かれている。運転時間は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "x12",
+   "from": "twin-south-6f",
+   "to": "twin-south-7f",
+   "type": "電梯",
+   "name": "阪神梅田本店の車いす優先エレベーター（6Fと7Fの間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "hanshin-dept-service",
+     "date": "2026-12-07",
+     "claim": "車いす優先エレベーターの東側C号機は地下1階から9階の各階と11・12階に、中央7号機は地下2階から9階の各階に止まると書かれている。運転時間は書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "x13",
+   "from": "twin-south-7f",
+   "to": "twin-south-9f",
+   "type": "電梯",
+   "name": "阪神梅田本店の車いす優先エレベーター（7Fと9Fの間）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "hanshin-dept-service",
+     "date": "2026-12-07",
+     "claim": "車いす優先エレベーターの東側C号機は地下1階から9階の各階と11・12階に、中央7号機は地下2階から9階の各階に止まると書かれている。運転時間は書かれていない"
     }
    ]
   }

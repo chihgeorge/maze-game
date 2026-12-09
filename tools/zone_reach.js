@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path'), root = path.join(__dirname, '.
 const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const a = page.indexOf('// Shortest route over the edges'), b = page.indexOf('// One instruction per landmark');
 if (a < 0 || b < a) { console.error('zone_reach: the slice markers are not in index.html'); process.exit(1); }
-const { findRoute, zoneEdges, buildingZones, badConnectors } = new Function(page.slice(a, b) + '; return { findRoute, zoneEdges, buildingZones, badConnectors };')();
+const { findRoute, zoneEdges, buildingZones, badConnectors, STEP_FREE_BAN } = new Function(page.slice(a, b) + '; return { findRoute, zoneEdges, buildingZones, badConnectors, STEP_FREE_BAN };')();
 const read = f => JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8'));
 const data = read('umeda-underground.json'), buildings = read('umeda-buildings.json').buildings;
 // The corridor edges a route may use: underground, 1F and 2F, and the joins between them, as the 1F and 2F tries of routeFor() in index.html (world.roamEdges). Its underground tries reach a part of the same zones.
@@ -17,7 +17,7 @@ const corridors = [...data.edges, ...up.edges, ...up.joins.filter(([a, b]) => id
 const start = data.nodes.find(n => n.draw.x === 0 && n.draw.y === 0)?.id;
 if (!start) { console.error('zone_reach: no node at draw 0,0 to start from'); process.exit(1); }
 
-function count(sourcedOnly) {
+function count(sourcedOnly, ban) {
   const zones = read('umeda-zones.json'), anchors = read('umeda-zone-anchors.json'), made = buildingZones(zones, buildings);
   zones.zones.push(...made.zones);
   if (sourcedOnly) zones.connectors = zones.connectors.filter(c => c.verified !== 'guess');
@@ -25,7 +25,7 @@ function count(sourcedOnly) {
     zones.connectors.push(...made.connectors);
     for (const [z, ids] of Object.entries(made.nodes)) anchors.zone_nodes[z] = [...new Set([...(anchors.zone_nodes[z] ?? []), ...ids])];
   }
-  const routed = zones.zones.map(z => z.id).filter(z => z !== 'ground' && findRoute([...corridors, ...zoneEdges(zones, anchors, start, z)], start, z));
+  const routed = zones.zones.map(z => z.id).filter(z => z !== 'ground' && findRoute([...corridors, ...zoneEdges(zones, anchors, start, z)], start, z, ban));
   const shops = z => made.shops[z]?.length ?? 0, all = zones.zones.filter(z => z.id !== 'ground');
   return { zones: routed.length, of_zones: all.length, shops: routed.reduce((n, z) => n + shops(z), 0), of_shops: all.reduce((n, z) => n + shops(z.id), 0), routed, shopsOn: shops };
 }
@@ -36,12 +36,28 @@ if (!read_ || read_ !== saved || read_ !== sent) { console.error(`zone_reach: th
 // self-check: the zone file as written has no connector the page would leave out (the same rule as begin() in index.html)
 const badLinks = badConnectors(read('umeda-zones.json')).map(c => c.id);
 if (badLinks.length) { console.error(`zone_reach: connectors the page would leave out: ${badLinks.join(' ')}`); process.exit(1); }
+// self-check: each zone_points entry names a zone and a corridor node the files have (the page takes a missing one for files out of step and only logs it)
+const zf = read('umeda-zones.json'), zoneIds = new Set([...zf.zones, ...buildingZones(zf, buildings).zones].map(z => z.id));
+const badPoints = Object.entries(read('umeda-zone-anchors.json').zone_points ?? {}).filter(([z, p]) => !zoneIds.has(z) || !ids.has(p.node)).map(([z]) => z);
+if (badPoints.length) { console.error(`zone_reach: zone_points entries that name a zone or a corridor node the data does not have: ${badPoints.join(' ')}`); process.exit(1); }
 const guesses = count(false), sourced = count(true);
 // self-check: the top floors that only sourced lifts reach stay routed, and the building shops still land on them
-const mustReach = ['gfo-south-7f', 'gfo-north-9f'].filter(z => !sourced.routed.includes(z) || !sourced.shopsOn(z));
+// Value: protects=第1ビル 1F and ノースゲート B2 stay routed by sourced links with their shops; fails_when=their lift or entrance links are dropped, marked guess, or the zone id stops matching the building floor;
+//   why_new=neither floor is on the way to a zone already listed here; seam=none; no_claim=that the links are right on site (unverified sources), or step-free reach
+const mustReach = ['gfo-south-7f', 'gfo-north-9f', 'northgate-10f', 'northgate-b2', 'osaka-st-5f', 'ekimae1-1f', 'ekimae2-2f', 'ekimae3-2f', 'ekimae4-2f'].filter(z => !sourced.routed.includes(z) || !sourced.shopsOn(z));
 if (mustReach.length) { console.error(`zone_reach: not routed by sourced links, or no shop on it: ${mustReach.join(' ')}`); process.exit(1); }
+// self-check: the upper floor that sourced step-free lifts reach stays on a step-free route
+// Value: protects=第2ビル 2F stays reachable with no steps by sourced lifts; fails_when=one of its lifts loses step_free yes, is dropped, or is marked guess;
+//   why_new=the list above routes with stairs and escalators allowed, and zone_routes.js only prints its step-free route; seam=none; no_claim=that the lifts are step-free on site
+const noSteps = ['ekimae2-2f'].filter(z => !count(true, STEP_FREE_BAN).routed.includes(z));
+if (noSteps.length) { console.error(`zone_reach: not on a step-free route by sourced links: ${noSteps.join(' ')}`); process.exit(1); }
+// self-check: the floors this graph gained on 2026-12-07 stay routed from the start as the page builds the graph, and the building shops still land on them
+// Value: protects=阪神梅田本店 7F and 9F, 大阪梅田 2F and ヨドバシ梅田タワー 2F are routed from the default start and carry their building shops; fails_when=a zone's facility or floor stops matching the building data (the shops then land on a generated floor the sourced lifts do not reach), or the floor is cut off;
+//   why_new=the sourced-only list cannot hold them (their way in is a corridor node from the building outline) and zone_routes.js does not read the building shops; seam=none; no_claim=that x01 to x13 are the links used (a dropped link is replaced by a guessed 館內上下 link here; zone_routes.js rides them), sourced-only or step-free reach
+const mustReachGuess = ['twin-south-7f', 'twin-south-9f', 'hankyu-st-2f', 'yodobashi-2f'].filter(z => !guesses.routed.includes(z) || !guesses.shopsOn(z));
+if (mustReachGuess.length) { console.error(`zone_reach: not routed with guesses, or no shop on it: ${mustReachGuess.join(' ')}`); process.exit(1); }
 // self-check: taking links away can never add a zone
 if (!sourced.routed.every(z => guesses.routed.includes(z))) { console.error('zone_reach: a zone is routed with sourced links only but not with guesses'); process.exit(1); }
-if (process.argv.includes('--json')) console.log(JSON.stringify({ start, guesses: { ...guesses, routed: undefined, shopsOn: undefined }, sourced: { ...sourced, routed: undefined, shopsOn: undefined } }));
+if (process.argv.includes('--json')) console.log(JSON.stringify({ start, guesses: { ...guesses, shopsOn: undefined }, sourced: { ...sourced, shopsOn: undefined } }));
 else for (const [name, c] of [['with guesses', guesses], ['sourced only', sourced]])
   console.log(`${name}: ${c.zones} of ${c.of_zones} zones routed, ${c.shops} of ${c.of_shops} building-floor shops`);
