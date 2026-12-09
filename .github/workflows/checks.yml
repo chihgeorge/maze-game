@@ -1,0 +1,33 @@
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Route checks
+        run: |
+          node tools/zone_routes.js
+          node tools/zone_reach.js
+      - name: Install headless Chromium
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Page self-check
+        run: node tools/page_check.mjs
+      - name: Page check's own tests
+        run: node --test tools/page_check.test.mjs
