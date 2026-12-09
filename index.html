@@ -1352,15 +1352,15 @@ function mapScene(W, H) {
     shops: map.span < 150 ? [...world.data.shops, ...world.street].filter(s => s.floor === f).map(s => ({ ...at(s.draw), shop: s })) : [],
   };
 }
-// Where a place is on the flat map: its own spot, its corridor node, the label point of its building, or the first corridor node of its zone; null when none is known.
+// Where a place is on the flat map: its own spot, its corridor node, the label point of its building, the first corridor node of its zone, or last its zone_points node; null when none is known.
 function placePoint(p) {
   if (!p) return null;
   if (p.at) return p.at;
-  const n = world.N[p.node] ?? world.N[world.anchors?.zone_points?.[p.node]?.node];  // zone_points: a sourced map point for a zone with no corridor node and no outline
+  const n = world.N[p.node];
   if (n) return { x: n.x, y: n.y, floor: Math.round(n.h / FLOOR_H) };
   const z = world.zones?.zones.find(q => q.id === p.node), b = z && world.outlines.find(o => o.label && o.name === z.facility);
   if (b) return { ...b.label, floor: floorNum(z.floor) };
-  const a = world.N[world.roamAnchors?.zone_nodes[p.node]?.[0]];  // a mall with no building outline: the corridor node free walking starts it on
+  const a = world.N[world.roamAnchors?.zone_nodes[p.node]?.[0] ?? world.anchors?.zone_points?.[p.node]?.node];  // a mall with no building outline: the corridor node free walking starts it on; read last, zone_points: a sourced map point for a zone with none of the above
   return a ? { x: a.x, y: a.y, floor: Math.round(a.h / FLOOR_H) } : null;
 }
 // The planned route as runs of map points [{ x, y, floor }]: the start, each corridor stretch, the destination. A zone link lies between two runs.
@@ -1516,7 +1516,7 @@ function paintPlan() {
   const hf = $('hereFloor');
   const below = ui.from?.type === 'exit' ? world.N[ui.from.node] : null, hfFloor = below ? Math.round(below.h / FLOOR_H) : ui.from?.floor;  // an exit start shows the floor its routes start on, as the map does
   hf.hidden = !ui.from; if (ui.from) { hf.className = `floor f${hfFloor}`; hf.textContent = floorName(hfFloor); }
-  const unmapped = ui.from && !placePoint(ui.from) ? '（這裡還沒有地圖位置，地圖上不會標出）' : '';  // 11 connector-only zones (TODOS): say so rather than leave the map pointing elsewhere
+  const unmapped = ui.from && !placePoint(ui.from) ? '（這裡還沒有地圖位置，地圖上不會標出）' : '';  // 10 connector-only zones (TODOS): say so rather than leave the map pointing elsewhere
   $('hereText').textContent = (!ui.from ? '你在哪？在地圖上點你的位置' : ui.from.name === START_NAME ? `你在 ${ui.from.name}？（猜的，點地圖可改）` : `你在 ${ui.from.name}`) + unmapped;
   const corridor = ui.parts.flatMap(p => p.steps ?? []), links = ui.parts.filter(p => p.link);
   const total = corridor.reduce((m, s) => m + s.edge.length_m, 0), stairs = [...corridor, ...links.map(p => p.link)].some(s => s.edge.type === 'stairs');
@@ -2324,6 +2324,16 @@ function begin(data, zones, anchors, buildings, outlines) {
   // Value: protects=every start zone that free walking can enter gets a dot on the home map; fails_when=placePoint loses its anchor fallback; seam=none
   const bare = world.places.filter(q => !world.N[q.node] && world.roamAnchors?.zone_nodes[q.node]?.length);
   check(bare.every(q => placePoint(q)), `a start zone with corridor anchors has a map point (${bare.filter(q => !placePoint(q)).length} without)`);
+  // Value: protects=each zone_points entry of data/umeda-zone-anchors.json puts its start zone on the home map: on the corridor node it names, on the zone's own floor, with a source and a date; and with no zone_points in the file (an older saved copy) a zone start still gets an answer, not a throw; fails_when=placePoint stops reading zone_points (the start loses its dot and no other check fails), an entry names a zone that is not a start or one that already has a place (zone_points is read last), the node is on another floor, or the ?. after zone_points is dropped; why_new=the anchor checks in begin() read zone_nodes and connector_nodes only, and the no-map-point check below takes whichever start has none, so it passes with or without the entry; seam=none; no_claim=that the node is where a player stands on site (one point on the deck, not checked there), the drawing of the dot, a file with no zone_points at all (nothing to compare)
+  {
+    const zp = world.anchors?.zone_points, known = Object.entries(zp ?? {}).filter(([, pt]) => world.N[pt.node]);
+    // not a failed check: the data files are out of step (a newer anchors file with an older saved corridor file); that start says it has no map point until the newer file arrives
+    if (known.length < Object.keys(zp ?? {}).length) console.error('a zone_points entry names a corridor node that is not in the corridor data (the data files are out of step); that start has no map point');
+    const wrong = known.filter(([z, pt]) => { const n = world.N[pt.node], s = world.starts.find(q => q.node === z), p = placePoint(s); return !(p && p.x === n.x && p.y === n.y && p.floor === s.floor && pt.source && pt.date); }).map(([z]) => z);
+    let older = true;
+    if (zp) { delete world.anchors.zone_points; try { Object.keys(zp).forEach(z => placePoint({ node: z })); } catch { older = false; } finally { world.anchors.zone_points = zp; } }
+    check(!wrong.length && older, `each zone_points entry puts its start on the corridor node it names, on the zone's floor, with a source and a date, and a file without zone_points still answers (${Object.keys(zp ?? {}).length} entries, wrong: ${wrong.join(' ') || 'none'}, older file ${older})`);
+  }
   // Value: protects=a route from a zone start (ホワイティうめだ B1, QA C8) begins at the start's own dot, and a route of zone links only still runs from the start to the destination; fails_when=routeRuns drops the start when it lies away from the first corridor, or gives no runs for a links-only route (nothing drawn, fitRoute fits nothing); why_new=the zone-link check starts on a corridor node, where the start is never added; seam=none; no_claim=the dashed look of the lead-in
   const zs = bare[0], home = world.starts.find(p => p.name === START_NAME);
   if (zs && home) {
@@ -2375,7 +2385,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   // Value: protects=a station exit picked as the start opens the home map on the floor its routes leave from, not on the street (98 of 365 starts); fails_when=render takes the camera floor from the exit's street point again; seam=none; no_claim=the exit dot's position
   const ex = world.places.find(q => q.type === 'exit' && world.N[q.node] && Math.round(world.N[q.node].h / FLOOR_H) !== 0);
   if (ex) { Object.assign(ui, { from: ex, to: null }); plan(); const exF = Math.round(world.N[ex.node].h / FLOOR_H); check(map.floor === exF && $('hereFloor').textContent === floorName(exF), `the home map and the 你在 badge for the exit start ${ex.label} show the floor below it (map ${map.floor}, badge ${$('hereFloor').textContent})`); ui.from = keepFrom; }
-  // Value: protects=a start with no map point (11 zones, TODOS) draws no 你在這裡 on the home map, while a start with one still does; fails_when=render falls back to the walk's pose on the home screen again (fixed in 6e52df1); extended: fails_when paintPlan stops saying on the 你在 line that the start has no map point, or says it for a start that has one; extended: fails_when paintPlan stops saying in the summary that a routed destination has no map point, or says it for one that has (rv22 adversarial-native#3); why_new=the exit check reads map.floor only; no check read the words the map draws; seam=none; no_claim=the green dot, the arrow, where the words sit
+  // Value: protects=a start with no map point (10 zones, TODOS) draws no 你在這裡 on the home map, while a start with one still does; fails_when=render falls back to the walk's pose on the home screen again (fixed in 6e52df1); extended: fails_when paintPlan stops saying on the 你在 line that the start has no map point, or says it for a start that has one; extended: fails_when paintPlan stops saying in the summary that a routed destination has no map point, or says it for one that has (rv22 adversarial-native#3); why_new=the exit check reads map.floor only; no check read the words the map draws; seam=none; no_claim=the green dot, the arrow, where the words sit
   const lost = world.places.find(q => !placePoint(q) && routeParts(routeFor(world, q.node, keepFrom.node) ?? []).some(x => x.steps?.length));
   const words = () => { const cx = $('view').getContext('2d'), out = []; cx.fillText = function (t, ...r) { out.push(t); return CanvasRenderingContext2D.prototype.fillText.call(this, t, ...r); }; try { render(); } finally { delete cx.fillText; } return out; };
   if (lost) {
