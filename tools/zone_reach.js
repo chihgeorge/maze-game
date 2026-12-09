@@ -58,6 +58,6 @@ const mustReachGuess = ['twin-south-7f', 'twin-south-9f', 'hankyu-st-2f', 'yodob
 if (mustReachGuess.length) { console.error(`zone_reach: not routed with guesses, or no shop on it: ${mustReachGuess.join(' ')}`); process.exit(1); }
 // self-check: taking links away can never add a zone
 if (!sourced.routed.every(z => guesses.routed.includes(z))) { console.error('zone_reach: a zone is routed with sourced links only but not with guesses'); process.exit(1); }
-if (process.argv.includes('--json')) console.log(JSON.stringify({ start, guesses: { ...guesses, routed: undefined, shopsOn: undefined }, sourced: { ...sourced, routed: undefined, shopsOn: undefined } }));
+if (process.argv.includes('--json')) console.log(JSON.stringify({ start, guesses: { ...guesses, shopsOn: undefined }, sourced: { ...sourced, shopsOn: undefined } }));
 else for (const [name, c] of [['with guesses', guesses], ['sourced only', sourced]])
   console.log(`${name}: ${c.zones} of ${c.of_zones} zones routed, ${c.shops} of ${c.of_shops} building-floor shops`);
