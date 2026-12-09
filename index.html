@@ -557,12 +557,24 @@ const KIND_ZH = {
   art: '藝術品', pet: '寵物', bank: '銀行', atm: 'ATM', post_office: '郵局', ticket: '售票', lottery: '彩券', travel_agency: '旅行社', pawnbroker: '當鋪',
   gold_buyer: '收購金飾', repair: '修理', psychic: '占卜', tobacco: '菸', erotic: '成人用品', toilets: '廁所',
 };
+// Other names visitors type for a building or station, keyed by its zone facility name. Search words only: the row shows the real name and the first of these.
+// Sources: osakastationcity.com/guide/ (大丸梅田店 in South Gate, ルクア in North Gate, the name JR大阪駅); post.japanpost.jp/enjoy/realestate/01.html (KITTE大阪 in JPタワー大阪);
+// hanshin.co.jp/company/press/pdf/20190527umeda.pdf (阪神梅田本店 in ツインタワーズ・サウス); hankyu.co.jp/files/upload/pdf/2019-07-30.pdf and hankyu-hanshin.co.jp/upload/irInfo/886.pdf (both 梅田 stations renamed 大阪梅田, 2019-10-01).
+const ALIASES = {
+  'サウスゲートビルディング': ['大丸梅田店'],
+  'ノースゲートビルディング': ['ルクア大阪', 'ルクア イーレ', 'LUCUA'],
+  'JPタワー大阪': ['KITTE大阪'],
+  '大阪梅田ツインタワーズ・サウス': ['阪神梅田本店', '阪神百貨店'],
+  '大阪梅田': ['阪急大阪梅田駅', '阪急梅田駅'],
+  '阪神大阪梅田駅 東口': ['阪神梅田駅'],
+  '大阪駅': ['JR大阪駅'],
+};
 const kindZh = shop => Object.hasOwn(KIND_ZH, shop.kind) ? KIND_ZH[shop.kind] : '';  // own keys only: a kind named 'constructor' must not return a function
 // Places a walker can reach to the door come first, then name order. At most MAX_ROWS rows.
-// The text matches the name, the Chinese kind word, or a chip's label (「吃的」 lists what the chip lists).
+// The text matches the name, the Chinese kind word, another name from ALIASES, or a chip's label (「吃的」 lists what the chip lists).
 function matchRows(list, chip, text) {
-  const t = norm(text.trim()), asChip = CHIPS.find(c => c.label === t);
-  const hit = list.filter(p => (!chip || chip.test(p)) && (!t || norm(p.label).includes(t) || (p.cat && norm(p.cat).includes(t)) || asChip?.test(p)))
+  const t = norm(text.trim()), ts = t.replace(/\s+/g, ''), asChip = CHIPS.find(c => c.label === t);  // ts: an alias matches without its spaces (ルクアイーレ finds ルクア イーレ)
+  const hit = list.filter(p => (!chip || chip.test(p)) && (!t || norm(p.label).includes(t) || (p.cat && norm(p.cat).includes(t)) || p.aka?.some(a => norm(a).replace(/\s+/g, '').includes(ts)) || asChip?.test(p)))
     .sort((a, b) => (b.first - a.first) || byName(a, b));
   return { rows: hit.slice(0, MAX_ROWS), more: Math.max(0, hit.length - MAX_ROWS) };
 }
@@ -1013,6 +1025,10 @@ function selfCheck() {
   check(matchRows(setLabels([pl('X', { shop: shop({ kind: 'cosmetics' }), cat: '化妝品' })], false), null, '藥妝').rows.length === 1, 'typing a chip label lists what the chip lists');
   const many = setLabels(Array.from({ length: 35 }, (_, i) => pl(`店${i}`)), false);
   check(matchRows(many, null, '店').rows.length === MAX_ROWS && matchRows(many, null, '店').more === 5, 'at most 30 rows, and the rest are counted');
+  // Value: protects=an alias matches in any case or width, any alias in the list counts, and an aliased place is not returned for other text; fails_when=norm() is dropped on the alias side, only aka[0] is read, or a bare || p.aka matches everything;
+  // why_new=the begin() check asks one real-data hit (大丸) and is skipped with no zone file; these fixtures carried no aka; seam=none; no_claim=real alias data
+  const akas = setLabels([pl('北の建物', { aka: ['LUCUA', 'ルクア イーレ'] }), pl('南の建物')], false);
+  check(['lucua', 'ＬＵＣＵＡ', 'イーレ', 'ルクアイーレ', 'ルクア イーレ'].every(t => matchRows(akas, null, t).rows.map(p => p.label).join() === '北の建物') && !matchRows(akas, null, '大丸').rows.length, 'an alias matches in any case or width, with or without its spaces, a later alias counts, and other text finds no aliased place');
 
   check(playLabel(0, 100, false) === '開始走' && playLabel(40, 100, true) === '停' && playLabel(40, 100, false) === '繼續走' && playLabel(100, 100, false) === '從頭再走', 'the four play labels');
   check(holdAt(40, 317) === 40 && holdAt(316.8, 317) === 317 && holdAt(0, 15) === 0, '停 holds the walker where it is, not at the next node');
@@ -1524,7 +1540,7 @@ function paintRows(box, list, chip, text, onPick) {
     const pic = el('canvas', { width: 64, height: 64 });
     pic.getContext('2d').drawImage(tokenImage(placeStyle(p)), 0, 0, 64, 64);
     const row = el('button', { type: 'button' }, pic, el('span', { textContent: p.label }));
-    if (p.cat) row.append(el('span', { className: 'cat', textContent: p.cat }));
+    if (p.cat || p.aka?.[0]) row.append(el('span', { className: 'cat', textContent: p.cat || p.aka[0] }));
     if (p.type !== 'shop' && p.type !== 'toilet') row.append(el('span', { className: `floor f${p.floor}`, textContent: floorName(p.floor) }));
     if (p.note) row.append(el('span', { className: 'why', textContent: p.note }));
     row.addEventListener('click', () => onPick(p));
@@ -2184,7 +2200,7 @@ function buildPlaces(data) {
     base: `${s.name.ja}（${world.zoneName[z]}）`, cat: kindZh(s), mark: '', floor: s.floor, shop: s, reach: false, note: inside(z), first: false })))], true);
   // A zone is offered only when a route can reach it: it has corridor nodes or a connector that routing uses.
   const usable = new Set(world.zones ? [...Object.keys(world.anchors.zone_nodes), ...world.zones.connectors.filter(c => !c.conflict && !world.anchors.in_osm.includes(c.id)).flatMap(c => [c.from, c.to])] : []);
-  const zones = setLabels((world.zones?.zones ?? []).filter(z => usable.has(z.id)).map(z => ({ type: 'zone', node: z.id, name: world.zoneName[z.id], base: world.zoneName[z.id], floor: floorNum(z.floor), first: false })), false);
+  const zones = setLabels((world.zones?.zones ?? []).filter(z => usable.has(z.id)).map(z => ({ type: 'zone', node: z.id, name: world.zoneName[z.id], base: world.zoneName[z.id], floor: floorNum(z.floor), first: false, aka: Object.hasOwn(ALIASES, z.facility) ? ALIASES[z.facility] : undefined })), false);
   world.starts = [...stations, ...exits, ...zones];
   world.places = [...stations, ...exits, ...zones, ...shops];
   world.reach = new Set(shops.filter(p => p.reach).map(p => p.shop));
@@ -2275,6 +2291,22 @@ function begin(data, zones, anchors, buildings, outlines) {
   for (const list of [world.places, world.starts]) check(new Set(list.map(p => p.label)).size === list.length, 'two places in one list share a label');
   // Value: protects=typing a Chinese kind word finds real shops (OSM and zone-only); fails_when=buildPlaces drops cat; seam=none
   check(world.places.every(p => !p.shop || p.cat === kindZh(p.shop)) && world.places.some(p => p.cat === '便利商店'), 'every shop place carries its Chinese kind word');
+  // Value: protects=typing a name a visitor knows (大丸) finds the building that holds it; fails_when=a facility in ALIASES is renamed in the zones file or matchRows stops reading aka; skipped when the zone file did not load; seam=none
+  const akaList = world.starts.filter(p => p.aka);  // the aliased places alone: the 30-row cap must not fail these checks when a data refresh adds other matches
+  check(!world.zones || Object.values(ALIASES).every(names => akaList.some(p => p.aka === names)) && matchRows(akaList, null, '大丸').rows.some(p => p.name.startsWith('サウスゲートビルディング')), 'every alias names a building on the start list, and 大丸 finds サウスゲートビルディング');
+  // Value: protects=the row for an alias hit shows the real name, the first alias and the floor, so the visitor sees why it matched; fails_when=paintRows drops the aka span, shows another alias or prints undefined;
+  // why_new=no check reads a row's cat span; the row-tap check taps an exit row, which has neither cat nor aka; seam=none; no_claim=layout, wrapping or contrast of the span on a phone screen
+  const akaBox = el('div');  // detached: the live lists are not touched. Painted only when LUCUA has a row, so paintRows cannot reach its 找不到 line, which speaks. LUCUA is the building's third alias: the row must show the first.
+  if (matchRows(akaList, null, 'LUCUA').rows.length) paintRows(akaBox, akaList, null, 'LUCUA', () => {});
+  check(!world.zones || [...akaBox.children].some(r => r.querySelector('span')?.textContent.startsWith('ノースゲートビルディング') && r.querySelector('.cat')?.textContent === ALIASES['ノースゲートビルディング'][0] && r.querySelector('.floor')), 'the row LUCUA finds shows ノースゲートビルディング, its first alias and a floor');
+  // Value: protects=a place whose alias list is empty gets no blank grey word; fails_when=paintRows tests p.aka instead of its first name; why_new=no place carries an empty list; seam=none; no_claim=an empty list written in ALIASES itself
+  const bareBox = el('div');
+  if (akaList[0]) paintRows(bareBox, [{ ...akaList[0], aka: [] }], null, akaList[0].label, () => {});
+  check(!world.zones || bareBox.children.length === 1 && !bareBox.querySelector('.cat'), 'a place with an empty alias list gets a row with no grey word');
+  // Value: protects=a shop row still shows its Chinese kind word beside the name; fails_when=the cat-or-alias line in paintRows stops reading p.cat; why_new=the alias checks paint zone rows only, which carry no cat; seam=none; no_claim=a place with both cat and aka (none in the data)
+  const catShop = world.places.find(p => p.cat === '便利商店'), catBox = el('div');  // painted by its own label, so it has a row and paintRows cannot reach its 找不到 line
+  if (catShop) paintRows(catBox, [catShop], null, catShop.label, () => {});
+  check(catBox.querySelector('.cat')?.textContent === '便利商店', 'a shop row shows its Chinese kind word');
   ui.from = world.starts.find(p => p.name === START_NAME) ?? world.starts[0];
   ui.to = null;  // a first visit opens on the map round the start, with no route: the newcomer picks where to go
   ui.fromText = $('fromQ').value = ui.from.label;
