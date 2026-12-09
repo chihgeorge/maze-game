@@ -61,7 +61,1879 @@
   {
    "id": "whity-b1",
    "facility": "ホワイティうめだ",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "Afternoon Tea TEAROOM",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "センターモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/126",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Afternoon Tea LIVING",
+      "zh-Hant": ""
+     },
+     "kind": "variety_store",
+     "category": "雑貨",
+     "area": "センターモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/168",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "We♡donut×TAKAGI COFFEE ホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "ドーナツ・カフェ",
+     "area": "センターモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/308",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "CAFE BREAK",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "センターモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/175",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "conoka",
+      "zh-Hant": ""
+     },
+     "kind": "florist",
+     "category": "フラワーショップ",
+     "area": "センターモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/738",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "心斎橋ミツヤ",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "喫茶・軽食",
+     "area": "センターモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/127",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "セブン銀行ATM センターモール",
+      "zh-Hant": ""
+     },
+     "kind": "atm",
+     "category": "ATM",
+     "area": "センターモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/274",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ティラミス専門店 リバーレ",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "デザートカフェ",
+     "area": "センターモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/202",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "piccoLo",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "カレー",
+     "area": "センターモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/129",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ミスタークイックマン",
+      "zh-Hant": ""
+     },
+     "kind": "repair",
+     "category": "クツ修理、カバン修理、合鍵、時計電池交換、",
+     "area": "センターモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/135",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "リンツ ショコラ ブティック ホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "confectionery",
+     "category": "チョコレート",
+     "area": "センターモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/307",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "旭屋書店 梅田地下街店",
+      "zh-Hant": ""
+     },
+     "kind": "books",
+     "category": "書籍",
+     "area": "サウスモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/150",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "買取大吉",
+      "zh-Hant": ""
+     },
+     "kind": "second_hand",
+     "category": "買取専門店",
+     "area": "サウスモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/747",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "SANRINO",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "シューズ",
+     "area": "サウスモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/174",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "セブン銀行ATM サウスモール",
+      "zh-Hant": ""
+     },
+     "kind": "atm",
+     "category": "ATM",
+     "area": "サウスモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/197",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "丹青堂",
+      "zh-Hant": ""
+     },
+     "kind": "art",
+     "category": "書道／日本画材料・美術工芸品",
+     "area": "サウスモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/139",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "花直園芸",
+      "zh-Hant": ""
+     },
+     "kind": "florist",
+     "category": "花",
+     "area": "サウスモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/122",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "阪神ドラッグ 梅田地下店",
+      "zh-Hant": ""
+     },
+     "kind": "chemist",
+     "category": "薬・化粧品",
+     "area": "サウスモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/268",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Miru+ ホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "optician",
+     "category": "コンタクトレンズ",
+     "area": "サウスモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/190",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "文字の店",
+      "zh-Hant": ""
+     },
+     "kind": "stationery",
+     "category": "はんこ・ゴム印・名刺印刷",
+     "area": "サウスモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/205",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ANIMI MOTIO",
+      "zh-Hant": ""
+     },
+     "kind": "fashion_accessories",
+     "category": "アクセサリー・雑貨",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/186",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Anker Store Select ホワイティうめだ",
+      "zh-Hant": ""
+     },
+     "kind": "electronics",
+     "category": "家電",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/320",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ear PAPILLONNER",
+      "zh-Hant": ""
+     },
+     "kind": "bag",
+     "category": "バッグ・アクセサリー",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/188",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Histoire",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション・アパレル・バッグ・アクセサリー",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/259",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "inner shop Chelsea",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "インナーウェア",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/293",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "GLACIER lusso",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディスファッション",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/304",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "S'appuyer",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "レディスシューズ",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/271",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Shop 無",
+      "zh-Hant": ""
+     },
+     "kind": "fashion_accessories",
+     "category": "帽子",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/194",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "SENSE OF PLACE by URBAN RESEARCH",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディスファッション",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/187",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "tutuanna",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "靴下",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/239",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "tocco closet Whityうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディスファッション",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/256",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "&.NOSTALGIA",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディスファッション",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/191",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "BE BIRTH 美スギ",
+      "zh-Hant": ""
+     },
+     "kind": "cosmetics",
+     "category": "コスメ",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/184",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "HIRAMEKI.",
+      "zh-Hant": ""
+     },
+     "kind": "bag",
+     "category": "バッグ・財布・革小物",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/264",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "fitfit",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "婦人靴",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/209",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Bleu Bleuet",
+      "zh-Hant": ""
+     },
+     "kind": "fashion_accessories",
+     "category": "服飾雑貨",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/183",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "le VERT",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディスファッション",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/185",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Lois CRAYON relax",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディスファッション",
+     "area": "mikke",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/182",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Via Lattea aurino",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "レディスシューズ",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/138",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Via Lattea platino",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "レディスシューズ",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/137",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "コクミン FARURU店",
+      "zh-Hant": ""
+     },
+     "kind": "chemist",
+     "category": "薬・化粧品",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/142",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "七宝＜SHIPPO＞",
+      "zh-Hant": ""
+     },
+     "kind": "jewelry",
+     "category": "宝石・貴金属",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/173",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Zoff",
+      "zh-Hant": ""
+     },
+     "kind": "optician",
+     "category": "メガネ・サングラス",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/309",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "DHC",
+      "zh-Hant": ""
+     },
+     "kind": "cosmetics",
+     "category": "化粧品・健康食品",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/118",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "手作市場",
+      "zh-Hant": ""
+     },
+     "kind": "fashion_accessories",
+     "category": "ハンドメイドアクセサリー＆ネイルチップ＆雑貨",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/775",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "DoCLASSE",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディスファッション",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/192",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "白牡丹",
+      "zh-Hant": ""
+     },
+     "kind": "jewelry",
+     "category": "宝石・貴金属",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/172",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Bag select shop fav",
+      "zh-Hant": ""
+     },
+     "kind": "bag",
+     "category": "メンズバッグ、レディースバッグ、ファッション小物",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/248",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "fleuve",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディスファッション",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/145",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "帽子屋Flava",
+      "zh-Hant": ""
+     },
+     "kind": "fashion_accessories",
+     "category": "帽子",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/276",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Marusho",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "メンズ・レディスファッション",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/166",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "眼鏡市場",
+      "zh-Hant": ""
+     },
+     "kind": "optician",
+     "category": "メガネ・コンタクトレンズ",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/195",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "LUSH",
+      "zh-Hant": ""
+     },
+     "kind": "cosmetics",
+     "category": "自然派化粧品",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/163",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "REGAL SHOES",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "シューズ",
+     "area": "FARURU",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/151",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "赤垣屋",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "立呑",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/131",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "VIE DE FRANCE",
+      "zh-Hant": ""
+     },
+     "kind": "bakery",
+     "category": "ベーカリーカフェ",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/159",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "梅田酒場 すし金 ホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "寿司・居酒屋",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/285",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "大阪木津市場 天はな",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "天ぷら居酒屋",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/319",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "大ざわ",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "居酒屋",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/160",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "海鮮居酒屋あいち",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "居酒屋",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/297",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "CAFE 英國屋",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "喫茶・軽食",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/210",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "KIEFEL",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/147",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "きしめんあまの",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "きしめん",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/143",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Quark",
+      "zh-Hant": ""
+     },
+     "kind": "watches",
+     "category": "ロレックス専門店",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/152",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "串かつ料理 活",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "串かつ専門店",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/124",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "クックデリ御膳ホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "deli",
+     "category": "惣菜店",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/249",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "クロプリ大阪梅田店",
+      "zh-Hant": ""
+     },
+     "kind": "bakery",
+     "category": "グルメ・ベーカリー",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/673",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ご馳走タレかつ飯 TSUI TSUI",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "タレかつ飯",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/681",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "サーティワンアイスクリーム",
+      "zh-Hant": ""
+     },
+     "kind": "confectionery",
+     "category": "アイスクリーム",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/180",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "しゃぶしゃぶぐるまん",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "しゃぶしゃぶ",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/132",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "じゅろく別邸",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "和韓料理",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/278",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "宝くじ 夢ステーション（うめだ北店）",
+      "zh-Hant": ""
+     },
+     "kind": "lottery",
+     "category": "宝くじ・たばこ",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/155",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "立呑み処 七津屋",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "立飲み・居酒屋・朝飲み",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/246",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "立ち呑み萬野 ホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "居酒屋",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/302",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "玉乃光酒場 かつお天国",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "居酒屋",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/678",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "タリーズコーヒー &TEAホワイティうめだ",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/283",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "チケット７プレイガイド",
+      "zh-Hant": ""
+     },
+     "kind": "ticket",
+     "category": "ディスカウントチケット",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/177",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "地産酒場 十八番",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "居酒屋",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/198",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "中央軒",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "ちゃんぽん・皿うどん",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/153",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ドトールコーヒーショップ ホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/123",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "鳥の巣",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "酒房",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/178",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "直福",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "居酒屋",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/206",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ビアードパパ20th",
+      "zh-Hant": ""
+     },
+     "kind": "pastry",
+     "category": "シュークリーム",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/200",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "風流 田舎そば",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "そば・うどん 天ぷら・定食",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/146",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "福すし",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "寿司",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/148",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "正起屋",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "居酒屋",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/114",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ミスタークイックマン 北店",
+      "zh-Hant": ""
+     },
+     "kind": "repair",
+     "category": "合鍵 鞄修理 靴修理",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/134",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ミスタードーナツ",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "ドーナツ・カフェ",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/254",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "三菱UFJ銀行ATM",
+      "zh-Hant": ""
+     },
+     "kind": "atm",
+     "category": "ATM",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/196",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "むさし乃",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "やきとり",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/179",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "やきにく萬野 ホワイティうめだ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "焼肉店",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/250",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ゆかり",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "お好み焼",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/130",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ヨネヤ",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "酒房",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/162",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "理容清水",
+      "zh-Hant": ""
+     },
+     "kind": "hairdresser",
+     "category": "理容",
+     "area": "ノースモール1",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/156",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "油そば きりん寺",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "油そば",
+     "area": "ノースモール2",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/737",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ウオチカ。",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "イタリアン・バル・海鮮・肉",
+     "area": "ノースモール2",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/317",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "牛たん焼き仙台辺見 ホワイティ梅田店",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "牛たん焼き専門店",
+     "area": "ノースモール2",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/266",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "串かつだるま ホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "串かつ",
+     "area": "ノースモール2",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/245",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "赤白",
+      "zh-Hant": ""
+     },
+     "kind": "bar",
+     "category": "ワインバル",
+     "area": "ノースモール2",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/165",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "すし酒場 さしす ホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "すし・居酒屋",
+     "area": "ノースモール2",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/247",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "堂山食堂 ホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "居酒屋",
+     "area": "ノースモール2",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/243",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "丼丼亭",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "どんぶり",
+     "area": "ノースモール2",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/176",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Bechamel Cafe",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "ノースモール2",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/117",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "屋台餃子 あらき",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "居酒屋",
+     "area": "ノースモール2",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/257",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Refresh hands ホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "massage",
+     "category": "リラクゼーション",
+     "area": "ノースモール2",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/116",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "アイシティ",
+      "zh-Hant": ""
+     },
+     "kind": "optician",
+     "category": "コンタクトレンズ",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/199",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "あい鍼灸院・接骨院",
+      "zh-Hant": ""
+     },
+     "kind": "doctors",
+     "category": "鍼灸院・接骨院",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/273",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "占いの館キセキ",
+      "zh-Hant": ""
+     },
+     "kind": "psychic",
+     "category": "占い",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/193",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "au Style",
+      "zh-Hant": ""
+     },
+     "kind": "mobile_phone",
+     "category": "携帯電話",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/203",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "エフワン",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "メンズ",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/181",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "おしゃれ工房＋スマホクリニック",
+      "zh-Hant": ""
+     },
+     "kind": "repair",
+     "category": "洋服・バッグ、スマートフォン修理",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/303",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "コクミン プチシャン店",
+      "zh-Hant": ""
+     },
+     "kind": "chemist",
+     "category": "薬・化粧品",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/113",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "セブン銀行ATM プチシャン",
+      "zh-Hant": ""
+     },
+     "kind": "atm",
+     "category": "ATM",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/169",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "中古楽器専門店Qsic",
+      "zh-Hant": ""
+     },
+     "kind": "musical_instrument",
+     "category": "中古楽器の買取・販売",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/310",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Tools",
+      "zh-Hant": ""
+     },
+     "kind": "stationery",
+     "category": "画材・文具・額縁",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/282",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "和み庵",
+      "zh-Hant": ""
+     },
+     "kind": "massage",
+     "category": "整体・アロマ・リラクゼーション",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/119",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "NATURAL KITCHEN",
+      "zh-Hant": ""
+     },
+     "kind": "houseware",
+     "category": "生活・インテリア雑貨",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/120",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "nooto",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディスファッション",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/121",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "B-THREE",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ストレッチパンツ",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/167",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "BRICK HOUSE シャツ工房",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "メンズ・レディスシャツ",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/136",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "保険クリニックホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "insurance",
+     "category": "保険代理店",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/258",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "MAUA",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "エスニックファッション",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/141",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "美スギ プチシャン店",
+      "zh-Hant": ""
+     },
+     "kind": "cosmetics",
+     "category": "化粧品",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/115",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "渡部眼科 ホワイティうめだ眼科クリニック",
+      "zh-Hant": ""
+     },
+     "kind": "doctors",
+     "category": "眼科診療所",
+     "area": "プチシャン",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/208",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "クックハウス",
+      "zh-Hant": ""
+     },
+     "kind": "bakery",
+     "category": "パン・サンドイッチ",
+     "area": "ポケットパーク",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/171",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ゴンチャ ホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "ポケットパーク",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/792",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "炙り肉寿司 コマツバラファーム",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "肉酒場ー肉バル",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/233",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "甘党まえだ",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "甘味喫茶",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/301",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "WithGreenホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "サラダ",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/300",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "うどん王",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "大阪うどんと天ぷら",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/232",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "大阪トンテキ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "豚料理・洋食・定食・日常食",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/223",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "CAFE 英國屋 NORTH",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/221",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "コクミン イーストモール店",
+      "zh-Hant": ""
+     },
+     "kind": "chemist",
+     "category": "薬・化粧品",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/207",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "古潭",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "らーめん/ぎょうざ専門店",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/227",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "スターバックスコーヒー ホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "スペシャルティ コーヒーストア",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/263",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "3COINS",
+      "zh-Hant": ""
+     },
+     "kind": "houseware",
+     "category": "生活雑貨",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/275",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "成城石井",
+      "zh-Hant": ""
+     },
+     "kind": "supermarket",
+     "category": "食料品・酒",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/140",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "セブン銀行ATM イーストモール",
+      "zh-Hant": ""
+     },
+     "kind": "atm",
+     "category": "ATM",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/237",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "膳や",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "和定食",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/216",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "蕎麦居酒屋 弦",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "蕎麦居酒屋",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/219",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "大起水産 回転寿司",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "回転寿司 テイクアウト寿司 惣菜",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/225",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "たこ八",
+      "zh-Hant": ""
+     },
+     "kind": "fast_food",
+     "category": "たこ焼き",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/144",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "卵と私",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "卵料理",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/133",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "チャーハン専門店 大阪炒飯倶楽部",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "中華",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/654",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "新潟をこめ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "新潟の特産品、日本酒立呑み、おにぎり販売",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/220",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "belle-ville",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/238",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "まるしげ",
+      "zh-Hant": ""
+     },
+     "kind": "confectionery",
+     "category": "お菓子販売",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/170",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "モスバーガーホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "fast_food",
+     "category": "ハンバーガーショップ",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/260",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "野菜を食べるごちそうとん汁 ごちとん",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "豚汁定食専門店",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/235",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "洋麺屋 五右衛門",
+      "zh-Hant": ""
+     },
+     "kind": "pasta",
+     "category": "パスタ",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/218",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "りそな銀行ATM",
+      "zh-Hant": ""
+     },
+     "kind": "atm",
+     "category": "ATM",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/157",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "リフレッシュハンズ 泉の広場店",
+      "zh-Hant": ""
+     },
+     "kind": "massage",
+     "category": "リラクゼーション",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/204",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "LUNA EARTH",
+      "zh-Hant": ""
+     },
+     "kind": "fashion_accessories",
+     "category": "ファッション雑貨",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/693",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Let's goモンチッチ TOWN【#CHIKAMISE】",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/803",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "和食たちばな",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "和のごはん処・酒呑み処",
+     "area": "イーストモール",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/213",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "イタリアン魚酒場アルバータ ホワイティうめだ店",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "イタリアン",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/281",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "YEBISU BAR",
+      "zh-Hant": ""
+     },
+     "kind": "bar",
+     "category": "ビヤバー",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/236",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "沖縄酒場あしびなー",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "沖縄料理",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/217",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "川北商店",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "焼鳥酒場",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/222",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "韓国酒場コッキオ",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "韓国料理の酒場",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/214",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "元祖海老出汁 もんじゃのえびせん ホワイティうめだ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "もんじゃ焼き・鉄板焼き",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/280",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "串揚げ酒場 祇園囃子",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "串揚げ居酒屋",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/212",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "CRAFT BEER MARKET",
+      "zh-Hant": ""
+     },
+     "kind": "bar",
+     "category": "クラフトビアバー・イタリアン・ピザ",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/230",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "鮨酒場てっぺい",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "鮨酒場",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/261",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "大衆飲み処 徳田酒店",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "大衆飲み処",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/226",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "台北餃子張記",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "台湾餃子酒場／中華バル",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/234",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "天ぷら大吉",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "日本料理・天ぷら",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/228",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ミアスタンド",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "イタリアン 串焼き",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/229",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "漁師酒場 あらき",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "海鮮居酒屋",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/215",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "わすれな草",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "和食居酒屋",
+     "area": "NOMOKA",
+     "source": "https://whity.osaka-chikagai.jp/shopguide/231",
+     "source_date": "2026-12-08"
+    }
+   ]
   },
   {
    "id": "diamor-b1",
