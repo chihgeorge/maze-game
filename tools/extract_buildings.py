@@ -51,7 +51,7 @@ def keep_official(out, old_buildings):
     A building is matched by its OSM id (source), which a rename does not change. A hand shop whose name OSM now has on the
     same floor is left out (dropped, and named on stderr): the OSM entry is kept. The same brand on another floor is a second branch, so it stays. Returns (kept, lost, dropped)."""
     by_source = {b["source"]: b for b in out}
-    key = lambda s: re.sub(r"\s+", "", unicodedata.normalize("NFKC", s["name"]["ja"]))
+    key = lambda s: re.sub(r"\s+", "", unicodedata.normalize("NFKC", s["name"]["ja"])).casefold()  # as the page's nameKey: width, spaces and case
     kept = lost = dropped = 0
     for ob in old_buildings:
         b = by_source.get(ob.get("source"))
@@ -75,14 +75,16 @@ def keep_official(out, old_buildings):
 
 
 def _check_keep_official():  # self-check on a tiny fixture: kept, renamed, dropped as a duplicate on its floor, kept on another floor, lost with its building, floor order
+    # Value: protects=an old floor that held only OSM shops and is gone from the new OSM run is not put back as an empty floor; fails_when=keep_official drops its `new or level in b["floors"]` guard;
+    #   why_new=every old floor of the fixture had a hand shop; seam=none; no_claim=main's own steps (reading the old file, the exit before writing when shops would be lost)
     shop = lambda name, url=None: {"name": {"ja": name}, **({"url": url} if url else {})}
     out = [{"name": "A2", "source": "s1", "floors": {"1": [shop("b"), shop("ﾛ ｰ")]}}]
-    old = [{"name": "A", "source": "s1", "floors": {"10": [shop("z", "u")], "-1": [shop("x", "u")], "1": [shop("a", "u"), shop("ロー", "u")],
-                                                       "2": [shop("ロー", "u")], "-2": [shop("w", "u")]}},
+    old = [{"name": "A", "source": "s1", "floors": {"10": [shop("z", "u")], "-1": [shop("x", "u")], "1": [shop("a", "u"), shop("ロー", "u"), shop("B", "u")],
+                                                       "2": [shop("ロー", "u")], "-2": [shop("w", "u")], "5": [shop("osm only")]}},
            {"name": "Gone", "source": "s2", "floors": {"1": [shop("y", "u")]}}]
     with contextlib.redirect_stderr(io.StringIO()):  # the fixture's own drop line is not a real one
         counts = keep_official(out, old)
-    assert counts == (5, 1, 1), "keep_official counts"
+    assert counts == (5, 1, 2), "keep_official counts"
     assert list(out[0]["floors"]) == ["-2", "-1", "1", "2", "10"] and [s["name"]["ja"] for s in out[0]["floors"]["1"]] == ["a", "b", "ﾛ ｰ"], "keep_official places"
 
 
