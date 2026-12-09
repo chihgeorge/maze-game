@@ -2533,6 +2533,19 @@ function begin(data, zones, anchors, buildings, outlines) {
       const on = ['noStairs', 'stepFree'].map(id => $(id).checked); $('noStairs').checked = $('stepFree').checked = false;  // dest was picked with no switch on
       Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan(); const bare = words();
       Object.assign(ui, { from: keepFrom, to: dest }); plan(); Object.assign(map, mapAt, { follow: false }); const said = words(), top = $('hudText');
+      const marks = () => {  // at shop zoom (half of SHOP_SPAN): the SHOP_D icons and 4 px dots drawn at dest's own map point, and the boxes of the station, building and exit names and the red tags
+        Object.assign(map, { floor: dest.shop.floor, cx: dest.shop.draw.x, cy: dest.shop.draw.y, span: SHOP_SPAN / 2, follow: false, pin: true });
+        const [W, H] = viewSize(), s = toScreen(map, W, H, dest.shop.draw), here = (x, y) => Math.hypot(x - s.x, y - s.y) < 1, cx = $('view').getContext('2d'), P = CanvasRenderingContext2D.prototype, out = { icons: 0, dots: 0, boxes: [] };
+        cx.drawImage = function (...r) { if (r[3] === SHOP_D && here(r[1] + SHOP_D / 2, r[2] + SHOP_D / 2)) out.icons++; return P.drawImage.apply(this, r); };
+        cx.arc = function (x, y, rad, ...r) { if (rad === 4 && here(x, y)) out.dots++; return P.arc.call(this, x, y, rad, ...r); };
+        cx.fillText = function (t, x, y, ...r) { const size = parseFloat(/(\d+(\.\d+)?)px/.exec(this.font)[1]), w = this.measureText(t).width; if (['#2e7d32', '#6b6452', '#8a6d1d', '#c0392b'].includes(this.fillStyle) && !t.startsWith('你在這裡')) out.boxes.push({ t, x: x - w / 2, y: y - size + 1, w, h: size }); return P.fillText.call(this, t, x, y, ...r); };
+        try { render(); } finally { ['drawImage', 'arc', 'fillText'].forEach(k => delete cx[k]); }
+        return out;
+      };
+      // Value: protects=a shop picked as the home destination is drawn once, as the pin head, also at shop zoom, and no station, building or exit name or red tag (目的地, the kind word) is written over that head; fails_when=drawMap stops leaving pinned out of sight (the shop is also drawn as a map icon or dot under its own pin), or pinTop goes back to 28 for a shop (the 目的地 tag moves onto the head); why_new=the check reads the wide home map only, and no check read the pin's room; seam=none; no_claim=where the pin sits, the crowding round it (no shop in the data puts a name in the 10 px the taller pin adds, so the names part has no mutation proof; the tag catches pinTop)
+      const pinView = marks(), [pw, ph] = viewSize(), pp = toScreen(map, pw, ph, placePoint(dest)), head = { x: pp.x - 14, y: pp.y - 38, w: 28, h: 28 };
+      const pinOnce = pinView.icons === 0 && pinView.dots === 0 && !pinView.boxes.some(b => b.x < head.x + head.w && head.x < b.x + b.w && b.y < head.y + head.h && head.y < b.y + b.h);
+      Object.assign(map, mapAt, { follow: false });
       const shown = bare.pics === 0 && said.pics === 1 && said.includes(kindZh(dest.shop)) && !bare.includes(kindZh(dest.shop));
       const read = top.textContent === `到 ${dest.name}` && top.dataset.yomi === romaji(dest.name);
       ui.panel = 'info'; const arrived = paintPanel().dataset.yomi === romaji(dest.name); ui.panel = 'more'; const more = paintPanel().dataset.yomi === undefined; ui.panel = null; paintPanel();
@@ -2544,6 +2557,8 @@ function begin(data, zones, anchors, buildings, outlines) {
       const keepRoam = { ...roam }; $('roam').click(); roam.shop = dest.shop; paintRoam();
       Object.assign(map, { floor: dest.shop.floor, cx: dest.shop.draw.x, cy: dest.shop.draw.y, span: 300, follow: false, pin: true }); const walked = words();
       const tapped = walked.pics === 1 && walked.includes(kindZh(dest.shop)) && $('roamNow').querySelector('button span:last-child')?.dataset.yomi === romaji(dest.name);
+      // Value: protects=the shop tapped in free walking is drawn once at shop zoom (one icon at its point, no dot), where other shops are drawn too; fails_when=sight stops leaving picked out of scene.shops (a second copy is drawn), or held stops keeping its room (the tapped shop loses its icon); why_new=the tapped check above uses span 300, where no other shop is drawn; seam=none; no_claim=the ring's size, the kind word's spot, that it is first in sight
+      const pickView = marks(), pickOnce = pickView.icons === 1 && pickView.dots === 0;
       map.floor = world.floors.find(f => f !== dest.shop.floor); const away = words().pics;  // extended: the tapped shop is not drawn on another floor
       // extended: the 附近的店 rows of a corridor point and the shop lines of a zone carry the reading on the name alone
       const spot = Object.keys(world.N).find(id => world.nodeById[id].piece === undefined && nearby(world.data.shops, world.N[id], NEAR_M).slice(0, 12).some(x => romaji(x.shop.name.ja)));
@@ -2552,7 +2567,7 @@ function begin(data, zones, anchors, buildings, outlines) {
       Object.assign(roam, { shop: null, at: spot, zone: null }); if (spot) paintRoam(); const rows = !spot || named();
       Object.assign(roam, { at: null, zone }); if (zone) paintRoam(); const lines = !zone || named();
       plan(); Object.assign(roam, keepRoam); Object.assign(map, mapAt); $('planUi').scrollTop = 0;
-      check(ui.route === 'pick' && shown && read && arrived && more && walkLine && tapped && away === 0 && rows && lines && top.dataset.yomi === undefined, `the picked shop ${dest.label} shows its icon and 「${kindZh(dest.shop)}」 on the home map, and its reading ${romaji(dest.name)} on the top line and the arrival panel; tapped in free walking it keeps both (icons ${bare.pics}/${said.pics}, word ${said.includes(kindZh(dest.shop))}, top line ${read}, panel ${arrived}, free walking ${tapped} with ${walked.pics} icon, left ${top.dataset.yomi}; 通道畫到這裡 without one ${more}, walk line ${walkLine}, icons on another floor ${away}, 附近的店 rows ${rows}, zone lines ${lines})`);
+      check(ui.route === 'pick' && shown && read && arrived && more && walkLine && tapped && away === 0 && rows && lines && top.dataset.yomi === undefined && pinOnce && pickOnce, `the picked shop ${dest.label} shows its icon and 「${kindZh(dest.shop)}」 on the home map, and its reading ${romaji(dest.name)} on the top line and the arrival panel; tapped in free walking it keeps both; at shop zoom each is drawn once and no name or tag covers the pin head (icons ${bare.pics}/${said.pics}, word ${said.includes(kindZh(dest.shop))}, top line ${read}, panel ${arrived}, free walking ${tapped} with ${walked.pics} icon, left ${top.dataset.yomi}; 通道畫到這裡 without one ${more}, walk line ${walkLine}, icons on another floor ${away}, 附近的店 rows ${rows}, zone lines ${lines}; pin at shop zoom ${pinView.icons} icons ${pinView.dots} dots, on head ${pinView.boxes.filter(b => b.x < head.x + head.w && head.x < b.x + b.w && b.y < head.y + head.h && head.y < b.y + b.h).map(b => b.t).join('/')}; tapped at shop zoom ${pickView.icons} icons ${pickView.dots} dots)`);
     }
   }
   // Value: protects=a 定位我 reading moves the home start to the corridor it read, unless the start was set by hand while the reading was on its way; fails_when=findMe drops its ui.from !== from guard, or stops calling startAt on a moved fix; extended: fails_when findMe stops counting list picks (fromPicks), so picking the same start again while the reading is on its way lets the reading move it (rv18 adversarial-native#2); why_new=no check called findMe; the placeFromFix check covers only the decision; seam=none; no_claim=a real GPS fix, the poor/none/outside notes, a change of screen mid-flight
@@ -2711,8 +2726,8 @@ Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('u
   .then(([data, zones, anchors, buildings, outlines]) => {
     try { begin(data, zones, anchors, buildings, outlines); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
     credit();
-    // Value: protects=the home panel carries the OpenStreetMap attribution, while body.full hides #credit on that screen; fails_when=credit() stops writing #planCredit; why_new=no check read any credit line, and begin()'s checks run before credit(); seam=none; no_claim=the canvas © OpenStreetMap line, the zone attribution, the credit line shown after a failed load
-    check(!!world.data && $('planCredit').textContent.includes(world.data.licence.openstreetmap), 'the home panel carries the OpenStreetMap attribution');
+    // Value: protects=the home panel carries the OpenStreetMap attribution, while body.full hides #credit on that screen; fails_when=credit() stops writing #planCredit; why_new=no check read any credit line, and begin()'s checks run before credit(); seam=none; no_claim=the canvas © OpenStreetMap line, the zone attribution, the credit line shown after a failed load; extended: fails_when credit() drops the sentence that the small Latin text is the kana reading, not an English shop name (no_claim: its wording on a narrow screen)
+    check(!!world.data && $('planCredit').textContent.includes(world.data.licence.openstreetmap) && $('planCredit').textContent.includes('店名下面的小字是假名的讀音（羅馬拼音），不是英文店名。'), 'the home panel carries the OpenStreetMap attribution, and says the small Latin text under a shop name is its kana reading, not an English name');
     sendLinks();
     fetch('api/answers').then(r => r.ok ? r.json() : null).then(c => { if (c && typeof c === 'object') { world.counts = c; paintSteps(); } }).catch(() => {});  // other players' answers; the page works without them
   }, err => {
