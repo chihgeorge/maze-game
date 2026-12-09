@@ -623,7 +623,7 @@ const yomi = (node, name) => { const r = romaji(name ?? ''); if (r) node.dataset
 function matchRows(list, chip, text) {
   const t = norm(text.trim()), ts = t.replace(/\s+/g, ''), asChip = CHIPS.find(c => c.label === t);  // ts: an alias matches without its spaces (ルクアイーレ finds ルクア イーレ)
   const hit = list.filter(p => (!chip || chip.test(p)) && (!t || norm(p.label).includes(t) || (p.cat && norm(p.cat).includes(t)) || p.aka?.some(a => norm(a).replace(/\s+/g, '').includes(ts)) || asChip?.test(p)))
-    .sort((a, b) => (b.first - a.first) || (!!a.shop?.guide - !!b.shop?.guide) || byName(a, b));  // guide rows carry the mall name in their label: last, so typing the mall still shows the mall
+    .sort((a, b) => (b.first - a.first) || ((b.type === 'zone') - (a.type === 'zone')) || (!!a.shop?.guide - !!b.shop?.guide) || byName(a, b));  // shop rows of a zone carry its name in their label: the zone first, so typing a mall or building still shows it; guide rows after OSM rows
   return { rows: hit.slice(0, MAX_ROWS), more: Math.max(0, hit.length - MAX_ROWS) };
 }
 
@@ -2402,10 +2402,10 @@ function begin(data, zones, anchors, buildings, outlines) {
     && [...hidden].every(([k, n]) => n <= (osmHere.get(k) ?? 0))
     && z.shops.every(x => !placeOf.has(x.source) || (osmHere.get(nameKey(x.name.ja)) ?? 0) <= (hidden.get(nameKey(x.name.ja)) ?? 0))),
     'a mall\'s guide shops each have a kind word, are each a place in their zone with a route and their mall section, or are stood for by an OSM shop of the same name in that zone (one OSM shop for one guide shop), and typing a shop\'s name finds it');
-  // Value: protects=typing a mall's name shows the mall itself, not only its guide shops (each guide row's label holds the mall name; 166 of them buried the mall row past the 30-row cap);
-  //   fails_when=matchRows stops sorting guide rows after other rows; seam=none; skipped when the zone file did not load; no_claim=a mall zone no route reaches (not a place)
-  check(!world.zones || guide.every(({ z }) => { const zp = world.places.find(q => q.type === 'zone' && q.node === z.id); return !zp || matchRows(world.places, null, z.facility).rows.includes(zp); }),
-    'typing a mall\'s name finds the mall zone ahead of the mall\'s own guide shops');
+  // Value: protects=typing a mall's or building's name shows its zone, not only its shops (each zone shop row's label holds the zone name; 166 ホワイティ guide rows, 92 ヨドバシ梅田タワー rows buried the zone past the 30-row cap);
+  //   fails_when=matchRows stops sorting zone rows first; seam=none; skipped when the zone file did not load; no_claim=a zone no route reaches (not a place), or a zone whose name is shared by more than 30 zones
+  check(!world.zones || world.zones.zones.every(z => { const zp = world.places.find(q => q.type === 'zone' && q.node === z.id); return !zp || !z.facility || matchRows(world.places, null, z.facility).rows.includes(zp) || matchRows(world.places, null, z.facility).rows.every(q => q.type === 'zone' || q.first); }),
+    'typing a mall\'s or building\'s name finds its zone ahead of the shops inside it');
   // Value: protects=typing a name a visitor knows (大丸) finds the building that holds it; fails_when=a facility in ALIASES is renamed in the zones file or matchRows stops reading aka; skipped when the zone file did not load; seam=none
   const akaList = world.starts.filter(p => p.aka);  // the aliased places alone: the 30-row cap must not fail these checks when a data refresh adds other matches
   check(!world.zones || Object.values(ALIASES).every(names => akaList.some(p => p.aka === names)) && matchRows(akaList, null, '大丸').rows.some(p => p.name.startsWith('サウスゲートビルディング')), 'every alias names a building on the start list, and 大丸 finds サウスゲートビルディング');
