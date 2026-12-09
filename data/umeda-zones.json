@@ -1,6 +1,7 @@
 {
  "attribution": "大阪市 梅田地区バリアフリーマップ、CC BY 4.0、加工あり",
- "note": "Facts only: which zones connect and by what. No OSM node ids here (see docs/designs/umeda-connectivity-graph.md). verified 'desk' = two independent sources state it; 'none' = one source; 'guess' = no source states this connector; it is inferred and waits for a player to confirm or deny it on site. step_free 'yes' on a lift = a written source says it is step-free, or the official floor maps of both floors draw a lift of the same name; the second case is one source, so it stays verified 'none' until a player rides it.",
+ "shops_attribution": "商場店家取自各商場官方的店舖指南，只記店名、類別和分區，每間店附來源網頁",
+ "note": "Facts only: which zones connect and by what. No OSM node ids here (see docs/designs/umeda-connectivity-graph.md). verified 'desk' = two independent sources state it; 'none' = one source; 'guess' = no source states this connector; it is inferred and waits for a player to confirm or deny it on site. step_free 'yes' on a lift = a written source says it is step-free, or the official floor maps of both floors draw a lift of the same name; the second case is one source, so it stays verified 'none' until a player rides it. shops on a zone: a mall's own shop guide, one entry per shop page (source = that page, source_date = the day it was read). Only the name, the guide's category word (category) and the guide's section of the mall (area) are kept; kind is our match of the category to a kind of the page. The shop has no point: it is in the zone, on the zone's floor. An entry may repeat a shop that OpenStreetMap also holds with a point (data/umeda-underground.json); the two are not merged.",
  "sources": {
   "osaka-bf-transfer-2": "大阪市 交通バリアフリーマップ 梅田 各鉄道駅間の乗り換え経路 2 (umeda04-2, 2026-06)",
   "osaka-bf-transfer-3": "大阪市 交通バリアフリーマップ 梅田 各鉄道駅間の乗り換え経路 3 (umeda04-3, 2026-06)",
@@ -65,7 +66,955 @@
   {
    "id": "diamor-b1",
    "facility": "ディアモール大阪",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "aiicosme",
+      "zh-Hant": ""
+     },
+     "kind": "cosmetics",
+     "category": "コスメ自販機",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/aiicosme/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ATELIER ALBION 大阪梅田店 / COHRO e-PRO",
+      "zh-Hant": ""
+     },
+     "kind": "cosmetics",
+     "category": "化粧品",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/atelier-albion/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "atelier haruka ディアモール大阪店",
+      "zh-Hant": ""
+     },
+     "kind": "beauty",
+     "category": "ヘアメイク",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/atelierharuka/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "クイーンズウェイ",
+      "zh-Hant": ""
+     },
+     "kind": "massage",
+     "category": "英国式リフレクソロジー",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/queensway/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "コクミン",
+      "zh-Hant": ""
+     },
+     "kind": "chemist",
+     "category": "ドラッグストア",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/kokumin/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ショップイン",
+      "zh-Hant": ""
+     },
+     "kind": "cosmetics",
+     "category": "セレクトコスメ",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/shopin/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "フィニ",
+      "zh-Hant": ""
+     },
+     "kind": "beauty",
+     "category": "レディスシェービングサロン",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/fini/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "フットデザイン",
+      "zh-Hant": ""
+     },
+     "kind": "massage",
+     "category": "フットケア兼リラクゼーション",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/footdesign/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "美スギ・コスメガーデンS",
+      "zh-Hant": ""
+     },
+     "kind": "cosmetics",
+     "category": "化粧品",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/misugis/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "美スギ・SK-II",
+      "zh-Hant": ""
+     },
+     "kind": "cosmetics",
+     "category": "化粧品",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/misugim/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "美スギ・コスメガーデン",
+      "zh-Hant": ""
+     },
+     "kind": "cosmetics",
+     "category": "化粧品",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/misugic/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "リフレッシュハンズ",
+      "zh-Hant": ""
+     },
+     "kind": "massage",
+     "category": "ボディケア＆フットケア",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/rh/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ACE BAGS&LUGGAGE",
+      "zh-Hant": ""
+     },
+     "kind": "bag",
+     "category": "鞄・スーツケース",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/ace/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "サルート by ワコール",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ランジェリー",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/salute/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ジンズ",
+      "zh-Hant": ""
+     },
+     "kind": "optician",
+     "category": "メガネ・サングラス",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/jins/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ゾフ",
+      "zh-Hant": ""
+     },
+     "kind": "optician",
+     "category": "メガネ・サングラス",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/zoff/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ダイアナ",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "レディスシューズ",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/diana/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "チャールズ & キース",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "レディスシューズ＆バッグ",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/charleskeith/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "チュチュアンナ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディスファッション",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/tutuanna/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "NEW ERA UMEDA SOUTH",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "帽子・アパレル・バッグ・小物",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/newera/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ハートダンス",
+      "zh-Hant": ""
+     },
+     "kind": "fashion_accessories",
+     "category": "アクセサリー",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/heartdance/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "卑弥呼",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "レディスシューズ",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/himiko/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ランダ",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "レディスシューズ",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/randa/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "LIB",
+      "zh-Hant": ""
+     },
+     "kind": "bag",
+     "category": "レザーグッズ",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/lib/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "アーバンリサーチ ロッソ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/rosso/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "YECCA VECCA",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/yeccavecca/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Histoire",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディスファッション",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/histoire/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ITAL STYLE",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "メンズ＆レディス",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/italstyle/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "オリヒカ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "メンズ＆レディス",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/orihica/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "KASHIYAMA",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "メンズ＆レディス",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/kashiyama/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "GINZA Global Style",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "衣料品小売業（オーダースーツの販売）",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/ginzags/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "クリア",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/clear/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "グレディブリリアン",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/gready-brilliant/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "コキュリコット",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/coquelicot/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "サマンサモスモス",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/samansa/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "Jil Purple",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/jilpurple/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ストラ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/stola/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ダブリューダブリューエス",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "アパレル",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/wws/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "デシグアル",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス＆メンズ",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/desigual/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "テチチ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/techichi/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "12 Twelve Agenda",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/twelveagenda/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "DoCLASSE ディアモール大阪メンズ店",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "メンズアパレル　雑貨",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/doclasse/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "パラスパレス",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/pallas/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ビス",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/vis/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ブーレ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/bourree/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "フレームワーク",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/framework/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "LAKOLE",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス・生活雑貨",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/lakole/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ルクールブラン",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/lecoeurblanc/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ロペピクニック",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/ropepicnic/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "アンティコカフェ アルアビス",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "イタリアンカフェ",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/antico/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "WithGreen",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "サラダボウル",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/withgreen/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ヴェンキ ディアモール大阪店",
+      "zh-Hant": ""
+     },
+     "kind": "confectionery",
+     "category": "チョコレート・ジェラート",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/venchi/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "久世福商店",
+      "zh-Hant": ""
+     },
+     "kind": "deli",
+     "category": "和食材",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/kuzefuku/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "クリスピー・クリーム・ドーナツ",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "ドーナツ＆コーヒー",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/krispykreme/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "COFFEE STYLE UCC ディアモール大阪店",
+      "zh-Hant": ""
+     },
+     "kind": "coffee",
+     "category": "食物販／コーヒーギフト",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/ucc/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "GODIVA café DIAMOR OSAKA",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/godiva/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "サーティワンアイスクリーム ディアモール大阪店",
+      "zh-Hant": ""
+     },
+     "kind": "confectionery",
+     "category": "アイスクリーム",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/31ice/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "SUBWAY",
+      "zh-Hant": ""
+     },
+     "kind": "fast_food",
+     "category": "サンドイッチ",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/subway/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "サンマルクカフェ",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "ベーカリーカフェ",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/saintmarc/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ZETTERIA",
+      "zh-Hant": ""
+     },
+     "kind": "fast_food",
+     "category": "ハンバーガー",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/zetteria/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "そじ坊",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "そば",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/sojibou/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "タリーズコーヒー ディアモール大阪",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/tullys/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "TEA18",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "台湾ティーカフェ",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/tea18/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "TO THE HERBS",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "イタリアン",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/totheherbs/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ドトールコーヒーショップ",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/doutor/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ハーブス",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "フレッシュケーキ＆カフェ",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/harbs/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ピエール・エルメ・パリ",
+      "zh-Hant": ""
+     },
+     "kind": "pastry",
+     "category": "カフェ・洋菓子",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/pierreherme/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ムシベジプラスカフェ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストランカフェ",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/musi-vege/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ケユカ",
+      "zh-Hant": ""
+     },
+     "kind": "houseware",
+     "category": "生活雑貨",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/keyuca/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "CocoLe by le-noble",
+      "zh-Hant": ""
+     },
+     "kind": "houseware",
+     "category": "洋食器",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/cocole/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "フェリシモっと",
+      "zh-Hant": ""
+     },
+     "kind": "variety_store",
+     "category": "雑貨",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/felissimo/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ムジ コム",
+      "zh-Hant": ""
+     },
+     "kind": "houseware",
+     "category": "生活雑貨",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/muji/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "青山フラワーマーケット",
+      "zh-Hant": ""
+     },
+     "kind": "florist",
+     "category": "フラワーショップ",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/aoyama-fm/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "大阪市梅田サービスカウンター",
+      "zh-Hant": ""
+     },
+     "kind": "government",
+     "category": "行政サービス",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/osakacity/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "スマホ修理工房ディアモール大阪店",
+      "zh-Hant": ""
+     },
+     "kind": "repair",
+     "category": "スマートフォン (タブレット・ゲーム) 修理",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/sp-repair/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ディアモールチャンスセンター",
+      "zh-Hant": ""
+     },
+     "kind": "lottery",
+     "category": "宝くじ",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/chance/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ドコモショップ",
+      "zh-Hant": ""
+     },
+     "kind": "mobile_phone",
+     "category": "携帯電話",
+     "area": "バラエティストリート",
+     "source": "https://www.diamor.jp/shop/docomo/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ファミリーマート",
+      "zh-Hant": ""
+     },
+     "kind": "convenience",
+     "category": "(ファッショナブルストリート)コンビニエンスストア",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/famima/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ファミリーマート",
+      "zh-Hant": ""
+     },
+     "kind": "convenience",
+     "category": "(マーケットストリート)コンビニエンスストア",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/famima2/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "保険クリニック ディアモール大阪店",
+      "zh-Hant": ""
+     },
+     "kind": "insurance",
+     "category": "保険ショップ（生命保険、損害保険）",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/hokenc/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ミスターミニット",
+      "zh-Hant": ""
+     },
+     "kind": "repair",
+     "category": "靴修理・合鍵作成・時計電池・キャスター交換・はんこ作成・傘修理等",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/minit/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "三井住友銀行 ATMコーナー",
+      "zh-Hant": ""
+     },
+     "kind": "atm",
+     "category": "ATM",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/smbc/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "UQスポットディアモール大阪",
+      "zh-Hant": ""
+     },
+     "kind": "mobile_phone",
+     "category": "携帯電話",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/uq/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ゆうちょ銀行 ATMコーナー",
+      "zh-Hant": ""
+     },
+     "kind": "atm",
+     "category": "ATM",
+     "area": "マーケットストリート",
+     "source": "https://www.diamor.jp/shop/jpbank/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "りそな銀行・関西みらい銀行クイックロビー",
+      "zh-Hant": ""
+     },
+     "kind": "atm",
+     "category": "ATM",
+     "area": "カジュアルストリート",
+     "source": "https://www.diamor.jp/shop/resona/",
+     "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "ワタナベ眼科",
+      "zh-Hant": ""
+     },
+     "kind": "doctors",
+     "category": "眼科・コンタクトレンズ",
+     "area": "ファッショナブルストリート",
+     "source": "https://www.diamor.jp/shop/watanabe/",
+     "source_date": "2026-12-08"
+    }
+   ]
   },
   {
    "id": "kitashinchi-b1",
