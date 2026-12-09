@@ -2404,7 +2404,11 @@ function begin(data, zones, anchors, buildings, outlines) {
     'a mall\'s guide shops each have a kind word, are each a place in their zone with a route and their mall section, or are stood for by an OSM shop of the same name in that zone (one OSM shop for one guide shop), and typing a shop\'s name finds it');
   // Value: protects=typing a mall's or building's name shows its zone, not only its shops (each zone shop row's label holds the zone name; 166 ホワイティ guide rows, 92 ヨドバシ梅田タワー rows buried the zone past the 30-row cap);
   //   fails_when=matchRows stops sorting zone rows first; seam=none; skipped when the zone file did not load; no_claim=a zone no route reaches (not a place), or a zone whose name is shared by more than 30 zones
-  check(!world.zones || world.zones.zones.every(z => { const zp = world.places.find(q => q.type === 'zone' && q.node === z.id); return !zp || !z.facility || matchRows(world.places, null, z.facility).rows.includes(zp) || matchRows(world.places, null, z.facility).rows.every(q => q.type === 'zone' || q.first); }),
+  // one search per name (265 zones, 89 names: about 40 ms on a desktop): the rows must hold a zone of that name, or be 30 zones whose labels hold it
+  const facilityOf = new Map((world.zones?.zones ?? []).filter(z => z.facility).map(z => [z.id, z.facility]));
+  const zoneRows = new Map();
+  for (const q of world.places) if (q.type === 'zone' && facilityOf.has(q.node)) zoneRows.set(facilityOf.get(q.node), [...(zoneRows.get(facilityOf.get(q.node)) ?? []), q]);
+  check(!world.zones || [...zoneRows].every(([f, zs]) => { const rows = matchRows(world.places, null, f).rows; return rows.some(q => zs.includes(q)) || rows.length === MAX_ROWS && rows.every(q => q.type === 'zone'); }),
     'typing a mall\'s or building\'s name finds its zone ahead of the shops inside it');
   // Value: protects=typing a name a visitor knows (大丸) finds the building that holds it; fails_when=a facility in ALIASES is renamed in the zones file or matchRows stops reading aka; skipped when the zone file did not load; seam=none
   const akaList = world.starts.filter(p => p.aka);  // the aliased places alone: the 30-row cap must not fail these checks when a data refresh adds other matches
