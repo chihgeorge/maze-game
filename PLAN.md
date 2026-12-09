@@ -41,7 +41,7 @@ On 2026-12-08:
 
 ## Hard constraints (unchanged)
 
-- Do not trace official floor maps. Do not copy mall shop lists. Do not take data from Google Maps.
+- Do not trace official floor maps. Do not copy mall shop lists, except as facts: since 2026-12-08 (owner's decision) a mall's or store's own official shop guide may be entered as the shop name, the guide's category word and its section or floor, with that guide page as the source; no logos, photos or descriptions. Do not take data from Google Maps.
 - The game must not affect the shops, and not every shop needs game content.
 - No real-world prizes.
 - Navigation wins when it conflicts with the game.
@@ -122,7 +122,7 @@ Definitions used by every part:
 
 Licence and privacy:
 
-- The page keeps showing the OpenStreetMap attribution it shows today, and the data file keeps its `licence` block. (O62)
+- The page keeps showing the OpenStreetMap attribution it shows today, and the data file keeps its `licence` block. (O62) (Added 2026-12-08: when `data/umeda-zones.json` has `shops_attribution`, the credit line also shows that mall shop-guide credit.)
 - Records are stored on the device only. Nothing is sent over the network. (O7)
 
 ### 3. Page structure and state
@@ -235,7 +235,7 @@ Both layouts:
 The field:
 
 - The placeholder is "店名（照招牌上的字）". (O77) (Changed 2026-12-07: the placeholder is "店名或類別（例：藥妝、廁所）".)
-- With no chip chosen the filter searches shops, toilets, exits and the two stations. With a chip chosen it narrows the list that chip shows. (O22, O32, O49) (Changed 2026-12-07: the text also matches a Chinese word for the OpenStreetMap shop kind, from `KIND_ZH` in `index.html`, for example 便利商店 or 廁所; it is a word for the kind, not a Chinese name for the shop. Text that equals a chip label, for example 藥妝, also lists what that chip lists.) (Changed 2026-12-08: the text also matches another name visitors use for a building or station, from `ALIASES` in `index.html`: 大丸 finds the floors of サウスゲートビルディング, and LUCUA those of ノースゲートビルディング. 7 buildings and stations have such names; the sources are in the comment above that table. Another name finds the building's floors, not the shops inside it. Another name matches with or without its spaces: ルクアイーレ finds ルクア イーレ. The start filter matches these names too.)
+- With no chip chosen the filter searches shops, toilets, exits and the two stations. With a chip chosen it narrows the list that chip shows. (O22, O32, O49) (Changed 2026-12-07: the text also matches a Chinese word for the OpenStreetMap shop kind, from `KIND_ZH` in `index.html`, for example 便利商店 or 廁所; it is a word for the kind, not a Chinese name for the shop. Text that equals a chip label, for example 藥妝, also lists what that chip lists.) (Changed 2026-12-08: the text also matches another name visitors use for a building or station, from `ALIASES` in `index.html`: 大丸 finds the floors of サウスゲートビルディング, and LUCUA those of ノースゲートビルディング. 7 buildings and stations have such names; the sources are in the comment above that table. Another name finds the building's floors, not the shops inside it. Another name matches with or without its spaces: ルクアイーレ finds ルクア イーレ. The start filter matches these names too.) (Added 2026-12-08: the filter also finds the shops of a mall's own shop guide, the `shops` list of a zone in `data/umeda-zones.json`; today the 86 shops of ディアモール大阪 on `diamor-b1`. They are found by name or kind word like any shop, have no map point, route to their zone, and their row note adds the guide's mall section (商場分區). A guide shop that OpenStreetMap already has in the same zone on the same floor, with the same name ignoring case and spaces, shows once, as the OpenStreetMap row; one OpenStreetMap shop stands for one guide shop.)
 - The filter compares `normalize('NFKC').toLowerCase()` of both sides. (O100)
 - While an input method is composing (`isComposing`) the page does not rewrite the field or close the list. (O100)
 - When the field gets focus the page scrolls so the field is at the top of the screen: `scrollIntoView({block: 'start'})`, called once per focus. (O75, O106)
@@ -437,6 +437,7 @@ Each of these has a check:
 - The filter: a full-width digit matches an exit name with a half-width digit; a lower-case Latin query matches an upper-case name. (O100)
 - The Chinese kind word (added 2026-12-07): a kind word, or part of one, finds the shop; 廁所 finds a toilet; a chip label lists what the chip lists; an unknown kind, even one named like a built-in key such as `constructor`, has no word; after load every shop place carries the word for its kind, and a shop row shows it (added 2026-12-09).
 - Other names for a building or station (added 2026-12-08): another name matches in any letter case and width, with or without its spaces, a later name in the list counts, and other text does not find the place. After load: every list in `ALIASES` is on a place of the start list, and 大丸 finds サウスゲートビルディング; the row LUCUA finds shows the building's name, its first other name and a floor; a place with an empty list of other names gets a row with no grey word. The three after-load checks are skipped when the zone file did not load.
+- Mall guide shops (added 2026-12-08): a zone's own shops join its building shops on its floor, or stand alone when the building has none there; after load, every guide shop has a kind word and is either a place in its zone with a route and its mall section, found by typing its name among that zone's rows, or stood for by an OpenStreetMap shop of the same name in that zone and floor (one for one); the home panel's credit line carries the mall shop-guide credit when the zones file has one. The after-load guide check is skipped when the zone or buildings file did not load.
 - Label uniqueness: after the labels are built, no two places in one list share a label. (O99)
 - Records: a round trip; a corrupt value; a valid JSON value that is not a plain object; an entry that is not an own property, not a plain object, or has another `answer`; the local date; a write that throws; an availability test that fails. All with the self-check key. (O5, O34, O102, O108)
 - Orphan records and 「不在」 records are not counted. (O17, O108)
