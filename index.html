@@ -2156,7 +2156,11 @@ function begin(data, zones, anchors, buildings, outlines) {
   // why_new=no check reads a row's cat span; the row-tap check taps an exit row, which has neither cat nor aka; seam=none; no_claim=layout, wrapping or contrast of the span on a phone screen
   const akaBox = el('div');  // detached: the live lists are not touched. Painted only when LUCUA has a row, so paintRows cannot reach its 找不到 line, which speaks. LUCUA is the building's third alias: the row must show the first.
   if (matchRows(akaList, null, 'LUCUA').rows.length) paintRows(akaBox, akaList, null, 'LUCUA', () => {});
-  check(!world.zones || [...akaBox.children].some(r => r.querySelector('span')?.textContent.startsWith('ノースゲートビルディング') && r.querySelector('.cat')?.textContent === 'ルクア大阪' && r.querySelector('.floor')), 'the row LUCUA finds shows ノースゲートビルディング, its first alias ルクア大阪 and a floor');
+  check(!world.zones || [...akaBox.children].some(r => r.querySelector('span')?.textContent.startsWith('ノースゲートビルディング') && r.querySelector('.cat')?.textContent === ALIASES['ノースゲートビルディング'][0] && r.querySelector('.floor')), 'the row LUCUA finds shows ノースゲートビルディング, its first alias and a floor');
+  // Value: protects=a place whose alias list is empty gets no blank grey word; fails_when=paintRows tests p.aka instead of its first name; why_new=no place carries an empty list; seam=none; no_claim=an empty list written in ALIASES itself
+  const bareBox = el('div');
+  if (akaList[0]) paintRows(bareBox, [{ ...akaList[0], aka: [] }], null, akaList[0].label, () => {});
+  check(!world.zones || bareBox.children.length === 1 && !bareBox.querySelector('.cat'), 'a place with an empty alias list gets a row with no grey word');
   ui.from = world.starts.find(p => p.name === START_NAME) ?? world.starts[0];
   ui.to = null;  // a first visit opens on the map round the start, with no route: the newcomer picks where to go
   ui.fromText = $('fromQ').value = ui.from.label;
