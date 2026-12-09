@@ -27,6 +27,7 @@ page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', e => errors.push('uncaught: ' + e.message));
 const missing = [];  // every failed load except api/answers: a missing data file would make the page skip the checks that need it
 page.on('response', r => { if (r.status() >= 400 && !new URL(r.url()).pathname.endsWith('/api/answers')) missing.push(`${r.status()} ${r.url()}`); });
+page.on('requestfailed', r => { if (!new URL(r.url()).pathname.endsWith('/api/answers')) missing.push(`${r.failure()?.errorText ?? 'failed'} ${r.url()}`); });  // a network-level failure has no response
 let result;
 try {
   await page.goto(url);
