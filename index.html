@@ -2047,7 +2047,7 @@ function roamPut(node, zone, note) {  // the walker now stands on a node, or in 
 const compassOf = ang => ((Math.round(90 + ang * 180 / Math.PI) % 360) + 360) % 360;  // draw units: x is east and y is south, so 0 rad is east; a compass counts clockwise from north
 const streetUrl = (n, ang) => typeof n?.lat === 'number' && typeof n.lon === 'number' ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${n.lat}%2C${n.lon}&heading=${compassOf(ang)}` : null;
 const placeOn = (P, t) => P.reduce((best, p) => Math.abs(p.d - t) < Math.abs(best.d - t) ? p : best).node.id;  // the route point nearest to t metres: the place a walk is passing
-const wayOn = (P, t) => (P.findLast(p => p.d <= t) ?? P[0]).ang;  // the heading of the stretch the walker is on
+const wayOn = (P, t) => (P.filter(p => p.d <= t).at(-1) ?? P[0]).ang;  // the heading of the stretch the walker is on (not findLast: some browsers that run the rest of the page lack it)
 // The corridor node the two walking screens are at, and the way the walker faces. None on the home screen, and none in a zone with no corridors.
 function realPlace(u = ui, w = walk, r = roam) {
   if (u.layout === 'plan') return null;
@@ -2071,6 +2071,11 @@ function pixelFile(file) {
     img.src = url;
   });
 }
+// A browser that guards against fingerprinting may hand a page made-up pixels: a picture made there would be noise, so 拍這裡 says so and makes none. read is a seam for the check.
+const readsCanvas = (read = g => g.getImageData(0, 0, 1, 1).data) => {
+  const g = el('canvas', { width: 1, height: 1 }).getContext('2d'); g.fillStyle = '#204060'; g.fillRect(0, 0, 1, 1);
+  try { const d = read(g); return [0x20, 0x40, 0x60, 255].every((v, i) => Math.abs(d[i] - v) < 9); } catch { return false; }  // near, not equal: a little noise still gives a good picture
+};
 // Only a picture this page made is ever given to an <img>: any other stored text could be a web address, and showing it would fetch it.
 const validShot = (all, id) => { const v = Object.hasOwn(all, id) ? all[id] : null; return typeof v === 'string' && v.startsWith('data:image/png;base64,') ? v : null; };
 function saveShot(st, key, id, png) {  // one picture for each place: a new one replaces the old one, null deletes it. Reads again first, as saveRecord does; a write that throws leaves what was stored
@@ -2079,7 +2084,8 @@ function saveShot(st, key, id, png) {  // one picture for each place: a new one 
   if (png) Object.defineProperty(all, id, { value: png, enumerable: true, configurable: true, writable: true }); else delete all[id];
   try { st.setItem(key, JSON.stringify(all)); return true; } catch { return false; }
 }
-const real = { shots: loadRecords(store, SHOT_KEY), at: null, ask: false, said: '', aim: null, last: [] };  // shots: read once, refreshed after each write; ask: the delete question is up; aim: the place 拍這裡 was pressed at; last: what paintReal last showed
+const shotStore = (() => { try { return window.localStorage; } catch { return null; } })();  // not the probed store: a store too full for one more record still shows its pictures and lets them be deleted, which is what frees it
+const real = { st: shotStore, shots: loadRecords(shotStore, SHOT_KEY), at: null, ask: false, said: '', aim: null, last: [] };  // st: where pictures are kept (a check swaps in a made-up store); shots: read once, refreshed after each write; ask: the delete question is up; aim: the place 拍這裡 was pressed at; last: what paintReal last showed
 function paintReal() {
   const at = realPlace(), id = at?.id ?? null, box = $('real'), pic = $('shotPic');
   if (id !== real.at) Object.assign(real, { at: id, ask: false, said: '' });  // the question and the last message belong to the place they were about
@@ -2093,24 +2099,30 @@ function paintReal() {
   if (box.previousElementSibling !== after) after.after(box);
   if (pic.parentNode !== host) host.append(pic);
   $('realLink').hidden = !url; if (url) $('realLink').href = url;
-  $('shoot').hidden = !store; $('shoot').textContent = png ? '重拍這裡' : '拍這裡';
+  $('shoot').hidden = !real.st; $('shoot').textContent = png ? '重拍這裡' : '拍這裡';
   $('shotDel').hidden = !png || real.ask; $('shotAsk').hidden = !png || !real.ask;
-  $('shotSay').textContent = real.said || (store ? '' : '這台裝置存不了紀錄，所以這裡不能拍照。');
+  $('shotSay').textContent = real.said || (real.st ? '' : '這台裝置存不了紀錄，所以這裡不能拍照。');
   if (png) { const n = world.nodeById[id], mark = n.name.ja || n.landmark.ja; if (pic.src !== png) pic.src = png; pic.alt = `你在${mark ? `「${mark}」附近` : '這裡'}拍的照片，已變成像素畫`; }
 }
-function realSay(text) { real.said = text; paintReal(); say(text); }
+function realSay(text, id = real.at) { if (id === real.at) real.said = text; render(); say(text); }  // a message about a place the walker has left is read out and not shown under another place; render(): the panel's height changes with the picture and the message, and the map fits what the panel leaves
 async function takeShot(file, id) {
-  const png = await pixelFile(file).catch(() => null), ok = !!png && saveShot(store, SHOT_KEY, id, png);
-  if (ok) real.shots = loadRecords(store, SHOT_KEY);
-  realSay(!png ? '這張照片讀不出來，請再拍一次。' : ok ? '已變成像素畫，存在這台裝置。' : '這台裝置存不下這張照片（可能是空間滿了）。之前存的都還在。');
+  const png = await pixelFile(file).catch(() => null), ok = !!png && saveShot(real.st, SHOT_KEY, id, png);
+  if (ok) real.shots = loadRecords(real.st, SHOT_KEY);
+  realSay(!png ? '這張照片讀不出來，請再拍一次。' : ok ? '已變成像素畫，存在這台裝置。' : '這台裝置存不下這張照片（可能是空間滿了）。之前存的都還在。', id);
 }
-$('shoot').addEventListener('click', () => { real.aim = realPlace()?.id ?? null; $('shotFile').click(); });  // the camera may be open for a while: the picture belongs to where the button was pressed
+$('shoot').addEventListener('click', () => {
+  if (!readsCanvas()) return realSay('這個瀏覽器不讓網頁讀出圖片的像素，這裡做不出像素畫。');  // before the camera opens: no photo is taken for nothing
+  real.aim = realPlace()?.id ?? null; $('shotFile').click();
+});  // the camera may be open for a while: the picture belongs to where the button was pressed
 $('shotFile').addEventListener('change', e => { const file = e.target.files[0], id = real.aim; e.target.value = ''; if (file && id) takeShot(file, id); });  // the box is emptied at once: the page keeps no handle on the photo
-$('shotDel').addEventListener('click', () => { real.ask = true; paintReal(); $('shotNo').focus(); });  // asks once: a deleted picture cannot come back
-$('shotNo').addEventListener('click', () => { real.ask = false; paintReal(); $('shotDel').focus(); });
+$('shotDel').addEventListener('click', () => {  // asks once: a deleted picture cannot come back
+  if (walk.playing && ui.layout === 'roam') roamHold(); else if (walk.playing) { walk.target = walk.t; walk.playing = false; paintWalk(); }  // a walker that goes on would leave the place and take the question away
+  real.ask = true; render(); $('shotNo').focus();
+});
+$('shotNo').addEventListener('click', () => { real.ask = false; render(); $('shotDel').focus(); });
 $('shotYes').addEventListener('click', () => {
-  const ok = saveShot(store, SHOT_KEY, real.at, null);
-  if (ok) real.shots = loadRecords(store, SHOT_KEY);
+  const ok = saveShot(real.st, SHOT_KEY, real.at, null);
+  if (ok) real.shots = loadRecords(real.st, SHOT_KEY);
   real.ask = false; realSay(ok ? '照片已刪掉。' : '這台裝置現在存不了紀錄，照片還在。'); $(ok ? 'shoot' : 'shotDel').focus();
 });
 
@@ -2125,11 +2137,13 @@ function realChecks() {
   check(at('plan', on(3), { at: 'z', ang: 0 }) === null && at('walk', on(4)) === 'a' && at('walk', on(6)) === 'b' && at('walk', on(19)) === 'c' && realPlace({ layout: 'walk' }, on(12, 0.25)).ang === Math.PI / 2 + 0.25 && at('roam', on(6), { at: 'z' }) === 'b'
     && at('roam', still, { at: 'z', ang: 1 }) === 'z' && realPlace({ layout: 'roam' }, still, { at: 'z', ang: 1 }).ang === 1.5 && at('roam', still, { at: null, zone: 'Z' }) === null && at('walk', still, { at: 'z' }) === null,
     'the street link and the photo follow the nearest route point of a walk, or the node stood on in free walking; none on the home screen or in a zone with no corridors');
-  // Value: protects=a photo becomes a picture at most 64 px on its longer side with its shape kept, and the left of the photo stays on the left; fails_when=shotSize changes the 64 px rule, stretches the picture, enlarges a small one or gives a zero side, or shrink draws another region; why_new=shrink is new; seam=a canvas stands in for the photo (drawImage takes both); no_claim=the camera, the file a phone hands over and its turn (EXIF), how smooth a phone's own scaling is
+  // Value: protects=a photo becomes a picture at most 64 px on its longer side with its shape kept, and the left of the photo stays on the left; fails_when=shotSize changes the 64 px rule, stretches the picture, enlarges a small one or gives a zero side, or shrink draws another region; why_new=shrink is new; seam=a canvas stands in for the photo (drawImage takes both); no_claim=the camera, the file a phone hands over and its turn (EXIF), how smooth a phone's own scaling is, the colours in a browser that hands the page made-up pixels (that part is skipped there)
   const src = el('canvas', { width: 400, height: 300 }), g = src.getContext('2d'); g.fillStyle = '#f00'; g.fillRect(0, 0, 200, 300); g.fillStyle = '#00f'; g.fillRect(200, 0, 200, 300);
   const small = shrink(src, 400, 300), data = small.getContext('2d').getImageData(0, 24, 64, 1).data, red = x => data[x * 4] > 200 && data[x * 4 + 2] < 50, blue = x => data[x * 4] < 50 && data[x * 4 + 2] > 200;  // not the exact values: a phone's own scaling may round them
-  check(small.width === 64 && small.height === 48 && red(5) && blue(58) && shotSize(300, 400).join() === '48,64' && shotSize(4032, 3024).join() === '64,48' && shotSize(1000, 10).join() === '64,1' && shotSize(20, 10).join() === '20,10' && shotSize(0, 0).join() === '1,1',
+  check(small.width === 64 && small.height === 48 && (!readsCanvas() || (red(5) && blue(58))) && shotSize(300, 400).join() === '48,64' && shotSize(4032, 3024).join() === '64,48' && shotSize(1000, 10).join() === '64,1' && shotSize(20, 10).join() === '20,10' && shotSize(0, 0).join() === '1,1',
     `a photo is drawn down to 64 px on its longer side with its shape kept (a 400 by 300 one gave ${small.width} by ${small.height})`);
+  // Value: protects=a browser that hands a page made-up canvas pixels gets no noise picture and no false 自我檢查沒過: readsCanvas tells such pixels from drawn ones, and a little noise still counts as drawn; fails_when=readsCanvas accepts pixels far from what was drawn, refuses pixels a few steps off, or throws when the read is blocked; why_new=the page now reads canvas pixels back (rv-real1 adversarial-native#1); seam=the read is handed in; no_claim=what any real guarded browser returns, the 拍這裡 press that asks it
+  check(readsCanvas(() => [255, 255, 255, 255]) === false && readsCanvas(() => [0x23, 0x3d, 0x60, 255]) === true && readsCanvas(() => { throw new Error('blocked'); }) === false, 'made-up canvas pixels are told from drawn ones, and a little noise still counts as drawn');
   // Value: protects=one picture for each place on this device: stored, read, replaced by a new one, deleted, with the other places' pictures kept; fails_when=saveShot stops reading before it writes, keeps the old picture after a new one, deletes more than the one place, or validShot stops reading what saveShot wrote; why_new=the picture store is new; seam=a made-up store and key: the player's own pictures are never read, counted or changed by a check; no_claim=how many pictures a phone's storage holds
   const K = 'umeda.shots.selfcheck', png = small.toDataURL('image/png'), png2 = shrink(src, 300, 400).toDataURL('image/png'), got = (st, id) => validShot(loadRecords(st, K), id);
   let st = fakeStorage();
@@ -2632,9 +2646,9 @@ function begin(data, zones, anchors, buildings, outlines) {
     check(ui.from === null && !drawn.some(t => t.startsWith('你在這裡')) && $('hudText').textContent === '先選出發地' && $('roam').disabled && asks, `typing over the start box lets the start go: no 你在這裡, the top line asks for a start, 自由逛 is off, the 你在 line asks (top line ${$('hudText').textContent}, 你在 line ${$('hereText').textContent})`);
     box.value = was; Object.assign(ui, { from: keepFrom, fromText: was }); plan();
   }
-  // Value: protects=看附近街景 and 拍這裡 show in free walking and in the walk and not on the home screen; the link carries the shown node's own coordinates even when 定位我 read another position; a place with a picture shows it with words for a screen reader and a way to delete that asks once, a place with none shows only the buttons; the walk shows the picture of the place it passes, over the view; the delete question is dropped when the walker leaves the place; fails_when=paintReal shows the block at home, reads map.fix, leaves the block in the other panel, shows 刪掉照片 or the question with no picture, stops following the walk, keeps the question for the next place, or render() stops calling it; why_new=the block is new; seam=real.shots is swapped for a made-up picture and put back: the player's own pictures are not read, counted or changed; no_claim=the camera, the file a phone hands over, the picture's look, where the keyboard focus lands, deleting for good (刪掉 is not pressed here)
+  // Value: protects=看附近街景 and 拍這裡 show in free walking and in the walk and not on the home screen; the link carries the shown node's own coordinates even when 定位我 read another position; a place with a picture shows it with words for a screen reader and a way to delete that asks once, a place with none shows only the buttons; 刪掉 removes the picture and says so, and a store that refuses keeps it and says so; a message about another place is not shown here; the walk shows the picture of the place it passes, over the view; 刪掉照片 stops a playing walk, and the delete question is dropped when the walker leaves the place; fails_when=paintReal shows the block at home, reads map.fix, leaves the block in the other panel, shows 刪掉照片 or the question with no picture, stops following the walk, keeps the question for the next place, or render() stops calling it; the 刪掉 press keeps the picture, drops it when the store refused, or says the wrong thing; realSay shows a message under a place it is not about; 刪掉照片 lets the walk go on; why_new=the block is new; seam=real.shots and real.st are swapped for a made-up picture and a made-up store and put back: the player's own pictures are not read, counted or changed; no_claim=the camera, the file a phone hands over, the picture's look, where the keyboard focus lands, the wait for a photo in takeShot, a walk stopped in free walking (roamHold has its own check)
   {
-    const mine = real.shots, tiny = shrink(el('canvas', { width: 8, height: 6 }), 8, 6).toDataURL('image/png'), on = ['noStairs', 'stepFree'].map(id => $(id).checked);
+    const mine = real.shots, mineSt = real.st, liveWas = $('live').textContent, tiny = shrink(el('canvas', { width: 8, height: 6 }), 8, 6).toDataURL('image/png'), on = ['noStairs', 'stepFree'].map(id => $(id).checked);
     const at = Object.keys(world.N).find(id => typeof world.nodeById[id].lat === 'number' && world.nodeById[id].piece === undefined), n = world.nodeById[at];
     const far = world.places.find(q => q.type === 'station' && q.node !== keepFrom.node && world.N[q.node]);  // a plain corridor walk
     try {
@@ -2644,21 +2658,26 @@ function begin(data, zones, anchors, buildings, outlines) {
       roamStart(at); map.fix = { x: 9e5, y: 9e5, acc: 5 }; render();  // a 定位我 reading far from the node
       const link = new URL($('realLink').href || 'about:blank');
       const bare = !$('real').hidden && $('roamUi').contains($('real')) && link.origin + link.pathname === 'https://www.google.com/maps/@' && link.searchParams.get('viewpoint') === `${n.lat},${n.lon}` && $('realLink').target === '_blank' && $('realLink').rel === 'noopener noreferrer'
-        && $('shoot').hidden === !store && $('shotPic').hidden && $('shotDel').hidden && $('shotAsk').hidden;
+        && $('shoot').hidden === !real.st && $('shotPic').hidden && $('shotDel').hidden && $('shotAsk').hidden;
       real.shots = { [at]: tiny }; render();
       const shown = !$('shotPic').hidden && $('shotPic').src === tiny && $('shotPic').alt.includes('像素畫') && $('real').contains($('shotPic')) && !$('shotDel').hidden && $('shotAsk').hidden;
       $('shotDel').click(); const asked = !$('shotAsk').hidden && $('shotDel').hidden;
       $('shotNo').click(); const kept = $('shotAsk').hidden && !$('shotDel').hidden && real.shots[at] === tiny && !$('shotPic').hidden;
+      realSay('別處', `${at}?`); const quiet = $('shotSay').textContent === '';  // a message about another place
+      let fullSt = true; real.st = fakeStorage(() => fullSt); $('shotDel').click(); $('shotYes').click();
+      const refused = !$('shotPic').hidden && $('shotAsk').hidden && $('shotSay').textContent.includes('照片還在');
+      fullSt = false; $('shotDel').click(); $('shotYes').click();
+      const gone = $('shotPic').hidden && $('shotDel').hidden && $('shoot').textContent === '拍這裡' && $('shotSay').textContent === '照片已刪掉。';
       Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: far }); plan(); setLayout('walk');
       const end = walk.pts.at(-1)?.node.id; real.shots = { [end]: tiny }; render();
       const before = walk.pts.length > 1 && !$('real').hidden && $('walkUi').contains($('real')) && $('shotPic').hidden && $('shotDel').hidden;
       jumpTo(walk.total); render();
       const passed = !$('shotPic').hidden && $('stage').contains($('shotPic')) && !$('shotDel').hidden && new URL($('realLink').href).searchParams.get('viewpoint') === `${world.nodeById[end]?.lat},${world.nodeById[end]?.lon}`;
-      real.ask = true; render(); const up = !$('shotAsk').hidden;
+      walk.playing = true; $('shotDel').click(); const up = !$('shotAsk').hidden && !walk.playing;
       jumpTo(0); render(); jumpTo(walk.total); render();  // away from the place and back
       const moved = up && $('shotAsk').hidden && !$('shotDel').hidden;
-      check(home && bare && shown && asked && kept && before && passed && moved, `看附近街景 and 拍這裡 show in free walking and in the walk only, at the shown place, with its picture and a delete that asks and does not follow the walker to another place (home ${home}, bare ${bare}, shown ${shown}, asked ${asked}, kept ${kept}, before ${before}, passed ${passed}, moved ${moved})`);
-    } finally { real.shots = mine; ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; }); $('roamUi').scrollTop = 0; Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); }  // scrollTop: the focus on 留著 may have scrolled the free-walking panel
+      check(home && bare && shown && asked && kept && quiet && refused && gone && before && passed && moved, `看附近街景 and 拍這裡 show in free walking and in the walk only, at the shown place, with its picture and a delete that asks, removes only when the store took it, stops a playing walk and does not follow the walker to another place (home ${home}, bare ${bare}, shown ${shown}, asked ${asked}, kept ${kept}, quiet ${quiet}, refused ${refused}, gone ${gone}, before ${before}, passed ${passed}, moved ${moved})`);
+    } finally { real.shots = mine; real.st = mineSt; walk.playing = false; $('live').textContent = liveWas; ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; }); $('roamUi').scrollTop = 0; Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); }  // scrollTop: the focus on 留著 may have scrolled the free-walking panel
   }
   } finally {
     if (ui.layout !== 'plan') setLayout('plan');
