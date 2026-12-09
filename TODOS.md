@@ -108,6 +108,19 @@ The owner chose to ship with these open. None fails the load-time check today.
 - `#hereFloor` starts without `hidden`, so an empty grey floor pill shows at the top of the home panel before the data arrives. On a failed load it stays. Fix: add `hidden` to the markup; `paintPlan()` already sets it.
 - At 375 px, a route fitted toward the west draws the 目的地（地面） tag partly under the B1/B2 floor buttons. `fitRoute()` keeps the route points 80 px clear, but not the tag text. Found by /qa (low).
 
+## Follow-ups to "Shops a visitor can recognise" (2026-12-08)
+
+Left out of that change on purpose. `PLAN.md` section 5 has what was built.
+
+- Readings for shop names with kanji (770 of 1,675 entries). Needs a sourced reading, for example OpenStreetMap `name:en` or `name:ja-Latn` tags (ODbL) or Wikidata labels (CC0); the page cannot work one out from kanji.
+- Search by romaji. The filter matches the Japanese name and the Chinese kind word only; typing "sutaba" finds nothing.
+- Pictograms for public facilities (lifts, escalators, lockers, information desks). The data has toilets only.
+- Station numbers and line colour chips for the stations and their exits.
+- Drawings of landmarks a visitor can see from far off.
+- `romaji()` reads は and へ as ha and he and hiragana おう as ō everywhere, and splits words only where the script changes (ドトールコーヒーショップ is one word). A sourced reading fixes each.
+- The flat map names fewer shops by their Japanese name than before in a crowded view (6 or 7 where it named 11 to 16 in the densest B1 view at 375 px), because a name is no longer drawn over an icon.
+- The reading is drawn by CSS from a `data-yomi` attribute, so it cannot be selected or found with the browser's find-in-page.
+
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
 All P1. Research stops on 2026-12-10.
