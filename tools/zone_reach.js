@@ -36,6 +36,10 @@ if (!read_ || read_ !== saved || read_ !== sent) { console.error(`zone_reach: th
 // self-check: the zone file as written has no connector the page would leave out (the same rule as begin() in index.html)
 const badLinks = badConnectors(read('umeda-zones.json')).map(c => c.id);
 if (badLinks.length) { console.error(`zone_reach: connectors the page would leave out: ${badLinks.join(' ')}`); process.exit(1); }
+// self-check: each zone_points entry names a zone and a corridor node the files have (the page takes a missing one for files out of step and only logs it)
+const zf = read('umeda-zones.json'), zoneIds = new Set([...zf.zones, ...buildingZones(zf, buildings).zones].map(z => z.id));
+const badPoints = Object.entries(read('umeda-zone-anchors.json').zone_points ?? {}).filter(([z, p]) => !zoneIds.has(z) || !ids.has(p.node)).map(([z]) => z);
+if (badPoints.length) { console.error(`zone_reach: zone_points entries that name a zone or a corridor node the data does not have: ${badPoints.join(' ')}`); process.exit(1); }
 const guesses = count(false), sourced = count(true);
 // self-check: the top floors that only sourced lifts reach stay routed, and the building shops still land on them
 // Value: protects=第1ビル 1F and ノースゲート B2 stay routed by sourced links with their shops; fails_when=their lift or entrance links are dropped, marked guess, or the zone id stops matching the building floor;
