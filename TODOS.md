@@ -163,6 +163,12 @@ Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 - Shop icons are drawn after the corridor lines and can cover parts of them (review rv1 adversarial-native#3). The route is drawn over the icons since the owner's ruling on review rv4.
 - Shop icons on the home map look tappable, but a tap there still moves the start to the nearest corridor (older behaviour; review rv1 adversarial-native#5).
 
+## Left open by the review of 2026-12-09 (ディアモール大阪 guide shops)
+
+- Floor of ディアモール大阪: OpenStreetMap puts 12 of the shops that stand for guide shops on level -2 (B2), while the mall's own guide and the zone say B1. One side is wrong. Look for leads anywhere (Google Maps may be used as a lead only), then settle it from the mall's floor map or the Osaka City barrier-free map before changing any floor in `data/`.
+- When an OSM row stands for a guide shop, the guide's mall section (`area`) is not shown on the OSM row.
+- `docs/coverage.md` counts the 86 guide shops in 建物樓層店家 (zone_reach), including the ones the page hides because OSM has them; `tools/coverage.py` D does not count guide shops at all.
+
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
 All P1. Research stops on 2026-12-10.

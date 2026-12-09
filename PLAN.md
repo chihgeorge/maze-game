@@ -41,7 +41,7 @@ On 2026-12-08:
 
 ## Hard constraints (unchanged)
 
-- Do not trace official floor maps. Do not copy mall shop lists. Do not take data from Google Maps.
+- Do not trace official floor maps. Do not copy mall shop lists, except as facts: since 2026-12-08 (owner's decision) a mall's or store's own official shop guide may be entered as the shop name, the guide's category word and its section or floor, with that guide page as the source; no logos, photos or descriptions. Do not take data from Google Maps.
 - The game must not affect the shops, and not every shop needs game content.
 - No real-world prizes.
 - Navigation wins when it conflicts with the game.
