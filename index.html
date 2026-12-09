@@ -1514,7 +1514,7 @@ function paintRows(box, list, chip, text, onPick) {
     const pic = el('canvas', { width: 64, height: 64 });
     pic.getContext('2d').drawImage(tokenImage(placeStyle(p)), 0, 0, 64, 64);
     const row = el('button', { type: 'button' }, pic, el('span', { textContent: p.label }));
-    if (p.cat || p.aka) row.append(el('span', { className: 'cat', textContent: p.cat || p.aka[0] }));
+    if (p.cat || p.aka?.[0]) row.append(el('span', { className: 'cat', textContent: p.cat || p.aka[0] }));
     if (p.type !== 'shop' && p.type !== 'toilet') row.append(el('span', { className: `floor f${p.floor}`, textContent: floorName(p.floor) }));
     if (p.note) row.append(el('span', { className: 'why', textContent: p.note }));
     row.addEventListener('click', () => onPick(p));
@@ -2150,11 +2150,12 @@ function begin(data, zones, anchors, buildings, outlines) {
   // Value: protects=typing a Chinese kind word finds real shops (OSM and zone-only); fails_when=buildPlaces drops cat; seam=none
   check(world.places.every(p => !p.shop || p.cat === kindZh(p.shop)) && world.places.some(p => p.cat === '便利商店'), 'every shop place carries its Chinese kind word');
   // Value: protects=typing a name a visitor knows (大丸) finds the building that holds it; fails_when=a facility in ALIASES is renamed in the zones file or matchRows stops reading aka; skipped when the zone file did not load; seam=none
-  check(!world.zones || Object.values(ALIASES).every(names => world.starts.some(p => p.aka === names)) && matchRows(world.starts, null, '大丸').rows.some(p => p.name.startsWith('サウスゲートビルディング')), 'every alias names a building on the start list, and 大丸 finds サウスゲートビルディング');
+  const akaList = world.starts.filter(p => p.aka);  // the aliased places alone: the 30-row cap must not fail these checks when a data refresh adds other matches
+  check(!world.zones || Object.values(ALIASES).every(names => akaList.some(p => p.aka === names)) && matchRows(akaList, null, '大丸').rows.some(p => p.name.startsWith('サウスゲートビルディング')), 'every alias names a building on the start list, and 大丸 finds サウスゲートビルディング');
   // Value: protects=the row for an alias hit shows the real name, the first alias and the floor, so the visitor sees why it matched; fails_when=paintRows drops the aka span, shows another alias or prints undefined;
   // why_new=no check reads a row's cat span; the row-tap check taps an exit row, which has neither cat nor aka; seam=none; no_claim=layout, wrapping or contrast of the span on a phone screen
   const akaBox = el('div');  // detached: the live lists are not touched. Painted only when LUCUA has a row, so paintRows cannot reach its 找不到 line, which speaks. LUCUA is the building's third alias: the row must show the first.
-  if (matchRows(world.starts, null, 'LUCUA').rows.length) paintRows(akaBox, world.starts, null, 'LUCUA', () => {});
+  if (matchRows(akaList, null, 'LUCUA').rows.length) paintRows(akaBox, akaList, null, 'LUCUA', () => {});
   check(!world.zones || [...akaBox.children].some(r => r.querySelector('span')?.textContent.startsWith('ノースゲートビルディング') && r.querySelector('.cat')?.textContent === 'ルクア大阪' && r.querySelector('.floor')), 'the row LUCUA finds shows ノースゲートビルディング, its first alias ルクア大阪 and a floor');
   ui.from = world.starts.find(p => p.name === START_NAME) ?? world.starts[0];
   ui.to = null;  // a first visit opens on the map round the start, with no route: the newcomer picks where to go
