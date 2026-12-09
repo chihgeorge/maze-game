@@ -28,7 +28,7 @@
   .rows button { display: flex; align-items: center; gap: 8px; text-align: left; border-radius: 14px; font-weight: 600; width: 100%; }
   .rows canvas { width: 32px; height: 32px; flex: none; }
   .cat { font-size: 13px; font-weight: 400; color: var(--small); white-space: nowrap; }
-  [data-yomi]::after { content: attr(data-yomi); display: block; font-size: 12px; font-weight: 400; line-height: 1.25; color: var(--small); }  /* the reading of an all-kana name, under the name: see romaji() */
+  [data-yomi]::after { content: attr(data-yomi); content: attr(data-yomi) / ''; display: block; font-size: 12px; font-weight: 400; line-height: 1.25; color: var(--small); }  /* the reading of an all-kana name, under the name: see romaji() */
   .rows .why { font-size: 13px; font-weight: 400; color: var(--small); margin-left: auto; }
   .toggles label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
   .toggles input { width: 22px; height: 22px; flex: none; }
@@ -561,16 +561,17 @@ function romaji(name) {
     for (let i = 0; i < k.length; i++) {
       const c = k[i], last = out.at(-1);
       if (c === 'ッ') { twice = true; continue; }
-      if (c === 'ー') { if (MACRON[last]) out = out.slice(0, -1) + MACRON[last]; continue; }
+      if (c === 'ー') { if (twice) odd = true; if (MACRON[last]) out = out.slice(0, -1) + MACRON[last]; continue; }
       const pair = i + 1 < k.length ? KANA[k.slice(i, i + 2)] : undefined;
       let r = pair ?? (/[ァィゥェォャュョヮ]/.test(c) ? undefined : KANA[c]) ?? (odd = true, '');  // a small kana outside a known pair is not read letter by letter
       if (pair) i++;
       if (c === 'ン' && /[アイウエオヤユヨ]/.test(k[i + 1] ?? '')) r = "n'";
-      if (twice && /^[^aiueo]/.test(r)) r = (r.startsWith('ch') ? 't' : r[0]) + r;
+      if (twice) { if (/^[^aiueo]/.test(r)) r = (r.startsWith('ch') ? 't' : r[0]) + r; else odd = true; }  // っ before a vowel, ー or the end has no Hepburn spelling
       twice = false;
       if (hira && !pair && last === 'o' && (c === 'オ' || c === 'ウ')) out = out.slice(0, -1) + 'ō';  // not うう: in はなまるうどん the two う belong to two words
       else out += r;
     }
+    if (twice) odd = true;
     return out;
   });
   return odd ? '' : words.join(' ').replace(/\s+/g, ' ').replace(/ - /g, '-').trim();  // セブン-イレブン keeps its hyphen tight
@@ -1033,7 +1034,7 @@ function selfCheck() {
   // Value: protects=a name written only in kana reads in Latin letters by the page's Hepburn rules, and a name with kanji, with no kana, or with a kana the table lacks gets no reading at all; fails_when=romaji drops a rule (the macron for ー, おう or おお, n' before a vowel or y, the doubled consonant of っ, tch, a small-kana pair, the gap between two scripts, the tight hyphen) or starts to guess at kanji; why_new=no code read a name before this; seam=none; no_claim=readings of names with kanji, a particle (は is always ha), word gaps inside one script
   const reads = { 'スターバックス': 'sutābakkusu', 'らーめん': 'rāmen', 'ろうきん': 'rōkin', 'おおさかぐりる': 'ōsakaguriru', 'はなまるうどん': 'hanamaruudon', 'ポンパドウル': 'ponpadouru', 'マッチ': 'matchi', 'キッシュ': 'kisshu', 'かっぽうぎ': 'kappōgi',
     'あんぱんや': "anpan'ya", 'コスメキッチンアダプテーション': "kosumekitchin'adaputēshon", 'コロンボ': 'koronbo', 'しんちゃん': 'shinchan', 'ぎょうざ': 'gyōza', 'ジェラート': 'jerāto', 'ティファニー': 'tifanī', 'ヴィ・ド・フランス': 'vi do furansu', 'すゑひろ': 'suehiro',
-    'ニューすしセンター': 'nyū sushi sentā', 'カフェ de クリエ': 'kafe de kurie', 'ひろしまIPPIN': 'hiroshima IPPIN', 'セブン-イレブン': 'sebun-irebun', 'らーめん　やまちゃん': 'rāmen yamachan', 'ｶﾌｪ': 'kafe', 'CoCo壱番屋': '', 'パン屋': '', 'Tools': '', 'カヶ': '', 'スィート': '', 'グィ': '', 'のを': 'noo', 'こうぃ': 'kowi', '': '' };
+    'ニューすしセンター': 'nyū sushi sentā', 'カフェ de クリエ': 'kafe de kurie', 'ひろしまIPPIN': 'hiroshima IPPIN', 'セブン-イレブン': 'sebun-irebun', 'らーめん　やまちゃん': 'rāmen yamachan', 'ｶﾌｪ': 'kafe', 'CoCo壱番屋': '', 'パン屋': '', 'Tools': '', 'カヶ': '', 'スィート': '', 'グィ': '', 'のを': 'noo', 'こうぃ': 'kowi', 'あっ': '', 'カッア': '', 'ッーカ': '', '': '' };
   const misread = Object.entries(reads).filter(([k, v]) => romaji(k) !== v).map(([k, v]) => `${k} → ${romaji(k)}, not ${v}`);
   check(!misread.length, `the reading of an all-kana name follows the page's Hepburn rules, and a name with kanji or without kana has none (${misread.join('; ')})`);
   // Value: protects=a row of a place list carries the reading of an all-kana name on the name itself, CSS draws it under the name, and the name's own text stays the Japanese name; a name that has no reading drops one left on a reused element; fails_when=paintRows stops calling yomi, yomi keeps an old reading, or the style rule that draws data-yomi goes; why_new=no row had a second reading; seam=none; no_claim=the top line and the arrival panel (a screen check reads them), how the two lines fit a narrow row; extended: fails_when paintRows reads the row's label (the name plus a landmark or a number) and not the name, so a landmark's kanji removes the reading
