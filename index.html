@@ -568,7 +568,7 @@ function romaji(name) {
       if (c === 'ン' && /[アイウエオヤユヨ]/.test(k[i + 1] ?? '')) r = "n'";
       if (twice && /^[^aiueo]/.test(r)) r = (r.startsWith('ch') ? 't' : r[0]) + r;
       twice = false;
-      if (hira && last === 'o' && (c === 'オ' || c === 'ウ')) out = out.slice(0, -1) + 'ō';  // not うう: in はなまるうどん the two う belong to two words
+      if (hira && !pair && last === 'o' && (c === 'オ' || c === 'ウ')) out = out.slice(0, -1) + 'ō';  // not うう: in はなまるうどん the two う belong to two words
       else out += r;
     }
     return out;
@@ -1033,13 +1033,13 @@ function selfCheck() {
   // Value: protects=a name written only in kana reads in Latin letters by the page's Hepburn rules, and a name with kanji, with no kana, or with a kana the table lacks gets no reading at all; fails_when=romaji drops a rule (the macron for ー, おう or おお, n' before a vowel or y, the doubled consonant of っ, tch, a small-kana pair, the gap between two scripts, the tight hyphen) or starts to guess at kanji; why_new=no code read a name before this; seam=none; no_claim=readings of names with kanji, a particle (は is always ha), word gaps inside one script
   const reads = { 'スターバックス': 'sutābakkusu', 'らーめん': 'rāmen', 'ろうきん': 'rōkin', 'おおさかぐりる': 'ōsakaguriru', 'はなまるうどん': 'hanamaruudon', 'ポンパドウル': 'ponpadouru', 'マッチ': 'matchi', 'キッシュ': 'kisshu', 'かっぽうぎ': 'kappōgi',
     'あんぱんや': "anpan'ya", 'コスメキッチンアダプテーション': "kosumekitchin'adaputēshon", 'コロンボ': 'koronbo', 'しんちゃん': 'shinchan', 'ぎょうざ': 'gyōza', 'ジェラート': 'jerāto', 'ティファニー': 'tifanī', 'ヴィ・ド・フランス': 'vi do furansu', 'すゑひろ': 'suehiro',
-    'ニューすしセンター': 'nyū sushi sentā', 'カフェ de クリエ': 'kafe de kurie', 'ひろしまIPPIN': 'hiroshima IPPIN', 'セブン-イレブン': 'sebun-irebun', 'らーめん　やまちゃん': 'rāmen yamachan', 'ｶﾌｪ': 'kafe', 'CoCo壱番屋': '', 'パン屋': '', 'Tools': '', 'カヶ': '', 'スィート': '', 'グィ': '', 'のを': 'noo', '': '' };
+    'ニューすしセンター': 'nyū sushi sentā', 'カフェ de クリエ': 'kafe de kurie', 'ひろしまIPPIN': 'hiroshima IPPIN', 'セブン-イレブン': 'sebun-irebun', 'らーめん　やまちゃん': 'rāmen yamachan', 'ｶﾌｪ': 'kafe', 'CoCo壱番屋': '', 'パン屋': '', 'Tools': '', 'カヶ': '', 'スィート': '', 'グィ': '', 'のを': 'noo', 'こうぃ': 'kowi', '': '' };
   const misread = Object.entries(reads).filter(([k, v]) => romaji(k) !== v).map(([k, v]) => `${k} → ${romaji(k)}, not ${v}`);
   check(!misread.length, `the reading of an all-kana name follows the page's Hepburn rules, and a name with kanji or without kana has none (${misread.join('; ')})`);
   // Value: protects=a row of a place list carries the reading of an all-kana name on the name itself, CSS draws it under the name, and the name's own text stays the Japanese name; a name that has no reading drops one left on a reused element; fails_when=paintRows stops calling yomi, yomi keeps an old reading, or the style rule that draws data-yomi goes; why_new=no row had a second reading; seam=none; no_claim=the top line and the arrival panel (a screen check reads them), how the two lines fit a narrow row; extended: fails_when paintRows reads the row's label (the name plus a landmark or a number) and not the name, so a landmark's kanji removes the reading
   {
     const box = el('div'); paintRows(box, setLabels(['ローソン', '謎'].map(ja => pl(`${ja}・北`, { name: ja, shop: shop({ name: { ja } }) })), false), null, 'ローソン', () => {});
-    const n = box.querySelector('button span'), had = n?.dataset.yomi, rule = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch { return []; } }).find(r => /\[data-yomi\]:+after/.test(r.selectorText));  // read loosely: browsers may write the selector and the value back in their own way; a sheet from another origin (an extension's) cannot be read and is skipped
+    const n = box.querySelector('button span'), had = n?.dataset.yomi, rule = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch (e) { if (e.name !== 'SecurityError') throw e; return []; } }).find(r => /\[data-yomi\]:+after/.test(r.selectorText));  // read loosely: browsers may write the selector and the value back in their own way; a sheet from another origin (an extension's) cannot be read and is skipped
     check(n?.textContent === 'ローソン・北' && had === 'rōson' && yomi(n, '謎').dataset.yomi === undefined && rule?.style.content.includes('data-yomi') && rule.style.display === 'block',
       `a row shows the reading of an all-kana name under the name, and none for a name with kanji (${n?.textContent} / ${had}, left ${n?.dataset.yomi}, rule ${rule?.style.content})`);
   }
