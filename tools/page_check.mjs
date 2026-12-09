@@ -11,7 +11,7 @@ const root = process.cwd();
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const server = createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '');
-  if (path.startsWith('..')) { res.writeHead(403).end(); return; }
+  if (path.split(/[\\/]/).some(seg => seg.startsWith('.'))) { res.writeHead(403).end(); return; }  // no .git, .github or ../: page JavaScript in a pull request must not read the checkout
   try {
     const body = await readFile(join(root, path || 'index.html'));
     res.writeHead(200, { 'Content-Type': types[extname(path || 'index.html')] ?? 'application/octet-stream' }).end(body);
