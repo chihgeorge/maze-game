@@ -168,9 +168,9 @@ On load: the start is "梅田駅 南改札付近", marked as a guess; there is n
 
 **Map-first home (2026-12-08).** The owner chose a map-first home screen for first-time users (option A), over a smaller fix that kept the old layout.
 
-- The map shows a green dot at the start with "你在這裡？（估計）" while the start is the guessed one, and "你在這裡" once it is set. The panel's first line says "你在 <start>" with a 定位我 button.
-- A tap on a corridor line of the shown floor sets the start there (named 地圖上的綠點). 定位我 does the same with the nearest corridor within the reading. A tap off every corridor leaves the start and says why.
-- Once a destination is picked, the map fits the whole route, 80 px clear of the buttons (on a short map, such as a phone held sideways, a quarter of the map's short side when that is less): thick orange along corridors, thin dashed orange across a zone link (only its two ends are known), and a red pin with "目的地" (and its floor when that is another floor).
+- The map shows a green dot at the start with "你在這裡？（估計）" while the start is the guessed one, and "你在這裡" once it is set. The panel's first line says "你在 <start>" with a 定位我 button. The map's own 定位我 button and the 指南針 button, which free walking shows on its map, are not shown on the home screen: 定位我 is in the panel, and the start is a dot, so a compass heading would draw nothing.
+- A tap on a corridor line of the shown floor sets the start there (named 地圖上的綠點). 定位我 does the same with the nearest corridor within the reading. A tap off every corridor leaves the start and says why. A tap on the prompt bar (the line at the top of the map) is not a tap on the map under it: it changes nothing and says nothing. In free walking the map still takes a tap on that line, so a tap anywhere on the map stops a walker on the move.
+- Once a destination is picked, the map fits the whole route, 80 px clear of the buttons (on a short map, such as a phone held sideways, a quarter of the map's short side when that is less): thick orange along corridors, thin dashed orange across a zone link (only its two ends are known), and a red pin with "目的地" (and its floor when that is another floor). While the map still shows that fit, the route is fitted again when the panel changes height (text that arrives late, for example); a map the player has moved or zoomed is left as it is.
 - The map is always north up, marked "北 ↑". 第一人稱 switches the home screen to the first-person view.
 - The step list scrolls in the panel. 開始走 still opens the walk view.
 
@@ -267,7 +267,7 @@ Reach notes, shown in the result row and in the summary line only: (O76, O94)
 
 - The two switches 避開樓梯 and 完全無階梯 stay, both off by default. (O18)
 - One caveat line under the switches, 13 px: "路線、樓梯和店的左右位置都依 OpenStreetMap，尚未現場確認。". (O84)
-- The summary line reads "從 {start name} 出發・約 N 公尺", then "・無樓梯" only when the chosen route has no stairs edge, then the reach note when the destination has one. (O18, O74)
+- The summary line reads "從 {start name} 出發・約 N 公尺", then "・無樓梯" only when the chosen route has no stairs edge, then the reach note when the destination has one. (O18, O74) (Added 2026-12-08: when the destination has no point on the map, the line ends with "・目的地還沒有地圖位置，地圖上不會標出"; for a start with none, the "你在" line ends with "（這裡還沒有地圖位置，地圖上不會標出）".)
 - No route under the chosen switches: the existing "沒有符合條件的路線。" is shown and "開始走" is disabled. (O19)
 - Start equal to destination: the existing "起點和目的地在同一個通道點。" is shown and "開始走" is disabled. (O19)
 
@@ -423,7 +423,7 @@ Each of these has a check:
 - Drawing: two made-up shops of the same kind, one with a 「在」 record; only that one is drawn as confirmed, and the drawing changes right after a record is written. The destination is never drawn as unconfirmed. (O2, O39, O95)
 - The four labels of the play button. (O71, O108)
 - The default destination: when it is missing from the data, the fallback is used and reported. (O108, O114) (Removed 2026-12-08 with the default destination. The check now asserts that the first screen is the home map round the guessed start, with no destination and no route.)
-- The home map (added 2026-12-08): a picked route fits inside the map clear of the buttons, and again after a turn of the phone but not when only the height changes; a tap on a corridor line or a 定位我 reading moves the start, and a reading that lands after a change of screen, a second press or a hand-set start does not; a start with no map point says so; the screen checks run only while the player has not acted since load, and hand the screen back as they found it.
+- The home map (added 2026-12-08): a picked route fits inside the map clear of the buttons, and again after a turn of the phone, and when the home panel changes height while the map still shows the fit; a map the player has moved is left alone when the panel changes height or when only the window's height changes (a keyboard opening); a tap on a corridor line or a 定位我 reading moves the start, and a reading that lands after a change of screen, a second press or a hand-set start does not; a tap on the prompt bar is not a map tap on the home screen, while free walking still takes it; the home screen shows neither 指南針 nor the map's own 定位我; a start with no map point says so on the "你在" line, and a destination with none in the summary line; the screen checks run only while the player has not acted since load, and hand the screen back as they found it.
 - Walked paths: a walked edge is stored once and survives a reload; a corrupt `umeda.walked.v1` is treated as empty; the flower rule gives the same result for the same edge id. (O122)
 - Regression check for the rewritten `nextMove`: for a made-up route of three points with one left turn and a landmark, the prompt text equals today's strings: "N 公尺後左轉（mark）", "現在左轉（mark）" within 4 metres, "直走 N 公尺到達", "到了". (O68, O108)
 
