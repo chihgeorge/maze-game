@@ -1470,30 +1470,58 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
     }
   }
   ctx.setLineDash([]); ctx.globalAlpha = 1;
-  if (home && ui.route === 'ok') {  // the planned route, thick, over the corridors; faint where it runs on another floor
+  const scene = mapScene(W, H), dot = (p, r, fill, line) => { ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); if (line) { ctx.lineWidth = 2.5; ctx.strokeStyle = line; ctx.stroke(); } };
+  // A shop is the icon of what it sells. Where shops crowd, one whose icon would cover an icon already drawn stays a dot.
+  // The shop picked in free walking comes first, at any zoom; the home destination wears its icon on the pin below.
+  const picked = !home && roam.shop?.floor === map.floor ? { ...toScreen(map, W, H, roam.shop.draw), shop: roam.shop } : null, pinned = home && ui.to?.at ? ui.to.shop : null;
+  const goal = home ? placePoint(ui.to) : null, pinTop = ui.to?.shop ? 38 : 28;  // how far the pin stands over its point
+  // Names, by zoom: stations and buildings always; exits under 400 m across; shops of the shown floor under 160 m, and the Chinese word for their kind under 110 m.
+  const me = centre ? toScreen(map, W, H, centre) : null, taken = me ? [{ x: me.x - 14, y: me.y - 14, w: 28, h: 28 }] : [], later = [];
+  // Station, building and exit names and the tags are placed before the shops and written over them: a shop whose icon would sit under one stays a dot.
+  const held = picked && { x: picked.x - SHOP_D / 2, y: picked.y - SHOP_D / 2, w: SHOP_D, h: SHOP_D }; if (held) taken.push(held);  // the tapped shop keeps its icon: the names make room for it
+  // On the home screen the start and the destination carry words, and the names round them make room.
+  const tag = (p, text, color, dy) => { ctx.font = `700 13px ${FONT}`; const w = ctx.measureText(text).width; later.push(() => label(ctx, text, p.x, p.y + dy, 13, color)); taken.push({ x: p.x - w / 2 - 3, y: p.y + dy - 13, w: w + 6, h: 18 }); };
+  if (home && me) tag(me, (ui.from?.name === START_NAME ? '你在這裡？（估計）' : '你在這裡') + (camFloor !== null && camFloor !== map.floor ? `（${floorName(camFloor)}）` : ''), '#2e7d32', 26);
+  if (goal) {
+    const p = toScreen(map, W, H, goal); taken.push({ x: p.x - pinTop / 2, y: p.y - pinTop, w: pinTop, h: pinTop }); tag(p, goal.floor === map.floor ? '目的地' : `目的地（${floorName(goal.floor)}）`, '#c0392b', -pinTop - 4);
+    if (ui.to.shop && kindZh(ui.to.shop)) {  // what it sells, in Chinese, at any zoom: under the pin, or over the 目的地 tag when the start's tag is in the way
+      ctx.font = `700 13px ${FONT}`; const w = ctx.measureText(kindZh(ui.to.shop)).width + 6, low = { x: p.x - w / 2, y: p.y + 3, w, h: 18 };
+      tag(p, kindZh(ui.to.shop), '#c0392b', taken.some(t => low.x < t.x + t.w && t.x < low.x + low.w && low.y < t.y + t.h && t.y < low.y + low.h) ? -pinTop - 21 : 16);
+    }
+  }
+  if (picked && kindZh(picked.shop)) tag(picked, kindZh(picked.shop), '#33402c', SHOP_D / 2 + 14);
+  const names = (list, max, size, color, soon) => {  // list: [{ x, y, text }], the first gets room first; soon: written at once, else after the shops and the route
+    ctx.font = `700 ${size}px ${FONT}`;
+    const all = list.filter(l => l.text && l.y > 44 && l.y < H).map(l => { const w = ctx.measureText(l.text).width; return { l, box: { x: l.x - w / 2 - 3, y: l.y - size, w: w + 6, h: size + 5 } }; });
+    const on = all.filter(a => a.box.x >= 0 && a.box.x + a.box.w <= W);  // a name cut by the edge of the screen is not drawn
+    for (const i of placeLabels(on.map(a => a.box), max, taken)) { const f = () => label(ctx, on[i].l.text, on[i].l.x, on[i].l.y, size, color); if (soon) f(); else later.push(f); }
+  };
+  const N = world.N, far = map.span > 400;
+  names(world.data.nodes.filter(n => n.name.ja).map(n => ({ ...toScreen(map, W, H, N[n.id]), text: n.name.ja })).map(l => ({ ...l, y: l.y - 12 })), 20, 13, '#2e7d32');
+  names(seen.filter(b => b.label).map(b => ({ ...toScreen(map, W, H, b.label), text: b.name })), far ? 30 : 60, 12, '#6b6452');
+  if (!far) names(world.data.exits.filter(x => map.floor === 0 || world.nodeById[x.nearest_node].height_order === map.floor).map(x => ({ ...toScreen(map, W, H, x.draw), text: x.name.ja })), 40, 11, '#8a6d1d');
+  const sight = [...(picked ? [picked] : []), ...scene.shops.filter(s => s.shop !== picked?.shop && s.shop !== pinned && s.x > -SHOP_D && s.x < W + SHOP_D && s.y > -SHOP_D && s.y < full + SHOP_D)];
+  const boxes = sight.map(s => ({ x: s.x - SHOP_D / 2, y: s.y - SHOP_D / 2, w: SHOP_D, h: SHOP_D }));  // the kept icons join taken: a shop name or kind word below does not cover one
+  const iconOf = new Set(held ? [0, ...placeLabels(boxes.slice(1), sight.length, taken).map(i => i + 1)] : placeLabels(boxes, sight.length, taken));  // the tapped shop, first in sight, holds its room already
+  sight.forEach((s, i) => { s.icon = iconOf.has(i); if (!s.icon) dot(s, 4, styleOf(s.shop)[0]); });
+  for (const s of sight) if (s.icon) drawToken(ctx, styleOf(s.shop), s.x, s.y, SHOP_D, 'plain');
+  const routeBoxes = [];
+  if (home && ui.route === 'ok') {  // the planned route, thick, over the corridors and the shop icons; faint where it runs on another floor
     const runs = routeRuns(), line = (a, b, solid) => {
       const pa = toScreen(map, W, H, a), pb = toScreen(map, W, H, b);
       ctx.globalAlpha = a.floor === map.floor || b.floor === map.floor ? 0.9 : 0.3;
       ctx.lineWidth = solid ? wide * 1.8 : wide; ctx.setLineDash(solid ? [] : [wide * 2, wide * 2]);
       ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+      for (let d = 0, n = Math.hypot(pb.x - pa.x, pb.y - pa.y); d <= n; d += 6) { const t = n ? d / n : 0; routeBoxes.push({ x: pa.x + (pb.x - pa.x) * t - 3, y: pa.y + (pb.y - pa.y) * t - 3, w: 6, h: 6 }); }  // a shop's name or kind word is not written over the route
     };
     ctx.strokeStyle = '#e8730c';
     // A zone link has no drawn path, only its two ends: a thin dashed line joins them, so the direction shows without a made-up path.
     runs.forEach((run, r) => { for (let i = 1; i < run.length; i++) line(run[i - 1], run[i], true); if (r) line(runs[r - 1].at(-1), run[0], false); });
     ctx.setLineDash([]); ctx.globalAlpha = 1;
   }
-  const scene = mapScene(W, H), dot = (p, r, fill, line) => { ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); if (line) { ctx.lineWidth = 2.5; ctx.strokeStyle = line; ctx.stroke(); } };
-  // A shop is the icon of what it sells. Where shops crowd, one whose icon would cover an icon already drawn stays a dot.
-  // The shop picked in free walking comes first, at any zoom; the home destination wears its icon on the pin below.
-  const picked = !home && roam.shop?.floor === map.floor ? { ...toScreen(map, W, H, roam.shop.draw), shop: roam.shop } : null, pinned = home && ui.to?.at ? ui.to.shop : null;
-  const sight = [...(picked ? [picked] : []), ...scene.shops.filter(s => s.shop !== picked?.shop && s.shop !== pinned && s.x > -SHOP_D && s.x < W + SHOP_D && s.y > -SHOP_D && s.y < full + SHOP_D)];
-  const iconBoxes = [], iconOf = new Set(placeLabels(sight.map(s => ({ x: s.x - SHOP_D / 2, y: s.y - SHOP_D / 2, w: SHOP_D, h: SHOP_D })), sight.length, iconBoxes));
-  sight.forEach((s, i) => { s.icon = iconOf.has(i); if (!s.icon) dot(s, 4, styleOf(s.shop)[0]); });
-  for (const s of sight) if (s.icon) drawToken(ctx, styleOf(s.shop), s.x, s.y, SHOP_D, 'plain');
   for (const m of scene.marks) { dot(m, 8, '#fff', '#33402c'); dot(m, 3, '#33402c'); }
   if (picked) dot(picked, SHOP_D / 2 + 3, 'rgba(0,0,0,0)', '#33402c');
   if (!home && roam.put && world.nodeById[roam.put].height_order === map.floor) dot(at(roam.put), 12, 'rgba(0,0,0,0)', '#c0392b');
-  const goal = home ? placePoint(ui.to) : null, pinTop = ui.to?.shop ? 38 : 28;  // how far the pin stands over its point
   if (goal) {  // the destination: a red pin, faint when it is on another floor; a shop's pin has the icon of what it sells as its head
     const p = toScreen(map, W, H, goal);
     ctx.globalAlpha = goal.floor === map.floor ? 1 : 0.5;
@@ -1515,32 +1543,9 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
     if (!(map.fix.acc <= GPS_GOOD_M)) dot(p, (map.fix.acc || 100) * k, 'rgba(31,111,194,.12)', '#1f6fc2');
     dot(p, 6, '#1f6fc2', '#fff');
   }
-  // Names, by zoom: stations and buildings always; exits under 400 m across; shops of the shown floor under 160 m, and the Chinese word for their kind under 110 m.
-  const me = centre ? toScreen(map, W, H, centre) : null, taken = me ? [{ x: me.x - 14, y: me.y - 14, w: 28, h: 28 }] : [];
-  // On the home screen the start and the destination carry words, and the names round them make room.
-  const tag = (p, text, color, dy) => { ctx.font = `700 13px ${FONT}`; const w = ctx.measureText(text).width; label(ctx, text, p.x, p.y + dy, 13, color); taken.push({ x: p.x - w / 2 - 3, y: p.y + dy - 13, w: w + 6, h: 18 }); };
-  if (home && me) tag(me, (ui.from?.name === START_NAME ? '你在這裡？（估計）' : '你在這裡') + (camFloor !== null && camFloor !== map.floor ? `（${floorName(camFloor)}）` : ''), '#2e7d32', 26);
-  if (goal) {
-    const p = toScreen(map, W, H, goal); taken.push({ x: p.x - pinTop / 2, y: p.y - pinTop, w: pinTop, h: pinTop }); tag(p, goal.floor === map.floor ? '目的地' : `目的地（${floorName(goal.floor)}）`, '#c0392b', -pinTop - 4);
-    if (ui.to.shop && kindZh(ui.to.shop)) {  // what it sells, in Chinese, at any zoom: under the pin, or over the 目的地 tag when the start's tag is in the way
-      ctx.font = `700 13px ${FONT}`; const w = ctx.measureText(kindZh(ui.to.shop)).width + 6, low = { x: p.x - w / 2, y: p.y + 3, w, h: 18 };
-      tag(p, kindZh(ui.to.shop), '#c0392b', taken.some(t => low.x < t.x + t.w && t.x < low.x + low.w && low.y < t.y + t.h && t.y < low.y + low.h) ? -pinTop - 21 : 16);
-    }
-  }
-  if (picked && kindZh(picked.shop)) tag(picked, kindZh(picked.shop), '#33402c', SHOP_D / 2 + 14);
-  const names = (list, max, size, color) => {  // list: [{ x, y, text }], the first gets room first
-    ctx.font = `700 ${size}px ${FONT}`;
-    const all = list.filter(l => l.text && l.y > 44 && l.y < H).map(l => { const w = ctx.measureText(l.text).width; return { l, box: { x: l.x - w / 2 - 3, y: l.y - size, w: w + 6, h: size + 5 } }; });
-    const on = all.filter(a => a.box.x >= 0 && a.box.x + a.box.w <= W);  // a name cut by the edge of the screen is not drawn
-    for (const i of placeLabels(on.map(a => a.box), max, taken)) label(ctx, on[i].l.text, on[i].l.x, on[i].l.y, size, color);
-  };
-  const N = world.N, far = map.span > 400;
-  names(world.data.nodes.filter(n => n.name.ja).map(n => ({ ...toScreen(map, W, H, N[n.id]), text: n.name.ja })).map(l => ({ ...l, y: l.y - 12 })), 20, 13, '#2e7d32');
-  names(seen.filter(b => b.label).map(b => ({ ...toScreen(map, W, H, b.label), text: b.name })), far ? 30 : 60, 12, '#6b6452');
-  if (!far) names(world.data.exits.filter(x => map.floor === 0 || world.nodeById[x.nearest_node].height_order === map.floor).map(x => ({ ...toScreen(map, W, H, x.draw), text: x.name.ja })), 40, 11, '#8a6d1d');
-  taken.push(...iconBoxes);  // a word or a shop name does not cover an icon
-  names(sight.map(s => ({ x: s.x, y: s.y - (s.icon ? SHOP_D / 2 + 6 : 8), text: s.shop.name.ja })), 40, 11, '#33402c');  // the name first: it is what the sign says, and the icon already shows the kind
-  if (map.span < WORD_SPAN) names(sight.filter(s => s.icon).map(s => ({ x: s.x, y: s.y + SHOP_D / 2 + 12, text: kindZh(s.shop) })), 40, 11, '#5f6857');
+  later.forEach(f => f()); taken.push(...routeBoxes);
+  names(sight.map(s => ({ x: s.x, y: s.y - (s.icon ? SHOP_D / 2 + 6 : 8), text: s.shop.name.ja })), 40, 11, '#33402c', true);  // the name first: it is what the sign says, and the icon already shows the kind
+  if (map.span < WORD_SPAN) names(sight.filter(s => s.icon).map(s => ({ x: s.x, y: s.y + SHOP_D / 2 + 12, text: kindZh(s.shop) })), 40, 11, '#5f6857', true);
   label(ctx, '北 ↑', W - 26, H - 10, 13, '#33402c');  // the map is always drawn north up
   ctx.font = `11px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = '#5f6857'; ctx.fillText(`© OpenStreetMap${map.heading === null || home ? '' : '・指南針的方向僅供參考'}`, 8, H - 8);
 }
@@ -2488,6 +2493,35 @@ function begin(data, zones, anchors, buildings, outlines) {
     const seen = tried.map(q => [at(q, thrice), at(q, twice), at(q, 200)]), ok = seen.some(([near, mid]) => near.pics > 0 && near.word && mid.pics > 0) && (innerHeight < 400 || seen.some(([near]) => near.name)) && seen.every(([, mid, far]) => !mid.word && far.pics === 0 && !far.word);
     check(ok, `a shop on the flat map is an icon with its kind word after three presses of ＋ (${Math.round(thrice)} m across), an icon alone after two (${Math.round(twice)} m), and not drawn at 200 m; a shop's name is written by its icon (${seen.map(z => z.map(v => `${v.pics}${v.word ? '+word' : ''}${v.name ? '+name' : ''}`).join('/')).join(' ')})`);
     Object.assign(map, mapAt); plan();
+  }
+  // Value: protects=a screen reader hears the Japanese name alone: the romaji reading under it is CSS alt text "" (rv4 adversarial-native#2); fails_when=the [data-yomi]::after rule loses its "/ ''" alt text; why_new=no check read the accessible name (mutation M4 passed); seam=a browser without alt text in content (the plain declaration before it is its fallback) skips the check; no_claim=what a given screen reader says
+  if (CSS.supports('content', 'attr(data-yomi) / ""')) { const t = document.body.appendChild(Object.assign(document.createElement('span'), { hidden: true })); t.dataset.yomi = 'rōson'; const c = getComputedStyle(t, '::after').content; t.remove(); check(/\/\s*""$/.test(c), `the romaji reading is CSS alt text "", so a screen reader skips it (::after content ${c})`); }
+  // Value: protects=the route line and the station, building and exit names stay on top of the shop icons: the icons are painted before the route, an icon never sits under one of those names (that shop stays a dot), and no shop name or kind word is written over the route (owner ruling on rv4 adversarial-native#1 and outside-voice#1); fails_when=drawMap paints the icons after the route again, places the icons before those names, or drops the route's boxes from the shop names; why_new=the zoom check counts what is drawn, not what is on top; seam=none; no_claim=the start and destination tags and the pin (drawn over everything), a name cut by the screen edge, names of other floors
+  {
+    const NAME = new Set(['#2e7d32', '#6b6452', '#8a6d1d']), SHOPWORD = new Set(['#33402c', '#5f6857']), meet = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    const paint = () => {  // what the map paints, in order: icons (pictures SHOP_D across), route strokes, and the boxes of the words
+      const cx = $('view').getContext('2d'), ops = []; let path = [];
+      cx.drawImage = function (...r) { if (r[3] === SHOP_D) ops.push({ icon: { x: r[1], y: r[2], w: r[3], h: r[4] } }); return CanvasRenderingContext2D.prototype.drawImage.apply(this, r); };
+      cx.moveTo = function (x, y) { path = [{ x, y }]; return CanvasRenderingContext2D.prototype.moveTo.call(this, x, y); };
+      cx.lineTo = function (x, y) { path.push({ x, y }); return CanvasRenderingContext2D.prototype.lineTo.call(this, x, y); };
+      cx.stroke = function (...r) { if (this.strokeStyle === '#e8730c' && path.length > 1) ops.push({ route: path }); return CanvasRenderingContext2D.prototype.stroke.apply(this, r); };
+      cx.fillText = function (t, x, y, ...r) { const size = parseFloat(/(\d+(\.\d+)?)px/.exec(this.font)[1]), w = this.measureText(t).width; ops.push({ text: t, color: this.fillStyle, size, box: { x: x - w / 2, y: y - size + 1, w, h: size } }); return CanvasRenderingContext2D.prototype.fillText.call(this, t, x, y, ...r); };
+      try { render(); } finally { ['drawImage', 'moveTo', 'lineTo', 'stroke', 'fillText'].forEach(k => delete cx[k]); }
+      return ops;
+    };
+    const near = q => world.places.filter(o => o.shop && o.at && o.shop.floor === q.shop.floor && Math.hypot(o.at.x - q.at.x, o.at.y - q.at.y) < 60).length;
+    const crowd = world.places.filter(q => q.shop && q.at && world.floors.includes(q.shop.floor)).map(q => [near(q), q]).sort((a, b) => b[0] - a[0]).slice(0, 6).map(x => x[1]);
+    const thrice = HOME_SPAN / 1.5 / 1.5 / 1.5, seen = [];
+    for (const q of crowd) {
+      Object.assign(ui, { from: keepFrom, to: q }); plan(); if (ui.route !== 'ok') continue;
+      Object.assign(map, mapAt, { floor: q.shop.floor, cx: q.at.x, cy: q.at.y, span: thrice, follow: false, pin: true });
+      const ops = paint(), firstRoute = ops.findIndex(o => o.route), icons = ops.filter(o => o.icon).map(o => o.icon), lastIcon = ops.findLastIndex(o => o.icon);
+      const names = ops.filter(o => o.text && NAME.has(o.color) && o.size <= 13 && !/^(你在這裡|目的地)/.test(o.text)), words = ops.filter(o => o.text && SHOPWORD.has(o.color) && o.size === 11);
+      const dots = ops.filter(o => o.route).flatMap(o => o.route.slice(1).flatMap((b, i) => { const a = o.route[i], n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 4); return Array.from({ length: n + 1 }, (_, k) => ({ x: a.x + (b.x - a.x) * k / (n || 1) - 1, y: a.y + (b.y - a.y) * k / (n || 1) - 1, w: 2, h: 2 })); }));
+      seen.push({ q: q.label, icons: icons.length, route: firstRoute >= 0, names: names.length, under: firstRoute < 0 || lastIcon < firstRoute, covered: icons.filter(b => names.some(n => meet(b, n.box))).length, overRoute: words.filter(w => dots.some(d => meet(w.box, d))).length });
+    }
+    Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); $('planUi').scrollTop = 0;
+    check(seen.some(v => v.icons && v.route && v.names) && seen.every(v => v.under && !v.covered && !v.overRoute), `in the most crowded views with a route (${Math.round(thrice)} m across) the shop icons are painted under the route, no icon sits under a station, building or exit name, and no shop name or kind word covers the route (${seen.map(v => `${v.q}: ${v.icons} icons, route ${v.route}, ${v.names} names, under ${v.under}, covered ${v.covered}, words on route ${v.overRoute}`).join('; ')})`);
   }
   // Value: protects=a shop picked as the destination shows the icon of what it sells and its Chinese kind word on the wide home map, where no other shop is drawn; the top line and the arrival panel carry the reading of an all-kana name and drop it for the next name; fails_when=drawMap stops drawing the pin's icon or the word, paintHud or paintPanel stop calling yomi, or a reading stays on the top line after the destination is cleared; extended: fails_when the shop tapped in free walking loses its icon or word on a wide map, or its row loses the reading; why_new=the checks above read the 目的地 tag only, and no check read a reading on the screen; seam=none; extended: fails_when the walk's destination line loses the reading or keeps it with no destination, the 通道畫到這裡 heading gets one, a shop row or line of free walking loses it or puts it on the kind, floor or distance, or the tapped shop is drawn on another floor; no_claim=where the icon and the word sit, how the reading fits beside 改, the order of the rows (a part with no all-kana shop to read is skipped)
   {
