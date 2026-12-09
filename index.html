@@ -2397,7 +2397,7 @@ function begin(data, zones, anchors, buildings, outlines) {
     const hidden = countBy(z.shops.filter(x => !placeOf.has(x.source)), x => nameKey(x.name.ja));
     return { z, s, p: placeOf.get(s?.source), osmHere, hidden };
   });
-  check(!world.zones || !buildings || guide.every(({ z, s, p, osmHere, hidden }) => z.shops.every(kindZh) && (!s || p.node === z.id && matchRows(world.places, null, s.name.ja).rows.includes(p))
+  check(!world.zones || !buildings || guide.every(({ z, s, p, osmHere, hidden }) => z.shops.every(kindZh) && (!s || p.node === z.id && matchRows(world.places.filter(q => q.node === z.id), null, s.name.ja).rows.includes(p))
     && z.shops.every(x => !placeOf.has(x.source) || placeOf.get(x.source).note === `在 ${world.zoneName[z.id]} 內${x.area ? `，商場分區：${x.area}` : ''}`)
     && [...hidden].every(([k, n]) => n <= (osmHere.get(k) ?? 0))
     && z.shops.every(x => !placeOf.has(x.source) || (osmHere.get(nameKey(x.name.ja)) ?? 0) <= (hidden.get(nameKey(x.name.ja)) ?? 0))),
