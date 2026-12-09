@@ -19,7 +19,7 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 - Tell ramps from flat paths in the extractor. `tools/extract_corridor.py` says to fill this in by hand.
 - Back from free walking with 從這裡找路, the home panel reads 「你在 你現在的位置」: hereAsStart names the start 你現在的位置 and the new start line puts 你在 in front. Found by /qa on 2026-12-08 (low).
 - The canvas credit 「© OpenStreetMap」 at the bottom left of the map draws over exit labels such as 出口D-33, on the home map and the free-walk map. Found by /qa on 2026-12-08 (low).
-- 11 of 365 starts have no point on the home map, so picking one draws no green dot and the map stays where it was. Since 2026-12-08 the 你在 line says so (「這裡還沒有地圖位置」), and the summary says so when such a place is the destination (45 of 1,530 places). They are zones joined only by connectors, with no corridor node and no building outline (for example 地上 1F, 阪神大阪梅田駅 東口 B2, 御堂筋線梅田駅 北改札前 B1). Borrowing a neighbour's point would put 你在這裡 in the wrong place; the fix is a sourced point for each zone. Found by the /gstack-ship coverage audit on 2026-12-08.
+- 10 of 365 starts have no point on the home map, so picking one draws no green dot and the map stays where it was. Since 2026-12-08 the 你在 line says so (「這裡還沒有地圖位置」), and the summary says so when such a place is the destination (44 of 1,530 places). They are zones joined only by connectors, with no corridor node and no building outline. Borrowing a neighbour's point would put 你在這裡 in the wrong place; the fix is a sourced point for each zone. Found by the /gstack-ship coverage audit on 2026-12-08. 2026-12-08: ヨドバシ梅田タワー周りの上空デッキ 2F got one (`zone_points` in `data/umeda-zone-anchors.json`: the OSM node where Bデッキ meets the tower). Left, with the reason: 地上 1F is the whole street, not one spot; 御堂筋線梅田駅 北改札前 B1, 阪神大阪梅田駅 東口 B2 and 阪急百貨店への通路 B1 have no OSM feature that names them and no official page that states a position (the city's text version gives only turn-by-turn walks, and live Overpass was down on 2026-12-08, so only the OSM API map call and the local dump were searched); ACTⅢ, 老松ビル and 第二渋観ビル (1F and 2F each) have OSM outlines, but they lie 100 m to 300 m outside the corridor box that the map is held to, so a dot there would be off the map.
 
 ## Skipped on purpose
 
@@ -115,6 +115,13 @@ The owner chose to ship with these open. None fails the load-time check on a pho
 - rv22 specialist-batched#2, rv24 specialist-batched#1 (`index.html:2232`): no check drives the `ResizeObserver` line, and the `render()` at the top of `screenChecks` hides its redraw from the other checks. Looked at by hand in a browser on 2026-12-08.
 - rv24 specialist-batched#2 (`index.html:1992`): standing still in 自由逛, a tap on the top line picks the map point hidden under it and can start a walk (47 of 105 grid points at 375x812). It was the same before this branch. Fix: pass a top-line tap to `mapTap` only while the walker walks.
 - rv24 adversarial-native#4 (`index.html:2565`): on a failed data load the records box (`#records`) stays under the full-screen map and cannot be touched. 重試 is in the panel. Fix: move `#records` into the panel with `#result`.
+
+## Left open by the ship review of 2026-12-08 (a home-map point for the Yodobashi deck)
+
+- The home-map point of ヨドバシ梅田タワー周りの上空デッキ 2F is corridor node `up-5203859254`, the tower's 2F door. The page also counts that node as ヨドバシ梅田タワー 2F, so a tap on the deck's dot, or free walking on it, says ヨドバシ梅田タワー 2F. Routes are the same. `up-5178011606`, 3 m away on the same Bデッキ way and in no zone's list, is the other candidate. Owner's choice (low).
+- 自由逛 from the deck start still shows the 「這一區的通道還沒有收錄」 card and no walker: only the home map reads `zone_points`. Giving the deck corridor nodes would make it walkable; not decided (low).
+- `tools/deploy.sh` does not run `node tools/zone_reach.js`, so its self-checks (a mistyped `zone_points` id among them) stop a release only when someone runs the tool. True before this branch (low).
+- A `zone_points` entry that is `null` or not an object throws in the load-time check (自我檢查沒過 shows and the later screen checks are skipped) and in `tools/zone_reach.js` (a stack trace, not the message). `pt?.node` and `p?.node` would fix it; the final review was read-only, so it was left (low).
 
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
