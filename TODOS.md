@@ -19,7 +19,7 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 - Tell ramps from flat paths in the extractor. `tools/extract_corridor.py` says to fill this in by hand.
 - Back from free walking with 從這裡找路, the home panel reads 「你在 你現在的位置」: hereAsStart names the start 你現在的位置 and the new start line puts 你在 in front. Found by /qa on 2026-12-08 (low).
 - The canvas credit 「© OpenStreetMap」 at the bottom left of the map draws over exit labels such as 出口D-33, on the home map and the free-walk map. Found by /qa on 2026-12-08 (low).
-- 10 of 365 starts have no point on the home map, so picking one draws no green dot and the map stays where it was. They are zones joined only by connectors, with no corridor node and no building outline. Borrowing a neighbour's point would put 你在這裡 in the wrong place; the fix is a sourced point for each zone. Found by the /gstack-ship coverage audit on 2026-12-08. 2026-12-08: ヨドバシ梅田タワー周りの上空デッキ 2F got one (`zone_points` in `data/umeda-zone-anchors.json`: the OSM node where Bデッキ meets the tower). Left, with the reason: 地上 1F is the whole street, not one spot; 御堂筋線梅田駅 北改札前 B1, 阪神大阪梅田駅 東口 B2 and 阪急百貨店への通路 B1 have no OSM feature that names them and no official page that states a position (the city's text version gives only turn-by-turn walks, and live Overpass was down on 2026-12-08, so only the OSM API map call and the local dump were searched); ACTⅢ, 老松ビル and 第二渋観ビル (1F and 2F each) have OSM outlines, but they lie 100 m to 300 m outside the corridor box that the map is held to, so a dot there would be off the map.
+- 10 of 365 starts have no point on the home map, so picking one draws no green dot and the map stays where it was. Since 2026-12-08 the 你在 line says so (「這裡還沒有地圖位置」), and the summary says so when such a place is the destination (44 of 1,530 places). They are zones joined only by connectors, with no corridor node and no building outline. Borrowing a neighbour's point would put 你在這裡 in the wrong place; the fix is a sourced point for each zone. Found by the /gstack-ship coverage audit on 2026-12-08. 2026-12-08: ヨドバシ梅田タワー周りの上空デッキ 2F got one (`zone_points` in `data/umeda-zone-anchors.json`: the OSM node where Bデッキ meets the tower). Left, with the reason: 地上 1F is the whole street, not one spot; 御堂筋線梅田駅 北改札前 B1, 阪神大阪梅田駅 東口 B2 and 阪急百貨店への通路 B1 have no OSM feature that names them and no official page that states a position (the city's text version gives only turn-by-turn walks, and live Overpass was down on 2026-12-08, so only the OSM API map call and the local dump were searched); ACTⅢ, 老松ビル and 第二渋観ビル (1F and 2F each) have OSM outlines, but they lie 100 m to 300 m outside the corridor box that the map is held to, so a dot there would be off the map.
 
 ## Skipped on purpose
 
@@ -89,7 +89,7 @@ No connector fails the check today, so none of these shows on the page now.
 - `tools/zone_reach.js` builds the join edges by its own rule, not the page's `joinEdges`.
 - `tools/deploy.sh` does not run `node tools/zone_reach.js` before it deploys.
 - The same building name on two outlines shares one outline lookup (`drawMap`).
-- A view of zero size gives NaN in `clampMap` and `fitSpan`. No known trigger.
+- A view of zero size gives NaN in `clampMap` and `fitSpan`. Known trigger since 2026-12-08 (rv23 adversarial-native#5, `index.html:1156`): the page loaded in a hidden frame keeps a NaN map and shows 自我檢查沒過, and showing the frame does not repair it. A phone tab was never seen at zero size. Fix: return from `render()` when the view is 0 wide or high.
 - Fixed 2026-12-08: a late 定位我 reading can no longer arrive after the player left free walking and came back. Each press gets a number; a newer press or any change of screen drops a reading still on its way (`findMe`, `setLayout`).
 - `paintTools` writes the DOM and reads `offsetHeight` on every frame. Not measured.
 - `tools/coverage.py` writes names into markdown unescaped, and stops with IndexError if a `PLAN.md` heading is renamed.
@@ -98,15 +98,23 @@ No connector fails the check today, so none of these shows on the page now.
 
 ## Left open by the ship review of 2026-12-08 (map-first home)
 
-The owner chose to ship with these open. None fails the load-time check today.
+The owner chose to ship with these open. None fails the load-time check on a phone-size screen today; the lines below say where one fails at another size.
 
 - `setLayout('plan')` puts `#result`, `#counter` and `#records` back into the panel on every `plan()`, so keyboard and screen-reader focus inside them is lost after each pick.
 - On a turned phone the fitted route can span up to twice `fitSpan`, so the zoom jumps back on the first pan.
-- `playerActed` hears pointer, key, wheel, input and click events only. A VoiceOver swipe sends none of them, so the deferred screen checks still run. They rebuild `#rows`, and the screen-reader cursor can be left on an element that no longer exists. Fix: also count a trusted `focusin`.
-- `fitRoute()` measures the panel height when `plan()` runs. If the panel grows later (for example when the answers arrive and `paintSteps()` adds text), the end of the route can sit under the panel until the next resize or re-plan. Fix: a `ResizeObserver` on `#planUi` that fits again while `map.fit` still matches.
+- Fixed 2026-12-08 (aa9d4b3): `playerActed` also counts a trusted `focusin` or `scroll`, and a `ResizeObserver` on `#planUi` fits a still-fitted route again when the panel changes height. Left: an iOS VoiceOver swipe that neither moves DOM focus nor scrolls the panel is still not detected, and nothing was run on VoiceOver.
 - The deferred screen checks put `map` back with `Object.assign`, which cannot remove the `map.fit` key that `fitRoute()` added. Harmless today, because `drawMap` also needs `!map.follow` and an exact match. A later handler that writes state the restore list does not cover would leak into a real session in the same way.
 - `#hereFloor` starts without `hidden`, so an empty grey floor pill shows at the top of the home panel before the data arrives. On a failed load it stays. Fix: add `hidden` to the markup; `paintPlan()` already sets it.
 - At 375 px, a route fitted toward the west draws the 目的地（地面） tag partly under the B1/B2 floor buttons. `fitRoute()` keeps the route points 80 px clear, but not the tag text. Found by /qa (low).
+- rv23 adversarial-native#3 (`index.html:1888`): after a destination pick the home panel is scrolled down to 開始走, so a note written by `gpsSay` (for example 「那裡沒有收錄的通道」 after a tap off every corridor line) sits above the part of the panel on screen. A screen reader still hears it. Fix: scroll `#planNote` into view after writing it.
+- rv23 adversarial-native#6 (`index.html:2346`): the tap self-check fails in a 200x200 window, and the page then shows 自我檢查沒過. 240x320 passes. No phone is that small.
+- rv23 adversarial-native#1, rv24 adversarial-native#2 (`index.html:2248`): the screen checks run on every load, replace `navigator.geolocation.getCurrentPosition` while they run, and use `setTimeout` where `requestIdleCallback` is missing. A reviewer measured one block of 170 to 360 ms on a desktop; nothing was measured on a phone. Measure it on the Osaka phone before 2026-12-19, or put the checks behind a query flag.
+- rv23 adversarial-native#2, rv24 adversarial-native#1 (`index.html:79`): nothing was run on WebKit, a real phone keyboard or a real compass. In a reviewer's 390x664 emulation the first result row sits at y 518, so the on-screen keyboard may cover the rows. Try typed search on a real phone.
+- rv23 adversarial-native#7, rv24 adversarial-native#3 (`index.html:1984`): a tap on the home map moves the start to the nearer end of the tapped line (up to about 157 m from the tap) and replaces a start picked from the list. There is no undo.
+- rv23 adversarial-native#8 (`index.html:760`): a URL fragment that names a panel element (for example `#q`) scrolls the panel at load. That counts as the player acting, so the screen checks skip that load.
+- rv22 specialist-batched#2, rv24 specialist-batched#1 (`index.html:2232`): no check drives the `ResizeObserver` line, and the `render()` at the top of `screenChecks` hides its redraw from the other checks. Looked at by hand in a browser on 2026-12-08.
+- rv24 specialist-batched#2 (`index.html:1992`): standing still in 自由逛, a tap on the top line picks the map point hidden under it and can start a walk (47 of 105 grid points at 375x812). It was the same before this branch. Fix: pass a top-line tap to `mapTap` only while the walker walks.
+- rv24 adversarial-native#4 (`index.html:2565`): on a failed data load the records box (`#records`) stays under the full-screen map and cannot be touched. 重試 is in the panel. Fix: move `#records` into the panel with `#result`.
 
 ## Left open by the ship review of 2026-12-08 (a home-map point for the Yodobashi deck)
 
