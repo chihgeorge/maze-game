@@ -2663,7 +2663,7 @@ function begin(data, zones, anchors, buildings, outlines) {
       const shown = !$('shotPic').hidden && $('shotPic').src === tiny && $('shotPic').alt.includes('像素畫') && $('real').contains($('shotPic')) && !$('shotDel').hidden && $('shotAsk').hidden;
       $('shotDel').click(); const asked = !$('shotAsk').hidden && $('shotDel').hidden;
       $('shotNo').click(); const kept = $('shotAsk').hidden && !$('shotDel').hidden && real.shots[at] === tiny && !$('shotPic').hidden;
-      realSay('別處', `${at}?`); const quiet = $('shotSay').textContent === '';  // a message about another place
+      realSay('別處', `${at}?`); const quiet = $('shotSay').textContent !== '別處';  // a message about another place (not an empty line: with no storage the line says why 拍這裡 is missing)
       let fullSt = true; real.st = fakeStorage(() => fullSt); $('shotDel').click(); $('shotYes').click();
       const refused = !$('shotPic').hidden && $('shotAsk').hidden && $('shotSay').textContent.includes('照片還在');
       fullSt = false; $('shotDel').click(); $('shotYes').click();
