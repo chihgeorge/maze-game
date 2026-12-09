@@ -29,3 +29,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Page self-check
         run: node tools/page_check.mjs
+      - name: Page check's own tests
+        run: node --test tools/page_check.test.mjs
