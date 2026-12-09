@@ -17,6 +17,32 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 - Chinese names for shops. Left out by the owner's instruction of 2026-12-03; all names are Japanese, so the filter cannot match a Chinese shop name. Since 2026-12-07 it does match a Chinese word for the shop kind (藥妝, 便利商店, 廁所).
 - Browser Back from the walk layout returns to the plan layout. Today Back leaves the page.
 - Tell ramps from flat paths in the extractor. `tools/extract_corridor.py` says to fill this in by hand.
+- Back from free walking with 從這裡找路, the home panel reads 「你在 你現在的位置」: hereAsStart names the start 你現在的位置 and the new start line puts 你在 in front. Found by /qa on 2026-12-08 (low).
+- The canvas credit 「© OpenStreetMap」 at the bottom left of the map draws over exit labels such as 出口D-33, on the home map and the free-walk map. Found by /qa on 2026-12-08 (low).
+- 10 of 365 starts have no point on the home map, so picking one draws no green dot and the map stays where it was. Since 2026-12-08 the 你在 line says so (「這裡還沒有地圖位置」), and the summary says so when such a place is the destination (44 of 1,530 places). They are zones joined only by connectors, with no corridor node and no building outline. Borrowing a neighbour's point would put 你在這裡 in the wrong place; the fix is a sourced point for each zone. Found by the /gstack-ship coverage audit on 2026-12-08. 2026-12-08: ヨドバシ梅田タワー周りの上空デッキ 2F got one (`zone_points` in `data/umeda-zone-anchors.json`: the OSM node where Bデッキ meets the tower). Left, with the reason: 地上 1F is the whole street, not one spot; 御堂筋線梅田駅 北改札前 B1, 阪神大阪梅田駅 東口 B2 and 阪急百貨店への通路 B1 have no OSM feature that names them and no official page that states a position (the city's text version gives only turn-by-turn walks, and live Overpass was down on 2026-12-08, so only the OSM API map call and the local dump were searched); ACTⅢ, 老松ビル and 第二渋観ビル (1F and 2F each) have OSM outlines, but they lie 100 m to 300 m outside the corridor box that the map is held to, so a dot there would be off the map.
+- Fixed 2026-12-08: an alias now matches without its spaces, so ルクアイーレ finds ルクア イーレ (ship review rv4/adversarial-native#4). LINKS UMEDA for ヨドバシ梅田タワー was left out: no official page could be fetched to source it. Found by /review and /qa of the search aliases on 2026-12-08 (low).
+- Another name shares the 30 search rows with every other match. In the destination box 阪急 gives 51 matches and none of the 5 阪急大阪梅田駅 rows is shown (阪急梅田 shows all 5). The other way round, 梅田 in the start box loses 9 name rows to サウスゲートビルディング floors, 大阪 loses 5, and 店 in the destination box loses 5. No exact name match is lost. The order of name matches and other-name matches is the owner's call. Found by the ship review and /qa on 2026-12-08 (low).
+- The other name is shown on every floor of the building, also on floors the page adds from the building outline: サウスゲートビルディング 13F, 14F and 16F show 大丸梅田店. The sources place the store in the building; none states which floors of サウスゲートビルディング it holds, so the other name shows on every floor until a source does. The owner chose on 2026-12-09 to keep showing it on every floor. Found by the ship review on 2026-12-08 (low).
+- A row shows the first other name, not the one that was typed: LUCUA shows ルクア大阪, 阪神百貨店 shows 阪神梅田本店. Found by the ship review on 2026-12-08 (low).
+- Names that still find nothing: text longer than the stored name (LUCUA 1100, ルクア1100), romaji and hiragana (Daimaru, Hankyu), Chinese station words (大阪站, 大阪車站). Another name finds the building's floors, not the shops inside it. Each new name needs an official source. Found by the ship review on 2026-12-08 (low).
+- The check that every other name has a building fails, and the credit line shows 自我檢查沒過, if a visitor gets a zone file without one of the 7 building names (an older saved copy beside a new page). Read from the code, not reproduced. The owner chose on 2026-12-09 to ship it as a disclosed note. Found by the ship review on 2026-12-08 (low).
+- The two row checks for other names paint 11 hidden rows inside `begin()` on every load (12 since the shop-row check of 2026-12-09 joined them), before the start and the search boxes are set up. No input was found that makes them fail. The owner chose on 2026-12-09 to keep them there for now. Found by the ship review on 2026-12-08 (low).
+- `tools/coverage.py` reads only `data/*.json`, so section E of `docs/coverage.md` still lists 阪神梅田本店, 大丸梅田店, ルクア イーレ and ルクア大阪 as not found, though search now finds the building for each. Found by the ship review on 2026-12-08 (low).
+- At 375 px, after a destination pick the fitted route can put the green start dot under the left edge of the 回到我 button (start 梅田駅 南改札付近, destination サウスゲートビルディング 1F). Older than the search aliases. Found by /qa on 2026-12-08 (low).
+
+## After 看附近街景 and 拍這裡 (2026-12-08)
+
+Not in that change; each needs its own decision.
+
+- Upload a player's pixel picture and show it to other players. Needs moderation, terms, a takedown contact, and a look at each facility's photo rules; today a picture never leaves the phone.
+- A fixed colour palette for a stronger pixel look. Today the picture keeps the photo's own colours at 64 px.
+- Several pictures for one place, or one for each direction. Today a new photo replaces the old one.
+- Landmark pictures drawn by the project itself. They fall under the rule on shop pictures (no trademark risk); a player's own photo does not.
+- Pictures live only in this browser's storage: no list, no export, no delete-all, no cap. They share the storage limit with answers and walked stretches (reviewers estimate that 130 to 230 pictures fill Safari's; not measured), and Safari may clear a site's storage after seven days of use without a visit (from WebKit's notes; not measured). Cheap options: a 存下這張 download link, a cap with a message. (review rv-real1: red-team#1, adversarial-native#2)
+- Layout, the owner's call: at 375x812 the free-walking low panel is 162 px without the block, 246 px with it and 376 px with a picture (46% of the screen); on a 553 px tall screen the picture is reached by scrolling the panel. In a playing walk the list under the block moves when the walk passes a place with a picture. Options: a 44 px thumbnail; no picture while the walk plays. (review rv-real1: specialist-batched#1, adversarial-native#4)
+- Try 看附近街景 and 拍這裡 once on a real phone before 2026-12-19: whether the link opens the Google Maps app, and whether the page is still there when the camera closes. A phone short of memory may reload the page; the walk is not stored, so the player would be back on the home screen without the photo. (review rv-real1: adversarial-native#6)
+- The wait for a photo (`takeShot`) and the file input's handler have no load-time check: the checks do not wait. (review rv-real1: specialist-batched#2)
+- Two tabs saving a photo within milliseconds can lose one: `saveShot` reads the whole store and writes it back, as `saveRecord` does. One person on one phone is very unlikely to hit it; the owner ruled it a note (2026-12-08). A fix needs a merge on the `storage` event or a lock. (review rv-real5: outside-voice#1, `index.html:2083:race`)
 
 ## Skipped on purpose
 
@@ -86,12 +112,56 @@ No connector fails the check today, so none of these shows on the page now.
 - `tools/zone_reach.js` builds the join edges by its own rule, not the page's `joinEdges`.
 - `tools/deploy.sh` does not run `node tools/zone_reach.js` before it deploys.
 - The same building name on two outlines shares one outline lookup (`drawMap`).
-- A view of zero size gives NaN in `clampMap` and `fitSpan`. No known trigger.
-- A late 定位我 reading can arrive after the player left free walking and came back.
+- A view of zero size gives NaN in `clampMap` and `fitSpan`. Known trigger since 2026-12-08 (rv23 adversarial-native#5, `index.html:1156`): the page loaded in a hidden frame keeps a NaN map and shows 自我檢查沒過, and showing the frame does not repair it. A phone tab was never seen at zero size. Fix: return from `render()` when the view is 0 wide or high.
+- Fixed 2026-12-08: a late 定位我 reading can no longer arrive after the player left free walking and came back. Each press gets a number; a newer press or any change of screen drops a reading still on its way (`findMe`, `setLayout`).
 - `paintTools` writes the DOM and reads `offsetHeight` on every frame. Not measured.
 - `tools/coverage.py` writes names into markdown unescaped, and stops with IndexError if a `PLAN.md` heading is renamed.
 - The plan summary says 「・無樓梯」 for a route that runs only over an unchecked 1F corridor with no connector (大阪駅 1F ↔ イノゲート大阪 1F, 24 m; 2 of 119,852 pairs). Leave the words out when a corridor step ends on a node with `piece` set.
 - The step list's handling of join steps (`paintSteps`: skip them, and say so when the floor changes) has no check in `selfCheck()`; it was looked at in a browser on 2026-12-06.
+
+## Left open by the ship review of 2026-12-08 (map-first home)
+
+The owner chose to ship with these open. None fails the load-time check on a phone-size screen today; the lines below say where one fails at another size.
+
+- `setLayout('plan')` puts `#result`, `#counter` and `#records` back into the panel on every `plan()`, so keyboard and screen-reader focus inside them is lost after each pick.
+- On a turned phone the fitted route can span up to twice `fitSpan`, so the zoom jumps back on the first pan.
+- Fixed 2026-12-08 (aa9d4b3): `playerActed` also counts a trusted `focusin` or `scroll`, and a `ResizeObserver` on `#planUi` fits a still-fitted route again when the panel changes height. Left: an iOS VoiceOver swipe that neither moves DOM focus nor scrolls the panel is still not detected, and nothing was run on VoiceOver.
+- The deferred screen checks put `map` back with `Object.assign`, which cannot remove the `map.fit` key that `fitRoute()` added. Harmless today, because `drawMap` also needs `!map.follow` and an exact match. A later handler that writes state the restore list does not cover would leak into a real session in the same way.
+- `#hereFloor` starts without `hidden`, so an empty grey floor pill shows at the top of the home panel before the data arrives. On a failed load it stays. Fix: add `hidden` to the markup; `paintPlan()` already sets it.
+- At 375 px, a route fitted toward the west draws the 目的地（地面） tag partly under the B1/B2 floor buttons. `fitRoute()` keeps the route points 80 px clear, but not the tag text. Found by /qa (low).
+- rv23 adversarial-native#3 (`index.html:1888`): after a destination pick the home panel is scrolled down to 開始走, so a note written by `gpsSay` (for example 「那裡沒有收錄的通道」 after a tap off every corridor line) sits above the part of the panel on screen. A screen reader still hears it. Fix: scroll `#planNote` into view after writing it.
+- rv23 adversarial-native#6 (`index.html:2346`): the tap self-check fails in a 200x200 window, and the page then shows 自我檢查沒過. 240x320 passes. No phone is that small.
+- rv23 adversarial-native#1, rv24 adversarial-native#2 (`index.html:2248`): the screen checks run on every load, replace `navigator.geolocation.getCurrentPosition` while they run, and use `setTimeout` where `requestIdleCallback` is missing. A reviewer measured one block of 170 to 360 ms on a desktop; nothing was measured on a phone. Measure it on the Osaka phone before 2026-12-19, or put the checks behind a query flag.
+- rv23 adversarial-native#2, rv24 adversarial-native#1 (`index.html:79`): nothing was run on WebKit, a real phone keyboard or a real compass. In a reviewer's 390x664 emulation the first result row sits at y 518, so the on-screen keyboard may cover the rows. Try typed search on a real phone.
+- rv23 adversarial-native#7, rv24 adversarial-native#3 (`index.html:1984`): a tap on the home map moves the start to the nearer end of the tapped line (up to about 157 m from the tap) and replaces a start picked from the list. There is no undo.
+- rv23 adversarial-native#8 (`index.html:760`): a URL fragment that names a panel element (for example `#q`) scrolls the panel at load. That counts as the player acting, so the screen checks skip that load.
+- rv22 specialist-batched#2, rv24 specialist-batched#1 (`index.html:2232`): no check drives the `ResizeObserver` line, and the `render()` at the top of `screenChecks` hides its redraw from the other checks. Looked at by hand in a browser on 2026-12-08.
+- rv24 specialist-batched#2 (`index.html:1992`): standing still in 自由逛, a tap on the top line picks the map point hidden under it and can start a walk (47 of 105 grid points at 375x812). It was the same before this branch. Fix: pass a top-line tap to `mapTap` only while the walker walks.
+- rv24 adversarial-native#4 (`index.html:2565`): on a failed data load the records box (`#records`) stays under the full-screen map and cannot be touched. 重試 is in the panel. Fix: move `#records` into the panel with `#result`.
+
+## Left open by the ship review of 2026-12-08 (a home-map point for the Yodobashi deck)
+
+- The home-map point of ヨドバシ梅田タワー周りの上空デッキ 2F is corridor node `up-5203859254`, the tower's 2F door. The page also counts that node as ヨドバシ梅田タワー 2F, so a tap on the deck's dot, or free walking on it, says ヨドバシ梅田タワー 2F. Routes are the same. `up-5178011606`, 3 m away on the same Bデッキ way and in no zone's list, is the other candidate. Owner's choice (low).
+- 自由逛 from the deck start still shows the 「這一區的通道還沒有收錄」 card and no walker: only the home map reads `zone_points`. Giving the deck corridor nodes would make it walkable; not decided (low).
+- `tools/deploy.sh` does not run `node tools/zone_reach.js`, so its self-checks (a mistyped `zone_points` id among them) stop a release only when someone runs the tool. True before this branch (low).
+- A `zone_points` entry that is `null` or not an object throws in the load-time check (自我檢查沒過 shows and the later screen checks are skipped) and in `tools/zone_reach.js` (a stack trace, not the message). `pt?.node` and `p?.node` would fix it; the final review was read-only, so it was left (low).
+
+## Follow-ups to "Shops a visitor can recognise" (2026-12-08)
+
+Left out of that change on purpose. `PLAN.md` section 5 has what was built.
+
+- Readings for shop names with kanji (770 of 1,675 entries). Needs a sourced reading, for example OpenStreetMap `name:en` or `name:ja-Latn` tags (ODbL) or Wikidata labels (CC0); the page cannot work one out from kanji.
+- Search by romaji. The filter matches the Japanese name and the Chinese kind word only; typing "sutaba" finds nothing.
+- Pictograms for public facilities (lifts, escalators, lockers, information desks). The data has toilets only.
+- Station numbers and line colour chips for the stations and their exits.
+- Drawings of landmarks a visitor can see from far off.
+- `romaji()` reads は and へ as ha and he and hiragana おう as ō everywhere, and splits words only where the script changes (ドトールコーヒーショップ is one word). A sourced reading fixes each.
+- The flat map names fewer shops by their Japanese name than before in a crowded view (6 or 7 where it named 11 to 16 in the densest B1 view at 375 px), because a name is no longer drawn over an icon.
+- The reading is drawn by CSS from a `data-yomi` attribute, so it cannot be selected or found with the browser's find-in-page.
+- No check reads where the destination's kind word is drawn: it moves over the 目的地 tag when the start's tag is under the pin (seen once by hand: セブン-イレブン B1 from Holly's Café). A check needs the text positions and a start close to a shop at every window size. The upper place can also fall under the top line or off the map when the pin is within about 72 px of the top edge (review rv2 red-team#1, worked out from the numbers, not seen).
+- On a short or landscape window the map names few shops or none: icons stay 22 px and a name may not cover an icon (review rv1 adversarial-native#2). The zoom check skips its name clause under 400 px of window height for that reason. The skip reads the window's height, not the map's free height: 19 window sizes from 568x193 to 2000x405 load clean, but a window just over 400 px with a taller panel is not ruled out (review rv2 adversarial-native#3).
+- Shop icons are drawn after the corridor lines and can cover parts of them (review rv1 adversarial-native#3). The route is drawn over the icons since the owner's ruling on review rv4.
+- Shop icons on the home map look tappable, but a tap there still moves the start to the nearest corridor (older behaviour; review rv1 adversarial-native#5).
 
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
