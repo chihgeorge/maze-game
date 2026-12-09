@@ -83,7 +83,7 @@
   #here span:nth-child(2) { flex: 1; min-width: 0; }
   #here button { flex: none; }
   #planNote:empty { display: none; }
-  body.full:not(.walk) #findMe { display: none; }  /* the home screen has 定位我 beside 「你在」 in the panel */
+  body.full:not(.walk) #findMe, body.full:not(.walk) #compass { display: none; }  /* the home screen has 定位我 beside 「你在」 in the panel; its start is a dot, so a compass heading would draw nothing (rv22) */
   #roamUi { position: fixed; z-index: 2; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100%, 560px); max-height: 55vh; max-height: 55dvh; overflow-y: auto; overscroll-behavior: contain;
     background: var(--page); border-radius: 18px 18px 0 0; box-shadow: 0 -3px 12px rgba(51,64,44,.25); padding: 0 12px 12px; }
   #roamUi[data-h="full"] { max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); }
@@ -103,10 +103,10 @@
   [hidden] { display: none !important; }
 </style>
 </head>
-<body>
+<body class="full">  <!-- the home screen's layout from the first paint: no jump when the data arrives, and 重試 on a failed load shows in it too -->
 <h1>梅田地下街導航（原型）</h1>
 <div id="stage">
-  <canvas id="view" role="img" aria-label="走廊畫面：路線的文字說明在下方"></canvas>
+  <canvas id="view" role="img" aria-label="地圖和走廊畫面：路線另有文字說明"></canvas>
   <div id="fps" hidden></div>
   <button type="button" id="viewMode">俯視</button>
   <div id="floors" role="group" aria-label="地圖顯示的樓層" hidden></div>
@@ -755,7 +755,9 @@ function gesture(st, ev, mode) {
   return [next, null];
 }
 
-let checkFailed = false;
+let checkFailed = false, screenChecksRan = false;  // screenChecksRan: begin()'s deferred screen checks have run (the self-check lanes wait for it)
+let playerActed = document.getElementById('planUi')?.scrollTop > 0;  // a panel already scrolled before this script ran (a slow page download) counts too; any real input since load (a tap, a key, the wheel, typing, a click alone as a screen reader or switch sends it, focus moving or the panel scrolling as a screen reader's cursor does with none of those, rv21): begin()'s deferred screen checks then skip, as they would undo it (rv19, rv20)
+for (const type of ['pointerdown', 'keydown', 'wheel', 'input', 'click', 'focusin', 'scroll']) document.addEventListener(type, e => { if (e.isTrusted) playerActed = true; }, { capture: true, passive: true });
 function check(condition, message) { if (!condition) { checkFailed = true; console.error('自我檢查沒過：' + message); } }
 function fakeStorage(fail) {
   const m = new Map();
@@ -1164,7 +1166,7 @@ function render() {
     const below = ui.from?.type === 'exit' ? world.N[ui.from.node] : null;  // a station exit's dot is on the street, but its routes start underground: show that floor
     const cam = at ? { ...at, h: below?.h ?? at.floor * FLOOR_H, ang: 0, i: 0, dot: true } : ui.layout === 'plan' ? null : still ?? (walk.pts.length > 1 ? pose(walk.t) : null);  // a start with no map point gets no 你在這裡, not the walk's pose at the far end of a zone link
     drawMap(ctx, W, viewSize()[1], cam, H);
-    return paintHud(cam ?? { h: (ui.layout === 'plan' ? ui.from?.floor ?? 0 : zoneFloor(roam.zone)) * FLOOR_H });
+    return paintHud(cam ?? (ui.layout !== 'plan' ? { h: zoneFloor(roam.zone) * FLOOR_H } : ui.from ? { h: (ui.from.floor ?? 0) * FLOOR_H } : null));  // no start: no floor badge
   }
   if (!still && walk.pts.length < 2) {
     ctx.fillStyle = '#f8f6ef'; ctx.fillRect(0, 0, W, H);
@@ -1335,7 +1337,7 @@ function paintTools() {
   const on = mapOn() && !!world.data;
   $('floors').hidden = $('mapTools').hidden = !on;
   $('viewMode').hidden = ui.layout === 'plan' && walk.pts.length < 2 && ui.view === 'top';  // first person needs a route to stand on; shown in first person so the way back is there
-  $('viewMode').textContent = ui.view === 'top' ? '第一人稱' : ui.layout === 'roam' ? '地圖' : '俯視';
+  $('viewMode').textContent = ui.view === 'top' ? '第一人稱' : ui.layout === 'walk' ? '俯視' : '地圖';  // the home screen and free walking open the flat map
   for (const b of $('floors').children) b.setAttribute('aria-pressed', String(+b.dataset.floor === map.floor));
 }
 // An edge between two floors (stairs, an escalator) belongs to both.
@@ -1364,7 +1366,11 @@ function placePoint(p) {
 // The planned route as runs of map points [{ x, y, floor }]: the start, each corridor stretch, the destination. A zone link lies between two runs.
 function routeRuns() {
   const pt = id => { const n = world.N[id]; return { x: n.x, y: n.y, floor: Math.round(n.h / FLOOR_H) }; };
-  const runs = ui.parts.filter(p => p.steps?.length).map(p => [pt(p.steps[0].from), ...p.steps.map(s => pt(s.node))]);
+  const runs = [];
+  ui.parts.forEach((p, i) => {
+    if (p.steps?.length) runs.push([pt(p.steps[0].from), ...p.steps.map(s => pt(s.node))]);
+    else if (p.link && ui.parts[i + 1]?.link) { const q = placePoint({ node: p.link.edge.zoneTo }); if (q) runs.push([q]); }  // a building passed through between two links: its own point, so the map goes by way of it
+  });
   const start = placePoint(ui.from), goal = placePoint(ui.to), far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) > 15;  // closer than 15 m: the same spot
   if (start && (!runs.length || far(start, runs[0][0]))) runs.unshift([start]);
   if (goal && (!runs.length || far(goal, runs.at(-1).at(-1)))) runs.push([goal]);
@@ -1373,13 +1379,14 @@ function routeRuns() {
 // The flat map: north up, the shown floor in full and the other floors faint. cam is the walker (null in a zone with no corridors).
 function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free; full: the whole canvas
   const camFloor = cam ? Math.round(cam.h / FLOOR_H) : null;
-  if (cam && (walk.playing || !map.pin)) map.floor = camFloor;
+  if (cam && (walk.playing || !map.pin)) map.floor = world.floors.reduce((a, f) => Math.abs(f - camFloor) < Math.abs(a - camFloor) ? f : a);  // a start on 3F and up: the nearest floor with corridors and a button
   // A walker in a zone with no corridors stands at the label point of its building, when the outlines have one.
   const home = ui.layout === 'plan', zone = home ? ui.from?.node : roam.zone;  // on the home screen the walker is the start
   const spot = cam ? null : world.outlines.find(b => b.label && b.name === world.zones?.zones.find(z => z.id === zone)?.facility)?.label ?? null;
   const centre = cam ?? spot;
   if (centre && map.follow) { map.cx = centre.x; map.cy = centre.y; }
-  Object.assign(map, clampMap(map, W, H, world.box));
+  const fitted = home && map.fit && !map.follow && map.cx === map.fit.cx && map.cy === map.fit.cy && map.span === map.fit.span;  // a route fit stays as fitRoute set it until the map moves: the clamp would pull an end at the edge of the box under the buttons
+  if (!fitted) Object.assign(map, clampMap(map, W, H, world.box));
   paintTools();
   ctx.fillStyle = '#f8f6ef'; ctx.fillRect(0, 0, W, full);
   const k = mapScale(map, W, H), wide = Math.max(2, Math.min(10, 3 * k)), at = id => toScreen(map, W, H, world.N[id]);
@@ -1417,7 +1424,7 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
     runs.forEach((run, r) => { for (let i = 1; i < run.length; i++) line(run[i - 1], run[i], true); if (r) line(runs[r - 1].at(-1), run[0], false); });
     ctx.setLineDash([]); ctx.globalAlpha = 1;
   }
-  const scene = mapScene(W, H), dot =(p, r, fill, line) => { ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); if (line) { ctx.lineWidth = 2.5; ctx.strokeStyle = line; ctx.stroke(); } };
+  const scene = mapScene(W, H), dot = (p, r, fill, line) => { ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); if (line) { ctx.lineWidth = 2.5; ctx.strokeStyle = line; ctx.stroke(); } };
   for (const s of scene.shops) dot(s, 4, styleOf(s.shop)[0]);
   for (const m of scene.marks) { dot(m, 8, '#fff', '#33402c'); dot(m, 3, '#33402c'); }
   if (!home && roam.shop && roam.shop.floor === map.floor) dot(toScreen(map, W, H, roam.shop.draw), 9, 'rgba(0,0,0,0)', '#33402c');
@@ -1430,7 +1437,7 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
     dot({ x: p.x, y: p.y - 18 }, 9, '#c0392b', '#fff'); dot({ x: p.x, y: p.y - 18 }, 3, '#fff');
     ctx.globalAlpha = 1;
   }
-  if (cam?.dot) dot(toScreen(map, W, H, cam), 9, '#2e7d32', '#fff');  // the start, before a route gives it a heading
+  if (cam?.dot) { ctx.globalAlpha = camFloor === map.floor ? 1 : 0.5; dot(toScreen(map, W, H, cam), 9, '#2e7d32', '#fff'); ctx.globalAlpha = 1; }  // the start, before a route gives it a heading; faint on another floor, like the pin
   else if (cam) {  // the walker: an arrow along the heading, faint when the map shows another floor
     const p = toScreen(map, W, H, cam), ang = map.heading === null ? cam.ang + walk.look : (map.heading - 90) * Math.PI / 180;  // north is up
     ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(ang); ctx.globalAlpha = camFloor === map.floor ? 1 : 0.45;
@@ -1447,7 +1454,7 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
   const me = centre ? toScreen(map, W, H, centre) : null, taken = me ? [{ x: me.x - 14, y: me.y - 14, w: 28, h: 28 }] : [];
   // On the home screen the start and the destination carry words, and the names round them make room.
   const tag = (p, text, color, dy) => { ctx.font = `700 13px ${FONT}`; const w = ctx.measureText(text).width; label(ctx, text, p.x, p.y + dy, 13, color); taken.push({ x: p.x - w / 2 - 3, y: p.y + dy - 13, w: w + 6, h: 18 }); };
-  if (home && me) tag(me, ui.from?.name === START_NAME ? '你在這裡？（估計）' : '你在這裡', '#2e7d32', 26);
+  if (home && me) tag(me, (ui.from?.name === START_NAME ? '你在這裡？（估計）' : '你在這裡') + (camFloor !== null && camFloor !== map.floor ? `（${floorName(camFloor)}）` : ''), '#2e7d32', 26);
   if (goal) { const p = toScreen(map, W, H, goal); taken.push({ x: p.x - 10, y: p.y - 28, w: 20, h: 28 }); tag(p, goal.floor === map.floor ? '目的地' : `目的地（${floorName(goal.floor)}）`, '#c0392b', -32); }
   const names = (list, max, size, color) => {  // list: [{ x, y, text }], the first gets room first
     ctx.font = `700 ${size}px ${FONT}`;
@@ -1461,7 +1468,7 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
   if (!far) names(world.data.exits.filter(x => map.floor === 0 || world.nodeById[x.nearest_node].height_order === map.floor).map(x => ({ ...toScreen(map, W, H, x.draw), text: x.name.ja })), 40, 11, '#8a6d1d');
   names(scene.shops.map(s => ({ x: s.x, y: s.y - 8, text: s.shop.name.ja })), 40, 11, '#33402c');
   label(ctx, '北 ↑', W - 26, H - 10, 13, '#33402c');  // the map is always drawn north up
-  ctx.font = `11px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = '#5f6857'; ctx.fillText(`© OpenStreetMap${map.heading === null ? '' : '・指南針的方向僅供參考'}`, 8, H - 8);
+  ctx.font = `11px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = '#5f6857'; ctx.fillText(`© OpenStreetMap${map.heading === null || home ? '' : '・指南針的方向僅供參考'}`, 8, H - 8);
 }
 
 function paintHud(cam) {
@@ -1507,14 +1514,16 @@ function paintPlan() {
   paintRows($('fromRows'), world.starts, null, ui.from ? '' : ui.fromText, pickFrom);
   $('fromNote').textContent = ui.from?.name === START_NAME ? '（估計位置）' : '';
   const hf = $('hereFloor');
-  hf.hidden = !ui.from; if (ui.from) { hf.className = `floor f${ui.from.floor}`; hf.textContent = floorName(ui.from.floor); }
-  $('hereText').textContent = !ui.from ? '你在哪？在地圖上點你的位置' : ui.from.name === START_NAME ? `你在 ${ui.from.name}？（猜的，點地圖可改）` : `你在 ${ui.from.name}`;
+  const below = ui.from?.type === 'exit' ? world.N[ui.from.node] : null, hfFloor = below ? Math.round(below.h / FLOOR_H) : ui.from?.floor;  // an exit start shows the floor its routes start on, as the map does
+  hf.hidden = !ui.from; if (ui.from) { hf.className = `floor f${hfFloor}`; hf.textContent = floorName(hfFloor); }
+  const unmapped = ui.from && !placePoint(ui.from) ? '（這裡還沒有地圖位置，地圖上不會標出）' : '';  // 11 connector-only zones (TODOS): say so rather than leave the map pointing elsewhere
+  $('hereText').textContent = (!ui.from ? '你在哪？在地圖上點你的位置' : ui.from.name === START_NAME ? `你在 ${ui.from.name}？（猜的，點地圖可改）` : `你在 ${ui.from.name}`) + unmapped;
   const corridor = ui.parts.flatMap(p => p.steps ?? []), links = ui.parts.filter(p => p.link);
   const total = corridor.reduce((m, s) => m + s.edge.length_m, 0), stairs = [...corridor, ...links.map(p => p.link)].some(s => s.edge.type === 'stairs');
   // Zone-level lengths are estimates, so only the corridor metres are shown.
   const free = links.length ? ($('stepFree').checked ? '・無階梯（部分未確認）' : '') : stairs ? '' : '・無樓梯';
   $('summary').textContent = ui.route !== 'ok' ? '' :
-    `從 ${ui.from.name} 出發・${links.length ? '通道部分' : ''}約 ${total} 公尺${links.length ? `・另有 ${links.length} 段只知道相連` : ''}${free}${ui.to.note ? '・' + ui.to.note : ''}`;
+    `從 ${ui.from.name} 出發・${links.length ? '通道部分' : ''}約 ${total} 公尺${links.length ? `・另有 ${links.length} 段只知道相連` : ''}${free}${ui.to.note ? '・' + ui.to.note : ''}${placePoint(ui.to) ? '' : '・目的地還沒有地圖位置，地圖上不會標出'}`;  // as the 你在 line says for a start (rv22 adversarial-native#3)
   $('start').disabled = ui.route !== 'ok' || walk.total <= 0;
   $('roam').disabled = !ui.from;
 }
@@ -1612,7 +1621,10 @@ function paintPanel() {
 
 function setLayout(layout) {
   if (layout === 'walk') scrollTo(0, 0);  // the page did not scroll under the full-screen view
-  if (layout !== ui.layout) ui.view = layout === 'walk' ? 'first' : 'top';  // each screen opens in its own view: the walk in first person (O120), the home screen and free walking on the map
+  if (layout !== ui.layout) {
+    ui.view = layout === 'walk' ? 'first' : 'top';  // each screen opens in its own view: the walk in first person (O120), the home screen and free walking on the map
+    gpsPress++; if ($('planNote').textContent === GPS_WAIT) $('planNote').textContent = '';  // a 定位我 reading on its way is dropped, and its waiting note with it
+  }
   ui.layout = layout;
   document.body.classList.toggle('walk', layout !== 'plan'); document.body.classList.toggle('roam', layout === 'roam'); document.body.classList.toggle('full', layout !== 'walk');
   $('planUi').hidden = layout !== 'plan'; $('walkUi').hidden = layout !== 'walk'; $('roamUi').hidden = layout !== 'roam';
@@ -1637,7 +1649,7 @@ function routeFor(w, from, to, ban = []) {
   return ban.length || (under && !round) ? under : route(w.roamEdges, w.roamAnchors) ?? under;
 }
 // Works out the route from the chosen start, destination and switches, and shows it from 0 metres in the plan layout.
-function plan() {
+function plan(count) {  // count: tally() only counts outcomes, so no fit, paint or scroll
   leave();
   const ban = $('stepFree').checked ? STEP_FREE_BAN : $('noStairs').checked ? ['stairs'] : [];
   const steps = !ui.from || !ui.to ? null : ui.from.node === ui.to.node ? [] : routeFor(world, ui.from.node, ui.to.node, ban);
@@ -1649,24 +1661,31 @@ function plan() {
   $('planNote').textContent = '';  // a note on the old start or the last reading
   map.follow = ui.route !== 'ok'; map.pin = false;  // no route: the map stays on the start
   setLayout('plan');
-  if (ui.route !== 'ok') return;
+  if (ui.route !== 'ok' || count) return;
   fitRoute(); render();
   $('start').scrollIntoView({ block: 'nearest' });  // the next step, 開始走, sits below the fold of the bottom panel
 }
 // A route on the home screen: the map shows all of it, start and destination, 80 px clear of the floor buttons, the zoom buttons and the top line.
-function fitRoute() { const [W, H] = viewSize(); Object.assign(map, fitMap(map, W, H, routeRuns().flat(), ROUTE_MIN_M, 80)); }
+function fitRoute([W, H] = viewSize()) {
+  const m = fitMap(map, W, H, routeRuns().flat(), ROUTE_MIN_M, Math.min(80, Math.min(W, H) / 4));  // 80 px clears the buttons; a turned phone's short map (under 320 px) keeps half of it for the route instead of ~1 px (rv17 adversarial-native#1)
+  Object.assign(map, m, { fit: { cx: m.cx, cy: m.cy, span: m.span } });
+}
+// The home panel changed height (late text under the route) while the map still shows the fit: fit again, so no end of the route sits under the panel. A map the player moved stays put.
+function refitPanel() { const f = map.fit; if (!f || ui.layout !== 'plan' || ui.route !== 'ok' || !mapOn() || map.follow || map.cx !== f.cx || map.cy !== f.cy || map.span !== f.span) return false; fitRoute(); render(); return true; }
 function pickTo(p) { ui.to = p; ui.chip = null; ui.text = $('q').value = p.label; plan(); }
-function pickFrom(p) { ui.from = p; ui.fromText = $('fromQ').value = p.label; plan(); }
-function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('plan'); if (focus) $('q').focus(); }
+let fromPicks = 0;  // counts starts picked from the list: picking the same start again keeps ui.from the same object, so findMe cannot tell by identity alone
+function pickFrom(p) { fromPicks++; ui.from = p; ui.fromText = $('fromQ').value = p.label; plan(); }
+function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('plan'); if (ui.route === 'ok') { fitRoute(); render(); }  // the phone may have turned during the walk
+  if (focus) $('q').focus(); }
 // For the console: plans a route from the start place to every place, both switches off, and counts the outcomes.
 // The line must stay the same when a change is not meant to touch routes. The page is put back as it was.
 function tally() {
-  const keep = { from: ui.from, to: ui.to, layout: ui.layout, map: { ...map }, on: ['noStairs', 'stepFree'].map(id => $(id).checked) }, n = { ok: 0, same: 0, none: 0, error: 0 };
+  const keep = { from: ui.from, to: ui.to, layout: ui.layout, map: { ...map }, note: $('planNote').textContent, on: ['noStairs', 'stepFree'].map(id => $(id).checked) }, n = { ok: 0, same: 0, none: 0, error: 0 };
   $('noStairs').checked = $('stepFree').checked = false;
   ui.from = world.starts.find(p => p.name === START_NAME);
-  for (const p of world.places) { ui.to = p; try { plan(); n[ui.route]++; } catch { n.error++; } }
+  for (const p of world.places) { ui.to = p; try { plan(true); n[ui.route]++; } catch { n.error++; } }
   ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = keep.on[i]; });
-  Object.assign(ui, { from: keep.from, to: keep.to }); plan(); setLayout(keep.layout); Object.assign(map, keep.map); render();
+  Object.assign(ui, { from: keep.from, to: keep.to }); plan(); setLayout(keep.layout); Object.assign(map, keep.map); $('planNote').textContent = keep.note; render();
   const line = `tally: ok ${n.ok} same ${n.same} none ${n.none} error ${n.error}`;
   console.log(line); return line;
 }
@@ -1759,14 +1778,19 @@ function exitText(x) {
   const mark = x.end.name.ja || x.end.landmark.ja, deadEnd = (world.next[x.end.id] ?? []).length < 2;
   return `${arrow} ${word}${how}・約 ${x.metres} 公尺${mark ? `・到「${mark}」` : deadEnd ? '・到盡頭' : ''}`;
 }
-function hereAsStart() {
-  if (!roam.at) return world.starts.find(p => p.node === roam.zone);
-  const n = world.nodeById[roam.at], here = { type: 'station', node: roam.at, name: '你現在的位置', label: '你現在的位置', floor: n.height_order };
+function hereAsStart(at = roam.at, zone = roam.zone) {
+  if (!at) return world.starts.find(p => p.node === zone);
+  const n = world.nodeById[at], here = { type: 'station', node: at, name: '你現在的位置', label: '你現在的位置', floor: n.height_order };
   if (n.piece === undefined) return here;
-  const near = nearestZoned(world.next, roam.at, world.upZone);  // a route starts from a zone: the nearest one along the corridor
+  const near = nearestZoned(world.next, at, world.upZone);  // a route starts from a zone: the nearest one along the corridor
   return near && { ...here, type: 'zone', node: near.zone, lead: near.m ? `先沿通道走約 ${near.m} 公尺到 ${world.zoneName[near.zone]}` : '' };
 }
-function roamFrom() { const here = hereAsStart(); if (here) { ui.from = here; ui.fromText = $('fromQ').value = here.label; } }
+function roamFrom() {
+  const here = hereAsStart(), n = roam.at && world.N[roam.at];
+  if (!here) return;
+  ui.from = here.type === 'zone' && n ? { ...here, at: { x: n.x, y: n.y, floor: Math.round(n.h / FLOOR_H), node: roam.at } } : here;  // a 1F/2F node routes from its zone; the dot stays where the walker stood, as startAt does
+  ui.fromText = $('fromQ').value = ui.from.label;
+}
 
 function paintRoam() {
   const held = roam.held && !walk.playing, moving = walk.playing || held, node = roam.at ? world.nodeById[roam.at] : null, floor = node ? node.height_order : zoneFloor(roam.zone);
@@ -1864,34 +1888,35 @@ function roamTake(l) {
 function gpsSay(text) { if (ui.layout === 'plan') $('planNote').textContent = text; else { roam.note = text; paintRoam(); } say(text); }
 // On the home screen the start moves to a corridor node: the one 「定位我」 found, or the one tapped on the map.
 function startAt(node, text) {
-  Object.assign(roam, { at: node, zone: null });
-  const here = hereAsStart();
+  const here = hereAsStart(node, null);
   if (!here) return gpsSay('這裡不在任何一棟樓裡，還不能從這裡找路。請點地下的通道。');
-  const n = world.N[node];  // the dot stays where it was put, even when the route starts from the zone round it
-  ui.from = { ...here, name: '地圖上的綠點', label: '地圖上的綠點', at: { x: n.x, y: n.y, floor: Math.round(n.h / FLOOR_H) } }; ui.fromText = $('fromQ').value = ui.from.label;
+  const n = world.N[node];  // the dot stays where it was put, even when the route starts from the zone round it; at.node is where 自由逛 starts
+  ui.from = { ...here, name: '地圖上的綠點', label: '地圖上的綠點', at: { x: n.x, y: n.y, floor: Math.round(n.h / FLOOR_H), node } }; ui.fromText = $('fromQ').value = ui.from.label;
   plan(); gpsSay(text);
 }
+let gpsPress = 0; const GPS_WAIT = '定位中…位置只在這台裝置上使用，不會送出。';  // a new press, or a change of screen, makes a reading still on its way stale
 function findMe() {
-  const layout = ui.layout, from = ui.from;
+  const layout = ui.layout, from = ui.from, picks = fromPicks, byHand = () => layout === 'plan' && (ui.from !== from || fromPicks !== picks);  // the start was set by hand while the reading was on its way (picking the same start again too)
   if (layout === 'roam' && (walk.playing || roam.scrub || roam.held)) return;
   if (!navigator.geolocation) return gpsSay('這台裝置不能定位。');
-  gpsSay('定位中…位置只在這台裝置上使用，不會送出。');
+  const press = ++gpsPress, live = () => press === gpsPress;  // after the returns above: an ignored press keeps the reading on its way
+  gpsSay(GPS_WAIT);
   navigator.geolocation.getCurrentPosition(pos => {
-    if (ui.layout !== layout || layout === 'walk') return;  // the player changed screens while the reading was on its way: it must not touch the route
+    if (!live() || layout === 'walk') return;  // a reading must not touch the walk's route; pressed again, or the player changed screens (開始走 then 改 too) while the reading was on its way: it must not touch the route
     const at = drawAt(world.origin, pos.coords.latitude, pos.coords.longitude), acc = pos.coords.accuracy, f = map.floor;
     const nodes = Object.keys(world.N).filter(id => world.nodeById[id].height_order === f).map(id => ({ id, ...world.N[id] }));
     const r = placeFromFix(at, acc, nodes, world.box);
     map.fix = r.type === 'outside' ? null : { ...at, acc };
+    if (byHand()) return render();  // only the dot is drawn, the map and the note stay
     if (r.type === 'outside') return gpsSay('你不在梅田的地圖範圍內。');
     if (layout === 'plan' && r.type === 'moved') {
-      if (ui.from !== from) return render();  // the start was set by hand while the reading was on its way: only the dot is drawn
       map.floor = f; return startAt(r.node, `出發地已改到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以地圖上選的為準。`); }
     if (layout === 'roam' && (walk.playing || roam.scrub || roam.held)) return render();  // the walker set off, or stands held on its route, while the reading was on its way: only the dot is drawn
     if (r.type === 'moved') { Object.assign(map, { follow: true, floor: f }); return roamPut(r.node, null, `已移到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以你選的為準。`); }
     Object.assign(map, { cx: at.x, cy: at.y, follow: false });
     gpsSay(r.type === 'poor' ? `定位不準（約 ${r.acc} 公尺），請在地圖上點你的位置。` : `附近 ${GPS_NEAR_M} 公尺內沒有收錄的通道（定位誤差約 ${r.acc} 公尺）。`);
     render();
-  }, err => gpsSay(err.code === 1 ? '沒有定位的權限。其他功能照常可用。' : err.code === 3 ? '定位逾時，請再按一次。' : '現在定位不到。'),
+  }, err => live() && !byHand() && gpsSay(err.code === 1 ? '沒有定位的權限。其他功能照常可用。' : err.code === 3 ? '定位逾時，請再按一次。' : '現在定位不到。'),
   { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
 }
 // The compass turns the walker's arrow on the map. Steel and trains disturb it underground, so it is marked as a rough guide.
@@ -1903,7 +1928,7 @@ async function compass() {
   try { if (typeof DeviceOrientationEvent?.requestPermission === 'function' && await DeviceOrientationEvent.requestPermission() !== 'granted') return gpsSay('沒有指南針的權限。其他功能照常可用。'); }
   catch { return gpsSay('這台裝置開不了指南針。'); }
   let drawn = 0;
-  const on = e => { const h = headingOf(e); if (h === null) return; map.heading = h; drawn ||= requestAnimationFrame(() => { drawn = 0; if (mapOn() && !walk.playing) render(); }); };
+  const on = e => { const h = headingOf(e); if (h === null) return; map.heading = h; drawn ||= requestAnimationFrame(() => { drawn = 0; if (mapOn() && !walk.playing && ui.layout !== 'plan') render(); }); };  // the home screen draws no heading
   const names = ['deviceorientationabsolute', 'deviceorientation'];
   for (const n of names) addEventListener(n, on);
   const mine = compassOff = () => { for (const n of names) removeEventListener(n, on); };
@@ -1959,9 +1984,12 @@ function mapTap(x, y, W, H) {
 function planTap(x, y, W, H) {
   const segs = mapScene(W, H).segs, hit = pickOnEdges({ x, y }, segs, EDGE_PX);
   if (!hit) return gpsSay('那裡沒有收錄的通道。請點在灰色的通道線上。');
-  const e = segs[hit.i].edge;
-  startAt(hit.f < 0.5 ? e.from : e.to, `出發地改成你點的位置（${floorName(map.floor)}）。`);  // the end of the line nearer the tap
+  const e = segs[hit.i].edge, id = hit.f < 0.5 ? e.from : e.to;  // the end of the line nearer the tap
+  startAt(id, `出發地改成你點的位置（${floorName(Math.round(world.N[id].h / FLOOR_H))}）。`);  // a stair line's far end is on another floor
 }
+// The top line lets every touch through to the map (pointer-events: none), so a pan can start on it; on the home screen a tap on it is not a tap on the map under it (rv22 adversarial-native#4). Free walking keeps every tap: one anywhere stops the walker (rv23 specialist-batched#3).
+function onHud(x, y) { const v = $('view').getBoundingClientRect(), h = $('hud').getBoundingClientRect(); return x >= h.left - v.left && x <= h.right - v.left && y >= h.top - v.top && y <= h.bottom - v.top; }
+function viewTap(x, y, W, H) { if (ui.layout !== 'plan') return mapTap(x, y, W, H); if (!onHud(x, y)) return planTap(x, y, W, H); }
 // The flat map uses the part of the view that the panel does not cover: the panel's real height, at most 45 % of the view.
 const viewSize = () => { const v = $('view'), h = v.clientHeight; return [v.clientWidth, h - (mapOn() ? Math.min(sheet().offsetHeight, h * 0.46) : 0)]; };
 const PANEL = ['low', 'half', 'full'], PANEL_WORD = { low: '低', half: '中', full: '高' };
@@ -2058,7 +2086,8 @@ function begin(data, zones, anchors, buildings, outlines) {
   if (world.nodeById['up-9014035679'] && world.nodeById['midosuji-umeda-south']) check(!!findRoute(world.roamEdges, 'midosuji-umeda-south', 'up-9014035679'), 'free walking: no corridor path from the start node to the 1F join up-9014035679');
   const xs = nodes.map(n => n.draw.x), ys = nodes.map(n => n.draw.y);
   world.box = { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
-  $('floors').replaceChildren(...[...new Set(nodes.map(n => n.height_order))].sort((a, b) => b - a).map(f => {  // one button for each floor the data has
+  world.floors = [...new Set(nodes.map(n => n.height_order))].sort((a, b) => b - a);
+  $('floors').replaceChildren(...world.floors.map(f => {  // one button for each floor the data has
     const b = el('button', { type: 'button', textContent: floorName(f) });
     b.dataset.floor = f; b.addEventListener('click', () => { Object.assign(map, { floor: f, pin: true }); render(); });
     return b;
@@ -2122,10 +2151,10 @@ function begin(data, zones, anchors, buildings, outlines) {
   // Editing the text drops the choice until a row is chosen again; the text itself is display only.
   typed($('q'), v => { ui.text = v; if (ui.to && v !== ui.to.label) { ui.to = null; plan(); } });
   typed($('fromQ'), v => { ui.fromText = v; if (ui.from && v !== ui.from.label) { ui.from = null; plan(); } });
-  for (const id of ['noStairs', 'stepFree']) $(id).addEventListener('change', plan);
+  for (const id of ['noStairs', 'stepFree']) $(id).addEventListener('change', () => plan());  // not plan itself: its event would read as tally's count
   $('start').addEventListener('click', () => { setLayout('walk'); if (!calm()) walkTo(walk.total); });
   $('change').addEventListener('click', () => toPlan(true));
-  $('roam').addEventListener('click', () => roamStart(ui.from.node));
+  $('roam').addEventListener('click', () => roamStart(ui.from.at?.node ?? ui.from.node));
   $('roamHere').addEventListener('click', () => { if (walk.pts.length > 1) roamStart(walk.pts[pose(walk.t).i].node.id); });
   $('roamStop').addEventListener('click', roamHold);
   $('roamL').addEventListener('click', () => lookBy(-Math.PI / 6));
@@ -2141,7 +2170,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   // Arrow keys in free walking: up takes the straightest way, left and right the best way on that side, down turns back.
   const KEY = { ArrowUp: t => Math.abs(t) < 60, ArrowDown: t => Math.abs(t) > 150, ArrowLeft: t => t <= -30 && t >= -150, ArrowRight: t => t >= 30 && t <= 150 };
   addEventListener('keydown', e => {
-    if (ui.layout === 'walk' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;  // Ctrl, Cmd and Alt shortcuts stay with the browser
+    if (ui.layout === 'walk' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.target.closest?.('#planUi')) return;  // Ctrl, Cmd and Alt shortcuts stay with the browser; keys pressed in the home panel stay with the panel
     const act = mapOn() && mapKey(e.key, e.shiftKey);
     if (act) {
       e.preventDefault();
@@ -2160,7 +2189,7 @@ function begin(data, zones, anchors, buildings, outlines) {
     if (atEnd()) { leave(); jumpTo(0); }
     walkTo(walk.total);
   });
-  $('viewMode').addEventListener('click', () => { ui.view = ui.view === 'top' ? 'first' : 'top'; render(); });
+  $('viewMode').addEventListener('click', () => { ui.view = ui.view === 'top' ? 'first' : 'top'; if (ui.layout === 'plan' && ui.route === 'ok' && mapOn()) fitRoute(); render(); });  // back on the home map: the phone may have turned in first person
   $('lookL').addEventListener('click', () => lookBy(-Math.PI / 6));
   $('lookR').addEventListener('click', () => lookBy(Math.PI / 6));
   $('pos').addEventListener('input', e => { if (walk.total <= 0) return; jumpTo(e.target.value / 1000 * walk.total); if (!atEnd()) leave(); render(); paintWalk(); });
@@ -2181,7 +2210,7 @@ function begin(data, zones, anchors, buildings, outlines) {
       return hit ? roamGo(roam.arrows[hit.i].exit) : undefined;
     }
     const [W, H] = viewSize();
-    if (a.type === 'tap') return ui.layout === 'plan' ? planTap(a.x, a.y, W, H) : mapTap(a.x, a.y, W, H);
+    if (a.type === 'tap') return viewTap(a.x, a.y, W, H);
     if (a.type === 'zoom') Object.assign(map, zoomAt(map, W, H, world.box, a, a.factor));
     if (a.type === 'zoom' || a.type === 'pan') { panBy(a.dx, a.dy); soon(); }
   };
@@ -2200,7 +2229,9 @@ function begin(data, zones, anchors, buildings, outlines) {
     let a; [touch, a] = gesture(touch, { type, id: e.pointerId, x: e.clientX - box.left, y: e.clientY - box.top, t: e.timeStamp }, gestureMode());
     act(a);
   });
-  window.addEventListener('resize', () => { if (ui.layout === 'plan' && ui.route === 'ok') fitRoute(); render(); });  // a turned phone: the route fits again
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!refitPanel() && ui.layout === 'plan' && mapOn()) render(); }).observe($('planUi'));  // no fitted route: the map is still drawn again for the height the panel leaves (the credit line arrives after the first draw, rv23 adversarial-native#4)
+  let fitW = innerWidth;
+  window.addEventListener('resize', () => { if (innerWidth !== fitW && ui.layout === 'plan' && ui.route === 'ok' && mapOn()) fitRoute(); fitW = innerWidth; render(); });  // a turned phone refits the route; a keyboard opening (height only) keeps the user's pan and zoom
   $('copy').addEventListener('click', async () => {
     const text = JSON.stringify({ [CONFIRM_KEY]: loadRecords(store, CONFIRM_KEY), [WALKED_KEY]: [...loadWalked(store, WALKED_KEY)] });
     try { await navigator.clipboard.writeText(text); $('copy').textContent = '已複製'; say('已複製'); }
@@ -2208,31 +2239,84 @@ function begin(data, zones, anchors, buildings, outlines) {
   });
   $('records').addEventListener('toggle', e => { if (!e.target.open) $('copy').textContent = '複製我的確認紀錄'; });
   for (const id of ['q', 'fromQ', 'noStairs', 'stepFree']) $(id).disabled = false;
-  const opened = ui.to, mapAt = { ...map };  // what the code above set for the first screen, before the checks below borrow ui and map
+  paintCounter(); plan();  // paint the first screen (the code above set ui and map but drew no plan)
+  // Value: protects=a first visit opens on the home map round the guessed start, about 350 m across, with no destination and no route (owner's map-first choice, 2026-12-08); fails_when=a default destination comes back (set before or after the checks above), or the code above leaves a route, map or start other than the first screen's; why_new=no check read the state the page opens in;  extended: the 你在 line says the start is a guess, and 第一人稱 is hidden with no route to stand on; extended: the top line asks where to go; extended: the panel's scroll counts only if the player has not touched the page (a scroll while the data loads gave a false failure, rv20 red-team#1); seam=none; no_claim=what the canvas draws there
+  check(ui.layout === 'plan' && ui.view === 'top' && ui.route === 'pick' && !ui.to && ui.from?.name === START_NAME && map.follow && !map.pin && map.span === HOME_SPAN && (playerActed || $('planUi').scrollTop === 0) && $('live').textContent === ''
+    && $('hereText').textContent.includes('（猜的') && !$('hereFloor').hidden && $('viewMode').hidden && $('hudText').textContent === '你想去哪？在下面選', `the first screen is the home map round the start, with no route${ui.to ? ` (a destination was set on load: ${ui.to.label})` : ''}`);
+  // The screen checks below drive the page (taps, resizes, renders) and took most of begin() (rv17 adversarial-native#2, red-team#1): they run once the first screen is usable, on every load.
+  // Being one synchronous block, nothing the player does runs in the middle of it; it borrows ui, map and the boxes and hands them back as it found them.
+  const screenChecks = () => {
+  render();  // the panel may have grown since the last draw (the credit line on a tall screen): the checks compare with a drawn screen, or 2560x1440 gave a false 自我檢查沒過 (rv23 adversarial-native#4)
+  const mapAt = { ...map }, uiAt = { ...ui }, roamAt = { ...roam }, boxesAt = ['q', 'fromQ'].map(id => $(id).value), switchesAt = ['noStairs', 'stepFree'].map(id => $(id).checked);
+  const scrollAt = $('planUi').scrollTop, focusAt = document.activeElement;
+  try {  // the checks below stay at this indent; the finally gives a check that throws the first screen back, not the state it borrowed
+  // Value: protects=the page opens in the home screen's full-screen layout before the data arrives (no jump, and 重試 shows in it); fails_when=<body> loses class="full" (rv13 adversarial-native#5); why_new=every layout check runs after setLayout; seam=none; no_claim=the paint before this script runs
+  check(/\bfull\b/.test(firstClass), `the page opens in the full-screen layout before the data arrives (body class "${firstClass}")`);
   // Value: protects=a route over a zone link is drawn and fitted as runs of real map points that begin at the start's dot and end at the destination's pin; fails_when=routeRuns or placePoint drop a part, or routeRuns stops adding the start or the destination when it lies past a zone link; why_new=extended: the old check read only the run count and finite points; seam=none; no_claim=the drawing itself
   const linked = world.places.find(q => q.node !== ui.from.node && placePoint(q) && (ui.parts = routeParts(routeFor(world, ui.from.node, q.node) ?? [])).some(x => x.link) && ui.parts.some(x => x.steps));
   const same = (a, b) => !!a && !!b && Math.hypot(a.x - b.x, a.y - b.y) <= 15;  // routeRuns' own same-spot rule
   if (linked) { ui.to = linked; const runs = routeRuns(); check(runs.length >= 2 && runs.flat().every(q => Number.isFinite(q.x + q.y) && Number.isInteger(q.floor)) && same(runs[0][0], placePoint(ui.from)) && same(runs.at(-1).at(-1), placePoint(linked)), 'a route over a zone link draws as two or more runs of real map points, from the start to the destination'); }
+  // Value: protects=a route through a building with no corridors (two zone links in a row) is drawn by way of that building's point; fails_when=routeRuns keeps only the corridor stretches again and draws one dash past the building (rv13 outside-voice#1), or takes the zone a link leaves; why_new=the check above reads only the first and last points; seam=none; no_claim=the dashes themselves
+  const between = q => { const ps = routeParts(routeFor(world, ui.from.node, q.node) ?? []), i = ps.findIndex((x, j) => x.link && ps[j + 1]?.link && placePoint({ node: x.link.edge.zoneTo })); return i < 0 ? null : { ps, zone: ps[i].link.edge.zoneTo }; };
+  let through = null; const via = world.places.find(q => q.node !== ui.from.node && placePoint(q) && (through = between(q)));
+  if (via) { ui.to = via; ui.parts = through.ps; const p = placePoint({ node: through.zone }); check(routeRuns().some(r => r.some(q => same(q, p))), `a route through a building with no corridors goes by way of it on the map (${via.label} via ${through.zone})`); }
   ui.to = null; ui.parts = [];
-  // Value: protects=picking a destination fits the whole route inside the home map 80 px clear of its buttons, a turned phone fits it again, 開始走 opens the walk in first person and 改 comes back to the map; fails_when=plan() stops calling fitRoute or leaves map.follow on (the map snaps back to the start), the resize handler drops fitRoute, or setLayout stops giving each screen its own view; why_new=the zone-link check reads routeRuns only and tally() counts route outcomes, neither reads the map or the view; seam=none; no_claim=canvas pixels, the scroll to 開始走, real touch input
+  // Value: protects=picking a destination fits the whole route inside the home map 80 px clear of its buttons, a turned phone fits it again, 開始走 opens the walk in first person and 改 comes back to the map; fails_when=plan() stops calling fitRoute or leaves map.follow on (the map snaps back to the start), the resize handler drops fitRoute on a new width or refits on a height-only change (a keyboard), or setLayout stops giving each screen its own view; why_new=the zone-link check reads routeRuns only and tally() counts route outcomes, neither reads the map or the view; extended: the step list, counter and records scroll in the home panel and show under the walk panel in the walk; extended: fails_when toPlan stops refitting a route or the walk's view button stops saying 俯視; extended: fails_when the resize handler fits the route while the home screen is in first person, or 地圖 stops fitting it; extended: fails_when viewSize measures the free-walking panel (hidden here), so the route fits under the home panel; extended: fails_when a 避開樓梯/完全無階梯 change hands plan() its event, which reads as tally's count and skips the fit; extended: fails_when render clamps a fitted route to the edge of the box under the buttons (rv13 outside-voice#2; a phone-size view, 375x812, catches it: a desktop-size window leaves those routes alone); extended: fails_when the top line stops naming the picked destination as 到 <name> (the old 示範路線/ui.picked branch); extended: fails_when refitPanel stops fitting a still-fitted route after the home panel changes height, or fits a map the player moved (rv21 adversarial-native#3); seam=none; no_claim=the ResizeObserver firing, canvas pixels, the scroll to 開始走, real touch input
   if (linked) {
     // shortcut: a view under 320 px (a turned phone) has no room for the 80 px margins, so only the walk part is checked there; check it too once rotated phones get their own layout (TODOS)
     const keep = { ...map }, inView = () => { render(); const [W, H] = viewSize(); return Math.min(W, H) < 320 || routeRuns().flat().every(q => { const s = toScreen(map, W, H, q); return s.x >= 79 && s.x <= W - 79 && s.y >= 79 && s.y <= H - 79; }); };
     const on = ['noStairs', 'stepFree'].map(id => $(id).checked); $('noStairs').checked = $('stepFree').checked = false;  // linked was picked with no switch on; a browser may bring a checked switch back on reload (as tally() does)
     ui.to = linked; plan();
-    const fitted = ui.route === 'ok' && !map.follow && inView();
-    Object.assign(map, { cx: world.box.x1, cy: world.box.y1 }); dispatchEvent(new Event('resize'));
-    const refit = inView();
-    setLayout('walk'); const first = ui.view === 'first'; toPlan();
-    check(fitted && refit && first && ui.layout === 'plan' && ui.view === 'top', `the home map fits a picked route, fits it again on resize, and the walk opens in first person (fit ${fitted}, resize ${refit}, walk ${first})`);
+    const fitted = ui.route === 'ok' && !map.follow && inView() && !$('viewMode').hidden  // extended: with a route, 第一人稱 is offered on the home map
+      && viewSize()[1] < $('view').clientHeight;  // extended: the fit leaves out the part of the view under the home panel
+    const named = $('hudText').textContent === `到 ${linked.name}`;  // extended: the top line names the picked destination
+    const west = world.places.filter(q => placePoint(q)).sort((a, b) => placePoint(a).x - placePoint(b).x).slice(0, 5);  // extended: a destination at the west edge of the box, where render's clamp pulled the fitted end under the floor buttons (rv13 outside-voice#2)
+    const edge = west.find(q => { ui.to = q; plan(); return ui.route === 'ok'; }), edgeIn = !edge || inView();
+    ui.to = linked; plan();
+    fitRoute([viewSize()[0], viewSize()[1] * 2]); const grown = refitPanel() && inView();  // extended: a fit made for a taller map (the panel grew since): refitPanel fits it to the map left now (rv21 adversarial-native#3)
+    Object.assign(map, { cx: world.box.x1, cy: world.box.y1 }); render(); const mine = [map.cx, map.cy], left = !refitPanel() && map.cx === mine[0] && map.cy === mine[1];  // a map the player moved stays put
+    Object.assign(map, { cx: world.box.x1, cy: world.box.y1 }); render(); const panned = [map.cx, map.cy];  // render clamps the corner into the box
+    dispatchEvent(new Event('resize'));  // same width: a keyboard opening keeps the user's pan
+    const stay = map.cx === panned[0] && map.cy === panned[1];
+    fitW = -1; dispatchEvent(new Event('resize'));  // a new width: a turned phone refits
+    const refit = stay && inView();
+    const inPanel = () => ['result', 'counter', 'records'].every(id => $('planUi').contains($(id)));  // extended: the foot of the page moves with the screen
+    // extended: the walk's view button says 俯視, and 改 fits the route again (the phone may have turned during the walk; the map is moved away to stand in for that)
+    setLayout('walk'); const first = ui.view === 'first' && $('viewMode').textContent === '俯視', under = !$('planUi').contains($('result')) && $('result').offsetParent !== null;
+    Object.assign(map, { cx: world.box.x1, cy: world.box.y1 }); toPlan();
+    const foot = under && inPanel(), back = inView();
+    ui.view = 'first'; Object.assign(map, { cx: world.box.x1, cy: world.box.y1 }); render(); const away = [map.cx, map.cy];  // extended: first person on the home screen, the map moved away
+    fitW = -1; dispatchEvent(new Event('resize')); const held = map.cx === away[0] && map.cy === away[1];  // a turn there does not fit the hidden map to the wrong height
+    $('viewMode').click(); const shown = ui.view === 'top' && inView();  // 地圖 fits it on the way back
+    Object.assign(map, { cx: world.box.x1, cy: world.box.y1 }); render(); $('noStairs').dispatchEvent(new Event('change')); const switched = inView();  // extended: a switch change fits the route like a pick (the listener must not hand plan() its event)
+    check(fitted && named && edgeIn && grown && left && refit && first && foot && back && held && shown && switched && ui.layout === 'plan' && ui.view === 'top', `the home map fits a picked route and names it on the top line, also one to the edge of the map, fits it again on a turn or when the panel changes height, keeps a map the player moved (a keyboard opening too), the walk opens in first person, 改 fits it again, a turn in first person waits for 地圖 to fit it, a switch change fits it, and the step list follows the screen (fit ${fitted}, top line ${named}, edge ${edge?.label ?? 'none'} ${edgeIn}, panel ${grown} ${left}, resize ${refit}, walk ${first}, back ${back}, first-person turn ${held}, 地圖 ${shown}, switch ${switched}, foot ${foot})`);
+    // Value: protects=a turned phone's short map (162 px tall, as a 700x300 landscape view leaves under the home panel) still shows the picked route at a usable scale; fails_when=fitRoute keeps its 80 px pad there (the fit leaves ~1 px for the route and zooms out to 13-21 km, rv17 adversarial-native#1); why_new=the fit check above skips views under 320 px; seam=none; no_claim=a real rotation, the clamp once the map moves
+    const turnedSpan = ([W, H]) => { fitRoute([W, H]); return map.span / fitSpan(W, H, world.box); }, wide = turnedSpan([700, 162]), tall = turnedSpan([162, 700]);
+    check(wide <= 2 && tall <= 2, `a picked route on a short map (700x162 and 162x700) fits at most twice as wide as the whole map (${wide.toFixed(1)}x and ${tall.toFixed(1)}x, to ${ui.to?.label})`);
     ui.to = null; Object.assign(map, keep); $('planUi').scrollTop = 0;  // plan() scrolled 開始走 into view
     ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
   }
-  // Value: protects=a start set on the map (a tap or 定位我) keeps its dot on the corridor node it was put on, and a 1F or 2F node routes from the zone round it; fails_when=startAt drops ui.from.at (the dot jumps to the building's label point, fixed in 2846aab), placePoint stops reading .at first, or the start keeps a 1F/2F node the route search cannot use; why_new=no check called startAt; seam=none; no_claim=which corridor a tap or a reading picks (planTap, findMe), and the note for a node outside every building (none in today's data)
-  const keepFrom = ui.from, up = Object.keys(world.N).find(id => world.nodeById[id].piece !== undefined && nearestZoned(world.next, id, world.upZone));
+  // Value: protects=a + on a home-panel button leaves the map zoom alone; extended: a + pressed outside the panel zooms the home map; extended: an arrow key on the home map after 自由逛 walks nowhere; fails_when=keydown stops skipping #planUi keys, or skips every non-roam key again, or lets arrow keys walk free walking's old ways out off the roam screen; why_new=no check sent a key; seam=none; no_claim=keys from the map buttons and the walk screen, real focus moves
+  {
+    const mapWas = { ...map }; plan();  // extended: the fit check above left ui.route 'ok' with ui.to null; plan() makes the home screen whole, so a zoom can draw it
+    const btn = $('planUi').querySelector('button:not([disabled])'), span = map.span, onMap = mapOn();
+    btn.dispatchEvent(new KeyboardEvent('keydown', { key: '+', bubbles: true })); const kept = map.span;
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '+', bubbles: true })); const zoomed = map.span;  // extended: no field or panel has focus
+    // extended: 自由逛 then 回到找路畫面 keeps free walking's ways out; an arrow key on the home map must not walk one (it would replace the route and walk off the home screen)
+    $('roam').click(); const way = Object.keys(KEY).find(k => roam.exits.some(x => KEY[k](x.turn))); $('roamQuit').click();
+    const ptsWas = walk.pts; if (way) document.body.dispatchEvent(new KeyboardEvent('keydown', { key: way, bubbles: true }));
+    const still = !!way && ui.layout === 'plan' && walk.pts === ptsWas && !walk.playing;
+    check(onMap && kept === span && zoomed < span && still, `a + pressed on a home-panel button leaves the map zoom alone, one pressed outside the panel zooms the home map, and an arrow key there walks nowhere (map on ${onMap}, span ${span} → ${kept} → ${zoomed}, arrow ${way} still ${still})`);
+    walk.playing = false; Object.assign(roam, { at: null, zone: null }); plan(); Object.assign(map, mapWas);
+  }
+  // Value: protects=a start set on the map (a tap or 定位我) keeps its dot on the corridor node it was put on, and a 1F or 2F node routes from the zone round it; fails_when=startAt drops ui.from.at (the dot jumps to the building's label point, fixed in 2846aab), placePoint stops reading .at first, or the start keeps a 1F/2F node the route search cannot use; why_new=no check called startAt; extended: fails_when the 自由逛 button reads ui.from.node again (it starts in the zone, not on the node), or startAt writes roam again; extended: fails_when setLayout leaves the view alone for free walking (自由逛 pressed in first person opens in first person, not on the map); extended: fails_when roamFrom (從這裡找路, a shop tap) drops .at for a 1F/2F node (the dot jumps to the building's label point); seam=none; no_claim=which corridor a tap or a reading picks (planTap, findMe), and the note for a node outside every building (none in today's data)
+  const zoneOf = id => nearestZoned(world.next, id, world.upZone)?.zone;  // not the zone's first anchor: 自由逛 from the zone would land there too
+  const keepFrom = ui.from, up = Object.keys(world.N).find(id => world.nodeById[id].piece !== undefined && zoneOf(id) && world.roamAnchors?.zone_nodes[zoneOf(id)]?.[0] !== id);
   if (up && world.zones) {
-    startAt(up, ''); const n = world.N[up], p = placePoint(ui.from);
-    check(world.zones.zones.some(z => z.id === ui.from.node) && p.x === n.x && p.y === n.y && ui.from.label === '地圖上的綠點', `a start put on the 1F/2F node ${up} keeps its dot there and routes from its zone`);
+    const roamWas = roam.at; startAt(up, ''); const n = world.N[up], p = placePoint(ui.from), homeOnly = roam.at === roamWas;  // extended: the home screen leaves free walking's state alone
+    const z = ui.from.node, lbl = ui.from.label; ui.view = 'first'; $('roam').click(); const roamed = ui.layout === 'roam' && roam.at === up, mapped = ui.view === 'top' && mapOn();
+    roamFrom(); const q = placePoint(ui.from), back = ui.from.type === 'zone' && ui.from.at?.node === up && q.x === n.x && q.y === n.y; setLayout('plan');  // extended: 從這裡找路 from that node keeps the dot on it (rv16 adversarial-native#3)  // extended: 自由逛 then starts on that node, not in its zone; extended: pressed in first person, it still opens on the map (setLayout('plan') puts the view back to the map)
+    check(world.zones.zones.some(q => q.id === z) && p.x === n.x && p.y === n.y && ui.from.at.node === up && homeOnly && roamed && mapped && back && lbl === '地圖上的綠點', `a start put on the 1F/2F node ${up} keeps its dot there, routes from its zone, leaves free walking alone, 自由逛 starts on the node, on the map, and 從這裡找路 from there keeps the dot on it (home only ${homeOnly}, roam at ${roam.at}, map ${mapped}, back ${back})`);
   }
   Object.assign(roam, { at: null, zone: null }); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
   // Regression: ISSUE-002 — a start in a mall zone with no building outline (ホワイティうめだ B1) had no map point, so the home map showed nothing for it
@@ -2260,17 +2344,191 @@ function begin(data, zones, anchors, buildings, outlines) {
   if (off) planTap(off.x, off.y, tw, th);
   const missed = !off || ui.from === keepFrom && $('planNote').textContent.startsWith('那裡沒有收錄的通道');
   check(near1 && near2 && at1?.x === near1.x && at1?.y === near1.y && at2?.x === near2.x && at2?.y === near2.y && missed, `a tap on the home map starts at the nearer end of the corridor line, and a tap off every line changes nothing (ends ${!!near1}/${!!near2}, miss ${missed})`);
+  // Value: protects=a tap on the top line (「你想去哪？在下面選」) is not a map tap: it neither moves the start nor says the spot has no corridor, while a tap just under the line is still the map's; fails_when=viewTap stops asking onHud, or onHud measures another box; extended: fails_when viewTap holds back a tap in free walking (a tap on the 走路中 line stopped the walker before, rv23 specialist-batched#3), or the CSS rule hiding 指南針 on the home screen is dropped (rv23 specialist-batched#2); why_new=the tap checks above call planTap directly, and the top line lets every tap through to the map (rv22 adversarial-native#4); seam=none; no_claim=the pointer and gesture path that turns a finger into a tap, what free walking does with the tap, the compass caption on the canvas
+  {
+    Object.assign(map, mapAt); ui.from = keepFrom; $('planNote').textContent = '';
+    const v = $('view').getBoundingClientRect(), h = $('hud').getBoundingClientRect(), hx = (h.left + h.right) / 2 - v.left, [W, H] = viewSize();
+    viewTap(hx, (h.top + h.bottom) / 2 - v.top, W, H); const quiet = ui.from === keepFrom && $('planNote').textContent === '';
+    viewTap(hx, h.bottom - v.top + 40, W, H); const under = ui.from !== keepFrom || $('planNote').textContent !== '';
+    const real = mapTap; let roamTaps = 0; mapTap = () => { roamTaps++; }; ui.layout = 'roam'; try { viewTap(hx, (h.top + h.bottom) / 2 - v.top, W, H); } finally { mapTap = real; ui.layout = 'plan'; }  // extended: free walking still takes a tap on the top line (it stops the walker)
+    const bare = ['compass', 'findMe'].every(id => getComputedStyle($(id)).display === 'none');  // extended: the home screen offers neither 指南針 nor the map's own 定位我
+    check(h.width > 0 && quiet && under && roamTaps === 1 && bare, `a tap on the top line leaves the start and the note alone, a tap 40 px under it is a map tap, free walking takes a tap on the line, and the home screen shows no 指南針 (line ${Math.round(h.width)}x${Math.round(h.height)}, quiet ${quiet}, under ${under}, free walking ${roamTaps}, hidden ${bare})`);
+    ui.from = keepFrom; $('planNote').textContent = '';
+  }
+  // Value: protects=a tap near the far end of a line that joins two floors names the floor the start moved to; fails_when=planTap builds its note from the shown floor again; why_new=the tap check above reads the start, not the note; seam=none; no_claim=lines that join floors over a zone link
+  {
+    const fl = id => Math.round(world.N[id].h / FLOOR_H);
+    let tapped = null;
+    for (const e of world.edges.filter(e => fl(e.from) !== fl(e.to))) {
+      const a = world.N[e.from], b = world.N[e.to];
+      Object.assign(map, { floor: fl(e.from), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, span: 60 });
+      const [W, H] = viewSize(), segs = mapScene(W, H).segs, i = segs.findIndex(s => s.edge === e), s = segs[i];
+      const p = s && { x: s.a.x + 0.9 * (s.b.x - s.a.x), y: s.a.y + 0.9 * (s.b.y - s.a.y) };
+      if (!p || pickOnEdges(p, segs, EDGE_PX)?.i !== i) continue;
+      planTap(p.x, p.y, W, H); tapped = { shown: fl(e.from), moved: fl(e.to), note: $('planNote').textContent }; break;
+    }
+    check(tapped && tapped.shown !== tapped.moved && tapped.note.includes(`（${floorName(tapped.moved)}）`), `a tap near the far end of a line joining two floors names the floor the start moved to (${tapped ? `${floorName(tapped.shown)} → ${tapped.note}` : 'no such line'})`);
+  }
   Object.assign(roam, { at: null, zone: null }); Object.assign(map, mapAt); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
-  // Value: protects=a re-plan on the same screen (a switch change, a new destination) keeps the view the player chose with 第一人稱; fails_when=setLayout resets ui.view on every call, not only when the screen changes; why_new=the fit check covers a change of screen only; seam=none; no_claim=the 第一人稱 button's label
-  ui.view = 'first'; plan(); check(ui.view === 'first', 'a re-plan on the home screen keeps the first-person view the player chose'); ui.view = 'top';
+  // Value: protects=a re-plan on the same screen (a switch change, a new destination) keeps the view the player chose with 第一人稱; fails_when=setLayout resets ui.view on every call, not only when the screen changes; why_new=the fit check covers a change of screen only; strengthened: the view button then says 地圖, not 俯視; extended: fails_when the view button hides in first person with no route (the destination cleared there), leaving no way back to the map; seam=none; no_claim=the button's label in the walk
+  ui.view = 'first'; plan(); check(ui.view === 'first' && $('viewMode').textContent === '地圖' && !$('viewMode').hidden && walk.pts.length < 2, 'a re-plan on the home screen keeps the first-person view the player chose, and its view button says 地圖 and stays shown with no route'); ui.view = 'top';
   // Value: protects=a station exit picked as the start opens the home map on the floor its routes leave from, not on the street (98 of 365 starts); fails_when=render takes the camera floor from the exit's street point again; seam=none; no_claim=the exit dot's position
   const ex = world.places.find(q => q.type === 'exit' && world.N[q.node] && Math.round(world.N[q.node].h / FLOOR_H) !== 0);
-  if (ex) { Object.assign(ui, { from: ex, to: null }); plan(); check(map.floor === Math.round(world.N[ex.node].h / FLOOR_H), `the home map for the exit start ${ex.label} shows the floor below it (shows ${map.floor})`); ui.from = keepFrom; }
-  Object.assign(ui, { to: opened, parts: [] }); Object.assign(map, mapAt); say('');  // the taps above spoke into the live region; a screen reader must not read them on load
-  paintCounter();
-  plan();
-  // Value: protects=a first visit opens on the home map round the guessed start, about 350 m across, with no destination and no route (owner's map-first choice, 2026-12-08); fails_when=a default destination comes back (set before or after the checks above), or a load-time check above leaks its route, map or start into the first screen; why_new=no check read the state the page opens in; strengthened: it also reads ui.to as it was before the checks borrowed it; seam=none; no_claim=what the canvas draws there
-  check(!opened && ui.layout === 'plan' && ui.view === 'top' && ui.route === 'pick' && !ui.to && ui.from?.name === START_NAME && map.follow && !map.pin && map.span === HOME_SPAN && $('planUi').scrollTop === 0 && $('live').textContent === '', `the first screen is the home map round the start, with no route${opened ? ` (a destination was set on load: ${opened.label})` : ''}`);
+  if (ex) { Object.assign(ui, { from: ex, to: null }); plan(); const exF = Math.round(world.N[ex.node].h / FLOOR_H); check(map.floor === exF && $('hereFloor').textContent === floorName(exF), `the home map and the 你在 badge for the exit start ${ex.label} show the floor below it (map ${map.floor}, badge ${$('hereFloor').textContent})`); ui.from = keepFrom; }
+  // Value: protects=a start with no map point (11 zones, TODOS) draws no 你在這裡 on the home map, while a start with one still does; fails_when=render falls back to the walk's pose on the home screen again (fixed in 6e52df1); extended: fails_when paintPlan stops saying on the 你在 line that the start has no map point, or says it for a start that has one; extended: fails_when paintPlan stops saying in the summary that a routed destination has no map point, or says it for one that has (rv22 adversarial-native#3); why_new=the exit check reads map.floor only; no check read the words the map draws; seam=none; no_claim=the green dot, the arrow, where the words sit
+  const lost = world.places.find(q => !placePoint(q) && routeParts(routeFor(world, q.node, keepFrom.node) ?? []).some(x => x.steps?.length));
+  const words = () => { const cx = $('view').getContext('2d'), out = []; cx.fillText = function (t, ...r) { out.push(t); return CanvasRenderingContext2D.prototype.fillText.call(this, t, ...r); }; try { render(); } finally { delete cx.fillText; } return out; };
+  if (lost) {
+    const told = () => $('hereText').textContent.includes('還沒有地圖位置');  // extended: the 你在 line says the start has no map point (rv16 outside-voice#1)
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan(); const guessed = words().some(t => t.startsWith('你在這裡')) && !told();
+    const on = ['noStairs', 'stepFree'].map(id => $(id).checked); $('noStairs').checked = $('stepFree').checked = false;  // lost was picked with no switch on
+    Object.assign(ui, { from: lost, to: keepFrom }); plan(); const routed = ui.route === 'ok' && walk.pts.length > 1 && told(), borrowed = words().some(t => t.startsWith('你在這裡'));
+    const toMapped = !$('summary').textContent.includes('目的地還沒有地圖位置');  // extended: the summary says a destination has no map point, and only then (rv22 adversarial-native#3)
+    Object.assign(ui, { from: keepFrom, to: lost }); plan(); const back = ui.route === 'ok', toLost = !back || $('summary').textContent.includes('目的地還沒有地圖位置');
+    ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
+    check(guessed && routed && !borrowed && toMapped && toLost, `a start with no map point (${lost.label}) draws no 你在這裡 on the home map and says so on the 你在 line, and a start with one does neither; as a destination the summary says it has no map point (guess ${guessed}, route ${routed}, borrowed ${borrowed}, mapped destination ${toMapped}, unmapped destination ${back ? toLost : 'no route'})`);
+    Object.assign(ui, { from: keepFrom, to: null }); $('planUi').scrollTop = 0;  // plan() scrolled 開始走 into view
+  }
+  // Value: protects=the home map tags the destination 目的地（floor） when it is on another floor, and the guessed start 你在這裡？（估計）; fails_when=drawMap drops the floor from the 目的地 tag or the guess mark; why_new=the check above reads only that a 你在這裡 tag is drawn; seam=none; no_claim=the pin, where the tags sit, the same-floor tag
+  const sf = placePoint(keepFrom)?.floor, other = sf === undefined ? null : world.places.find(q => placePoint(q) && placePoint(q).floor !== sf && routeParts(routeFor(world, keepFrom.node, q.node) ?? []).some(x => x.steps?.length));
+  if (other) {
+    const on = ['noStairs', 'stepFree'].map(id => $(id).checked); $('noStairs').checked = $('stepFree').checked = false;  // other was picked with no switch on
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: other }); plan(); const said = words(), gf = placePoint(other).floor;
+    ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
+    check(ui.route === 'ok' && map.floor !== gf && said.includes(`目的地（${floorName(gf)}）`) && said.includes('你在這裡？（估計）'), `the home map tags ${other.label} on another floor as 目的地（${floorName(gf)}） and the guessed start as 你在這裡？（估計） (route ${ui.route}, map ${floorName(map.floor)}, tags ${said.filter(t => /^(目的地|你在這裡)/.test(t)).join('/')})`);
+    Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); $('planUi').scrollTop = 0;
+  }
+  // Value: protects=a 定位我 reading moves the home start to the corridor it read, unless the start was set by hand while the reading was on its way; fails_when=findMe drops its ui.from !== from guard, or stops calling startAt on a moved fix; extended: fails_when findMe stops counting list picks (fromPicks), so picking the same start again while the reading is on its way lets the reading move it (rv18 adversarial-native#2); why_new=no check called findMe; the placeFromFix check covers only the decision; seam=none; no_claim=a real GPS fix, the poor/none/outside notes, a change of screen mid-flight
+  const geo = navigator.geolocation, fixAt = world.origin && geo && Object.keys(world.N).find(id => world.nodeById[id].height_order === mapAt.floor && world.nodeById[id].piece === undefined);
+  if (fixAt) {
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan();
+    const n = world.N[fixAt], o = world.origin, pos = { coords: { latitude: o.lat - n.y / 111320, longitude: o.lon + n.x / (111320 * Math.cos(o.lat * Math.PI / 180)), accuracy: 10 } };  // drawAt() turned back: a reading on that node
+    let hand = world.starts.find(p => p !== keepFrom), again = false, kept = false, repicked = false, moved = false; geo.getCurrentPosition = ok => { if (again) pickFrom(keepFrom); else if (hand) ui.from = hand; ok(pos); };  // the reading answers at once; hand: a start picked while it was on its way
+    try {
+      findMe(); kept = ui.from === hand;
+      hand = null; ui.from = keepFrom; again = true; findMe(); repicked = ui.from === keepFrom && !$('planNote').textContent.startsWith('出發地已改到'); again = false;
+      ui.from = keepFrom; findMe(); moved = Math.hypot((ui.from.at?.x ?? NaN) - n.x, (ui.from.at?.y ?? NaN) - n.y) < 0.5 && $('planNote').textContent.startsWith('出發地已改到');
+    } finally { delete geo.getCurrentPosition; }
+    check(kept && repicked && moved, `定位我 on the home screen moves the start to the corridor it read, unless the start was set by hand meanwhile, the same start picked again too (kept ${kept}, repicked ${repicked}, moved ${moved})`);
+    Object.assign(roam, { at: null, zone: null }); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
+  }
+  const readingAt = id => { const n = world.N[id] ?? { x: 1e6, y: 1e6 }, o = world.origin;  // no node: a reading far outside, so the check fails instead of throwing in begin()
+    return { coords: { latitude: o.lat - n.y / 111320, longitude: o.lon + n.x / (111320 * Math.cos(o.lat * Math.PI / 180)), accuracy: 10 } }; };  // drawAt() turned back, as above
+  const fixNear = not => Object.keys(world.N).find(id => world.nodeById[id].height_order === map.floor && world.nodeById[id].piece === undefined && id !== not);  // a node of the shown floor
+  // Value: protects=a 定位我 reading that lands after 開始走 leaves the walk, its route and the start alone; fails_when=findMe's reading stops checking that the screen is still the one it was pressed on; why_new=the 定位我 check above never leaves the home screen; extended: fails_when setLayout stops making the reading stale or leaves 定位中 up, or the error path stops checking it (開始走 then 改 before it lands); seam=none; no_claim=a second press making the first reading stale
+  if (fixAt && linked) {
+    const on = ['noStairs', 'stepFree'].map(id => $(id).checked); $('noStairs').checked = $('stepFree').checked = false;  // linked was picked with no switch on
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: linked }); plan();
+    let late = null, fail = null, kept = false, back = false; geo.getCurrentPosition = (ok, err) => { late = ok; fail = err; };  // the reading is still on its way
+    try {
+      $('hereFind').click(); setLayout('walk'); const pts = walk.pts; late?.(readingAt(fixNear()));  // 開始走 was pressed, then the reading landed
+      kept = !!late && ui.layout === 'walk' && walk.pts === pts && ui.from === keepFrom && !$('planNote').textContent.startsWith('出發地已改到');
+      toPlan(); late?.(readingAt(fixNear())); fail?.({ code: 3 });  // extended: 改 was pressed too, then the reading and an error landed
+      back = !!fail && ui.from === keepFrom && $('planNote').textContent === '';  // no moved start, no 定位逾時, and no 定位中 left from before 開始走
+    } finally { delete geo.getCurrentPosition; }
+    check(kept && back, `a 定位我 reading that lands after 開始走, or after 開始走 then 改, leaves the start alone and says nothing (asked ${!!late}, note「${$('planNote').textContent}」)`);
+    toPlan(); Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); $('planUi').scrollTop = 0;
+    ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
+  }
+  // Value: protects=in free walking 定位我 asks for no reading mid-walk, and a reading that lands after the walker set off only draws the dot; fails_when=findMe drops either walking guard (the walker jumps off its route); why_new=the 定位我 check above covers the home screen only; seam=none; no_claim=a drag forward or a held walker, which share the guards
+  if (fixAt) {
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan();
+    const keepRoam = { ...roam }; let asked = 0, late = null, ok = false; geo.getCurrentPosition = done => { asked++; late = done; };
+    try {
+      $('roam').click(); const at0 = roam.at, fx = fixNear(at0);
+      walk.playing = true; $('findMe').click(); const quiet = asked === 0;  // pressed while walking
+      walk.playing = false; $('findMe').click(); walk.playing = true; late?.(readingAt(fx));  // pressed standing; the walker set off before the reading landed
+      ok = quiet && asked === 1 && ui.layout === 'roam' && roam.at === at0 && ui.from === keepFrom && map.fix?.acc === 10;
+    } finally { delete geo.getCurrentPosition; walk.playing = false; }
+    check(ok, `in free walking 定位我 waits while walking, and a late reading only draws the dot (asked ${asked})`);
+    plan(); Object.assign(roam, keepRoam); Object.assign(map, mapAt);
+  }
+  // Value: protects=a second 定位我 press drops the first press's reading and error still on their way, and its own reading still moves the start; fails_when=findMe stops numbering each press (++gpsPress), so the older reading moves the start; why_new=the late-reading check makes a reading stale only by a change of screen; seam=none; no_claim=readings that land in press order
+  if (fixAt) {
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan();
+    const asks = [], n = world.N[fixAt]; let first = false, moved = false; geo.getCurrentPosition = (ok, err) => { asks.push([ok, err]); };  // the readings are still on their way
+    try {
+      $('hereFind').click(); $('hereFind').click();  // pressed twice before the first reading landed
+      asks[0]?.[0](readingAt(fixAt)); asks[0]?.[1]({ code: 3 });  // then the first press's reading and an error land
+      first = asks.length === 2 && ui.from === keepFrom && $('planNote').textContent === GPS_WAIT;
+      asks[1]?.[0](readingAt(fixAt));
+      moved = ui.from !== keepFrom && Math.hypot((ui.from?.at?.x ?? NaN) - n.x, (ui.from?.at?.y ?? NaN) - n.y) < 0.5;
+    } finally { delete geo.getCurrentPosition; }
+    check(first && moved, `a second 定位我 press drops the first press's reading and error, and its own reading moves the start (asked ${asks.length}, first dropped ${first}, moved ${moved}, note「${$('planNote').textContent}」)`);
+    Object.assign(roam, { at: null, zone: null }); Object.assign(map, mapAt); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
+  }
+  // Value: protects=a poor or outside 定位我 reading on the home screen leaves the start alone and says why in the panel; extended: a poor reading or an error that lands after the start was set by hand leaves the map and the hand-set note alone; fails_when=findMe moves the home start on any reading, its notes stop reaching #planNote, or the hand-set guard covers only a reading that moves the start or only readings, not errors; extended: fails_when the error path goes silent on the home screen with the start untouched; why_new=the 定位我 checks above use readings that move the start; seam=none; no_claim=the none-nearby note, where the map centres
+  if (fixAt) {
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan();
+    let pos = null, poor = false, out = false, timeout = false, hand = false, handErr = false, before = null; geo.getCurrentPosition = (ok, err) => { before?.(); pos ? ok(pos) : err({ code: 3 }); };  // each reading answers at once
+    try {
+      pos = { coords: { ...readingAt(fixAt).coords, accuracy: 100 } }; findMe(); poor = ui.from === keepFrom && $('planNote').textContent.startsWith('定位不準');
+      pos = readingAt(null); findMe(); out = ui.from === keepFrom && $('planNote').textContent === '你不在梅田的地圖範圍內。' && map.fix === null;  // no node: a reading far outside the map
+      pos = null; findMe(); timeout = ui.from === keepFrom && $('planNote').textContent === '定位逾時，請再按一次。';  // extended: an error with the start untouched says so in the panel
+      let mine = null; const view = { cx: map.cx, cy: map.cy };
+      before = () => { ui.from = mine = { ...keepFrom }; gpsSay('出發地改成你點的位置。'); };  // a new start each press, as a tap makes  // the start is set by hand while the reading is on its way
+      pos = { coords: { ...readingAt(fixAt).coords, accuracy: 100 } }; findMe();
+      hand = ui.from === mine && $('planNote').textContent === '出發地改成你點的位置。' && map.cx === view.cx && map.cy === view.cy;
+      pos = null; findMe(); handErr = ui.from === mine && $('planNote').textContent === '出發地改成你點的位置。';  // extended: a 定位逾時 after a hand-set start leaves its note too
+    } finally { delete geo.getCurrentPosition; }
+    check(poor && out && timeout && hand && handErr, `a poor or outside 定位我 reading or a timeout on the home screen leaves the start alone and says why, and a reading or an error after a hand-set start leaves the map and its note (poor ${poor}, outside ${out}, timeout ${timeout}, hand ${hand}, error ${handErr}, note「${$('planNote').textContent}」)`);
+    Object.assign(map, mapAt); ui.from = keepFrom; plan();
+  }
+  // Value: protects=tapping a row of the destination list picks it: the chip let go, its name in the box, the route planned; fails_when=pickTo stops clearing the chip, filling #q or calling plan(); why_new=the checks above set ui.to and call plan() directly; seam=none; no_claim=typing in the box, row order
+  const chipB = $('chips').children[0], qWas = $('q').value, textWas = ui.text;
+  if (chipB) {
+    const on = ['noStairs', 'stepFree'].map(id => $(id).checked); $('noStairs').checked = $('stepFree').checked = false;
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null, chip: null }); plan();
+    chipB.click(); const row = $('rows').querySelector('button'), name = row?.querySelector('span')?.textContent; row?.click();
+    check(!!row && ui.to?.label === name && ui.chip === null && $('q').value === name && ui.route !== 'pick' && $('rows').textContent === '' && chipB.getAttribute('aria-pressed') === 'false',
+      `a tap on a destination row picks it, lets the chip go and plans the route (${name}, route ${ui.route})`);
+    Object.assign(ui, { to: null, chip: null, text: textWas }); $('q').value = qWas; Object.assign(map, mapAt); $('planUi').scrollTop = 0;
+    ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
+  }
+  // Value: protects=a start on a floor with no corridors (3F and up) opens the home map on the nearest floor that has corridors and a button, and the top line still names the start's own floor; fails_when=drawMap sets map.floor to a floor no node has; extended: fails_when the 你在這裡 tag drops the start's floor when the map shows another (rv13 adversarial-native#2); why_new=every check above starts on a floor with corridors; seam=none; no_claim=which floor is best for a given building, where the dot sits
+  {
+    const high = world.starts.find(p => { const q = placePoint(p); return q && !world.floors.includes(q.floor); });
+    if (high) {
+      Object.assign(map, mapAt, { pin: false }); Object.assign(ui, { from: high, to: null }); plan(); render(); const hf = placePoint(high).floor;
+      const said = words().filter(t => t.startsWith('你在這裡'));  // extended: the tag names the start's own floor, as 目的地 does
+      check(world.floors.includes(map.floor) && $('hudFloor').textContent === floorName(hf) && said.includes(`你在這裡（${floorName(hf)}）`), `a start on ${floorName(hf)} (${high.label}) opens the home map on a floor with corridors and is tagged with its floor (map ${floorName(map.floor)}, badge ${$('hudFloor').textContent}, tag ${said.join('/')})`);
+      Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan();
+    }
+  }
+  // Value: protects=a start typed away: map draws with no 你在這裡, top line asks for a start, 自由逛 off; extended: the 你在 line asks where you are, no badge; extended: no floor badge on the top line; fails_when=render throws on a null start, render gives the top line a floor with no start, or these stop reading it; why_new=every check above keeps a start; seam=none; no_claim=the start rows the box then lists, an input method mid-word
+  {
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan();
+    const box = $('fromQ'), was = box.value; box.value = was + 'x'; box.dispatchEvent(new Event('input'));
+    const drawn = ui.from === null ? words() : ['(start kept)'];
+    const asks = $('hereText').textContent === '你在哪？在地圖上點你的位置' && $('hereFloor').hidden && $('hudFloor').hidden;  // extended: the panel's first line; extended: no floor badge on the top line either
+    check(ui.from === null && !drawn.some(t => t.startsWith('你在這裡')) && $('hudText').textContent === '先選出發地' && $('roam').disabled && asks, `typing over the start box lets the start go: no 你在這裡, the top line asks for a start, 自由逛 is off, the 你在 line asks (top line ${$('hudText').textContent}, 你在 line ${$('hereText').textContent})`);
+    box.value = was; Object.assign(ui, { from: keepFrom, fromText: was }); plan();
+  }
+  } finally {
+    if (ui.layout !== 'plan') setLayout('plan');
+    Object.assign(ui, uiAt, { parts: [] }); Object.assign(roam, roamAt); Object.assign(map, mapAt);
+    ['q', 'fromQ'].forEach((id, i) => { $(id).value = boxesAt[i]; }); ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = switchesAt[i]; });
+    say('');  // the taps above spoke into the live region; a screen reader must not read them on load
+    paintCounter();
+    plan();
+    $('planUi').scrollTop = scrollAt; if (focusAt !== document.activeElement) focusAt?.focus?.();
+  }
+  // Value: protects=the deferred screen checks hand back the screen they found (the first screen, or what the player set before they ran); fails_when=the finally stops clearing the live region (the taps' words would be read on load), or a check leaks its route, start, view, scroll or map past its own restore and the finally's; why_new=the first-screen check now runs before these checks, so it no longer reads what they leave; seam=none; no_claim=what the canvas draws
+  check(ui.layout === uiAt.layout && ui.view === uiAt.view && ui.to === uiAt.to && ui.from === uiAt.from && ui.route === uiAt.route && $('planUi').scrollTop === scrollAt && $('live').textContent === '' && (ui.route === 'ok' || map.span === mapAt.span && map.cx === mapAt.cx && map.cy === mapAt.cy && map.follow === mapAt.follow),
+    `the screen checks hand the screen back as they found it (layout ${ui.layout}, view ${ui.view}, route ${ui.route}, scroll ${$('planUi').scrollTop}/${scrollAt}, span ${map.span}/${mapAt.span})`);
+  };
+  // They borrow the home screen, so they run only if the player has done nothing since load (no tap, key, wheel, typing, focus move or panel scroll: a pan, a floor, a start pick and a map tap each broke them, rv19),
+  // and the screen is still the home screen with a start, not walking, no 定位我 since (rv18 specialist-batched#1).
+  const gpsAt = gpsPress, screenFree = (u, w, press, acted) => !acted && u.layout === 'plan' && !!u.from && !w.playing && press === gpsAt;
+  // Value: protects=the deferred screen checks leave a player alone who already left the home screen, cleared the start, set off or pressed 定位我 (QA run-20261208T211744Z: a 自由逛 tap was undone and 自我檢查沒過 shown); fails_when=screenFree stops reading one of the four, or stops reading playerActed (a pan, floor pick, start pick or map tap before them was undone: rv19 specialist-batched#1, outside-voice#1, red-team#1); why_new=no check read when the deferred checks may run; seam=runScreenChecks's one if; no_claim=what a skipped load would have caught
+  check(screenFree(ui, walk, gpsPress, false) && !screenFree(ui, walk, gpsPress, true) && !screenFree({ ...ui, layout: 'roam' }, walk, gpsPress, false) && !screenFree({ ...ui, layout: 'walk' }, walk, gpsPress, false) && !screenFree({ ...ui, from: null }, walk, gpsPress, false) && !screenFree(ui, { playing: true }, gpsPress, false) && !screenFree(ui, walk, gpsPress + 1, false),
+    'the deferred screen checks run only while the player has done nothing since load, on the home screen with a start');
+  const runScreenChecks = () => {
+    if (!screenFree(ui, walk, gpsPress, playerActed)) console.warn('the screen checks were skipped this load: the player acted before they ran');
+    else try { screenChecks(); } catch (err) { checkFailed = true; console.error(err); }
+    screenChecksRan = true; credit();  // credit() again: a failure here still shows 自我檢查沒過
+  };
+  (window.requestIdleCallback ?? (f => setTimeout(f, 1)))(runScreenChecks, { timeout: 1500 });
 }
 
 function credit(extra = '') {
@@ -2288,12 +2546,15 @@ selfCheck();
 }
 addEventListener('online', () => sendLinks());
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(err => console.error(err));  // offline copy; needs https or localhost
+const firstClass = document.body.className;  // the layout the HTML opens in, read before the data arrives and setLayout sets one
 const readData = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
 const optional = name => readData(name).catch(err => { console.error(err); return null; });  // without the zone graph the page still routes over the corridors
 Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('umeda-zone-anchors'), optional('umeda-buildings'), optional('umeda-outlines')])
   .then(([data, zones, anchors, buildings, outlines]) => {
     try { begin(data, zones, anchors, buildings, outlines); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
     credit();
+    // Value: protects=the home panel carries the OpenStreetMap attribution, while body.full hides #credit on that screen; fails_when=credit() stops writing #planCredit; why_new=no check read any credit line, and begin()'s checks run before credit(); seam=none; no_claim=the canvas © OpenStreetMap line, the zone attribution, the credit line shown after a failed load
+    check(!!world.data && $('planCredit').textContent.includes(world.data.licence.openstreetmap), 'the home panel carries the OpenStreetMap attribution');
     sendLinks();
     fetch('api/answers').then(r => r.ok ? r.json() : null).then(c => { if (c && typeof c === 'object') { world.counts = c; paintSteps(); } }).catch(() => {});  // other players' answers; the page works without them
   }, err => {
@@ -2301,6 +2562,7 @@ Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('u
     $('hudText').textContent = '資料檔讀不到。';
     const retry = el('button', { type: 'button', textContent: '重試' });
     retry.addEventListener('click', () => location.reload());
+    $('planUi').prepend($('result'));  // the full-screen view covers the page flow, so the message and 重試 go to the top of the home panel
     $('result').append(el('p', { className: 'none', textContent: '資料檔讀不到。' }), retry);
     credit();
   });
