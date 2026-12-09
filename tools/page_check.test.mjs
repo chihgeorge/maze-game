@@ -12,10 +12,11 @@ const repo = join(dirname(fileURLToPath(import.meta.url)), '..');
 const script = join(repo, 'tools', 'page_check.mjs');
 
 // Copies what index.html loads (itself, sw.js, data/), adds `inject` as a script after the page's own, and runs page_check there.
-function run(inject = '') {
+function run(inject = '', drop = '') {
   const dir = mkdtempSync(join(tmpdir(), 'page-check-'));
   try {
     for (const f of ['index.html', 'sw.js', 'data']) cpSync(join(repo, f), join(dir, f), { recursive: true });
+    if (drop) rmSync(join(dir, drop));
     if (inject) {
       const html = readFileSync(join(dir, 'index.html'), 'utf8');
       assert.ok(html.includes('</body>'));
@@ -60,4 +61,32 @@ test('skipped screen checks fail the check', () => {
   const r = run(`playerActed = true;`);  // the same flag real input sets; runScreenChecks then skips and only warns
   assert.equal(r.code, 1, 'page_check passed a load whose screen checks were skipped:\n' + r.out);
   assert.match(r.err, /screen checks were skipped/);
+});
+
+// Value: protects=a failed page self-check fails CI on its own; fails_when=page_check stops reading checkFailed; why_new=only a manual probe covered it; seam=none; no_claim=any one self-check is right
+test('checkFailed fails the check', () => {
+  const r = run(`checkFailed = true;`);  // the flag alone, without check()'s console line
+  assert.equal(r.code, 1);
+  assert.match(r.err, /checkFailed=true/);
+});
+
+// Value: protects=a console error that is not a load failure fails the check and is printed; fails_when=page_check stops collecting console errors or the load-failure filter widens; why_new=no test failed without that collection; seam=none; no_claim=console.warn lines other than the skip
+test('a console error fails the check and is printed', () => {
+  const r = run(`console.error('pc-test-console');`);
+  assert.equal(r.code, 1);
+  assert.match(r.err, /pc-test-console/);
+});
+
+// Value: protects=a missing data file fails the check and names the URL; fails_when=page_check stops recording responses of 400 and up; why_new=only a manual probe covered it; seam=none; no_claim=the required underground file (that one stops the page before its checks; the timeout path was probed by hand)
+test('a missing data file fails the check and names it', () => {
+  const r = run('', join('data', 'umeda-zones.json'));
+  assert.equal(r.code, 1);
+  assert.match(r.err, /404 \S+\/data\/umeda-zones\.json/);
+});
+
+// Value: protects=page JavaScript cannot read dot-led paths such as .git from the checkout; fails_when=the dot-segment guard is removed or loosened; why_new=only a manual probe covered it; seam=none; no_claim=other ways out of the served folder
+test('a dot-led path is refused', () => {
+  const r = run(`fetch('/.git/config');`);
+  assert.equal(r.code, 1);
+  assert.match(r.err, /403 \S+\/\.git\/config/);
 });
