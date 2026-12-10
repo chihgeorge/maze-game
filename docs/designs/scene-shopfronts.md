@@ -3,7 +3,7 @@
 Written on 2026-12-09 by a background lane, not by /office-hours.
 Branch: claude/scene-shopfronts
 Repo: chihgeorge/maze-game
-Status: The owner chose the direction on 2026-12-09. The details below are the lane's choices. They have not been through review or QA.
+Status: The owner chose the direction on 2026-12-09. The details below are the lane's choices. `/review`, `/qa` and the ship review ran after this note was written. What they changed is marked below as changed by the review, by QA or by the ship review; what they left open is in `TODOS.md` under "Follow-ups to shop fronts in the first-person view".
 Changes: `PLAN.md` "Not in scope" (the "Textures" line), section 4 (signs), section 14 (fog), section 18 (self-checks) and one known weak point. Each changed line is marked "Changed 2026-12-09" or "Added 2026-12-09" there.
 
 ## The owner's decision
@@ -43,7 +43,7 @@ No logo, no photo, no brand colour, no picture file, no network request, no new 
 
 ### Colour
 
-A front and the edge of its name board use the colour of the shop's kind from the `KIND` table (restaurant, cafe, pharmacy and so on). They never use the colours of `OWN_ICON`, the table that gives ten named chains an icon of their own. 13 of the shops with a front are in that table. A whole shop front in a chain's own colour would look more like that chain than a 4 px ring does, so the front stays with the kind. A self-check holds this.
+A front and the edge of its name board use the colour of the shop's kind from the `KIND` table (restaurant, cafe, pharmacy and so on). They never use the colours of `OWN_ICON`, the table that gives ten named chains an icon of their own. 12 of the shops with a front are in that table (13 before the narrow-front rule of the review, which took away the front of one of them). A whole shop front in a chain's own colour would look more like that chain than a 4 px ring does, so the front stays with the kind. A self-check holds this.
 
 A front keeps its kind's colour in every state. The token in front of it still shows the fog: grey with "?" until the player has answered 「在」. See "Open questions".
 
@@ -65,6 +65,7 @@ Measured in the page on 2026-12-09, after the page's own floor correction:
 |---|---|
 | Shop entries with a point underground (`data/umeda-underground.json`): 405 shops and 9 toilets | 414 |
 | Get a front (100 shops and 2 toilets), all on B1, on 31 corridor edges | 102 |
+| No front: within 15 m of a B1 corridor, but with less than 1.5 m of wall left beside the neighbours (the narrow-front rule below) | 2 |
 | No front: 15 m to 40 m from the nearest B1 corridor | 116 |
 | No front: over 40 m from the nearest B1 corridor | 75 |
 | No front: on B2, where the data has one flat corridor, 3 m long, too short for a wall | 119 |
@@ -87,17 +88,17 @@ A front for a guide shop would need a point for each shop, or at least the order
 
 - **Distance.** A sign has text only within 30 m (`NAME_M`). Before, the rule was "the token is 34 px or more", which is 30 m at 375 px wide and farther on a wider screen. The destination's sign has text at any distance, as before.
 - **Text size.** 18 px bold within about 11 m, then smaller, never under 12 px (it was 11 px). The reading is 0.72 of that, never under 10 px.
-- **The name is the sign's own.** The Japanese name is drawn as the data has it, because the walker matches it against the real sign. Under a name written only in kana the board has a second line with the reading from the page's existing `romaji()` (コクミン, kokumin). A name with kanji has no reading, as elsewhere on the page. 34 of the 104 shops with a front have a reading; 29 have kanji and none.
+- **The name is the sign's own.** The Japanese name is drawn as the data has it, because the walker matches it against the real sign. Under a name written only in kana the board has a second line with the reading from the page's existing `romaji()` (コクミン, kokumin). A name with kanji has no reading, as elsewhere on the page. 32 of the 102 entries with a front have a reading (30 shops and the 2 toilets); 29 have kanji and none. Before the narrow-front rule it was 34 of 104.
 - **Long names.** A name wider than 24 units is cut with … and gets no reading (a kanji or kana counts 2 units, a Latin letter 1). None of the names with a front is that long; 12 of the 414 are.
 - **Dark on white.** `#33402c` on a white board for the name and `#5f6857` for the reading, the page's two text colours. The text no longer sits on the scene's colours.
-- **Neighbours.** Signs get room in this order: the destination, then the nearest. A sign whose board would cover a board already placed, or would sit under the icon of a nearer shop, has no text; its icon and its front still show. It gets its text as the walker comes nearer. This uses the map's existing `placeLabels`.
+- **Neighbours.** Signs get room in this order: the destination, then the nearest. A sign whose board would cover a board already placed, or would sit under the icon of a nearer shop, has no text; its icon and its front still show. It gets its text as the walker comes nearer. This uses the map's existing `placeLabels`. Changed by the review: a board that would cover an exit sign has no text either; the destination's board gives way to no exit sign. Changed by QA (ISSUE-001): the destination's board is painted after every other sign and is not faded with distance, so no nearer sign is painted over it.
 - **Shops that face each other.** A board opens away from the middle of the view: to the left for an icon on the left, to the right for one on the right. Two shops across the corridor from each other both keep their text.
 - **Screen edge.** A board is kept inside the view. A shop whose icon is outside the view has no text.
 
 Known limits:
 
 - The signs of one wall hang in a line toward the far end of the corridor. Past about 12 m a nearer icon partly covers the next one. In the densest view two or three signs have text at one time.
-- A nearer exit sign or a nearer token can still cover a farther board, as tokens covered each other before.
+- When this note was written, a nearer exit sign or a nearer token could cover a farther board, as tokens covered each other before. Changed by the review and QA: a board that would cover an exit sign has no text, and the destination's board is painted last (see "Neighbours" above).
 
 ## Cost per frame
 
@@ -126,13 +127,15 @@ Load-time checks in `selfCheck()`, with made-up corridors, shops and names (no c
 
 - Side: a point south of a corridor that runs east is on the right, a point north of it on the left, and the camera agrees; the same wall is on the left when the walker comes the other way.
 - Distance: a front at 15 m, none at 15.1 m, none from a corridor of another floor; a shop past the end of a wall is measured from the end; the nearest corridor wins.
-- No overlap on a wall: full width alone, half-way to a close neighbour, inside the wall's ends, never backwards for two shops at one spot.
-- Building the fronts: stairs, another floor and a far shop get none; a wall stops short of a junction and the front with it; the sign stands 0.7 m inside the wall on the shop's side.
+- No overlap on a wall: full width alone, half-way to a close neighbour, inside the wall's ends, never backwards for two shops at one spot. Added by the review: a front with no room for its sign is no front (the middle one of three shops at one spot, and one squeezed to 1.4 m).
+- Building the fronts: stairs, another floor and a far shop get none; a wall stops short of a junction and the front with it; the sign stands 0.7 m inside the wall on the shop's side. Added by the ship review: a wall and its front begin 3 m after a junction at the corridor's start, and at the node itself on a bend; a corridor too short for a wall gets no front, and the shop beside it takes the next corridor's wall.
 - Sign text: none past 30 m unless it is the destination; the reading under a kana-only name and none for kanji or Latin letters; a long name is cut and has no reading.
 - Name signs: the nearer sign is placed first and one that would cover it has no text; a board stays inside the view; two shops that face each other both keep their text.
 - Colour: a front takes the colour of the shop's kind, not the colour kept for one named shop.
 
-One check runs on the live data after load, as a rule and not a count: no front runs backwards, is on a corridor of another floor than its shop, or overlaps its neighbour on the same wall.
+Two checks run on the live data after load, as rules and not counts. The first: no front is narrower than its sign (1.5 m; before the review the rule was "runs backwards"), is on a corridor of another floor than its shop, or overlaps its neighbour on the same wall. The second, added by the ship review: the map has at least one front, and each shop's sign and its wall panel are the same front.
+
+Two more checks, added by the ship review, read the text a walk frame writes. They run in the deferred screen checks, on up to 4 walks to a shop that has a front, each stopped where its sign is ahead: in first person the destination's name board is written after every other sign, and the same place seen from above writes no shop's name but the destination's.
 
 Each rule was broken once in a scratch copy of the page (side flipped, no distance limit, no half-way rule, no 30 m limit, no cut, the named shop's colour, no edge rule). The page's check failed each time.
 
@@ -153,11 +156,11 @@ Also checked by hand on 2026-12-09, in headless Chromium at 375 x 812: the flat 
 
 - Nothing was run on a real phone, on WebKit or on Firefox. The frame times are desktop Chromium only.
 - Nothing was checked on site. Whether a shop is on the left or the right comes from OpenStreetMap points rounded to 1 m. The page says so in its caveat line and now in the credit line.
-- No check draws a frame and reads the fronts back from the canvas. The rules are checked as functions, and the drawing was looked at in screenshots.
+- No check reads a front's colour or place back from the canvas. The rules are checked as functions, and since the ship review two checks read the text a walk frame writes (see "Checks"); the rest of the drawing was looked at in screenshots.
 - The view from above was compared at three spots of one walk, not at every spot.
 - The new colours were not measured for contrast against the wall. The name text is on white and uses the page's two text colours.
 - Screen readers: the first-person view is a canvas, and the fronts add nothing to the hidden live region.
-- `/review`, `/qa` and the ship steps have not run. They run in the main session.
+- When this note was written, `/review`, `/qa` and the ship steps had not run. Changed: they have since run, in the main session (see "Status" at the top).
 
 ## Open questions for the owner
 
