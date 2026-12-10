@@ -135,7 +135,7 @@ Load-time checks in `selfCheck()`, with made-up corridors, shops and names (no c
 
 Two checks run on the live data after load, as rules and not counts. The first: no front is narrower than its sign (1.5 m; before the review the rule was "runs backwards"), is on a corridor of another floor than its shop, or overlaps its neighbour on the same wall. The second, added by the ship review: the map has at least one front, and each shop's sign and its wall panel are the same front.
 
-Two more checks, added by the ship review, read the text a walk frame writes. They run in the deferred screen checks, on up to 4 walks to a shop that has a front, each stopped where its sign is ahead: in first person the destination's name board is written after every other sign, and the same place seen from above writes no shop's name but the destination's.
+Two more checks, added by the ship review, read the text a walk frame writes. They run in the deferred screen checks, on up to 4 walks to a shop that has a front, each stopped where its sign is ahead: in first person the destination's name board is written after every other sign, and the same place seen from above writes no shop's name but the destination's. Changed on 2026-12-10, with the 阪急うめだ本店 B1 shops: both fail when they read no walk (none of the first 12 shops with a front has its sign ahead on its route), so a data change cannot switch them off without a failure.
 
 Each rule was broken once in a scratch copy of the page (side flipped, no distance limit, no half-way rule, no 30 m limit, no cut, the named shop's colour, no edge rule). The page's check failed each time.
 

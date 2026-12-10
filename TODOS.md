@@ -175,7 +175,7 @@ Left out of that change on purpose, or found while building it. `docs/designs/sc
 - The street shops (268) have a point but are not drawn in first person, as before: no route reaches them.
 - Older than this change, found while comparing pixels: in the view from above, the pixel row at the horizon (`H * 0.45`) keeps a trace of the frame drawn before it. Measured, not seen: after a switch from first person that row differs between two builds, and it is the same when both start from an empty canvas. Likely cause: `drawScene` fills the sky down to that line and the floor from it, the line is not on a whole pixel, and the canvas is not cleared first. Fix to try: round `HZ` to a device pixel, or fill the whole view first (low).
 - Left open by the ship review of 2026-12-10 (p1), none of them blocking:
-  - The two walk-frame checks pass when no walk frame was read: they try the first 12 places and read up to 4 walks (4 today). A data change could leave none and switch them off without a failure. Add `check(seen.length > 0, ...)` with the next change to the shop data (specialist-batched#3, adversarial-native#3, Codex structured).
+  - Done 2026-12-10 with the 阪急うめだ本店 B1 shops: the two walk-frame checks now fail when no walk frame was read (`check(seen.length > 0, ...)`; a scratch copy that tries no shop fails the page check). They try the first 12 places and read up to 4 walks (4 today) (specialist-batched#3, adversarial-native#3, Codex structured).
   - Those checks add about 35 to 40 ms to every load on a desktop, and about 200 ms with the processor slowed 4 times (adversarial-native#2). Kept on every load; capping at one walk is the cheaper choice.
   - `shopFronts()` runs in `begin()` before the places and the buttons are set up, with no guard: a shop with no point or an edge naming a missing node would leave the page with no places. Neither exists in today's data, and the page check in CI would fail first (adversarial-native#1).
   - The front's pale panel is the kind's colour with `40` added, which holds only while every `KIND` colour is 6-digit hex (adversarial-native#4).
@@ -212,6 +212,17 @@ Left out of that change on purpose, or found while building it. `docs/designs/sc
 - Hand-entered shops have no end date: `seen` is saved and nothing reads it. Food-floor counters change often.
 - The kind word follows the guide's heading: カレーのくち under 和菓子 shows 甜點, 阪神ビールスタンド shows 速食. The 吃的 chip lists 15 of the 162. A name with a variant character (鶴屋𠮷信, 本髙砂屋, 練りもんや㐂多) is not found when the common character is typed.
 - `_check_keep_official()` runs only when `tools/extract_buildings.py` runs. CI runs the Node checks only.
+
+## Left open by the 阪急うめだ本店 B1 floor-guide shops (2026-12-09)
+
+- The row says 大阪梅田ツインタワーズ・ノース B1, not 阪急うめだ本店: `ALIASES` has no other name for this building, and each new name needs an official source that places the store in it. Typing 阪急うめだ本店 finds only the OpenStreetMap department-store row on B1.
+- `data/umeda-zones.json` has no zone for any floor of the store. The 142 shops sit on the floor the page makes from the building data (`bld:大阪梅田ツインタワーズ・ノース:-1`), entered by the 7 corridor nodes inside the building's outline; no source states a B1 door, and `hankyu-dept-passage-b1` is not joined to it. All 142 get a route from the default start (checked in the page on 2026-12-09).
+- B2 is not entered. The guide (`floorb2.html`, read 2026-12-09) has 74 rows; the page reaches B2 only by its guessed 館內上下 link from B1, and 7 rows are goods, not shop names (日本酒, 焼酎, 洋酒, ワイン, たまご, 煮魚, 焼魚). OpenStreetMap has ルピシア on B2, which the guide lists too.
+- Only what the guide shows was entered. Its page source also holds, inside comments, クラブハリエ under 洋菓子 and a 薬局（院外処方箋受付） list (共栄薬局, ヘルスマート, 馬渡はちみつ); the page title still says 薬局. Read the page again before the trip.
+- Not entered: たねや茶屋 under カフェ (OpenStreetMap has it on B1; its row has no heading or read date), and the 21 rows under そのほか, which are counters and event spaces (among them 海外お客様カウンター, 免税承り, 外貨両替機 and コインロッカー（有料）, which a visitor may look for).
+- The kind word follows the guide's heading, as on the 阪神 floor: tea and coffee names under 洋菓子 (マリアージュ フレール, ムレスナティーハウス, 中村藤吉本店, ネスプレッソ, コーヒーギャラリーヒロ) and ヨックモック and 辻利兵衛本店 under 和菓子 show 甜點. The 吃的 chip lists none of the 142. Names are kept with the guide's own brackets (＆ OKOSHI（アンド オコシ）, CASANEO（カサネオ）, 四季の折詰 徳（のり）) and its half-width dot (トアロード･デリカテッセン).
+- 20 names are on both food floors (赤福, 551蓬莱, RF1 and others); their rows differ only in the building name. This guide writes 鶴屋吉信 and 本高砂屋 with the common characters, the 阪神 guide 鶴屋𠮷信 and 本髙砂屋.
+- Done in the same change: `tools/zone_reach.js` fails when `bld:大阪梅田ツインタワーズ・ノース:-1` is not routed or holds fewer than the 142 floor-guide shops. The 162 on the 阪神 floor still have no such check: if they go missing from `data/umeda-buildings.json`, every check stays green.
 
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 

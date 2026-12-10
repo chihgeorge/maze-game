@@ -1141,7 +1141,7 @@ function selfCheck() {
   check(matchRows(list, null, '６').rows[0]?.type === 'exit', 'a full-width digit matches a half-width one');
   check(matchRows(list, null, 'abc').rows[0]?.label === 'ABC Mart', 'a lower-case query matches an upper-case name');
   check(matchRows(list, CHIPS[0], '').rows.length === 1, 'the exit chip lists exits only');
-  // Value: protects=a shop from an official guide (a mall's shop guide or a building's floor guide; neither has a point) is listed after an OpenStreetMap shop of the same reach; fails_when=matchRows sorts on guide alone and the 162 floor-guide rows push OpenStreetMap rows past the 30-row cap;
+  // Value: protects=a shop from an official guide (a mall's shop guide or a building's floor guide; neither has a point) is listed after an OpenStreetMap shop of the same reach; fails_when=matchRows sorts on guide alone and the 304 floor-guide rows push OpenStreetMap rows past the 30-row cap;
   //   why_new=no check read this order; seam=none; no_claim=the order on the real lists
   check(matchRows(setLabels([pl('あ店', { shop: shop({ url: 'u' }) }), pl('い店', { shop: shop({ guide: 'g' }) }), pl('ん店')], false), null, '店').rows[0]?.label === 'ん店', 'guide rows, from a mall guide or a floor guide, come after an OpenStreetMap row');
   const cats = setLabels([pl('オーエスドラッグ', { cat: kindZh({ kind: 'chemist' }) }), pl('トイレ', { type: 'toilet', cat: kindZh({ kind: 'toilets' }) }), pl('ローソン', { cat: kindZh({ kind: 'convenience' }) }), pl('謎', { cat: kindZh({ kind: 'yes' }) })], false);
@@ -3104,6 +3104,7 @@ function begin(data, zones, anchors, buildings, outlines) {
       seen.push({ q: q.label, at: i, of: w.length, last: i >= 0 && w.slice(i + 1).every(x => x === reading || x === '終'), boards: above.filter(x => named[x] && x !== name) });
     }
     ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; }); setLayout('plan'); Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); $('planUi').scrollTop = 0;
+    check(seen.length > 0, 'the two walk-frame checks below read at least one walk (none of the first 12 shops with a front had its sign ahead on its route)');  // without this, a data change that leaves no walk switches both off silently
     // Value: protects=in the first-person walk the destination's name board is written, and after every other sign, so no nearer sign is painted over it (QA ISSUE-001); fails_when=drawScene paints the destination's board in distance order again, or drops it; why_new=the shop-front checks read functions, none read what a walk frame writes; seam=none; no_claim=pixels, the board's place, colour and fading. Nothing is read when no tried shop has its sign ahead on the last 25 m of its route
     check(seen.every(v => v.last), `first person: the destination's name board is written after every other sign (${seen.map(v => `${v.q}: text ${v.at + 1} of ${v.of}`).join('; ')})`);
     // Value: protects=the walk seen from above (俯視) writes no shop's name board, only the destination's own label; fails_when=drawScene builds name signs in the view from above too; why_new=no check read what a walk frame writes in either view; seam=none; no_claim=that shop fronts and hung signs are left out of that view (they are not text)
