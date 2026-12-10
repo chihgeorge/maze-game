@@ -70,7 +70,7 @@
   #roamLook { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
   /* The home screen and free walking: the view fills the screen, and the rows sit in a panel over its lower part. */
   body.full { overflow: hidden; }
-  body.full #credit, body.roam #records, body.roam #counter { display: none; }  /* the home screen keeps the counter and the records at the foot of its panel */
+  body.full #credit, body.roam #counter { display: none; }  /* the home screen keeps the counter at the foot of its panel */
   body.full h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }  /* still the page's heading for screen readers */
   body.full #stage { position: fixed; inset: 0; z-index: 1; }
   body.full #view { height: 100%; min-height: 0; border-radius: 0; }
@@ -99,7 +99,6 @@
   #roamUi .line { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 14px; font-weight: 600; }
   #roamUi .rows .tags { display: block; font-size: 13px; font-weight: 400; color: var(--small); }
   details { margin-top: 12px; } summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
-  textarea { width: 100%; height: 96px; font: 13px/1.4 ui-monospace, monospace; }
   footer { font-size: 13px; color: var(--small); margin-top: 16px; }
   /* 看附近街景 and 拍這裡: in the walk and in free walking only; paintReal() moves the block between the two panels */
   #real { margin-top: 8px; }
@@ -209,12 +208,6 @@
 
 <div id="result"></div>
 <p id="counter" hidden></p>
-<details id="records">
-  <summary>測試用：我的確認紀錄</summary>
-  <p class="note">紀錄只存在這台裝置，不會送到網路上。</p>
-  <button type="button" id="copy">複製我的確認紀錄</button>
-  <textarea id="copyText" readonly hidden aria-label="我的確認紀錄"></textarea>
-</details>
 <footer id="credit"></footer>
 
 <script>
@@ -1883,7 +1876,7 @@ function setLayout(layout) {
   document.body.classList.toggle('walk', layout !== 'plan'); document.body.classList.toggle('roam', layout === 'roam'); document.body.classList.toggle('full', layout !== 'walk');
   $('planUi').hidden = layout !== 'plan'; $('walkUi').hidden = layout !== 'walk'; $('roamUi').hidden = layout !== 'roam';
   $('result').hidden = layout === 'roam';  // the step list belongs to a route
-  const foot = [$('result'), $('counter'), $('records')];  // on the home screen the steps, the counter and the records scroll in the panel
+  const foot = [$('result'), $('counter')];  // on the home screen the steps and the counter scroll in the panel
   if (layout === 'plan') $('planCredit').before(...foot); else if (layout === 'walk') $('walkUi').after(...foot);
   if (layout === 'plan') paintPlan(); else if (layout === 'roam') paintRoam(); else paintWalk();
   render();
@@ -2663,12 +2656,6 @@ function begin(data, zones, anchors, buildings, outlines) {
   if (window.ResizeObserver) new ResizeObserver(() => { if (!refitPanel() && ui.layout === 'plan' && mapOn()) render(); }).observe($('planUi'));  // no fitted route: the map is still drawn again for the height the panel leaves (the credit line arrives after the first draw, rv23 adversarial-native#4)
   let fitW = innerWidth;
   window.addEventListener('resize', () => { if (innerWidth !== fitW && ui.layout === 'plan' && ui.route === 'ok' && mapOn()) fitRoute(); fitW = innerWidth; render(); });  // a turned phone refits the route; a keyboard opening (height only) keeps the user's pan and zoom
-  $('copy').addEventListener('click', async () => {
-    const text = JSON.stringify({ [CONFIRM_KEY]: loadRecords(store, CONFIRM_KEY), [WALKED_KEY]: [...loadWalked(store, WALKED_KEY)] });
-    try { await navigator.clipboard.writeText(text); $('copy').textContent = '已複製'; say('已複製'); }
-    catch { const box = $('copyText'); box.hidden = false; box.value = text; box.focus(); box.select(); }  // plain http, or the write was refused
-  });
-  $('records').addEventListener('toggle', e => { if (!e.target.open) $('copy').textContent = '複製我的確認紀錄'; });
   for (const id of ['q', 'fromQ', 'noStairs', 'stepFree']) $(id).disabled = false;
   paintCounter(); plan();  // paint the first screen (the code above set ui and map but drew no plan)
   // Value: protects=a first visit opens on the home map round the guessed start, about 350 m across, with no destination and no route (owner's map-first choice, 2026-12-08); fails_when=a default destination comes back (set before or after the checks above), or the code above leaves a route, map or start other than the first screen's; why_new=no check read the state the page opens in;  extended: the 你在 line says the start is a guess, and 第一人稱 is hidden with no route to stand on; extended: the top line asks where to go; extended: the panel's scroll counts only if the player has not touched the page (a scroll while the data loads gave a false failure, rv20 red-team#1); seam=none; no_claim=what the canvas draws there
@@ -2692,7 +2679,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   let through = null; const via = world.places.find(q => q.node !== ui.from.node && placePoint(q) && (through = between(q)));
   if (via) { ui.to = via; ui.parts = through.ps; const p = placePoint({ node: through.zone }); check(routeRuns().some(r => r.some(q => same(q, p))), `a route through a building with no corridors goes by way of it on the map (${via.label} via ${through.zone})`); }
   ui.to = null; ui.parts = [];
-  // Value: protects=picking a destination fits the whole route inside the home map 80 px clear of its buttons, a turned phone fits it again, 開始走 opens the walk in first person and 改 comes back to the map; fails_when=plan() stops calling fitRoute or leaves map.follow on (the map snaps back to the start), the resize handler drops fitRoute on a new width or refits on a height-only change (a keyboard), or setLayout stops giving each screen its own view; why_new=the zone-link check reads routeRuns only and tally() counts route outcomes, neither reads the map or the view; extended: the step list, counter and records scroll in the home panel and show under the walk panel in the walk; extended: fails_when toPlan stops refitting a route or the walk's view button stops saying 俯視; extended: fails_when the resize handler fits the route while the home screen is in first person, or 地圖 stops fitting it; extended: fails_when viewSize measures the free-walking panel (hidden here), so the route fits under the home panel; extended: fails_when a 避開樓梯/完全無階梯 change hands plan() its event, which reads as tally's count and skips the fit; extended: fails_when render clamps a fitted route to the edge of the box under the buttons (rv13 outside-voice#2; a phone-size view, 375x812, catches it: a desktop-size window leaves those routes alone); extended: fails_when the top line stops naming the picked destination as 到 <name> (the old 示範路線/ui.picked branch); extended: fails_when refitPanel stops fitting a still-fitted route after the home panel changes height, or fits a map the player moved (rv21 adversarial-native#3); seam=none; no_claim=the ResizeObserver firing, canvas pixels, the scroll to 開始走, real touch input
+  // Value: protects=picking a destination fits the whole route inside the home map 80 px clear of its buttons, a turned phone fits it again, 開始走 opens the walk in first person and 改 comes back to the map; fails_when=plan() stops calling fitRoute or leaves map.follow on (the map snaps back to the start), the resize handler drops fitRoute on a new width or refits on a height-only change (a keyboard), or setLayout stops giving each screen its own view; why_new=the zone-link check reads routeRuns only and tally() counts route outcomes, neither reads the map or the view; extended: the step list and counter scroll in the home panel and show under the walk panel in the walk; extended: fails_when toPlan stops refitting a route or the walk's view button stops saying 俯視; extended: fails_when the resize handler fits the route while the home screen is in first person, or 地圖 stops fitting it; extended: fails_when viewSize measures the free-walking panel (hidden here), so the route fits under the home panel; extended: fails_when a 避開樓梯/完全無階梯 change hands plan() its event, which reads as tally's count and skips the fit; extended: fails_when render clamps a fitted route to the edge of the box under the buttons (rv13 outside-voice#2; a phone-size view, 375x812, catches it: a desktop-size window leaves those routes alone); extended: fails_when the top line stops naming the picked destination as 到 <name> (the old 示範路線/ui.picked branch); extended: fails_when refitPanel stops fitting a still-fitted route after the home panel changes height, or fits a map the player moved (rv21 adversarial-native#3); seam=none; no_claim=the ResizeObserver firing, canvas pixels, the scroll to 開始走, real touch input
   if (linked) {
     // shortcut: a view under 320 px (a turned phone) has no room for the 80 px margins, so only the walk part is checked there; check it too once rotated phones get their own layout (TODOS)
     const keep = { ...map }, inView = () => { render(); const [W, H] = viewSize(); return Math.min(W, H) < 320 || routeRuns().flat().every(q => { const s = toScreen(map, W, H, q); return s.x >= 79 && s.x <= W - 79 && s.y >= 79 && s.y <= H - 79; }); };
@@ -2711,7 +2698,7 @@ function begin(data, zones, anchors, buildings, outlines) {
     const stay = map.cx === panned[0] && map.cy === panned[1];
     fitW = -1; dispatchEvent(new Event('resize'));  // a new width: a turned phone refits
     const refit = stay && inView();
-    const inPanel = () => ['result', 'counter', 'records'].every(id => $('planUi').contains($(id)));  // extended: the foot of the page moves with the screen
+    const inPanel = () => ['result', 'counter'].every(id => $('planUi').contains($(id)));  // extended: the foot of the page moves with the screen
     // extended: the walk's view button says 俯視, and 改 fits the route again (the phone may have turned during the walk; the map is moved away to stand in for that)
     setLayout('walk'); const first = ui.view === 'first' && $('viewMode').textContent === '俯視', under = !$('planUi').contains($('result')) && $('result').offsetParent !== null;
     Object.assign(map, { cx: world.box.x1, cy: world.box.y1 }); toPlan();
