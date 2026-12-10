@@ -18,6 +18,6 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Pr
 self.addEventListener('fetch', e => {
   // Other hosts, POSTs, and an unstamped local copy (so a page edited on localhost is not hidden) go to the network.
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin || VERSION === 'unstamped') return;
-  // ignoreSearch: ?fps or ?dpr opens the same saved page. A file outside the set (api/answers) goes to the network.
+  // ignoreSearch: ?fps or ?dpr opens the same saved page. A file outside the set goes to the network.
   e.respondWith(caches.open(CACHE).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r ?? fetch(e.request)));
 });

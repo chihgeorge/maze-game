@@ -31,13 +31,13 @@ On 2026-12-03:
 
 On 2026-12-04, at the final gate:
 
-5. Art direction "走過就上色" (mock-up E): a quiet world of a few soft colours, shops as floating round signs, progress painted onto the paths the traveller has walked, rounded controls. (O116 to O119)
+5. Art direction "走過就上色" (mock-up E): a quiet world of a few soft colours, shops as floating round signs, progress painted onto the paths the traveller has walked, rounded controls. (O116 to O119) (Painting walked paths: removed 2026-12-10 at the owner's request.)
 6. A view from above is added as a second view behind a switch. This supersedes the earlier rejection of a tilted overview. First-person stays the main view and is the view on load. (O120) Since 2026-12-08 this holds for the walk view; the home screen and free walking open on the flat map.
-7. All gate items: the Success Line gate is lifted (UC1); unconfirmed shops are grey with a "?" (UC2); taste decisions D1 to D9 are accepted as recommended.
+7. All gate items: the Success Line gate is lifted (UC1); unconfirmed shops are grey with a "?" (UC2); taste decisions D1 to D9 are accepted as recommended. (The grey "?": removed 2026-12-10 at the owner's request, with the 在/不在 question.)
 
 On 2026-12-08:
 
-8. The walk and free walking get a link out to street-level pictures (看附近街景) and the player's own photo of the place (拍這裡), turned into a small pixel picture on the phone and kept on that phone only. Rule 3 is about pictures the project ships; a player's own picture kept on the player's own phone is outside it, and publishing such pictures is a separate, later decision. (O124 to O128)
+8. The walk and free walking get a link out to street-level pictures (看附近街景) and the player's own photo of the place (拍這裡), turned into a small pixel picture on the phone and kept on that phone only. Rule 3 is about pictures the project ships; a player's own picture kept on the player's own phone is outside it, and publishing such pictures is a separate, later decision. (O124 to O128) (Removed 2026-12-10 at the owner's request: both the link and the photo.)
 
 On 2026-12-09:
 
@@ -58,7 +58,7 @@ On 2026-12-09:
 - On-site verification (planned for the owner's next visit).
 - A test framework in the page itself, and a split into separate script and style files. The page has neither. (Changed 2026-12-09: CI, `.github/workflows/checks.yml`, opens `index.html` in headless Chromium with `tools/page_check.mjs` only to read the page's own self-check, and with `tools/sw_browser.test.mjs` only to check the offline copy across two deploys.)
 - A web font.
-- Deleting a record in the page. Answering again for the same shop replaces the record. (O21)
+- Deleting a record in the page. Answering again for the same shop replaces the record. (O21) (The records: removed 2026-12-10 at the owner's request.)
 - The data fields `last_confirmed` and `confirmations`. They are reserved for shared records in Product 2 and are not read or written. (O21)
 - The deferred items in `TODOS.md`.
 
@@ -79,11 +79,11 @@ On 2026-12-09:
 1. A first-time visitor on a phone gets from opening the page to pressing "開始走" on a destination they chose, with the start left as it is, in at most 3 taps and without reading instructions. The time is recorded; the target is 30 seconds. The 30-second figure is an estimate. (O73, D7)
 2. 5 test walks on site: the prompt at each turn matches what the walker sees. This and the exit-name check are verified at the owner's next visit. Finishing the build does not depend on them. (O28)
 3. On the owner's phone, over the home network, the walk animation holds 30 frames per second or better in both views. The method, the fallbacks and the finish rule are under "Performance". (O28, O43, O58, O63, O105, O123)
-4. The owner watches 5 arrivals at a reachable shop, on site or off. It passes when at least 1 ends with one of the two stored answers (「在」 or 「不在」); 「我不在現場」 does not count. This is a smoke test and the owner's manual step, not a build requirement. It does not show that travellers will confirm unprompted. (O27, O38, O59)
+4. The owner watches 5 arrivals at a reachable shop, on site or off. It passes when at least 1 ends with one of the two stored answers (「在」 or 「不在」); 「我不在現場」 does not count. This is a smoke test and the owner's manual step, not a build requirement. It does not show that travellers will confirm unprompted. (O27, O38, O59) (Removed 2026-12-10 at the owner's request, with the 在/不在 question.)
 
 ## Requirements
 
-Names used below: piece B is the entry (one question instead of a form); piece A is the arrival panel, the records and the counter; piece C is walked paths and fog.
+Names used below: piece B is the entry (one question instead of a form); piece A is the arrival panel, the records and the counter; piece C is walked paths and fog. (The arrival question, the records, the counter, walked paths and fog: removed 2026-12-10 at the owner's request.)
 
 ### 1. Build order
 
@@ -122,7 +122,7 @@ Definitions used by every part:
 - "Far shop": a shop with `off_path_m` above 40. "Other-floor shop": a shop within 40 m whose floor differs from its `nearest_node`. An other-floor shop is treated like a far shop: no confirm answers and no fog. (O15, O46)
 - T is the number of reachable shops, computed from the data at load and not written into the code. With the 2026-12-03 dump T is 79. (O6, O46, D3)
 - Toilets are destinations only: no confirm answers, no fog, not counted in T, not in "店家圖鑑", not in the 找店 chip. (O16, O32)
-- One function answers "is this a shop" and one answers "is this shop reachable". The state drawing, the counter, the total, the arrival panel, the 找店 chip and the row order all use them; none repeats the test. (O107)
+- One function answers "is this a shop" and one answers "is this shop reachable". The state drawing, the counter, the total, the arrival panel, the 找店 chip and the row order all use them; none repeats the test. (O107) (The state drawing and the counter: removed 2026-12-10 at the owner's request.)
 
 Licence and privacy:
 
@@ -142,6 +142,8 @@ Licence and privacy:
 
 ### 4. Art direction "走過就上色"
 
+Removed 2026-12-10 at the owner's request: the walked floor colour, the flowers, and the grey and petal shop looks. Corridors and shop tokens are drawn plain.
+
 - Colours are CSS variables on `:root`. (O88)
 - Values: page `#fffdf7`; text `#33402c`; small text `#5f6857`; walls not yet walked `#f8f6ef` and `#f1eee6`; floor not yet walked `#efece3`; walked floor `#bfe6a6`; exit sign `#ffd23f` with dark text; main button and chosen chip `#2e7d32` with white text (the lighter green of the mock-up fails the contrast rule under white text). (O116)
 - The error box (`#ffe1dc` today) and the three floor-badge colours get no new value in O116 and stay as they are today. (O88)
@@ -157,8 +159,8 @@ Licence and privacy:
 
 - A shop of `data/umeda-underground.json` whose point is within 15 m of a flat corridor on its floor gets a front on that corridor's wall, on the side of the centre line its point is on: a pale panel under a band, both in the colour of the shop's kind, 4 m wide at most. Two fronts on one wall meet half-way and never overlap. A front left with less than 1.5 m of wall, the width of its sign, is no front: that shop keeps its token on a stem at its own point, so no two signs hang at one spot (review, 2026-12-09). A nearer wall hides a front; a front shows only on the face of the wall that looks into the corridor.
 - Measured on 2026-12-09: 102 of the 414 entries get a front (100 shops and 2 toilets), all on B1. 2 more are within 15 m but have no room for a sign beside their neighbours. 116 are 15 m to 40 m from a B1 corridor, 75 are farther, and 119 are on B2, where the data has no corridor long enough for a wall. The 256 mall guide shops and the 993 building-floor entries have no point, so they cannot get one. The 268 street shops are not drawn in first person, as before.
-- A front and the edge of its name board take the colour of the kind (`KIND`), never the colour that `OWN_ICON` keeps for one named chain. A front keeps its colour in every state; the token before it still shows the fog (section 14).
-- A name sign is the Japanese name as the data has it, dark on a white board, 12 to 18 px, with the romaji reading under a name written only in kana. It has text only within 30 m of the walker; the destination's sign always has text. A name wider than 24 units is cut with … (a kanji or kana counts 2).
+- A front and the edge of its name board take the colour of the kind (`KIND`), never the colour that `OWN_ICON` keeps for one named chain. A front keeps its colour in every state; the token before it still shows the fog (section 14). (The fog: removed 2026-12-10 at the owner's request; the token is drawn plain.)
+- A name sign is the Japanese name as the data has it, dark on a white board, 12 to 18 px, with the romaji reading under a name written only in kana. It has text only within 30 m of the walker; the destination's sign always has text. A name wider than 24 units is cut with … (a kanji or kana counts 2). (The romaji reading: removed 2026-12-10 at the owner's request.)
 - Signs get room in this order: the destination, then the nearest. A sign whose board would cover one already placed, sit under a nearer shop's icon, or cover an exit sign has no text until the walker is nearer; the destination's board gives way to no exit sign. The destination's board is painted after every sign and is not faded with distance, so no nearer sign covers it (QA, 2026-12-09: 2 to 3 signs were painted over it at 20 to 45 m). A board opens away from the middle of the view, so two shops that face each other both keep their text, and it stays inside the view.
 - The flat map and the view from above are unchanged. No data file, picture, dependency or setting was added. The credit line says the fronts are a sketch (店面是示意圖).
 - Draw time in headless Chromium at 375 by 812, 2 device pixels per CSS pixel, at the spot with the most shops ahead, with a one-pixel read-back after each draw: full-screen first person 1.6 ms before and 1.7 ms after (95th percentile at most 1.8 and 2.1); with the processor slowed 4 times, 6.6 to 6.8 ms before and 6.9 to 7.3 ms after (95th percentile at most 8.1 and 8.5). The budget is 33 ms. The reading on the owner's phone is still the owner's step (section 19).
@@ -192,7 +194,7 @@ On load: the start is "梅田駅 南改札付近", marked as a guess; there is n
 - The map is always north up, marked "北 ↑". 第一人稱 switches the home screen to the first-person view.
 - The step list scrolls in the panel. 開始走 still opens the walk view.
 
-**Shops a visitor can recognise (2026-12-08).** The owner asked how a visitor who does not read Japanese can recognise places, and chose: the kind's icon and a Chinese word for the kind on the map, and a romaji reading for a shop name written only in kana.
+**Shops a visitor can recognise (2026-12-08).** The owner asked how a visitor who does not read Japanese can recognise places, and chose: the kind's icon and a Chinese word for the kind on the map, and a romaji reading for a shop name written only in kana. (The romaji reading: removed 2026-12-10 at the owner's request. The icons and the Chinese kind word stay.)
 
 Measured in `data/` on 2026-12-08: 1,675 shop entries; 404 names are Latin letters only, 501 are kana only, 770 have kanji. 682 entries have a point on the flat map (414 underground, 268 on the street); the 993 building-floor entries are in lists only.
 
@@ -201,9 +203,9 @@ Measured in `data/` on 2026-12-08: 1,675 shop entries; 404 names are Latin lette
 - From 110 m across (the third press, 104 m) an icon also carries the Chinese word for its kind from `KIND_ZH`, under the icon, when no other label is in the way. The Japanese name stays above the icon and gets room first: it is what the sign says, and the icon already shows the kind. A word or a shop name is not drawn over an icon (tried: names drawn over icons hid the icons in a crowded alley). (Added 2026-12-08, reviews rv4 and rv5: the route is painted over the shop icons, and a shop name or kind word is not drawn over the route of the shown floor, across the route's full width.) In the densest B1 view the map now names 6 or 7 shops where it named 11 to 16 before; one more press of ＋ names 10.
 - The picked destination keeps its icon and its kind word at any zoom: on the home map the icon is the head of the red pin and the word sits under the pin's point, or over the 目的地 tag when the start's tag is in the way; in free walking the tapped shop keeps its icon, its ring and its word when the map is too wide to draw the other shops.
 - Every entry has an icon: 1,480 have their kind's own icon or one of the 10 hand-drawn subjects, and the other 195 keep the general shop bag. 1,671 have a kind word; the 4 of kind `yes` or `vacant` have none.
-- A name written only in kana (Latin letters, digits, ー, ・ and spaces may be mixed in) gets a reading in Latin letters, worked out in the page by `romaji()`: 500 of the 1,675 entries, 270 different names. (The count of 501 kana-only names includes 「S・Fle'」, which has no kana.) Names with kanji get none: there is no source for their readings yet (TODOS). Names in Latin letters need none.
-- The variant is Modified Hepburn with macrons, because the macron keeps ビル and ビール apart and one letter stands for one sound: ー is a macron, hiragana おう and おお are ō, ん is n (n' before a vowel or y), っ doubles the next consonant (tch before ch). A doubled う is written uu: the one case in the data, はなまるうどん, is two words. Hiragana, katakana and Latin runs are split by a space (ニューすしセンター is "nyū sushi sentā"). Known limit: は and へ are always ha and he.
-- The reading is small text under the Japanese name, which stays first and unchanged, because the visitor matches the name against the sign. It shows in the destination and start rows, on the top line ("到 {name}"), on the walk's destination line, in the arrival heading and in the shop rows of free walking. It is not drawn on the map. It is a reading, not an English name; the credit line says so. No name is translated. (Added 2026-12-08, review rv4: the reading is CSS alt text "", so a screen reader reads the Japanese name alone.)
+- A name written only in kana (Latin letters, digits, ー, ・ and spaces may be mixed in) gets a reading in Latin letters, worked out in the page by `romaji()`: 500 of the 1,675 entries, 270 different names. (The count of 501 kana-only names includes 「S・Fle'」, which has no kana.) Names with kanji get none: there is no source for their readings yet (TODOS). Names in Latin letters need none. (Removed 2026-12-10 at the owner's request: shop names show no reading.)
+- The variant is Modified Hepburn with macrons, because the macron keeps ビル and ビール apart and one letter stands for one sound: ー is a macron, hiragana おう and おお are ō, ん is n (n' before a vowel or y), っ doubles the next consonant (tch before ch). A doubled う is written uu: the one case in the data, はなまるうどん, is two words. Hiragana, katakana and Latin runs are split by a space (ニューすしセンター is "nyū sushi sentā"). Known limit: は and へ are always ha and he. (Removed 2026-12-10 at the owner's request: shop names show no reading.)
+- The reading is small text under the Japanese name, which stays first and unchanged, because the visitor matches the name against the sign. It shows in the destination and start rows, on the top line ("到 {name}"), on the walk's destination line, in the arrival heading and in the shop rows of free walking. It is not drawn on the map. It is a reading, not an English name; the credit line says so. No name is translated. (Added 2026-12-08, review rv4: the reading is CSS alt text "", so a screen reader reads the Japanese name alone.) (Removed 2026-12-10 at the owner's request: shop names show no reading.)
 - Render time, 375 by 812 at 2 device pixels per CSS pixel on the desktop, densest B1 and street views at 156, 104 and 69 m across: the page's own drawing calls take 0.1 to 0.3 ms before and after. With the pixels read back after each draw, which forces the picture to be made at once: 0.6 to 1.0 ms before, 3.6 to 5.3 ms after (95th percentile 6.3 ms); with the processor slowed 4 times, 3.2 to 4.3 ms before and 13.1 to 17.0 ms after (95th percentile 19.4 ms). The budget is 33 ms. The cost is one picture per icon, as in the first-person view. The reading on the owner's phone is still the owner's step (section 19).
 - No logo, brand colour, outside image, font or icon set was added, and no data file or network request.
 
@@ -219,11 +221,11 @@ Shown from "開始走" until the layout is ended by a change (section 11). From 
 4. "上一段", the play button and "下一段", each 48 px high.
 5. The look buttons.
 6. The slider.
-6a. Added 2026-12-08, under "從這裡自由逛": 看附近街景, 拍這裡 and one line about manners; a stored picture of the place is drawn over the top left corner of the view. (O124 to O127)
+6a. Added 2026-12-08, under "從這裡自由逛": 看附近街景, 拍這裡 and one line about manners; a stored picture of the place is drawn over the top left corner of the view. (O124 to O127) (Removed 2026-12-10 at the owner's request.)
 7. The arrival panel when it is open. It is a block under the slider, not a layer over the view. (O79)
 8. The step list.
-9. The counter "店家圖鑑 n / T", only when n is 1 or more. (O82)
-10. The records disclosure, above the credit line. (O83)
+9. The counter "店家圖鑑 n / T", only when n is 1 or more. (O82) (Removed 2026-12-10 at the owner's request.)
+10. The records disclosure, above the credit line. (O83) (Removed 2026-12-10 at the owner's request.)
 11. The credit line.
 
 Check: at 375 by 553 CSS px the view, the prompt bar and the three walk buttons are inside the viewport. (O70)
@@ -237,12 +239,12 @@ Both layouts:
 ### 7. Prompt bar and announcements
 
 - While the data loads the prompt bar reads "載入地圖中…". (O72)
-- Plan layout: the floor badge and "你想去哪？在下面選" while no destination is picked (no route is set on load since 2026-12-08); otherwise the floor badge and "到 {destination name}". No turn instruction. (O72, D6) With no start: "先選出發地" and no floor badge. (Added 2026-12-08: a destination name written only in kana has its romaji reading in small text under it.)
+- Plan layout: the floor badge and "你想去哪？在下面選" while no destination is picked (no route is set on load since 2026-12-08); otherwise the floor badge and "到 {destination name}". No turn instruction. (O72, D6) With no start: "先選出發地" and no floor badge. (Added 2026-12-08: a destination name written only in kana has its romaji reading in small text under it.) (The romaji reading: removed 2026-12-10 at the owner's request.)
 - Walk layout: the floor badge and the turn instruction as today. (O72)
 - The floor badge is the existing `.floor` element with its colour per floor (B1, B2, 地面). It is shown in both layouts. No floor is written as a text prefix. (O72)
 - `#hud` has no `aria-live`. A visually hidden live region holds the announced string. (O42)
 - The announced string is the action plus the landmark, with no distance, no "現在" and no floor prefix, for example "左轉（出口6-71）", "下樓梯到 B2", "到達". It is rewritten only when it differs from the last announced string. (O12, O26, O52)
-- "已記下。", "已複製" and the no-match sentence are also written to the hidden live region. (O93)
+- "已記下。", "已複製" and the no-match sentence are also written to the hidden live region. (O93) ("已記下。" and "已複製": removed 2026-12-10 at the owner's request, with the answers and the copy button.)
 
 ### 8. Destination picker
 
@@ -273,7 +275,7 @@ The chips, in this order, 出口 first: (O22, D4)
 The result rows:
 
 - They appear under the chips when a chip is chosen or the field holds text. (O75)
-- Each row is a `button` at least 44 px high with the place's token icon, the name, the floor badge and the reach note if any. (O75, O93, O117) (Changed 2026-12-07: a shop or toilet row also shows its Chinese kind word after the name when its kind has one. The shop lines of free walking show it too.) (Changed 2026-12-08: the row of a building or station floor that has other names shows the first of them after the name, in the same small grey text: the row LUCUA finds shows ルクア大阪. It is the first name whichever one was typed.) (Added 2026-12-08: a name written only in kana has its romaji reading in small text under it, in these rows and in the shop lines of free walking. The filter does not search the reading.)
+- Each row is a `button` at least 44 px high with the place's token icon, the name, the floor badge and the reach note if any. (O75, O93, O117) (Changed 2026-12-07: a shop or toilet row also shows its Chinese kind word after the name when its kind has one. The shop lines of free walking show it too.) (Changed 2026-12-08: the row of a building or station floor that has other names shows the first of them after the name, in the same small grey text: the row LUCUA finds shows ルクア大阪. It is the first name whichever one was typed.) (Added 2026-12-08: a name written only in kana has its romaji reading in small text under it, in these rows and in the shop lines of free walking. The filter does not search the reading.) (The romaji reading: removed 2026-12-10 at the owner's request.)
 - Order: reachable shops, toilets, exits and stations first, then the others. Inside each group, the page's existing name order (`byName`). (O75, O113) (Changed 2026-12-09: inside each group, zone rows (the floors of a building, mall or station) come first, then OpenStreetMap shop rows, then mall guide shop rows, each in `byName` order. A shop row's label holds its zone's name, so typing a mall's or building's name still shows the zone inside the 30 rows.) (Changed 2026-12-09: shop rows from a store's official floor guide, the entries with `url` in `data/umeda-buildings.json`, sort with the mall guide shop rows, after the OpenStreetMap shop rows.)
 - At most 30 rows. When more match, a last line says "還有 N 個，再打幾個字". (O75)
 - Choosing a row puts its label in the field, closes the list and draws the route. (O75)
@@ -331,6 +333,8 @@ Reduced motion:
 
 ### 12. Arrival panel
 
+Removed 2026-12-10 at the owner's request: the 在/不在 question, its answers and their messages, and the romaji reading under the heading. A reachable shop's panel now shows its token, the heading, the 到了 sentence and "關閉". The rest of this section is the removed design, kept for history.
+
 Opening and closing:
 
 - Arrival has one entry and one exit. `arrive()` is called from exactly three places: the end of the walk animation, "下一段" reaching the end, and the slider's `change` event at the end. The panel does not open while the slider is being dragged. (O81, O101)
@@ -368,6 +372,8 @@ A layout change moves focus only as said for "換個目的地" and "改". (O93)
 
 ### 13. Records
 
+Removed 2026-12-10 at the owner's request: the confirm records, the counter and the records disclosure. The page stores no records. The rest of this section is the removed design, kept for history.
+
 Confirm records:
 
 - localStorage key `umeda.confirm.v1`. (O5)
@@ -397,6 +403,8 @@ Records disclosure:
 
 ### 14. Walked paths and fog
 
+Removed 2026-12-10 at the owner's request: walked paths and the fog. Every corridor and shop token is drawn plain. The rest of this section is the removed design, kept for history.
+
 Walked paths: (O118)
 
 - A path segment counts as walked when the walk position has passed its far end with the play button or "下一段". Dragging the slider does not count.
@@ -420,7 +428,7 @@ Fog: (O2, O15, O95, O119)
 - A button at the corner of the view switches between "第一人稱" and "俯視". First-person is the view on load. (Changed 2026-12-08: this holds for the walk view, which opens in first person. The home screen and free walking open on the flat map, and there the button switches between "第一人稱" and "地圖". On the home screen it is hidden while there is no route and the map is shown.)
 - The view from above is drawn on the same canvas from the same data.
 - It shows the current floor only, tilted, with the direction of travel pointing up and the walker's position at the lower middle.
-- It draws: corridors in the walked and not-yet-walked colours; the route as a line; the walker as a marker; tokens for the shops and exits near the walker; stairs and escalators marked; the floor badge.
+- It draws: corridors in the walked and not-yet-walked colours; the route as a line; the walker as a marker; tokens for the shops and exits near the walker; stairs and escalators marked; the floor badge. (The walked colour: removed 2026-12-10 at the owner's request.)
 - The prompt bar, the walk buttons and the slider work the same in both views.
 
 ### 16. Loading and errors
@@ -440,9 +448,9 @@ Fog: (O2, O15, O95, O119)
 
 - The existing `selfCheck()` function runs on page load. All checks go through one `check(condition, message)` that logs to the console and sets a flag. No other assertion call is used. (O24, O108)
 - When the flag is set the credit line at the bottom of the page shows "自我檢查沒過". The page still runs. (O24, O69, O108)
-- `selfCheck()` uses the storage key `umeda.confirm.selfcheck` and removes it afterwards. It never reads or writes `umeda.confirm.v1`. (O45)
+- `selfCheck()` uses the storage key `umeda.confirm.selfcheck` and removes it afterwards. It never reads or writes `umeda.confirm.v1`. (O45) (Removed 2026-12-10 at the owner's request, with the records.)
 - The storage and drawing checks run after the data has loaded and use made-up shop objects, not real shops. (O53)
-- Every pull request and every push to `main` runs the route checks (`tools/zone_routes.js`, `tools/zone_reach.js`) and `tools/page_check.mjs`. It waits for the deferred screen checks and fails on `checkFailed`, a tally error, a console error, a failed load other than `api/answers`, or a skipped screen-check run. `tools/page_check.test.mjs` tests page_check itself (added 2026-12-09). `tools/sw_check.test.mjs` and `tools/sw_browser.test.mjs` check the offline copy (added 2026-12-09, see "Offline copy").
+- Every pull request and every push to `main` runs the route checks (`tools/zone_routes.js`, `tools/zone_reach.js`) and `tools/page_check.mjs`. It waits for the deferred screen checks and fails on `checkFailed`, a tally error, a console error, any failed load, or a skipped screen-check run. `tools/page_check.test.mjs` tests page_check itself (added 2026-12-09). `tools/sw_check.test.mjs` and `tools/sw_browser.test.mjs` check the offline copy (added 2026-12-09, see "Offline copy").
 
 Each of these has a check:
 
@@ -456,16 +464,16 @@ Each of these has a check:
 - Mall guide shops (added 2026-12-08): a zone's own shops join its building shops on its floor, or stand alone when the building has none there; after load, every guide shop has a kind word and is either a place in its zone with a route and its mall section, found by typing its name among that zone's rows, or stood for by an OpenStreetMap shop of the same name in that zone and floor (one for one); the home panel's credit line carries the mall shop-guide credit when the zones file has one. The after-load guide check is skipped when the zone or buildings file did not load.
 - Floor-guide shops (added 2026-12-09): after load, every shop with `url` in the buildings file is a place, has the guide's heading (`category`), a read date (`seen`) and a kind word, and is found by its name and by its kind word; it tests nothing when the zone or buildings file did not load. In the screen checks, with made-up shops standing in for a zone's list, the note under the zone's shop lines names where the list came from (OpenStreetMap, the official guide, or both), and a zone with no shop has no note.
 - Label uniqueness: after the labels are built, no two places in one list share a label. (O99)
-- Records: a round trip; a corrupt value; a valid JSON value that is not a plain object; an entry that is not an own property, not a plain object, or has another `answer`; the local date; a write that throws; an availability test that fails. All with the self-check key. (O5, O34, O102, O108)
-- Orphan records and 「不在」 records are not counted. (O17, O108)
-- Drawing: two made-up shops of the same kind, one with a 「在」 record; only that one is drawn as confirmed, and the drawing changes right after a record is written. The destination is never drawn as unconfirmed. (O2, O39, O95)
+- Records: a round trip; a corrupt value; a valid JSON value that is not a plain object; an entry that is not an own property, not a plain object, or has another `answer`; the local date; a write that throws; an availability test that fails. All with the self-check key. (O5, O34, O102, O108) (Removed 2026-12-10 at the owner's request.)
+- Orphan records and 「不在」 records are not counted. (O17, O108) (Removed 2026-12-10 at the owner's request.)
+- Drawing: two made-up shops of the same kind, one with a 「在」 record; only that one is drawn as confirmed, and the drawing changes right after a record is written. The destination is never drawn as unconfirmed. (O2, O39, O95) (Removed 2026-12-10 at the owner's request.)
 - The four labels of the play button. (O71, O108)
 - The default destination: when it is missing from the data, the fallback is used and reported. (O108, O114) (Removed 2026-12-08 with the default destination. The check now asserts that the first screen is the home map round the guessed start, with no destination and no route.)
 - The home map (added 2026-12-08): a picked route fits inside the map clear of the buttons, and again after a turn of the phone, and when the home panel changes height while the map still shows the fit; a map the player has moved is left alone when the panel changes height or when only the window's height changes (a keyboard opening); a tap on a corridor line or a 定位我 reading moves the start, and a reading that lands after a change of screen, a second press or a hand-set start does not; a tap on the prompt bar is not a map tap on the home screen, while free walking still takes it; the home screen shows neither 指南針 nor the map's own 定位我; a start with no map point says so on the "你在" line, and a destination with none in the summary line; the screen checks run only while the player has not acted since load, and hand the screen back as they found it.
-- Shops a visitor can recognise (added 2026-12-08): a table of names and their readings, with a name with kanji, one without kana and one with an unknown kana getting none; a row carries the reading on the name, the style rule draws it, and a reused element drops an old one; the flat map draws icons with kind words after three presses of ＋ (104 m across), icons alone after two (156 m) and no shop at 200 m, and writes a shop's name by its icon; a picked shop shows its icon and word on the wide home map and its reading on the top line and the arrival heading, and a shop tapped in free walking keeps all three. (Added 2026-12-08, reviews rv4 and rv5: in the six most crowded views with a route, at three presses of ＋, the shop icons are painted under the route, no icon sits under a station, building or exit name, and no shop name or kind word covers the route's full width; the stylesheet gives the reading CSS alt text "".) (Added 2026-12-08: at 80 m across, a picked shop on the home map is drawn once, as the pin head, with no map icon or dot under its pin, and no station, building or exit name or red tag sits on the pin head; a shop tapped in free walking is drawn once, one icon and no dot; the home panel's credit line says the small Latin text is the kana reading, not an English name.)
-- Walked paths: a walked edge is stored once and survives a reload; a corrupt `umeda.walked.v1` is treated as empty; the flower rule gives the same result for the same edge id. (O122)
-- The real place (added 2026-12-08): the street link's form, coordinates and heading; which place the link and the photo belong to; the 64 px rule; a picture stored, read, replaced and deleted in a made-up store, never `umeda.shots.v1`; a full or missing store; the block shows in the walk and in free walking only; 刪掉 taken and refused by a made-up store; a message about another place; a playing walk stopped by 刪掉照片; made-up canvas pixels. (O124 to O128)
-- Shop fronts (added 2026-12-09), with made-up corridors, shops and names: which side of a corridor a shop's front is on, and that the camera agrees from both directions; no front past 15 m, on another floor, on stairs, or beyond a wall's end by more than 15 m; fronts on one wall never overlap and stay inside the wall; a sign has no text past 30 m unless it is the destination, has the reading under a kana-only name, and a long name is cut; a sign that would cover a nearer one has no text, a board stays inside the view, and two shops that face each other both keep their text; a front takes the colour of the kind, not of a named chain. A front with no room for its sign is no front (three shops at one spot, and one squeezed to 1.4 m). After load, as a rule and not a count: no front in the live data is narrower than its sign, sits on another floor than its shop, or overlaps its neighbour. (Added 2026-12-10, ship review: with made-up corridors, a wall and its front begin 3 m after a junction at the corridor's start and at the node itself on a bend, and a shop beside a corridor too short for a wall takes its front on the next corridor's wall; after load, the live data has at least one front, and each shop's sign and its wall panel are the same front; in the deferred screen checks, on up to 4 walks to a shop that has a front, the first-person frame writes the destination's name board after every other sign, and the same place seen from above writes no shop's name but the destination's.) (Added 2026-12-10: those two checks fail when they read no walk, that is when none of the first 12 shops with a front has its sign ahead on its route, so a data change cannot switch them off without a failure.)
+- Shops a visitor can recognise (added 2026-12-08): a table of names and their readings, with a name with kanji, one without kana and one with an unknown kana getting none; a row carries the reading on the name, the style rule draws it, and a reused element drops an old one; the flat map draws icons with kind words after three presses of ＋ (104 m across), icons alone after two (156 m) and no shop at 200 m, and writes a shop's name by its icon; a picked shop shows its icon and word on the wide home map and its reading on the top line and the arrival heading, and a shop tapped in free walking keeps all three. (Added 2026-12-08, reviews rv4 and rv5: in the six most crowded views with a route, at three presses of ＋, the shop icons are painted under the route, no icon sits under a station, building or exit name, and no shop name or kind word covers the route's full width; the stylesheet gives the reading CSS alt text "".) (Added 2026-12-08: at 80 m across, a picked shop on the home map is drawn once, as the pin head, with no map icon or dot under its pin, and no station, building or exit name or red tag sits on the pin head; a shop tapped in free walking is drawn once, one icon and no dot; the home panel's credit line says the small Latin text is the kana reading, not an English name.) (The reading checks: removed 2026-12-10 at the owner's request.)
+- Walked paths: a walked edge is stored once and survives a reload; a corrupt `umeda.walked.v1` is treated as empty; the flower rule gives the same result for the same edge id. (O122) (Removed 2026-12-10 at the owner's request.)
+- The real place (added 2026-12-08): the street link's form, coordinates and heading; which place the link and the photo belong to; the 64 px rule; a picture stored, read, replaced and deleted in a made-up store, never `umeda.shots.v1`; a full or missing store; the block shows in the walk and in free walking only; 刪掉 taken and refused by a made-up store; a message about another place; a playing walk stopped by 刪掉照片; made-up canvas pixels. (O124 to O128) (Removed 2026-12-10 at the owner's request.)
+- Shop fronts (added 2026-12-09), with made-up corridors, shops and names: which side of a corridor a shop's front is on, and that the camera agrees from both directions; no front past 15 m, on another floor, on stairs, or beyond a wall's end by more than 15 m; fronts on one wall never overlap and stay inside the wall; a sign has no text past 30 m unless it is the destination, has the reading under a kana-only name (removed 2026-12-10 at the owner's request), and a long name is cut; a sign that would cover a nearer one has no text, a board stays inside the view, and two shops that face each other both keep their text; a front takes the colour of the kind, not of a named chain. A front with no room for its sign is no front (three shops at one spot, and one squeezed to 1.4 m). After load, as a rule and not a count: no front in the live data is narrower than its sign, sits on another floor than its shop, or overlaps its neighbour. (Added 2026-12-10, ship review: with made-up corridors, a wall and its front begin 3 m after a junction at the corridor's start and at the node itself on a bend, and a shop beside a corridor too short for a wall takes its front on the next corridor's wall; after load, the live data has at least one front, and each shop's sign and its wall panel are the same front; in the deferred screen checks, on up to 4 walks to a shop that has a front, the first-person frame writes the destination's name board after every other sign, and the same place seen from above writes no shop's name but the destination's.) (Added 2026-12-10: those two checks fail when they read no walk, that is when none of the first 12 shops with a front has its sign ahead on its route, so a data change cannot switch them off without a failure.)
 - Regression check for the rewritten `nextMove`: for a made-up route of three points with one left turn and a landmark, the prompt text equals today's strings: "N 公尺後左轉（mark）", "現在左轉（mark）" within 4 metres, "直走 N 公尺到達", "到了". (O68, O108)
 
 ### 19. Performance
@@ -474,7 +482,7 @@ Each of these has a check:
 - The frame rate is measured in both views. (O123)
 - The reading on the owner's phone, over the home network, is the owner's manual step. It names the phone model and notes whether the phone's low-power mode was on. (O28, O58, O63, O105)
 - A second reading is taken on the desktop with the browser's CPU throttle at 4 times slower. (O63)
-- Fallbacks when the owner's phone is under 30 frames per second. If shadows or flowers are the cause: shadows go first, then flowers. (O123) Otherwise: first cap the pixel ratio at 1, then draw only the 40 nearest signs. (O28)
+- Fallbacks when the owner's phone is under 30 frames per second. If shadows or flowers are the cause: shadows go first, then flowers. (O123) Otherwise: first cap the pixel ratio at 1, then draw only the 40 nearest signs. (O28) (The flowers: removed 2026-12-10 at the owner's request.)
 - If every fallback still gives under 30, the build is not finished: the number is reported to the owner, who decides. (O43)
 - The build is "finished, pending the owner's reading" when everything else passes. (O58)
 
@@ -482,11 +490,11 @@ Each of these has a check:
 
 Phone, at home (owner):
 
-- The page is served over plain http, so the text-area form of the copy button is the main path there and is the form that gets tested. (O29)
+- The page is served over plain http, so the text-area form of the copy button is the main path there and is the form that gets tested. (O29) (The copy button: removed 2026-12-10 at the owner's request.)
 - With the on-screen keyboard open after typing in the destination field, at least one result row is visible. (O106)
 - The frame-rate reading in both views, with the phone model and the low-power state. (O58, O63, O105, O123)
 - Success criterion 1: taps and time. (O73)
-- Success criterion 4: 5 watched arrivals. (O59)
+- Success criterion 4: 5 watched arrivals. (O59) (Removed 2026-12-10 at the owner's request.)
 
 Desktop (owner or one `/qa` pass):
 
@@ -1707,6 +1715,8 @@ The owner answered every gate item (UC1 lift the gate and build everything; UC2 
 
 ### Owner addition (2026-12-08): the real place
 
+Removed 2026-12-10 at the owner's request: 看附近街景, 拍這裡 and the stored pictures. The rest of this section is the removed design, kept for history.
+
 The owner wants to understand the map faster while travelling. In the end players photograph the real scene and the photos become pixel pictures for everyone; this step is only the part that needs no server: a link out, and a photo that stays on the phone. The owner is the first player, on 2026-12-19. These lines have not been through a plan review.
 
 - O124 Where. The walk and free walking only, not the home screen. The place is the corridor node the walker stands on in free walking, or the route point nearest the walk position; a zone with no corridors has no node, so it shows neither part. In the walk the block sits under "從這裡自由逛"; in free walking it sits under the row of links, in the part of the panel that is always in sight.
@@ -1754,4 +1764,4 @@ Not yet recorded: the coverage numbers at the cutoff and a before figure for sou
 
 ## Offline copy (2026-12-09)
 
-`sw.js` saves `index.html` and the five data files as one set at install, fetched past the browser's HTTP cache, under the cache `umeda-<version>`, and answers them from that set with no network wait. A file outside the set (`api/answers`), a POST, or another host goes to the network. `tools/deploy.sh` writes the version into the deployed copy of `sw.js`: the first 12 characters of a SHA-256 over `index.html`, `sw.js` and the data files, so a changed deploy always has a new cache name and the repo copy needs no edit. A new worker installs the whole new set and then waits until every open page has sent it `take-over` (`skipWaiting`, then `clients.claim`), and it deletes the older `umeda-` caches. A page sends `take-over` once it has read all its data, or when its data failed to load or its main script threw, so a fixed deploy is never held behind a broken one; it sends it again when its tab comes back to the front. Taking over earlier could hand a page that is still loading the page of one deploy and the data of the next. A page that is open keeps what it already loaded, and the next open gets the new set. The repo copy keeps the version `unstamped` and then leaves every request to the network, so a page edited on localhost is never hidden by a saved copy. `tools/sw_check.test.mjs` runs `sw.js` against a fake cache and network; `tools/sw_browser.test.mjs` opens the page in headless Chromium across two deploys (two open tabs hand over, an offline open gets the new set, a failed load or a throwing main script still lets a fixed deploy take over, and the page runs with no service worker); `tools/zone_reach.js` checks that `sw.js`, `deploy.sh` and the page list the same data files.
+`sw.js` saves `index.html` and the five data files as one set at install, fetched past the browser's HTTP cache, under the cache `umeda-<version>`, and answers them from that set with no network wait. A file outside the set, a POST, or another host goes to the network. `tools/deploy.sh` writes the version into the deployed copy of `sw.js`: the first 12 characters of a SHA-256 over `index.html`, `sw.js` and the data files, so a changed deploy always has a new cache name and the repo copy needs no edit. A new worker installs the whole new set and then waits until every open page has sent it `take-over` (`skipWaiting`, then `clients.claim`), and it deletes the older `umeda-` caches. A page sends `take-over` once it has read all its data, or when its data failed to load or its main script threw, so a fixed deploy is never held behind a broken one; it sends it again when its tab comes back to the front. Taking over earlier could hand a page that is still loading the page of one deploy and the data of the next. A page that is open keeps what it already loaded, and the next open gets the new set. The repo copy keeps the version `unstamped` and then leaves every request to the network, so a page edited on localhost is never hidden by a saved copy. `tools/sw_check.test.mjs` runs `sw.js` against a fake cache and network; `tools/sw_browser.test.mjs` opens the page in headless Chromium across two deploys (two open tabs hand over, an offline open gets the new set, a failed load or a throwing main script still lets a fixed deploy take over, and the page runs with no service worker); `tools/zone_reach.js` checks that `sw.js`, `deploy.sh` and the page list the same data files.

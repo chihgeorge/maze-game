@@ -1,7 +1,7 @@
 // Opens index.html in headless Chromium and fails when the page's own self-check fails.
 // Run from the repo root: node tools/page_check.mjs  (needs: npm i --no-save playwright && npx playwright install chromium)
 // It serves the repo on a local port, waits for begin()'s deferred screen checks (screenChecksRan), then reads
-// checkFailed, tally() and console errors. api/answers is not served here, so the page runs without shared answers.
+// checkFailed, tally() and console errors.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -28,9 +28,9 @@ page.on('console', m => {
   if (m.type() === 'warning' && /screen checks were skipped/.test(m.text())) errors.push(m.text());  // screenChecksRan is set on a skip too
 });
 page.on('pageerror', e => errors.push('uncaught: ' + e.message));
-const missing = [];  // every failed load except api/answers: a missing data file would make the page skip the checks that need it
-page.on('response', r => { if (r.status() >= 400 && !new URL(r.url()).pathname.endsWith('/api/answers')) missing.push(`${r.status()} ${r.url()}`); });
-page.on('requestfailed', r => { if (!new URL(r.url()).pathname.endsWith('/api/answers')) missing.push(`${r.failure()?.errorText ?? 'failed'} ${r.url()}`); });  // a network-level failure has no response
+const missing = [];  // every failed load: a missing data file would make the page skip the checks that need it
+page.on('response', r => { if (r.status() >= 400) missing.push(`${r.status()} ${r.url()}`); });
+page.on('requestfailed', r => missing.push(`${r.failure()?.errorText ?? 'failed'} ${r.url()}`));  // a network-level failure has no response
 let result;
 try {
   await page.goto(url);

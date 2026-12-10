@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, chmodSync, cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -99,11 +99,11 @@ test('other hosts, POSTs, api/answers and an unstamped copy go to the network', 
   assert.equal(await local.get('index.html'), null, 'the unstamped repo copy leaves every request to the network');
 });
 
-// Value: protects=every changed deploy gets a new cache name, so phones fetch the new set, and an unchanged redeploy keeps the saved one; fails_when=deploy.sh leaves index.html, sw.js or a data file out of the hash, or stops stamping the deployed sw.js; why_new=stamp() above only reads the sed line, nothing ran deploy.sh; seam=none; no_claim=the Vercel upload (a fake vercel on PATH stands in)
+// Value: protects=every changed deploy gets a new cache name, so phones fetch the new set, and an unchanged redeploy keeps the saved one; fails_when=deploy.sh leaves index.html, sw.js or a data file out of the hash, or stops stamping the deployed sw.js; extended: fails_when deploy.sh stops deleting an api/ folder an older deploy left (its function would go live again); why_new=stamp() above only reads the sed line, nothing ran deploy.sh; seam=none; no_claim=the Vercel upload (a fake vercel on PATH stands in)
 test('deploy.sh stamps a new version whenever the page, sw.js or a data file changes', () => {
   const dir = mkdtempSync(join(tmpdir(), 'deploy-check-')), data = files.filter(f => f.startsWith('data/'));
   try {
-    for (const f of ['index.html', 'sw.js', 'package.json', 'api/answers.mjs', 'tools/deploy.sh', ...data]) cpSync(join(repo, f), join(dir, f));
+    for (const f of ['index.html', 'sw.js', 'package.json', 'tools/deploy.sh', ...data]) cpSync(join(repo, f), join(dir, f));
     mkdirSync(join(dir, 'bin'));
     writeFileSync(join(dir, 'bin', 'vercel'), '#!/bin/sh\nexit 0\n'); chmodSync(join(dir, 'bin', 'vercel'), 0o755);
     // PATH holds only the fake vercel and the system tools, so the real vercel can never run from here
@@ -115,7 +115,10 @@ test('deploy.sh stamps a new version whenever the page, sw.js or a data file cha
       assert.equal(out, readFileSync(join(dir, 'sw.js'), 'utf8').replace("VERSION = 'unstamped'", `VERSION = '${v}'`), 'only the version changes in the deployed sw.js');
       return v;
     };
+    const site = join(dir, '.site', 'umeda-underground');
+    mkdirSync(join(site, 'api'), { recursive: true }); writeFileSync(join(site, 'api', 'answers.mjs'), '');  // left by an older deploy
     let v = deploy();
+    assert.deepEqual(readdirSync(site).sort(), ['data', 'index.html', 'package.json', 'sw.js'], 'the deployed folder holds only the page, sw.js, package.json and data/: an old api/ function is gone');
     assert.equal(deploy(), v, 'the same files give the same version');
     for (const f of ['index.html', 'sw.js', ...data]) {
       appendFileSync(join(dir, f), '\n');
