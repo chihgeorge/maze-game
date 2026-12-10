@@ -7304,6 +7304,127 @@
     "-1": [
      {
       "name": {
+       "ja": "551蓬莱",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 551蓬莱",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "CASANEO（カサネオ）",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 CASANEO（カサネオ）",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "R.L ワッフルケーキ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 R.L ワッフルケーキ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "RF1",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 RF1",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "いとはん",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 いとはん",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "おこわ田吾作",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 おこわ田吾作",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "おさつどきっ",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 おさつどきっ",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "かつくら",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 かつくら",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "くら吉",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 くら吉",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "すし萬",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 すし萬",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "たねや",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 たねや",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
        "ja": "たねや茶屋",
        "zh-Hant": ""
       },
@@ -7312,11 +7433,1452 @@
      },
      {
       "name": {
+       "ja": "とらや",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 とらや",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "とり山卯吉",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 とり山卯吉",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "なだ万",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 なだ万",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ねんりん家",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ねんりん家",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ふくのたね",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ふくのたね",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "まつおか",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 まつおか",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "まめ新",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 まめ新",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "やきとり鳥芳",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 やきとり鳥芳",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "アイズデリ（伊藤ハム）",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 アイズデリ（伊藤ハム）",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "アトリエうかい サンティール",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 アトリエうかい サンティール",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "アンティカイタリアーナ（チーズ＆生ハム）",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 アンティカイタリアーナ（チーズ＆生ハム）",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "アンデルセン",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 アンデルセン",
+      "category": "パン",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "アンドグーテ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 アンドグーテ",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "アンリ・シャルパンティエ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 アンリ・シャルパンティエ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ア・ラ・カンパーニュ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ア・ラ・カンパーニュ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "カゴメ グリーンズ キャッチ ザ レインボー",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 カゴメ グリーンズ キャッチ ザ レインボー",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "カフェタナカ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 カフェタナカ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "カレーパンノヒ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 カレーパンノヒ",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ガストロノミ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ガストロノミ",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "グッド ニュース グリーナブル",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 グッド ニュース グリーナブル",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "グラマシーニューヨーク",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 グラマシーニューヨーク",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "グラモウディーズ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 グラモウディーズ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "グランカルビー",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 グランカルビー",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ケントハウス",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ケントハウス",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "コメマリ",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 コメマリ",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "コロッケのいろは",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 コロッケのいろは",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "コロロ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 コロロ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "コーヒーギャラリーヒロ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 コーヒーギャラリーヒロ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ゴディバ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ゴディバ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ゴンチャロフ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ゴンチャロフ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "サラパラ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 サラパラ",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "サントノーレ",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 サントノーレ",
+      "category": "パン",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ザ・キャラメルクラウン",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ザ・キャラメルクラウン",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ザ・テイラー",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ザ・テイラー",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "シュガーバターの木",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 シュガーバターの木",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "シーキューブ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 シーキューブ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ジーズメニュー",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ジーズメニュー",
+      "category": "洋惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "スープストックトーキョー",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 スープストックトーキョー",
+      "category": "洋惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "タネビッツ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 タネビッツ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "タルティン",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 タルティン",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "チキンデリ トリヨシ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 チキンデリ トリヨシ",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "チューリップローズ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 チューリップローズ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "チーズガーデン",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 チーズガーデン",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "デニッシュハート",
+       "zh-Hant": ""
+      },
+      "kind": "bakery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 デニッシュハート",
+      "category": "パン",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "デメル",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 デメル",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "トアロード･デリカテッセン",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 トアロード･デリカテッセン",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ネスプレッソ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ネスプレッソ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ハッチ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ハッチ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ハッピーターンズ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ハッピーターンズ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "バトンドール",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 バトンドール",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "バビ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 バビ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "パリヤ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 パリヤ",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ヒビカ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ヒビカ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ビスキュイテリエ ブルトンヌ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ビスキュイテリエ ブルトンヌ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "フォション",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 フォション",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "フリュテリー果坊",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 フリュテリー果坊",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "フーシェ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 フーシェ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ブールミッシュ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ブールミッシュ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ベルアメール",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ベルアメール",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "マサヒコ オズミ パリ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 マサヒコ オズミ パリ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "マツサカビーフワッツ",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 マツサカビーフワッツ",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "マリアージュ フレール",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 マリアージュ フレール",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ムレスナティーハウス",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ムレスナティーハウス",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "メリー",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 メリー",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "モロゾフ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 モロゾフ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "モンシェール",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 モンシェール",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "モンロワール",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 モンロワール",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ユーハイム",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ユーハイム",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ヨックモック",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ヨックモック",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ラ・メゾン・デュ・ショコラ",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ラ・メゾン・デュ・ショコラ",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "ロダス",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ロダス",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "一心堂",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 一心堂",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "三田屋",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 三田屋",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "両口屋是清",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 両口屋是清",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "中村藤吉本店",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 中村藤吉本店",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "中田屋",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 中田屋",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "五十鈴茶屋",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 五十鈴茶屋",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "五感",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 五感",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "京煎堂",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 京煎堂",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "仙太郎",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 仙太郎",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "共楽堂",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 共楽堂",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "利久ぷらすキッチン",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 利久ぷらすキッチン",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "北野坂",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 北野坂",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "双樹",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 双樹",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "古市庵",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 古市庵",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "叶匠壽庵",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 叶匠壽庵",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "和さいの国",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 和さいの国",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "四季の折詰 徳（のり）",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 四季の折詰 徳（のり）",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "四陸",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 四陸",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "地雷也",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 地雷也",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "大寅",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 大寅",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "大阪王",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 大阪王",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
        "ja": "大阪阪急内郵便局",
        "zh-Hant": ""
       },
       "kind": "post_office",
       "source": "OpenStreetMap node 1422991187"
+     },
+     {
+      "name": {
+       "ja": "妻家房",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 妻家房",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "小布施堂",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 小布施堂",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "嶋屋",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 嶋屋",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "心亭",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 心亭",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "新宿高野",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 新宿高野",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "本高砂屋",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 本高砂屋",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "柿の葉すし本舗たなか",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 柿の葉すし本舗たなか",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "柿千",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 柿千",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "桂新堂",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 桂新堂",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "梅の花",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 梅の花",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "満月",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 満月",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "牛めし つの田",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 牛めし つの田",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "珍々堂",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 珍々堂",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "琥珀糖Okada",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 琥珀糖Okada",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "百椀",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 百椀",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "神戸風月堂",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 神戸風月堂",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "緑寿庵清水",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 緑寿庵清水",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "美濃吉",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 美濃吉",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "萩月",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 萩月",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "融合",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 融合",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "豆狸",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 豆狸",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "赤福",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 赤福",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "足立音衛門",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 足立音衛門",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "辻利兵衛本店",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 辻利兵衛本店",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "銀座アスター",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 銀座アスター",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "銀座ハゲ天",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 銀座ハゲ天",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "銀閣寺大西",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 銀閣寺大西",
+      "category": "惣菜・弁当",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "鎌倉紅谷",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 鎌倉紅谷",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "風雅",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 風雅",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "魚やの鮨 北辰",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 魚やの鮨 北辰",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "魚伊",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 魚伊",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "魚道楽",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 魚道楽",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "鰻萬",
+       "zh-Hant": ""
+      },
+      "kind": "deli",
+      "source": "阪急うめだ本店 公式フロアガイド B1 鰻萬",
+      "category": "米飯・和惣菜",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "鶴屋八幡",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 鶴屋八幡",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "鶴屋吉信",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 鶴屋吉信",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "黒船",
+       "zh-Hant": ""
+      },
+      "kind": "pastry",
+      "source": "阪急うめだ本店 公式フロアガイド B1 黒船",
+      "category": "洋菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "鼓月",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 鼓月",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "福砂屋",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 福砂屋",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
+     },
+     {
+      "name": {
+       "ja": "＆ OKOSHI（アンド オコシ）",
+       "zh-Hant": ""
+      },
+      "kind": "confectionery",
+      "source": "阪急うめだ本店 公式フロアガイド B1 ＆ OKOSHI（アンド オコシ）",
+      "category": "和菓子",
+      "url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+      "seen": "2026-12-09"
      }
     ],
     "0": [],

@@ -1070,7 +1070,7 @@ function selfCheck() {
   check(matchRows(list, null, '６').rows[0]?.type === 'exit', 'a full-width digit matches a half-width one');
   check(matchRows(list, null, 'abc').rows[0]?.label === 'ABC Mart', 'a lower-case query matches an upper-case name');
   check(matchRows(list, CHIPS[0], '').rows.length === 1, 'the exit chip lists exits only');
-  // Value: protects=a shop from an official guide (a mall's shop guide or a building's floor guide; neither has a point) is listed after an OpenStreetMap shop of the same reach; fails_when=matchRows sorts on guide alone and the 162 floor-guide rows push OpenStreetMap rows past the 30-row cap;
+  // Value: protects=a shop from an official guide (a mall's shop guide or a building's floor guide; neither has a point) is listed after an OpenStreetMap shop of the same reach; fails_when=matchRows sorts on guide alone and the 304 floor-guide rows push OpenStreetMap rows past the 30-row cap;
   //   why_new=no check read this order; seam=none; no_claim=the order on the real lists
   check(matchRows(setLabels([pl('あ店', { shop: shop({ url: 'u' }) }), pl('い店', { shop: shop({ guide: 'g' }) }), pl('ん店')], false), null, '店').rows[0]?.label === 'ん店', 'guide rows, from a mall guide or a floor guide, come after an OpenStreetMap row');
   const cats = setLabels([pl('オーエスドラッグ', { cat: kindZh({ kind: 'chemist' }) }), pl('トイレ', { type: 'toilet', cat: kindZh({ kind: 'toilets' }) }), pl('ローソン', { cat: kindZh({ kind: 'convenience' }) }), pl('謎', { cat: kindZh({ kind: 'yes' }) })], false);
