@@ -1507,6 +1507,13 @@ function drawScene(ctx, W, H, cam, top) {
     }
     taken.push({ x: g.x - g.d / 2, y: g.cy - g.d / 2, w: g.d, h: g.d });
   }
+  const board = (item, n, look) => {  // the name sign: dark text on a white board with an edge in the colour of the shop's kind
+    const b = n.box, mid = b.x + b.w / 2;
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = look === 'grey' ? '#c9cdd2' : kindStyle(item)[0]; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(b.x, b.y, b.w, b.h, 5) : ctx.rect(b.x, b.y, b.w, b.h); ctx.fill(); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.fillStyle = '#33402c'; ctx.font = nameFont(n); ctx.fillText(n.lines[0], mid, b.y + 3 + n.size * 0.9);
+    if (n.lines[1]) { ctx.fillStyle = '#5f6857'; ctx.font = readFont(n); ctx.fillText(n.lines[1], mid, b.y + b.h - 5); }
+  };
   for (const thing of things) {
     const { c, kind, item } = thing, [x, base] = px(c), size = SIGN_M * BIG / c[2] * F;
     if (size < 5) continue;
@@ -1521,16 +1528,11 @@ function drawScene(ctx, W, H, cam, top) {
       if (!thing.front) { ctx.fillStyle = look === 'grey' ? '#c9cdd2' : style[0]; ctx.fillRect(x - size * 0.02, cy, size * 0.04, size * 0.62); }
       drawToken(ctx, style, x, cy, d, look);
       if (top && chosen) label(ctx, item.name.ja, x, cy - d * 0.5 - (look === 'bloom' ? d * 0.2 : 0) - 5, Math.max(11, Math.min(18, size * 0.2)));
-      if (n) {  // the name sign: dark text on a white board with an edge in the colour of the shop's kind
-        const b = n.box, mid = b.x + b.w / 2;
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = look === 'grey' ? '#c9cdd2' : kindStyle(item)[0]; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(b.x, b.y, b.w, b.h, 5) : ctx.rect(b.x, b.y, b.w, b.h); ctx.fill(); ctx.stroke();
-        ctx.textAlign = 'center'; ctx.fillStyle = '#33402c'; ctx.font = nameFont(n); ctx.fillText(n.lines[0], mid, b.y + 3 + n.size * 0.9);
-        if (n.lines[1]) { ctx.fillStyle = '#5f6857'; ctx.font = readFont(n); ctx.fillText(n.lines[1], mid, b.y + b.h - 5); }
-      }
+      if (n && !chosen) board(item, n, look);
     }
     ctx.globalAlpha = 1;
   }
+  for (const [t, n] of named) if (t.item === ui.to?.shop) board(t.item, n, lookOf(t.item));  // the destination's board last and not faded, so no nearer sign is painted over it
   if (top) {
     for (const [e, a, b] of near) {  // stairs, escalators and lifts are named
       const c = toCam({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, h: (a.h + b.h) / 2 });
