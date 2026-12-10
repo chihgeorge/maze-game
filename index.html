@@ -60,8 +60,6 @@
   #panel .answers { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 8px 0; }
   #panel .answers button { padding: 4px; }
   #result .tags { font-size: 13px; color: var(--small); }
-  #result .verify button { min-height: 44px; min-width: 56px; margin: 4px 0 4px 8px; padding: 4px 12px; }
-  #result .verify button[aria-pressed="true"] { font-weight: 700; border-width: 3px; }
   #panel p { margin: 6px 0; }
   #roam { width: 100%; min-height: 48px; margin-top: 8px; }
   #roamWhere { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; flex: 1; }
@@ -218,7 +216,7 @@ const FLOOR_NAME = { 0: '地面', '-1': 'B1', '-2': 'B2' };
 const floorName = f => FLOOR_NAME[f] ?? (f < 0 ? `B${-f}` : `${f + 1}F`);
 const FONT = "ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif";
 const START_NAME = '梅田駅 南改札付近';
-const CONFIRM_KEY = 'umeda.confirm.v1', WALKED_KEY = 'umeda.walked.v1', LINK_KEY = 'umeda.link.v1', NEAR_M = 40, MAX_ROWS = 30;
+const CONFIRM_KEY = 'umeda.confirm.v1', WALKED_KEY = 'umeda.walked.v1', NEAR_M = 40, MAX_ROWS = 30;
 const SHOT_KEY = 'umeda.shots.v1', SHOT_PX = 64;  // the player's own pictures, on this device only: corridor node id -> a PNG data URL at most SHOT_PX a side
 
 // ---- Logic with no page access. Every function here has a case in selfCheck(). ----
@@ -642,22 +640,6 @@ function saveRecord(st, key, id, answer, now = new Date()) {  // reads again fir
   const all = loadRecords(st, key);
   Object.defineProperty(all, id, { value: { answer, date: localDate(now) }, enumerable: true, configurable: true, writable: true });
   try { st.setItem(key, JSON.stringify(all)); return true; } catch { return false; }
-}
-// Shares connector answers with other players. An answer given with no signal stays unsent and goes out on the next load or when the phone is back online.
-let sending = false;
-async function sendLinks(st = store, post = (id, answer) => fetch('api/answers', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, answer }) })) {
-  if (!st || sending) return;
-  sending = true;
-  try {
-    for (const id of Object.keys(loadRecords(st, LINK_KEY))) {
-      const r = validRecord(loadRecords(st, LINK_KEY), id);
-      if (!r || r.sent === r.answer) continue;
-      const res = await post(id, r.answer).catch(() => null);
-      if (!res?.ok) return;  // no signal or no server: try again later
-      const all = loadRecords(st, LINK_KEY);
-      if (validRecord(all, id)?.answer === r.answer) { all[id].sent = r.answer; try { st.setItem(LINK_KEY, JSON.stringify(all)); } catch {} }
-    }
-  } finally { sending = false; }
 }
 const countYes = (all, ids) => [...ids].filter(id => validRecord(all, id)?.answer === 'yes').length;
 function loadWalked(st, key) {
@@ -1306,9 +1288,9 @@ function tokenImage([color, icon]) {
 const FLOOR_H = 4, HALF = 3, NEAR = 0.4, SEE = 90, TOP_NEAR = 45, SPEED = 7, SIGN_M = 3, LOOK_MAX = Math.PI / 3;
 const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, steps: [], marked: 0, speed: 7 };
 const ui = { layout: 'plan', view: 'top', chip: null, text: '', fromText: '', from: null, to: null, route: 'none', panel: null, lastSpoken: '', parts: [] };
-const world = { street: [], edges: [], roamEdges: [], marks: [], outlines: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, counts: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map(), fronts: { of: new Map(), on: new Map() } };
+const world = { street: [], edges: [], roamEdges: [], marks: [], outlines: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map(), fronts: { of: new Map(), on: new Map() } };
 const store = probeStorage((() => { try { return window.localStorage; } catch { return null; } })());
-const mem = { links: loadRecords(store, LINK_KEY), records: loadRecords(store, CONFIRM_KEY), walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
+const mem = { records: loadRecords(store, CONFIRM_KEY), walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
 const roam = { at: null, zone: null, ang: 0, note: '', exits: [], put: null, shop: null, arrows: [], scrub: null, held: false };  // arrows: where the floor arrows were last drawn; scrub: a drag forward in progress; held: stopped between two nodes, the route kept  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
 // The flat map of free walking. pin: the player chose the floor, so it no longer follows the walker. follow: the centre follows the walker.
 const map = { cx: 0, cy: 0, span: HOME_SPAN, floor: -1, follow: true, pin: false, fix: null, heading: null };  // fix: the last position { x, y, acc }; heading: compass degrees
@@ -1803,22 +1785,9 @@ function paintSteps() {
       }
       flush(); continue;
     }
-    const c = part.link.edge.link, words = linkLine(part.link, world.zoneName, $('stepFree').checked), floor = floorNum(world.zones.zones.find(z => z.id === part.link.edge.zoneTo)?.floor);
+    const words = linkLine(part.link, world.zoneName, $('stepFree').checked), floor = floorNum(world.zones.zones.find(z => z.id === part.link.edge.zoneTo)?.floor);
     add(words.text, floor);
-    const li = ol.lastChild, old = validRecord(mem.links, c.id);
-    li.append(el('span', { className: 'tags', textContent: ' ' + words.tags.join('・') }));
-    const n = world.counts[c.id];
-    if (n) li.append(el('span', { className: 'tags', textContent: ` 其他玩家：對 ${Number(n.yes) || 0}・不對 ${Number(n.no) || 0}` }));
-    if (!store || c.generated) continue;  // a generated connector has no id the answer store knows
-    // Anyone on site can confirm or deny a connector; the answer is kept on this device and shared with other players.
-    const answers = el('span', { className: 'verify' });
-    for (const [text, answer] of [['對', 'yes'], ['不對', 'no']]) {
-      const b = el('button', { type: 'button', textContent: text });
-      b.setAttribute('aria-pressed', String(old?.answer === answer));
-      b.addEventListener('click', () => { if (saveRecord(store, LINK_KEY, c.id, answer)) mem.links = loadRecords(store, LINK_KEY); paintSteps(); say('已記下。'); sendLinks(); });
-      answers.append(b);
-    }
-    li.append(el('span', { className: 'note', textContent: ' 你在現場嗎？這一段：' }), answers);
+    ol.lastChild.append(el('span', { className: 'tags', textContent: ' ' + words.tags.join('・') }));
   }
   if (ui.to.near) add(ui.to.near(world.nodeById[ui.to.node].height_order), ui.to.at.floor);
   else if (ui.to.shop && world.zoneName[ui.to.node]) add(`「${ui.to.name}」在 ${world.zoneName[ui.to.node]} 內。館內的通道還沒有收錄，到了請看現場的樓層指示。`, ui.to.floor);
@@ -3108,19 +3077,10 @@ function begin(data, zones, anchors, buildings, outlines) {
 }
 
 function credit(extra = '') {
-  $('credit').textContent = $('roamCredit').textContent = $('planCredit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''}${world.zones?.shops_attribution ? ` ${world.zones.shops_attribution}。` : ''} 你按的「對／不對」會匿名送出，和其他玩家共用。「定位我」讀到的位置只在這台裝置上使用，不會送出。 店的圖示是依商品類別畫的，不是商標或照片。第一人稱裡的店面是示意圖：在通道的哪一邊依 OpenStreetMap，寬度、顏色和樣子不是實際的。店名下面的小字是假名的讀音（羅馬拼音），不是英文店名。桌面驗證中，尚未實地校對。` : ''}`;
+  $('credit').textContent = $('roamCredit').textContent = $('planCredit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''}${world.zones?.shops_attribution ? ` ${world.zones.shops_attribution}。` : ''}「定位我」讀到的位置只在這台裝置上使用，不會送出。 店的圖示是依商品類別畫的，不是商標或照片。第一人稱裡的店面是示意圖：在通道的哪一邊依 OpenStreetMap，寬度、顏色和樣子不是實際的。店名下面的小字是假名的讀音（羅馬拼音），不是英文店名。桌面驗證中，尚未實地校對。` : ''}`;
 }
 
 selfCheck();
-{  // an answer given with no signal is sent once the signal is back, and never twice
-  const st = fakeStorage(), sent = [];
-  let up = false;
-  const post = async (id, answer) => { if (up) sent.push(id + answer); return { ok: up }; };
-  saveRecord(st, LINK_KEY, 'c01', 'yes');
-  sendLinks(st, post).then(() => { up = true; return sendLinks(st, post); }).then(() => sendLinks(st, post))
-    .then(() => check(sent.join() === 'c01yes' && loadRecords(st, LINK_KEY).c01.sent === 'yes', 'an unsent answer is sent once, after the signal is back'));
-}
-addEventListener('online', () => sendLinks());
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(err => console.error(err));  // offline copy; needs https or localhost
 const firstClass = document.body.className;  // the layout the HTML opens in, read before the data arrives and setLayout sets one
 const readData = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
@@ -3134,8 +3094,6 @@ Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('u
     check(!!world.data && $('planCredit').textContent.includes(world.data.licence.openstreetmap) && $('planCredit').textContent.includes('店名下面的小字是假名的讀音（羅馬拼音），不是英文店名。')
       && (!world.zones?.shops_attribution || $('planCredit').textContent.includes(world.zones.shops_attribution)),
       'the home panel carries the OpenStreetMap attribution and the mall shop-guide credit, and says the small Latin text under a shop name is its kana reading, not an English name');
-    sendLinks();
-    fetch('api/answers').then(r => r.ok ? r.json() : null).then(c => { if (c && typeof c === 'object') { world.counts = c; paintSteps(); } }).catch(() => {});  // other players' answers; the page works without them
   }, err => {
     console.error(err);
     $('hudText').textContent = '資料檔讀不到。';
