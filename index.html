@@ -57,8 +57,6 @@
   #pos { width: 100%; margin: 12px 0 0; min-height: 44px; }
   #panel { border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); padding: 12px; margin-top: 8px; }
   #panel canvas { width: 96px; height: 96px; display: block; }
-  #panel .answers { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 8px 0; }
-  #panel .answers button { padding: 4px; }
   #result .tags { font-size: 13px; color: var(--small); }
   #panel p { margin: 6px 0; }
   #roam { width: 100%; min-height: 48px; margin-top: 8px; }
@@ -68,7 +66,7 @@
   #roamLook { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
   /* The home screen and free walking: the view fills the screen, and the rows sit in a panel over its lower part. */
   body.full { overflow: hidden; }
-  body.full #credit, body.roam #counter { display: none; }  /* the home screen keeps the counter at the foot of its panel */
+  body.full #credit { display: none; }
   body.full h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }  /* still the page's heading for screen readers */
   body.full #stage { position: fixed; inset: 0; z-index: 1; }
   body.full #view { height: 100%; min-height: 0; border-radius: 0; }
@@ -205,7 +203,6 @@
 </section>
 
 <div id="result"></div>
-<p id="counter" hidden></p>
 <footer id="credit"></footer>
 
 <script>
@@ -216,7 +213,7 @@ const FLOOR_NAME = { 0: '地面', '-1': 'B1', '-2': 'B2' };
 const floorName = f => FLOOR_NAME[f] ?? (f < 0 ? `B${-f}` : `${f + 1}F`);
 const FONT = "ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif";
 const START_NAME = '梅田駅 南改札付近';
-const CONFIRM_KEY = 'umeda.confirm.v1', WALKED_KEY = 'umeda.walked.v1', NEAR_M = 40, MAX_ROWS = 30;
+const WALKED_KEY = 'umeda.walked.v1', NEAR_M = 40, MAX_ROWS = 30;
 const SHOT_KEY = 'umeda.shots.v1', SHOT_PX = 64;  // the player's own pictures, on this device only: corridor node id -> a PNG data URL at most SHOT_PX a side
 
 // ---- Logic with no page access. Every function here has a case in selfCheck(). ----
@@ -513,8 +510,6 @@ const isShop = s => s.kind !== 'toilets';
 // A shop the page can lead to the door of. nodeFloor is the height_order of the shop's nearest_node.
 const isReachable = (s, nodeFloor) => isShop(s) && s.off_path_m <= NEAR_M && s.floor === nodeFloor;
 const reachNote = (s, nodeFloor) => s.off_path_m > NEAR_M ? `只到附近・還差 ${s.off_path_m} 公尺` : s.floor !== nodeFloor ? `只到附近・店在 ${floorName(s.floor)}` : '';
-// How a shop is drawn: 'grey' is not confirmed yet, 'bloom' is confirmed on this device, 'plain' cannot be confirmed.
-const shopLook = (s, reachable, confirmed, isDest) => !reachable ? 'plain' : confirmed ? 'bloom' : isDest ? 'plain' : 'grey';
 
 // Same-named places get the nearest landmark, then a number, so every label in a list is different.
 function setLabels(list, useMark) {
@@ -630,18 +625,6 @@ function loadRecords(st, key) {  // anything that is not a plain object counts a
   const v = st ? readJson(st, key) : null;
   return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
 }
-const validRecord = (all, id) => {
-  const r = Object.hasOwn(all, id) ? all[id] : null;
-  return r && typeof r === 'object' && !Array.isArray(r) && (r.answer === 'yes' || r.answer === 'no') ? r : null;
-};
-const localDate = now => `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-function saveRecord(st, key, id, answer, now = new Date()) {  // reads again first, so an answer from another tab is kept
-  if (!st) return false;
-  const all = loadRecords(st, key);
-  Object.defineProperty(all, id, { value: { answer, date: localDate(now) }, enumerable: true, configurable: true, writable: true });
-  try { st.setItem(key, JSON.stringify(all)); return true; } catch { return false; }
-}
-const countYes = (all, ids) => [...ids].filter(id => validRecord(all, id)?.answer === 'yes').length;
 function loadWalked(st, key) {
   const v = st ? readJson(st, key) : null;
   return new Set(Array.isArray(v) ? v.filter(x => typeof x === 'string') : []);
@@ -1087,9 +1070,6 @@ function selfCheck() {
   check(isReachable(shop(), -1) && !isReachable(shop({ off_path_m: 41 }), -1) && !isReachable(shop({ floor: -2 }), -1) && !isReachable(shop({ kind: 'toilets' }), -1), 'reachable: near, same floor, not a toilet');
   check(reachNote(shop({ off_path_m: 55 }), -1) === '只到附近・還差 55 公尺', 'note for a far shop');
   check(reachNote(shop({ floor: -2 }), -1) === '只到附近・店在 B2' && reachNote(shop(), -1) === '', 'note for another floor, and none');
-  // Two shops of the same kind share one cached picture; only the confirmed one may look confirmed.
-  check(shopLook(shop(), true, true, false) === 'bloom' && shopLook(shop(), true, false, false) === 'grey', 'only the confirmed shop blooms');
-  check(shopLook(shop(), true, false, true) === 'plain' && shopLook(shop(), false, false, false) === 'plain', 'the destination and far shops are never grey');
 
   const pl = (base, over = {}) => ({ base, first: false, type: 'shop', shop: shop(), ...over });
   const labelled = setLabels([pl('A（B1）', { mark: 'x' }), pl('A（B1）', { mark: 'y' }), pl('B（B1）', { mark: 'z' }), pl('C', { mark: 'm' }), pl('C', { mark: 'm' })], true);
@@ -1153,17 +1133,9 @@ function selfCheck() {
       'the 1F and 2F corridors alone also come before a zone link, and a zone link is used when the only corridor is banned');
   }
 
-  const K = 'umeda.confirm.selfcheck';
+  const K = 'umeda.selfcheck';
   let st = fakeStorage();
-  check(saveRecord(st, K, 'shop 1', 'yes', new Date(2026, 0, 5)) && loadRecords(st, K)['shop 1'].date === '2026-01-05', 'record round trip with the local date');
-  saveRecord(st, K, 'shop 2', 'no');
-  check(countYes(loadRecords(st, K), new Set(['shop 1', 'shop 2'])) === 1, 'a no answer is not counted');
-  check(countYes(loadRecords(st, K), new Set(['shop 2'])) === 0, 'a record for a shop that is not in the data is not counted');
   for (const bad of ['{oops', 'null', '[1]', '"x"', '7']) { st.setItem(K, bad); check(Object.keys(loadRecords(st, K)).length === 0, `stored ${bad} is treated as empty`); }
-  st.setItem(K, '{"a":"yes","b":{"answer":"maybe"},"c":{"answer":"yes"}}');
-  check(countYes(loadRecords(st, K), new Set(['a', 'b', 'c', 'toString'])) === 1, 'only a well-formed entry counts');
-  check(saveRecord(st, K, 'd', 'no') && 'a' in loadRecords(st, K), 'entries that do not count are kept');
-  check(saveRecord(fakeStorage(() => true), K, 'x', 'yes') === false && saveRecord(null, K, 'x', 'yes') === false, 'a write that throws is reported');
   check(probeStorage(fakeStorage(() => true)) === null, 'storage that cannot be written is unavailable');
   st = fakeStorage();
   saveWalked(st, K, ['e1']); saveWalked(st, K, ['e1', 'e2']);
@@ -1210,11 +1182,6 @@ function selfCheck() {
     const lf = signBox(170, 200, 120, 30, 375, -1, 10), rt = signBox(205, 200, 120, 30, 375, 1, 10);
     check(lf.x + lf.w === 180 && rt.x === 195 && placeLabels([lf, rt], 2).length === 2 && placeLabels([signBox(170, 200, 120, 30, 375), signBox(205, 200, 120, 30, 375)], 2).length === 1, 'name signs: two shops that face each other across the corridor both keep their text, because each board opens away from the middle');
     check(kindStyle({ kind: 'cafe', name: { ja: 'スターバックス' } })[0] === KIND.find(k => k[2] === 'cup')[1] && kindStyle({ kind: 'cafe', name: { ja: 'スターバックス' } })[0] !== styleOf({ kind: 'cafe', name: { ja: 'スターバックス' } })[0], 'a shop front takes the colour of the shop\'s kind, not the colour kept for one named shop');
-  }
-  if (store) {  // one round trip on the real storage, under a key of its own
-    saveRecord(store, K, 'x', 'yes');
-    check(validRecord(loadRecords(store, K), 'x')?.answer === 'yes', 'real storage round trip');
-    store.removeItem(K);
   }
 }
 
@@ -1268,7 +1235,6 @@ const styleOf = shop => OWN_ICON[shop.name.ja] ?? kindStyle(shop);
 const placeStyle = p => p.shop ? styleOf(p.shop) : p.type === 'exit' ? EXIT_STYLE : STATION_STYLE;  // a zone uses the station look
 
 // Each token is painted once into a small off-screen canvas; a frame then costs one drawImage per shop.
-// Confirmed state is never painted here: several shops share one picture, so state is drawn over it per shop.
 const tokenCache = new Map();
 function tokenImage([color, icon]) {
   const key = color + icon;
@@ -1288,9 +1254,9 @@ function tokenImage([color, icon]) {
 const FLOOR_H = 4, HALF = 3, NEAR = 0.4, SEE = 90, TOP_NEAR = 45, SPEED = 7, SIGN_M = 3, LOOK_MAX = Math.PI / 3;
 const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, steps: [], marked: 0, speed: 7 };
 const ui = { layout: 'plan', view: 'top', chip: null, text: '', fromText: '', from: null, to: null, route: 'none', panel: null, lastSpoken: '', parts: [] };
-const world = { street: [], edges: [], roamEdges: [], marks: [], outlines: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map(), fronts: { of: new Map(), on: new Map() } };
+const world = { street: [], edges: [], roamEdges: [], marks: [], outlines: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), flowers: new Map(), fronts: { of: new Map(), on: new Map() } };
 const store = probeStorage((() => { try { return window.localStorage; } catch { return null; } })());
-const mem = { records: loadRecords(store, CONFIRM_KEY), walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
+const mem = { walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
 const roam = { at: null, zone: null, ang: 0, note: '', exits: [], put: null, shop: null, arrows: [], scrub: null, held: false };  // arrows: where the floor arrows were last drawn; scrub: a drag forward in progress; held: stopped between two nodes, the route kept  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
 // The flat map of free walking. pin: the player chose the floor, so it no longer follows the walker. follow: the centre follows the walker.
 const map = { cx: 0, cy: 0, span: HOME_SPAN, floor: -1, follow: true, pin: false, fix: null, heading: null };  // fix: the last position { x, y, acc }; heading: compass degrees
@@ -1302,7 +1268,6 @@ const showFps = new URLSearchParams(location.search).has('fps'), frames = [];
 // if the full-height first-person view reads over 5 fps lower with ?fps than the build before it, 1.5 becomes the value here.
 const DPR_CAP = Math.max(1, Math.min(3, +new URLSearchParams(location.search).get('dpr') || 2));
 const atEnd = () => walk.total > 0 && walk.t >= walk.total - 0.05;
-const confirmed = shop => validRecord(mem.records, shop.source)?.answer === 'yes';
 const say = text => { $('live').textContent = text; };
 
 function setRoute(steps) {
@@ -1357,17 +1322,9 @@ function label(ctx, text, x, y, size, color = '#33402c', back = '#fff') {
   ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = back; ctx.strokeText(text, x, y); ctx.fillStyle = color; ctx.fillText(text, x, y);
 }
 
-// One sign. look is 'plain', 'grey' or 'bloom'; d is the disc's diameter in pixels.
-function drawToken(ctx, style, x, cy, d, look) {
-  if (look === 'bloom') { ctx.fillStyle = style[0]; for (let k = 0; k < 8; k++) { ctx.beginPath(); ctx.arc(x + Math.cos(k * 0.7854) * d * 0.5, cy + Math.sin(k * 0.7854) * d * 0.5, d * 0.17, 0, 7); ctx.fill(); } }
+// One sign; d is the disc's diameter in pixels.
+function drawToken(ctx, style, x, cy, d) {
   ctx.drawImage(tokenImage(style), x - d / 2, cy - d / 2, d, d);
-  if (look === 'grey') {
-    ctx.fillStyle = 'rgba(238,240,242,.82)'; ctx.strokeStyle = '#c9cdd2'; ctx.lineWidth = d * 0.09;
-    ctx.beginPath(); ctx.arc(x, cy, d * 0.44, 0, 7); ctx.fill(); ctx.stroke();
-    const bx = x + d * 0.36, by = cy - d * 0.36, br = Math.max(5, d * 0.19);
-    ctx.fillStyle = '#737b84'; ctx.beginPath(); ctx.arc(bx, by, br, 0, 7); ctx.fill();
-    ctx.font = `800 ${br * 1.5}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText('?', bx, by + br * 0.52);
-  }
 }
 
 // First-person view: a hand-rolled perspective projection on a 2D canvas. No library, and it only
@@ -1439,7 +1396,6 @@ function drawScene(ctx, W, H, cam, top) {
   }
   // Walls, far ones first. They stop short of a junction so side corridors stay open.
   // shortcut: every corridor is drawn 6 m wide and walls do not hide signs; real widths come with on-site data
-  const lookOf = s => shopLook(s, world.reach.has(s), confirmed(s), s === ui.to?.shop);
   const walls = top ? [] : near.filter(([e, a, b]) => e.type === 'flat' && segDist(a, b) < WALL_SEE).map(([e, a, b]) => [segDist(a, b), e, a, b]).sort((x, y) => y[0] - x[0]);
   for (const [, e, a, b] of walls) {
     const len = Math.hypot(b.x - a.x, b.y - a.y) || 1, ux = (b.x - a.x) / len, uy = (b.y - a.y) / len;
@@ -1485,14 +1441,14 @@ function drawScene(ctx, W, H, cam, top) {
       const n = { lines, size: Math.max(12, Math.min(18, g.size * 0.2)) }; n.small = Math.max(10, n.size * 0.72);
       ctx.font = nameFont(n); let w = ctx.measureText(lines[0]).width;
       if (lines[1]) { ctx.font = readFont(n); w = Math.max(w, ctx.measureText(lines[1]).width); }
-      n.box = signBox(g.x, g.cy - g.d * (lookOf(t.item) === 'bloom' ? 0.7 : 0.5) - 4, w + 12, n.size + (lines[1] ? n.small + 2 : 0) + 8, W, Math.sign(t.c[0]), g.d / 2);
+      n.box = signBox(g.x, g.cy - g.d * 0.5 - 4, w + 12, n.size + (lines[1] ? n.small + 2 : 0) + 8, W, Math.sign(t.c[0]), g.d / 2);
       if ((t.item === ui.to?.shop || placeLabels([n.box], 1, [...exitSigns]).length) && placeLabels([n.box], 1, taken).length) named.set(t, n);
     }
     taken.push({ x: g.x - g.d / 2, y: g.cy - g.d / 2, w: g.d, h: g.d });
   }
-  const board = (item, n, look) => {  // the name sign: dark text on a white board with an edge in the colour of the shop's kind
+  const board = (item, n) => {  // the name sign: dark text on a white board with an edge in the colour of the shop's kind
     const b = n.box, mid = b.x + b.w / 2;
-    ctx.fillStyle = '#fff'; ctx.strokeStyle = look === 'grey' ? '#c9cdd2' : kindStyle(item)[0]; ctx.lineWidth = 1.5;
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = kindStyle(item)[0]; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(b.x, b.y, b.w, b.h, 5) : ctx.rect(b.x, b.y, b.w, b.h); ctx.fill(); ctx.stroke();
     ctx.textAlign = 'center'; ctx.fillStyle = '#33402c'; ctx.font = nameFont(n); ctx.fillText(n.lines[0], mid, b.y + 3 + n.size * 0.9);
     if (n.lines[1]) { ctx.fillStyle = '#5f6857'; ctx.font = readFont(n); ctx.fillText(n.lines[1], mid, b.y + b.h - 5); }
@@ -1507,15 +1463,15 @@ function drawScene(ctx, W, H, cam, top) {
       ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y, w, h, h / 2) : ctx.rect(x - w / 2, y, w, h); ctx.fill();
       if (h > 11) { ctx.font = `800 ${Math.min(20, h * 0.58)}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#3b2f00'; ctx.fillText(`${item.name.ja} ↑`, x, y + h * 0.72); }
     } else {
-      const chosen = item === ui.to?.shop, style = styleOf(item), { cy, d } = discOf(thing), look = lookOf(item), n = named.get(thing);
-      if (!thing.front) { ctx.fillStyle = look === 'grey' ? '#c9cdd2' : style[0]; ctx.fillRect(x - size * 0.02, cy, size * 0.04, size * 0.62); }
-      drawToken(ctx, style, x, cy, d, look);
-      if (top && chosen) label(ctx, item.name.ja, x, cy - d * 0.5 - (look === 'bloom' ? d * 0.2 : 0) - 5, Math.max(11, Math.min(18, size * 0.2)));
-      if (n && !chosen) board(item, n, look);
+      const chosen = item === ui.to?.shop, style = styleOf(item), { cy, d } = discOf(thing), n = named.get(thing);
+      if (!thing.front) { ctx.fillStyle = style[0]; ctx.fillRect(x - size * 0.02, cy, size * 0.04, size * 0.62); }
+      drawToken(ctx, style, x, cy, d);
+      if (top && chosen) label(ctx, item.name.ja, x, cy - d * 0.5 - 5, Math.max(11, Math.min(18, size * 0.2)));
+      if (n && !chosen) board(item, n);
     }
     ctx.globalAlpha = 1;
   }
-  for (const [t, n] of named) if (t.item === ui.to?.shop) board(t.item, n, lookOf(t.item));  // the destination's board last and not faded, so no nearer sign is painted over it
+  for (const [t, n] of named) if (t.item === ui.to?.shop) board(t.item, n);  // the destination's board last and not faded, so no nearer sign is painted over it
   if (top) {
     for (const [e, a, b] of near) {  // stairs, escalators and lifts are named
       const c = toCam({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, h: (a.h + b.h) / 2 });
@@ -1651,7 +1607,7 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
   const boxes = sight.map(s => ({ x: s.x - SHOP_D / 2, y: s.y - SHOP_D / 2, w: SHOP_D, h: SHOP_D }));  // the kept icons join taken: a shop name or kind word below does not cover one
   const iconOf = new Set(held ? [0, ...placeLabels(boxes.slice(1), sight.length, taken).map(i => i + 1)] : placeLabels(boxes, sight.length, taken));  // the tapped shop, first in sight, holds its room already
   sight.forEach((s, i) => { s.icon = iconOf.has(i); if (!s.icon) dot(s, 4, styleOf(s.shop)[0]); });
-  for (const s of sight) if (s.icon) drawToken(ctx, styleOf(s.shop), s.x, s.y, SHOP_D, 'plain');
+  for (const s of sight) if (s.icon) drawToken(ctx, styleOf(s.shop), s.x, s.y, SHOP_D);
   const routeBoxes = [];
   if (home && ui.route === 'ok') {  // the planned route, thick, over the corridors and the shop icons; faint where it runs on another floor
     const runs = routeRuns(), line = (a, b, solid) => {
@@ -1676,7 +1632,7 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
     const p = toScreen(map, W, H, goal);
     ctx.globalAlpha = goal.floor === map.floor ? 1 : 0.5;
     ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 7, p.y - 14); ctx.lineTo(p.x + 7, p.y - 14); ctx.closePath(); ctx.fillStyle = '#c0392b'; ctx.fill();
-    if (ui.to.shop) { dot({ x: p.x, y: p.y - 24 }, 14, '#c0392b'); drawToken(ctx, styleOf(ui.to.shop), p.x, p.y - 24, 24, 'plain'); }
+    if (ui.to.shop) { dot({ x: p.x, y: p.y - 24 }, 14, '#c0392b'); drawToken(ctx, styleOf(ui.to.shop), p.x, p.y - 24, 24); }
     else { dot({ x: p.x, y: p.y - 18 }, 9, '#c0392b', '#fff'); dot({ x: p.x, y: p.y - 18 }, 3, '#fff'); }
     ctx.globalAlpha = 1;
   }
@@ -1794,12 +1750,6 @@ function paintSteps() {
   out.append(ol, el('p', { className: 'note', textContent: '沒有寫時間的路段，通行時間都還沒確認；有寫的是來源文件上的時間。' }));
 }
 
-function paintCounter() {
-  const n = countYes(mem.records, world.reachIds), box = $('counter');
-  box.hidden = n < 1; box.textContent = `店家圖鑑 ${n} / ${world.reachIds.size}`;
-  return n;
-}
-
 function paintPanel() {
   const box = $('panel'), to = ui.to;
   box.hidden = !ui.panel; box.textContent = '';
@@ -1811,26 +1761,10 @@ function paintPanel() {
   if (ui.panel === 'more') box.append(el('p', { textContent: '這條路線還有只知道相連的路段。請按「改」回去看步驟清單，或按「從這裡自由逛」自己走下去。' }));
   else if (to.reach) {
     const pic = el('canvas', { width: 192, height: 192 });
-    drawToken(pic.getContext('2d'), styleOf(to.shop), 96, 96, 150, confirmed(to.shop) ? 'bloom' : 'plain');
+    drawToken(pic.getContext('2d'), styleOf(to.shop), 96, 96, 150);
     box.append(pic);
   }
-  if (ui.panel === 'ask') {
-    const old = validRecord(mem.records, to.shop.source);
-    if (old) box.append(el('p', { className: 'note', textContent: `你上次答：${old.answer === 'yes' ? '店在這裡' : '店不在這裡'}` }));
-    const answers = el('div', { className: 'answers' });
-    for (const [text, answer] of [['在', 'yes'], ['不在', 'no'], ['我不在現場', null]]) {
-      const b = el('button', { type: 'button', textContent: text });
-      b.addEventListener('click', () => answer ? record(answer) : leave());
-      answers.append(b);
-    }
-    box.append(el('p', { textContent: '店在這裡嗎？' }), answers);
-  } else if (ui.panel === 'yes') box.append(el('p', { textContent: `已記下。店家圖鑑 ${paintCounter()} / ${world.reachIds.size}` }));
-  else if (ui.panel === 'no') {
-    const other = el('button', { type: 'button', textContent: '換個目的地' });
-    other.addEventListener('click', () => toPlan(true));
-    box.append(el('p', { textContent: '已記下，謝謝。' }), other);
-  } else if (ui.panel === 'nostore') box.append(el('p', { textContent: '這台裝置存不了紀錄' }));
-  else if (to.near) box.append(el('p', { textContent: to.near(world.nodeById[to.node].height_order) }));
+  if (to.near) box.append(el('p', { textContent: to.near(world.nodeById[to.node].height_order) }));
   box.append(close);
   return head;
 }
@@ -1845,8 +1779,7 @@ function setLayout(layout) {
   document.body.classList.toggle('walk', layout !== 'plan'); document.body.classList.toggle('roam', layout === 'roam'); document.body.classList.toggle('full', layout !== 'walk');
   $('planUi').hidden = layout !== 'plan'; $('walkUi').hidden = layout !== 'walk'; $('roamUi').hidden = layout !== 'roam';
   $('result').hidden = layout === 'roam';  // the step list belongs to a route
-  const foot = [$('result'), $('counter')];  // on the home screen the steps and the counter scroll in the panel
-  if (layout === 'plan') $('planCredit').before(...foot); else if (layout === 'walk') $('walkUi').after(...foot);
+  if (layout === 'plan') $('planCredit').before($('result')); else if (layout === 'walk') $('walkUi').after($('result'));  // on the home screen the steps scroll in the panel
   if (layout === 'plan') paintPlan(); else if (layout === 'roam') paintRoam(); else paintWalk();
   render();
 }
@@ -1910,17 +1843,10 @@ function tally() {
 function arrive() {
   if (ui.layout === 'roam') return roamArrive();
   if (ui.panel || !atEnd()) return;
-  ui.panel = ui.parts.some(p => p.link) ? 'more' : !ui.to.reach ? 'info' : store ? 'ask' : 'nostore';
+  ui.panel = ui.parts.some(p => p.link) ? 'more' : 'info';
   paintPanel().focus();
 }
 function leave() { if (ui.panel) { ui.panel = null; paintPanel(); } }
-function record(answer) {
-  const ok = saveRecord(store, CONFIRM_KEY, ui.to.shop.source, answer);
-  if (ok) mem.records = loadRecords(store, CONFIRM_KEY);
-  ui.panel = ok ? answer : 'nostore';
-  paintPanel().focus(); paintCounter(); render();
-  say(ok ? '已記下。' : '這台裝置存不了紀錄');
-}
 
 // Edges passed with the play button or 下一段 count as walked; a jump with the slider does not.
 function markWalked() {
@@ -2269,7 +2195,7 @@ const readsCanvas = (read = g => g.getImageData(0, 0, 1, 1).data) => {
 };
 // Only a picture this page made is ever given to an <img>: any other stored text could be a web address, and showing it would fetch it.
 const validShot = (all, id) => { const v = Object.hasOwn(all, id) ? all[id] : null; return typeof v === 'string' && v.startsWith('data:image/png;base64,') ? v : null; };
-function saveShot(st, key, id, png) {  // one picture for each place: a new one replaces the old one, null deletes it. Reads again first, as saveRecord does; a write that throws leaves what was stored
+function saveShot(st, key, id, png) {  // one picture for each place: a new one replaces the old one, null deletes it. Reads again first; a write that throws leaves what was stored
   if (!st) return false;
   const all = loadRecords(st, key);
   if (png) Object.defineProperty(all, id, { value: png, enumerable: true, configurable: true, writable: true }); else delete all[id];
@@ -2386,7 +2312,6 @@ function buildPlaces(data) {
   world.starts = [...stations, ...exits, ...zones];
   world.places = [...stations, ...exits, ...zones, ...shops];
   world.reach = new Set(shops.filter(p => p.reach).map(p => p.shop));
-  world.reachIds = new Set([...world.reach].map(s => s.source));
 }
 
 function begin(data, zones, anchors, buildings, outlines) {
@@ -2626,7 +2551,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   let fitW = innerWidth;
   window.addEventListener('resize', () => { if (innerWidth !== fitW && ui.layout === 'plan' && ui.route === 'ok' && mapOn()) fitRoute(); fitW = innerWidth; render(); });  // a turned phone refits the route; a keyboard opening (height only) keeps the user's pan and zoom
   for (const id of ['q', 'fromQ', 'noStairs', 'stepFree']) $(id).disabled = false;
-  paintCounter(); plan();  // paint the first screen (the code above set ui and map but drew no plan)
+  plan();  // paint the first screen (the code above set ui and map but drew no plan)
   // Value: protects=a first visit opens on the home map round the guessed start, about 350 m across, with no destination and no route (owner's map-first choice, 2026-12-08); fails_when=a default destination comes back (set before or after the checks above), or the code above leaves a route, map or start other than the first screen's; why_new=no check read the state the page opens in;  extended: the 你在 line says the start is a guess, and 第一人稱 is hidden with no route to stand on; extended: the top line asks where to go; extended: the panel's scroll counts only if the player has not touched the page (a scroll while the data loads gave a false failure, rv20 red-team#1); seam=none; no_claim=what the canvas draws there
   check(ui.layout === 'plan' && ui.view === 'top' && ui.route === 'pick' && !ui.to && ui.from?.name === START_NAME && map.follow && !map.pin && map.span === HOME_SPAN && (playerActed || $('planUi').scrollTop === 0) && $('live').textContent === ''
     && $('hereText').textContent.includes('（猜的') && !$('hereFloor').hidden && $('viewMode').hidden && $('hudText').textContent === '你想去哪？在下面選', `the first screen is the home map round the start, with no route${ui.to ? ` (a destination was set on load: ${ui.to.label})` : ''}`);
@@ -2648,7 +2573,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   let through = null; const via = world.places.find(q => q.node !== ui.from.node && placePoint(q) && (through = between(q)));
   if (via) { ui.to = via; ui.parts = through.ps; const p = placePoint({ node: through.zone }); check(routeRuns().some(r => r.some(q => same(q, p))), `a route through a building with no corridors goes by way of it on the map (${via.label} via ${through.zone})`); }
   ui.to = null; ui.parts = [];
-  // Value: protects=picking a destination fits the whole route inside the home map 80 px clear of its buttons, a turned phone fits it again, 開始走 opens the walk in first person and 改 comes back to the map; fails_when=plan() stops calling fitRoute or leaves map.follow on (the map snaps back to the start), the resize handler drops fitRoute on a new width or refits on a height-only change (a keyboard), or setLayout stops giving each screen its own view; why_new=the zone-link check reads routeRuns only and tally() counts route outcomes, neither reads the map or the view; extended: the step list and counter scroll in the home panel and show under the walk panel in the walk; extended: fails_when toPlan stops refitting a route or the walk's view button stops saying 俯視; extended: fails_when the resize handler fits the route while the home screen is in first person, or 地圖 stops fitting it; extended: fails_when viewSize measures the free-walking panel (hidden here), so the route fits under the home panel; extended: fails_when a 避開樓梯/完全無階梯 change hands plan() its event, which reads as tally's count and skips the fit; extended: fails_when render clamps a fitted route to the edge of the box under the buttons (rv13 outside-voice#2; a phone-size view, 375x812, catches it: a desktop-size window leaves those routes alone); extended: fails_when the top line stops naming the picked destination as 到 <name> (the old 示範路線/ui.picked branch); extended: fails_when refitPanel stops fitting a still-fitted route after the home panel changes height, or fits a map the player moved (rv21 adversarial-native#3); seam=none; no_claim=the ResizeObserver firing, canvas pixels, the scroll to 開始走, real touch input
+  // Value: protects=picking a destination fits the whole route inside the home map 80 px clear of its buttons, a turned phone fits it again, 開始走 opens the walk in first person and 改 comes back to the map; fails_when=plan() stops calling fitRoute or leaves map.follow on (the map snaps back to the start), the resize handler drops fitRoute on a new width or refits on a height-only change (a keyboard), or setLayout stops giving each screen its own view; why_new=the zone-link check reads routeRuns only and tally() counts route outcomes, neither reads the map or the view; extended: the step list scrolls in the home panel and show under the walk panel in the walk; extended: fails_when toPlan stops refitting a route or the walk's view button stops saying 俯視; extended: fails_when the resize handler fits the route while the home screen is in first person, or 地圖 stops fitting it; extended: fails_when viewSize measures the free-walking panel (hidden here), so the route fits under the home panel; extended: fails_when a 避開樓梯/完全無階梯 change hands plan() its event, which reads as tally's count and skips the fit; extended: fails_when render clamps a fitted route to the edge of the box under the buttons (rv13 outside-voice#2; a phone-size view, 375x812, catches it: a desktop-size window leaves those routes alone); extended: fails_when the top line stops naming the picked destination as 到 <name> (the old 示範路線/ui.picked branch); extended: fails_when refitPanel stops fitting a still-fitted route after the home panel changes height, or fits a map the player moved (rv21 adversarial-native#3); seam=none; no_claim=the ResizeObserver firing, canvas pixels, the scroll to 開始走, real touch input
   if (linked) {
     // shortcut: a view under 320 px (a turned phone) has no room for the 80 px margins, so only the walk part is checked there; check it too once rotated phones get their own layout (TODOS)
     const keep = { ...map }, inView = () => { render(); const [W, H] = viewSize(); return Math.min(W, H) < 320 || routeRuns().flat().every(q => { const s = toScreen(map, W, H, q); return s.x >= 79 && s.x <= W - 79 && s.y >= 79 && s.y <= H - 79; }); };
@@ -2667,7 +2592,7 @@ function begin(data, zones, anchors, buildings, outlines) {
     const stay = map.cx === panned[0] && map.cy === panned[1];
     fitW = -1; dispatchEvent(new Event('resize'));  // a new width: a turned phone refits
     const refit = stay && inView();
-    const inPanel = () => ['result', 'counter'].every(id => $('planUi').contains($(id)));  // extended: the foot of the page moves with the screen
+    const inPanel = () => $('planUi').contains($('result'));  // extended: the foot of the page moves with the screen
     // extended: the walk's view button says 俯視, and 改 fits the route again (the phone may have turned during the walk; the map is moved away to stand in for that)
     setLayout('walk'); const first = ui.view === 'first' && $('viewMode').textContent === '俯視', under = !$('planUi').contains($('result')) && $('result').offsetParent !== null;
     Object.assign(map, { cx: world.box.x1, cy: world.box.y1 }); toPlan();
@@ -3054,7 +2979,6 @@ function begin(data, zones, anchors, buildings, outlines) {
     Object.assign(ui, uiAt, { parts: [] }); Object.assign(roam, roamAt); Object.assign(map, mapAt);
     ['q', 'fromQ'].forEach((id, i) => { $(id).value = boxesAt[i]; }); ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = switchesAt[i]; });
     say('');  // the taps above spoke into the live region; a screen reader must not read them on load
-    paintCounter();
     plan();
     $('planUi').scrollTop = scrollAt; if (focusAt !== document.activeElement) focusAt?.focus?.();
   }
