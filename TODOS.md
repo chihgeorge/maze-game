@@ -224,7 +224,7 @@ Left out of that change on purpose, or found while building it. `docs/designs/sc
 - Not entered: たねや茶屋 under カフェ (OpenStreetMap has it on B1; its row has no heading or read date), and the 21 rows under そのほか, which are counters and event spaces (among them 海外お客様カウンター, 免税承り, 外貨両替機 and コインロッカー（有料）, which a visitor may look for).
 - The kind word follows the guide's heading, as on the 阪神 floor: tea and coffee names under 洋菓子 (マリアージュ フレール, ムレスナティーハウス, 中村藤吉本店, ネスプレッソ, コーヒーギャラリーヒロ) and ヨックモック and 辻利兵衛本店 under 和菓子 show 甜點. The 吃的 chip lists none of the 142. Names are kept with the guide's own brackets (＆ OKOSHI（アンド オコシ）, CASANEO（カサネオ）, 四季の折詰 徳（のり）) and its half-width dot (トアロード･デリカテッセン).
 - 20 names are on both food floors (赤福, 551蓬莱, RF1 and others); their rows differ only in the building name. This guide writes 鶴屋吉信 and 本高砂屋 with the common characters, the 阪神 guide 鶴屋𠮷信 and 本髙砂屋.
-- As with the 162: if these 142 go missing from `data/umeda-buildings.json`, every check stays green. `bld:大阪梅田ツインタワーズ・ノース:-1` could join `mustReachGuess` in `tools/zone_reach.js`.
+- Done in the same change: `tools/zone_reach.js` fails when `bld:大阪梅田ツインタワーズ・ノース:-1` is not routed or holds fewer than the 142 floor-guide shops. The 162 on the 阪神 floor still have no such check: if they go missing from `data/umeda-buildings.json`, every check stays green.
 
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
