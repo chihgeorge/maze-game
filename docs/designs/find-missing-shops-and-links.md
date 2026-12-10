@@ -43,7 +43,7 @@ Count rule for D (from `tools/coverage.py`): a floor's shops have a route when t
 ## Constraints
 
 - Sources: official pages, Osaka City PDFs, OpenStreetMap. Google Maps is a lead only; nothing from it goes into `data/`. Mall shop lists are not copied. (Changed 2026-12-08 at the owner's request: an underground mall's own shop guide may be entered as facts only, the shop name, the guide's category word and its section of the mall, one source page per shop, no logos, photos or descriptions; see `shops` in `data/umeda-zones.json`.) A building's own floor guide saying which floors its elevators serve is one fact about the building, not a shop list.
-- The owner has never been there and is not asked to verify map facts. On-site confirmation comes from players through the confirm buttons on connectors.
+- The owner has never been there and is not asked to verify map facts. On-site confirmation comes from players through the confirm buttons on connectors. (The confirm buttons: removed 2026-12-10 at the owner's request; the page has no on-site confirmation now.)
 - Verified states: `guess` (推測, no source states it), `none` (未核對, one source), `desk` (two sources).
 - Dates: checks start 2026-12-08, research cutoff 2026-12-10, freeze 2026-12-18, use on the phone in Osaka 2026-12-19.
 - Another session is changing `index.html` (map controls). Data edits (`data/*.json`, `tools/extract_*.py`) start only after that session is done, and no later than 2026-12-12. If they cannot start by then, research results go into PLAN.md only and the data changes move to after the trip.
