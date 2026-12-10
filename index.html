@@ -218,6 +218,22 @@
 <footer id="credit"></footer>
 
 <script>
+// Lets a newer saved set take over (sw.js waits for this message from every open page); the next open uses the new set.
+// The main script calls it once the page holds all its data or its load failed. It lives in its own script, with an error listener,
+// so a deploy whose main script throws early still sends it, or a fixed deploy would wait behind the broken one until every tab closes.
+// A set can already be installing by then (updatefound fired earlier), so watch reg.installing too; a tab that comes back to the front sends it again,
+// in case the waiting worker was stopped and forgot this page.
+function allowTakeOver() {
+  navigator.serviceWorker?.getRegistration().then(reg => {
+    if (!reg) return;
+    const go = () => reg.waiting?.postMessage('take-over'), watch = w => w?.addEventListener('statechange', go);
+    watch(reg.installing); reg.addEventListener('updatefound', () => watch(reg.installing)); go();
+    document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && go());
+  }).catch(err => console.error(err));
+}
+addEventListener('error', allowTakeOver, { once: true });
+</script>
+<script>
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const TYPE_TEXT = { stairs: '走樓梯', escalator: '搭電扶梯', elevator: '搭電梯', ramp: '走坡道' };
@@ -3138,14 +3154,6 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 const firstClass = document.body.className;  // the layout the HTML opens in, read before the data arrives and setLayout sets one
 const readData = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
 const optional = name => readData(name).catch(err => { console.error(err); return null; });  // without the zone graph the page still routes over the corridors
-// Once the page holds all its data, or its load failed, a newer saved set may take over (sw.js waits for this message); the next open uses the new set.
-// A failed page must send it too, or a fixed deploy would wait behind a broken one until every tab closes.
-// A set can already be installing by now (updatefound fired before this listener), so watch reg.installing too.
-const allowTakeOver = () => navigator.serviceWorker?.getRegistration().then(reg => {
-  if (!reg) return;
-  const go = () => reg.waiting?.postMessage('take-over'), watch = w => w?.addEventListener('statechange', go);
-  watch(reg.installing); reg.addEventListener('updatefound', () => watch(reg.installing)); go();
-}).catch(err => console.error(err));
 Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('umeda-zone-anchors'), optional('umeda-buildings'), optional('umeda-outlines')])
   .then(([data, zones, anchors, buildings, outlines]) => {
     allowTakeOver();

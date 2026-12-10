@@ -91,6 +91,39 @@ test('a page whose data failed to load lets a fixed deploy take over', { timeout
   }
 });
 
+// Value: protects=a deploy whose main script throws before it reads any data is replaced by the next deploy; fails_when=the take-over code only runs inside the main script's data branches, so a broken script never sends it; why_new=the failed-load test above keeps the script working; seam=none; no_claim=the visibilitychange resend (needs the browser to stop the worker), iOS Safari
+test('a deploy whose main script throws lets a fixed deploy take over', { timeout: 150000 }, async () => {
+  const { dir, url, close } = await site();
+  const sw = readFileSync(join(repo, 'sw.js'), 'utf8'), html = join(dir, 'index.html'), good = readFileSync(html, 'utf8');
+  const deploy = v => writeFileSync(join(dir, 'sw.js'), sw.replace("VERSION = 'unstamped'", `VERSION = '${v}'`));
+  const keys = p => p.evaluate(async () => (await caches.keys()).join());
+  const until = async (p, want) => { const end = Date.now() + 30000; while (await keys(p) !== want && Date.now() < end) await new Promise(ok => setTimeout(ok, 200)); };
+  const browser = await chromium.launch();
+  try {
+    const page = await (await browser.newContext()).newPage(), errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    deploy('aaaaaaaaaaaa');
+    await page.goto(url);
+    await page.waitForFunction(() => typeof screenChecksRan !== 'undefined' && screenChecksRan && navigator.serviceWorker.controller, null, { timeout: 90000 });
+    writeFileSync(html, good.replace('const $ = id =>', "throw new Error('broken deploy'); const $ = id =>")); deploy('bbbbbbbbbbbb');
+    await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+    await until(page, 'umeda-bbbbbbbbbbbb');
+    await page.reload();
+    await page.waitForTimeout(500);
+    assert.ok(errors.some(m => m.includes('broken deploy')), 'the broken deploy is the one open');
+    writeFileSync(html, good); deploy('cccccccccccc');
+    await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
+    await until(page, 'umeda-cccccccccccc');
+    assert.equal(await keys(page), 'umeda-cccccccccccc', 'the fixed set took over the broken page');
+    await page.reload();
+    await page.waitForFunction(() => typeof screenChecksRan !== 'undefined' && screenChecksRan, null, { timeout: 90000 });
+    assert.equal(await page.evaluate(() => checkFailed), false, 'and a reload opens the fixed deploy');
+  } finally {
+    await browser.close();
+    close();
+  }
+});
+
 // Value: protects=the page still starts where navigator.serviceWorker is missing (plain http, some private windows); fails_when=the take-over code reads navigator.serviceWorker without a guard and throws before begin(); why_new=page_check always runs with service workers on; seam=none; no_claim=a real browser without service workers (an init script deletes the property)
 test('the page starts and passes its self-check with no navigator.serviceWorker', { timeout: 150000 }, async () => {
   const { url, close } = await site();
