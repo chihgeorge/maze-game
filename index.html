@@ -821,6 +821,8 @@ function mapChecks() {
   check(scrubExit(ex, 0.4) === ex[0] && scrubExit(ex, 0.6) === ex[1] && scrubExit(ex, 2) === null && scrubExit(ex, 0.1 - Math.PI) === ex[2] && scrubExit([], 0) === null, 'scrub: the way out nearest to the view, within 45 degrees, also across the half turn');
   check(scrubMetres(100, 80) === 15 && scrubMetres(1000, 80) === 80 && scrubMetres(-50, 80) === 0, 'scrub: 0.15 m for each pixel, kept inside the stretch');
   check(scrubCommits(6, 300) && !scrubCommits(5.9, 300) && scrubCommits(4, 8) && !scrubCommits(3.9, 8), 'scrub: the release walks on after 6 m, or after half of a short stretch');
+  const pts2 = [{ d: 0 }, { d: 10 }, { d: 10.01 }, { d: 20 }];
+  check(passedPt(pts2, 0, 20) === 3 && passedPt(pts2, 0, 12) === 2 && passedPt(pts2, 0, 5) === 0 && passedPt(pts2, 2, 20) === 3 && passedPt(pts2, 3, 0) === 3, 'route progress: the last point passed, counting on from where it stood and never back');
   check(panelNext('low', 0) === 'half' && panelNext('full', 5) === 'low' && panelNext('low', -60) === 'half' && panelNext('full', -60) === 'full' && panelNext('half', 60) === 'low' && panelNext('low', 60) === 'low', 'panel: a press goes round the three heights, a drag goes one step and stops at the ends');
   check(nearestPt({ x: 0, y: 0 }, [{ x: 40, y: 0 }, { x: 0, y: 30 }], ARROW_PX).i === 1 && nearestPt({ x: 0, y: 0 }, [{ x: 40, y: 0 }], ARROW_PX) === null, 'tap: a floor arrow within 32 px, else nothing');
   // run(mode, events): each event is 'type id x y t'; gives the last state and the actions
@@ -1712,7 +1714,8 @@ function arrive() {
 function leave() { if (ui.panel) { ui.panel = null; paintPanel(); } }
 
 // The last route point passed (walk.marked): free walking stands on it at the end of a walk, and goes back to it from a stop.
-function markPassed() { while (walk.marked < walk.pts.length - 1 && walk.pts[walk.marked + 1].d <= walk.t + 0.01) walk.marked++; }
+function passedPt(pts, marked, t) { while (marked < pts.length - 1 && pts[marked + 1].d <= t + 0.01) marked++; return marked; }
+function markPassed() { walk.marked = passedPt(walk.pts, walk.marked, walk.t); }
 function jumpTo(t) {
   walk.t = walk.target = t; walk.look = 0; walk.playing = false;
   walk.marked = Math.max(0, walk.pts.findLastIndex(p => p.d <= t + 0.01));

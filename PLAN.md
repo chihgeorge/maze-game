@@ -203,9 +203,9 @@ Measured in `data/` on 2026-12-08: 1,675 shop entries; 404 names are Latin lette
 - From 110 m across (the third press, 104 m) an icon also carries the Chinese word for its kind from `KIND_ZH`, under the icon, when no other label is in the way. The Japanese name stays above the icon and gets room first: it is what the sign says, and the icon already shows the kind. A word or a shop name is not drawn over an icon (tried: names drawn over icons hid the icons in a crowded alley). (Added 2026-12-08, reviews rv4 and rv5: the route is painted over the shop icons, and a shop name or kind word is not drawn over the route of the shown floor, across the route's full width.) In the densest B1 view the map now names 6 or 7 shops where it named 11 to 16 before; one more press of ＋ names 10.
 - The picked destination keeps its icon and its kind word at any zoom: on the home map the icon is the head of the red pin and the word sits under the pin's point, or over the 目的地 tag when the start's tag is in the way; in free walking the tapped shop keeps its icon, its ring and its word when the map is too wide to draw the other shops.
 - Every entry has an icon: 1,480 have their kind's own icon or one of the 10 hand-drawn subjects, and the other 195 keep the general shop bag. 1,671 have a kind word; the 4 of kind `yes` or `vacant` have none.
-- A name written only in kana (Latin letters, digits, ー, ・ and spaces may be mixed in) gets a reading in Latin letters, worked out in the page by `romaji()`: 500 of the 1,675 entries, 270 different names. (The count of 501 kana-only names includes 「S・Fle'」, which has no kana.) Names with kanji get none: there is no source for their readings yet (TODOS). Names in Latin letters need none.
-- The variant is Modified Hepburn with macrons, because the macron keeps ビル and ビール apart and one letter stands for one sound: ー is a macron, hiragana おう and おお are ō, ん is n (n' before a vowel or y), っ doubles the next consonant (tch before ch). A doubled う is written uu: the one case in the data, はなまるうどん, is two words. Hiragana, katakana and Latin runs are split by a space (ニューすしセンター is "nyū sushi sentā"). Known limit: は and へ are always ha and he.
-- The reading is small text under the Japanese name, which stays first and unchanged, because the visitor matches the name against the sign. It shows in the destination and start rows, on the top line ("到 {name}"), on the walk's destination line, in the arrival heading and in the shop rows of free walking. It is not drawn on the map. It is a reading, not an English name; the credit line says so. No name is translated. (Added 2026-12-08, review rv4: the reading is CSS alt text "", so a screen reader reads the Japanese name alone.)
+- A name written only in kana (Latin letters, digits, ー, ・ and spaces may be mixed in) gets a reading in Latin letters, worked out in the page by `romaji()`: 500 of the 1,675 entries, 270 different names. (The count of 501 kana-only names includes 「S・Fle'」, which has no kana.) Names with kanji get none: there is no source for their readings yet (TODOS). Names in Latin letters need none. (Removed 2026-12-10 at the owner's request: shop names show no reading.)
+- The variant is Modified Hepburn with macrons, because the macron keeps ビル and ビール apart and one letter stands for one sound: ー is a macron, hiragana おう and おお are ō, ん is n (n' before a vowel or y), っ doubles the next consonant (tch before ch). A doubled う is written uu: the one case in the data, はなまるうどん, is two words. Hiragana, katakana and Latin runs are split by a space (ニューすしセンター is "nyū sushi sentā"). Known limit: は and へ are always ha and he. (Removed 2026-12-10 at the owner's request: shop names show no reading.)
+- The reading is small text under the Japanese name, which stays first and unchanged, because the visitor matches the name against the sign. It shows in the destination and start rows, on the top line ("到 {name}"), on the walk's destination line, in the arrival heading and in the shop rows of free walking. It is not drawn on the map. It is a reading, not an English name; the credit line says so. No name is translated. (Added 2026-12-08, review rv4: the reading is CSS alt text "", so a screen reader reads the Japanese name alone.) (Removed 2026-12-10 at the owner's request: shop names show no reading.)
 - Render time, 375 by 812 at 2 device pixels per CSS pixel on the desktop, densest B1 and street views at 156, 104 and 69 m across: the page's own drawing calls take 0.1 to 0.3 ms before and after. With the pixels read back after each draw, which forces the picture to be made at once: 0.6 to 1.0 ms before, 3.6 to 5.3 ms after (95th percentile 6.3 ms); with the processor slowed 4 times, 3.2 to 4.3 ms before and 13.1 to 17.0 ms after (95th percentile 19.4 ms). The budget is 33 ms. The cost is one picture per icon, as in the first-person view. The reading on the owner's phone is still the owner's step (section 19).
 - No logo, brand colour, outside image, font or icon set was added, and no data file or network request.
 
@@ -333,7 +333,7 @@ Reduced motion:
 
 ### 12. Arrival panel
 
-Removed 2026-12-10 at the owner's request: the 在/不在 question, its answers and their messages, and the romaji reading under the heading. A reachable shop's panel now shows its token, the heading, the 到了 sentence and "關閉".
+Removed 2026-12-10 at the owner's request: the 在/不在 question, its answers and their messages, and the romaji reading under the heading. A reachable shop's panel now shows its token, the heading, the 到了 sentence and "關閉". The rest of this section is the removed design, kept for history.
 
 Opening and closing:
 
@@ -372,7 +372,7 @@ A layout change moves focus only as said for "換個目的地" and "改". (O93)
 
 ### 13. Records
 
-Removed 2026-12-10 at the owner's request: the confirm records, the counter and the records disclosure. The page stores no records.
+Removed 2026-12-10 at the owner's request: the confirm records, the counter and the records disclosure. The page stores no records. The rest of this section is the removed design, kept for history.
 
 Confirm records:
 
@@ -403,7 +403,7 @@ Records disclosure:
 
 ### 14. Walked paths and fog
 
-Removed 2026-12-10 at the owner's request: walked paths and the fog. Every corridor and shop token is drawn plain.
+Removed 2026-12-10 at the owner's request: walked paths and the fog. Every corridor and shop token is drawn plain. The rest of this section is the removed design, kept for history.
 
 Walked paths: (O118)
 
@@ -450,7 +450,7 @@ Fog: (O2, O15, O95, O119)
 - When the flag is set the credit line at the bottom of the page shows "自我檢查沒過". The page still runs. (O24, O69, O108)
 - `selfCheck()` uses the storage key `umeda.confirm.selfcheck` and removes it afterwards. It never reads or writes `umeda.confirm.v1`. (O45) (Removed 2026-12-10 at the owner's request, with the records.)
 - The storage and drawing checks run after the data has loaded and use made-up shop objects, not real shops. (O53)
-- Every pull request and every push to `main` runs the route checks (`tools/zone_routes.js`, `tools/zone_reach.js`) and `tools/page_check.mjs`. It waits for the deferred screen checks and fails on `checkFailed`, a tally error, a console error, a failed load other than `api/answers`, or a skipped screen-check run. `tools/page_check.test.mjs` tests page_check itself (added 2026-12-09). `tools/sw_check.test.mjs` and `tools/sw_browser.test.mjs` check the offline copy (added 2026-12-09, see "Offline copy").
+- Every pull request and every push to `main` runs the route checks (`tools/zone_routes.js`, `tools/zone_reach.js`) and `tools/page_check.mjs`. It waits for the deferred screen checks and fails on `checkFailed`, a tally error, a console error, any failed load, or a skipped screen-check run. `tools/page_check.test.mjs` tests page_check itself (added 2026-12-09). `tools/sw_check.test.mjs` and `tools/sw_browser.test.mjs` check the offline copy (added 2026-12-09, see "Offline copy").
 
 Each of these has a check:
 
@@ -1715,7 +1715,7 @@ The owner answered every gate item (UC1 lift the gate and build everything; UC2 
 
 ### Owner addition (2026-12-08): the real place
 
-Removed 2026-12-10 at the owner's request: 看附近街景, 拍這裡 and the stored pictures.
+Removed 2026-12-10 at the owner's request: 看附近街景, 拍這裡 and the stored pictures. The rest of this section is the removed design, kept for history.
 
 The owner wants to understand the map faster while travelling. In the end players photograph the real scene and the photos become pixel pictures for everyone; this step is only the part that needs no server: a link out, and a photo that stays on the phone. The owner is the first player, on 2026-12-19. These lines have not been through a plan review.
 
@@ -1764,4 +1764,4 @@ Not yet recorded: the coverage numbers at the cutoff and a before figure for sou
 
 ## Offline copy (2026-12-09)
 
-`sw.js` saves `index.html` and the five data files as one set at install, fetched past the browser's HTTP cache, under the cache `umeda-<version>`, and answers them from that set with no network wait. A file outside the set (`api/answers`), a POST, or another host goes to the network. `tools/deploy.sh` writes the version into the deployed copy of `sw.js`: the first 12 characters of a SHA-256 over `index.html`, `sw.js` and the data files, so a changed deploy always has a new cache name and the repo copy needs no edit. A new worker installs the whole new set and then waits until every open page has sent it `take-over` (`skipWaiting`, then `clients.claim`), and it deletes the older `umeda-` caches. A page sends `take-over` once it has read all its data, or when its data failed to load or its main script threw, so a fixed deploy is never held behind a broken one; it sends it again when its tab comes back to the front. Taking over earlier could hand a page that is still loading the page of one deploy and the data of the next. A page that is open keeps what it already loaded, and the next open gets the new set. The repo copy keeps the version `unstamped` and then leaves every request to the network, so a page edited on localhost is never hidden by a saved copy. `tools/sw_check.test.mjs` runs `sw.js` against a fake cache and network; `tools/sw_browser.test.mjs` opens the page in headless Chromium across two deploys (two open tabs hand over, an offline open gets the new set, a failed load or a throwing main script still lets a fixed deploy take over, and the page runs with no service worker); `tools/zone_reach.js` checks that `sw.js`, `deploy.sh` and the page list the same data files.
+`sw.js` saves `index.html` and the five data files as one set at install, fetched past the browser's HTTP cache, under the cache `umeda-<version>`, and answers them from that set with no network wait. A file outside the set, a POST, or another host goes to the network. `tools/deploy.sh` writes the version into the deployed copy of `sw.js`: the first 12 characters of a SHA-256 over `index.html`, `sw.js` and the data files, so a changed deploy always has a new cache name and the repo copy needs no edit. A new worker installs the whole new set and then waits until every open page has sent it `take-over` (`skipWaiting`, then `clients.claim`), and it deletes the older `umeda-` caches. A page sends `take-over` once it has read all its data, or when its data failed to load or its main script threw, so a fixed deploy is never held behind a broken one; it sends it again when its tab comes back to the front. Taking over earlier could hand a page that is still loading the page of one deploy and the data of the next. A page that is open keeps what it already loaded, and the next open gets the new set. The repo copy keeps the version `unstamped` and then leaves every request to the network, so a page edited on localhost is never hidden by a saved copy. `tools/sw_check.test.mjs` runs `sw.js` against a fake cache and network; `tools/sw_browser.test.mjs` opens the page in headless Chromium across two deploys (two open tabs hand over, an offline open gets the new set, a failed load or a throwing main script still lets a fixed deploy take over, and the page runs with no service worker); `tools/zone_reach.js` checks that `sw.js`, `deploy.sh` and the page list the same data files.
