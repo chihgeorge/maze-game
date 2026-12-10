@@ -28,7 +28,6 @@
   .rows button { display: flex; align-items: center; gap: 8px; text-align: left; border-radius: 14px; font-weight: 600; width: 100%; }
   .rows canvas { width: 32px; height: 32px; flex: none; }
   .cat { font-size: 13px; font-weight: 400; color: var(--small); white-space: nowrap; }
-  [data-yomi]::after { content: attr(data-yomi); content: attr(data-yomi) / ''; display: block; font-size: 12px; font-weight: 400; line-height: 1.25; color: var(--small); }  /* the reading of an all-kana name, under the name: see romaji() */
   .rows .why { font-size: 13px; font-weight: 400; color: var(--small); margin-left: auto; }
   .toggles label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
   .toggles input { width: 22px; height: 22px; flex: none; }
@@ -538,49 +537,6 @@ const ALIASES = {
   '大阪駅': ['JR大阪駅'],
 };
 const kindZh = shop => Object.hasOwn(KIND_ZH, shop.kind) ? KIND_ZH[shop.kind] : '';  // own keys only: a kind named 'constructor' must not return a function
-// A reading in Latin letters for a name written only in kana, shown small after the Japanese name: a help to say it and to match the sign, not an English name.
-// Modified Hepburn: ー is a macron and so is hiragana おう or おお (らーめん rāmen, ろうきん rōkin), ん is n (n' before a vowel or y), っ doubles the next consonant (tch before ch).
-const KANA = (() => {
-  const t = {}, one = 'a i u e o ka ki ku ke ko ga gi gu ge go sa shi su se so za ji zu ze zo ta chi tsu te to da ji zu de do na ni nu ne no ha hi fu he ho ba bi bu be bo pa pi pu pe po ma mi mu me mo ya yu yo ra ri ru re ro wa i e o n vu a i u e o ya yu yo'.split(' ');
-  [...'アイウエオカキクケコガギグゲゴサシスセソザジズゼゾタチツテトダヂヅデドナニヌネノハヒフヘホバビブベボパピプペポマミムメモヤユヨラリルレロワヰヱヲンヴァィゥェォャュョ'].forEach((k, i) => { t[k] = one[i]; });
-  for (const k of 'キギシジチヂニヒビピミリ') { const stem = t[k].slice(0, -1), y = /sh$|ch$|j$/.test(stem) ? '' : 'y'; [...'ャュョェ'].forEach((s, i) => { t[k + s] = stem + y + 'auoe'[i]; }); }
-  const two = 'ファ fa フィ fi フェ fe フォ fo フュ fyu ティ ti ディ di トゥ tu ドゥ du テュ tyu デュ dyu ウィ wi ウェ we ウォ wo ヴァ va ヴィ vi ヴェ ve ヴォ vo ツァ tsa ツィ tsi ツェ tse ツォ tso イェ ye クァ kwa クィ kwi クェ kwe クォ kwo グァ gwa'.split(' ');
-  for (let i = 0; i < two.length; i += 2) t[two[i]] = two[i + 1];
-  return t;
-})();
-const MACRON = { a: 'ā', i: 'ī', u: 'ū', e: 'ē', o: 'ō' };
-// '' for a name with no kana (Latin letters need no reading) and for one with kanji or any other sign: there is no source for those readings yet (TODOS).
-// shortcut: は and へ are always ha and he, and おう is always ō: kana alone does not show a particle or where a word ends. Sourced readings (TODOS) replace this.
-function romaji(name) {
-  const s = name.normalize('NFKC');
-  if (!/[ぁ-ゖァ-ヺ]/.test(s) || /[^\u0000-\u024f’ぁ-ゖァ-ヺー・]/.test(s)) return '';
-  // Hiragana, katakana and the rest are read as separate words: ニューすしセンター is nyū sushi sentā.
-  let odd = false;  // ヶ and the like: no reading at all, never a guess
-  const words = s.match(/[ぁ-ゖ][ぁ-ゖー]*|[ァ-ヺ][ァ-ヺー]*|[^ぁ-ゖァ-ヺ]+/g).map(run => {
-    const hira = run[0] >= 'ぁ' && run[0] <= 'ゖ';
-    if (!hira && !(run[0] >= 'ァ' && run[0] <= 'ヺ')) return run.replace(/[・ー]/g, ' ');
-    const k = hira ? run.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 96)) : run;
-    let out = '', twice = false;
-    for (let i = 0; i < k.length; i++) {
-      const c = k[i], last = out.at(-1);
-      if (c === 'ッ') { twice = true; continue; }
-      if (c === 'ー') { if (twice) odd = true; if (MACRON[last]) out = out.slice(0, -1) + MACRON[last]; continue; }
-      const pair = i + 1 < k.length ? KANA[k.slice(i, i + 2)] : undefined;
-      let r = pair ?? (/[ァィゥェォャュョヮ]/.test(c) ? undefined : KANA[c]) ?? (odd = true, '');  // a small kana outside a known pair is not read letter by letter
-      if (pair) i++;
-      if (c === 'ン' && /[アイウエオヤユヨ]/.test(k[i + 1] ?? '')) r = "n'";
-      if (twice) { if (/^[^aiueo]/.test(r)) r = (r.startsWith('ch') ? 't' : r[0]) + r; else odd = true; }  // っ before a vowel, ー or the end has no Hepburn spelling
-      twice = false;
-      if (hira && !pair && last === 'o' && (c === 'オ' || c === 'ウ')) out = out.slice(0, -1) + 'ō';  // not うう: in はなまるうどん the two う belong to two words
-      else out += r;
-    }
-    if (twice) odd = true;
-    return out;
-  });
-  return odd ? '' : words.join(' ').replace(/\s+/g, ' ').replace(/ - /g, '-').trim();  // セブン-イレブン keeps its hyphen tight
-}
-// The reading goes on the element that shows the name, and CSS draws it under the name: the element's own text stays the Japanese name alone.
-const yomi = (node, name) => { const r = romaji(name ?? ''); if (r) node.dataset.yomi = r; else delete node.dataset.yomi; return node; };
 // Places a walker can reach to the door come first, then name order. At most MAX_ROWS rows.
 // The text matches the name, the Chinese kind word, another name from ALIASES, or a chip's label (「吃的」 lists what the chip lists).
 function matchRows(list, chip, text) {
@@ -643,14 +599,14 @@ function shopFronts(shops, edges, N, degree) {
   }
   return fronts;
 }
-// What a shop's sign says m metres ahead of the walker: the name as the shop writes it and, under a name written only in kana, its reading.
-// A name wider than NAME_UNITS (a kanji or kana counts 2, a Latin letter 1) is cut with … and gets no reading.
+// What a shop's sign says m metres ahead of the walker: the name as the shop writes it.
+// A name wider than NAME_UNITS (a kanji or kana counts 2, a Latin letter 1) is cut with ….
 // Past NAME_M the text would be too small to read on a phone, so the sign has no text; the destination's sign always has it.
 const wide = ch => ch.codePointAt(0) > 0xff ? 2 : 1;
 function signText(name, m, chosen) {
   if (m > NAME_M && !chosen) return [];
   const chars = [...name];
-  if (chars.reduce((n, ch) => n + wide(ch), 0) <= NAME_UNITS) return [name, romaji(name)].filter(Boolean);
+  if (chars.reduce((n, ch) => n + wide(ch), 0) <= NAME_UNITS) return [name];
   let units = 0;
   return [chars.filter(ch => (units += wide(ch)) <= NAME_UNITS - 2).join('') + '…'];
 }
@@ -1021,19 +977,6 @@ function selfCheck() {
   check(matchRows(cats, null, '藥妝').rows.map(p => p.label).join() === 'オーエスドラッグ' && matchRows(cats, null, '廁所').rows[0]?.label === 'トイレ', 'a Chinese kind word finds the shop; 廁所 finds a toilet');
   check(matchRows(cats, null, '便利').rows[0]?.label === 'ローソン' && !matchRows(cats, null, 'ATM').rows.length && cats[3].cat === '' && kindZh({ kind: 'constructor' }) === '', 'part of a kind word matches; an unknown kind, even one named like a built-in key, has no word');
   check(matchRows(setLabels([pl('X', { shop: shop({ kind: 'cosmetics' }), cat: '化妝品' })], false), null, '藥妝').rows.length === 1, 'typing a chip label lists what the chip lists');
-  // Value: protects=a name written only in kana reads in Latin letters by the page's Hepburn rules, and a name with kanji, with no kana, or with a kana the table lacks gets no reading at all; fails_when=romaji drops a rule (the macron for ー, おう or おお, n' before a vowel or y, the doubled consonant of っ, tch, a small-kana pair, the gap between two scripts, the tight hyphen) or starts to guess at kanji; why_new=no code read a name before this; seam=none; no_claim=readings of names with kanji, a particle (は is always ha), word gaps inside one script
-  const reads = { 'スターバックス': 'sutābakkusu', 'らーめん': 'rāmen', 'ろうきん': 'rōkin', 'おおさかぐりる': 'ōsakaguriru', 'はなまるうどん': 'hanamaruudon', 'ポンパドウル': 'ponpadouru', 'マッチ': 'matchi', 'キッシュ': 'kisshu', 'かっぽうぎ': 'kappōgi',
-    'あんぱんや': "anpan'ya", 'コスメキッチンアダプテーション': "kosumekitchin'adaputēshon", 'コロンボ': 'koronbo', 'しんちゃん': 'shinchan', 'ぎょうざ': 'gyōza', 'ジェラート': 'jerāto', 'ティファニー': 'tifanī', 'ヴィ・ド・フランス': 'vi do furansu', 'すゑひろ': 'suehiro',
-    'ニューすしセンター': 'nyū sushi sentā', 'カフェ de クリエ': 'kafe de kurie', 'ひろしまIPPIN': 'hiroshima IPPIN', 'セブン-イレブン': 'sebun-irebun', 'らーめん　やまちゃん': 'rāmen yamachan', 'ｶﾌｪ': 'kafe', 'CoCo壱番屋': '', 'パン屋': '', 'Tools': '', 'カヶ': '', 'スィート': '', 'グィ': '', 'のを': 'noo', 'こうぃ': 'kowi', 'あっ': '', 'カッア': '', 'ッーカ': '', '': '' };
-  const misread = Object.entries(reads).filter(([k, v]) => romaji(k) !== v).map(([k, v]) => `${k} → ${romaji(k)}, not ${v}`);
-  check(!misread.length, `the reading of an all-kana name follows the page's Hepburn rules, and a name with kanji or without kana has none (${misread.join('; ')})`);
-  // Value: protects=a row of a place list carries the reading of an all-kana name on the name itself, CSS draws it under the name, and the name's own text stays the Japanese name; a name that has no reading drops one left on a reused element; fails_when=paintRows stops calling yomi, yomi keeps an old reading, or the style rule that draws data-yomi goes; why_new=no row had a second reading; seam=none; no_claim=the top line and the arrival panel (a screen check reads them), how the two lines fit a narrow row; extended: fails_when paintRows reads the row's label (the name plus a landmark or a number) and not the name, so a landmark's kanji removes the reading
-  {
-    const box = el('div'); paintRows(box, setLabels(['ローソン', '謎'].map(ja => pl(`${ja}・北`, { name: ja, shop: shop({ name: { ja } }) })), false), null, 'ローソン', () => {});
-    const n = box.querySelector('button span'), had = n?.dataset.yomi, rule = [...document.styleSheets].flatMap(sh => { try { return [...sh.cssRules]; } catch (e) { if (e.name !== 'SecurityError') throw e; return []; } }).find(r => /\[data-yomi\]:+after/.test(r.selectorText));  // read loosely: browsers may write the selector and the value back in their own way; a sheet from another origin (an extension's) cannot be read and is skipped
-    check(n?.textContent === 'ローソン・北' && had === 'rōson' && yomi(n, '謎').dataset.yomi === undefined && rule?.style.content.includes('data-yomi') && rule.style.display === 'block',
-      `a row shows the reading of an all-kana name under the name, and none for a name with kanji (${n?.textContent} / ${had}, left ${n?.dataset.yomi}, rule ${rule?.style.content})`);
-  }
   const many = setLabels(Array.from({ length: 35 }, (_, i) => pl(`店${i}`)), false);
   check(matchRows(many, null, '店').rows.length === MAX_ROWS && matchRows(many, null, '店').more === 5, 'at most 30 rows, and the rest are counted');
   // Value: protects=an alias matches in any case or width, any alias in the list counts, and an aliased place is not returned for other text; fails_when=norm() is dropped on the alias side, only aka[0] is read, or a bare || p.aka matches everything;
@@ -1096,10 +1039,10 @@ function selfCheck() {
     // Value: protects=a shop beside a corridor too short for a wall takes its front on the next corridor, which has a wall; fails_when=shopFronts keeps a wall under 0.5 m long, which is never drawn, and the shop loses its front; why_new=no check had a wall that short; seam=none; no_claim=that drawScene skips the same walls (no frame is read here)
     check((of => of.size === 1 && [...of.values()][0].e.from === 'a')(shopFronts([sh(41, 3)], [ed('a', 'b'), ed('b', 's')], { ...N, s: { x: 40, y: 6.2, h: -4 } }, { a: 1, b: 3, s: 3 }).of), 'shop fronts: a corridor too short for a wall gets no front; the shop beside it takes the next corridor\'s wall');
     check(shopFronts([sh(10, 5), sh(10, 6), sh(10, 7), sh(20, 5), sh(21.4, 5), sh(22.8, 5)], [ed('a', 'b')], N, { a: 1, b: 1 }).of.size === 4, 'shop fronts: a front with no room for its sign is no front (the middle one of three at one spot, and one squeezed to 1.4 m), so no two signs hang at one spot');
-    check(signText('やきとり', NAME_M + 1, false).length === 0 && signText('やきとり', NAME_M + 1, true).join() === 'やきとり,yakitori' && signText('喫茶 太郎', 5, false).join() === '喫茶 太郎' && signText('CAFE', 5, false).join() === 'CAFE',
-      'sign text: none past NAME_M unless it is the destination; the reading under a kana-only name, none for kanji or Latin letters');
+    check(signText('やきとり', NAME_M + 1, false).length === 0 && signText('やきとり', NAME_M + 1, true).join() === 'やきとり' && signText('喫茶 太郎', 5, false).join() === '喫茶 太郎' && signText('CAFE', 5, false).join() === 'CAFE',
+      'sign text: none past NAME_M unless it is the destination, and the name as written, kana, kanji or Latin letters');
     const long = signText('あ'.repeat(13), 5, false), fits = signText('あ'.repeat(12), 5, false);
-    check(long.length === 1 && long[0] === 'あ'.repeat(11) + '…' && fits[0] === 'あ'.repeat(12) && signText('A'.repeat(25), 5, false)[0] === 'A'.repeat(22) + '…' && signText('A'.repeat(24), 5, false)[0].length === 24, 'sign text: a name wider than NAME_UNITS is cut with … and has no reading');
+    check(long.length === 1 && long[0] === 'あ'.repeat(11) + '…' && fits[0] === 'あ'.repeat(12) && signText('A'.repeat(25), 5, false)[0] === 'A'.repeat(22) + '…' && signText('A'.repeat(24), 5, false)[0].length === 24, 'sign text: a name wider than NAME_UNITS is cut with …');
     const near = signBox(100, 200, 80, 30, 375), far = signBox(130, 195, 80, 30, 375), clear = signBox(260, 200, 80, 30, 375), edge = signBox(370, 200, 80, 30, 375), took = [];
     check(placeLabels([near], 1, took).length === 1 && placeLabels([far], 1, took).length === 0 && placeLabels([clear], 1, took).length === 1, 'name signs: the nearer one is placed first and a sign that would cover it has no text');
     check(near.x === 60 && near.y === 170 && edge.x + edge.w === 373 && signBox(3, 200, 80, 30, 375).x === 2, 'name signs: centred over the icon, and kept inside the view at its edges');
@@ -1339,15 +1282,14 @@ function drawScene(ctx, W, H, cam, top) {
   const exitBox = t => { const [x, y] = px(t.c), size = SIGN_M * BIG / t.c[2] * F; return { x: x - size * 0.6, y: y - size * 1.05, w: size * 1.2, h: size * 0.36 }; };
   const discOf = t => { const [x, y] = px(t.c), size = SIGN_M * BIG / t.c[2] * F; return t.front ? { x, size, cy: y, d: size * SIGN_D / SIGN_M } : { x, size, cy: y - size * 0.62, d: size * 0.8 }; };
   // Name signs in first person: the destination's first, then the nearest. A sign that would cover a sign already placed, or sit under a nearer shop's icon, has no text; its icon still shows.
-  const named = new Map(), nameFont = n => `700 ${n.size}px ${FONT}`, readFont = n => `600 ${n.small}px ${FONT}`, taken = [];
+  const named = new Map(), nameFont = n => `700 ${n.size}px ${FONT}`, taken = [];
   const exitSigns = top ? [] : things.filter(t => t.kind === 'exit').map(exitBox);  // a board gives way to an exit sign, unless it is the destination's
   if (!top) for (const t of things.filter(t => t.kind === 'shop').sort((p, q) => (q.item === ui.to?.shop) - (p.item === ui.to?.shop) || p.c[2] - q.c[2])) {
     const g = discOf(t), lines = g.x < 0 || g.x > W || g.size < 5 ? [] : signText(t.item.name.ja, t.c[2], t.item === ui.to?.shop);
     if (lines.length) {
-      const n = { lines, size: Math.max(12, Math.min(18, g.size * 0.2)) }; n.small = Math.max(10, n.size * 0.72);
-      ctx.font = nameFont(n); let w = ctx.measureText(lines[0]).width;
-      if (lines[1]) { ctx.font = readFont(n); w = Math.max(w, ctx.measureText(lines[1]).width); }
-      n.box = signBox(g.x, g.cy - g.d * 0.5 - 4, w + 12, n.size + (lines[1] ? n.small + 2 : 0) + 8, W, Math.sign(t.c[0]), g.d / 2);
+      const n = { lines, size: Math.max(12, Math.min(18, g.size * 0.2)) };
+      ctx.font = nameFont(n); const w = ctx.measureText(lines[0]).width;
+      n.box = signBox(g.x, g.cy - g.d * 0.5 - 4, w + 12, n.size + 8, W, Math.sign(t.c[0]), g.d / 2);
       if ((t.item === ui.to?.shop || placeLabels([n.box], 1, [...exitSigns]).length) && placeLabels([n.box], 1, taken).length) named.set(t, n);
     }
     taken.push({ x: g.x - g.d / 2, y: g.cy - g.d / 2, w: g.d, h: g.d });
@@ -1357,7 +1299,6 @@ function drawScene(ctx, W, H, cam, top) {
     ctx.fillStyle = '#fff'; ctx.strokeStyle = kindStyle(item)[0]; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(b.x, b.y, b.w, b.h, 5) : ctx.rect(b.x, b.y, b.w, b.h); ctx.fill(); ctx.stroke();
     ctx.textAlign = 'center'; ctx.fillStyle = '#33402c'; ctx.font = nameFont(n); ctx.fillText(n.lines[0], mid, b.y + 3 + n.size * 0.9);
-    if (n.lines[1]) { ctx.fillStyle = '#5f6857'; ctx.font = readFont(n); ctx.fillText(n.lines[1], mid, b.y + b.h - 5); }
   };
   for (const thing of things) {
     const { c, kind, item } = thing, [x, base] = px(c), size = SIGN_M * BIG / c[2] * F;
@@ -1566,19 +1507,19 @@ function paintHud(cam) {
   const floor = $('hudFloor'), here = cam ? Math.round(cam.h / FLOOR_H) : null;
   floor.hidden = here === null;
   if (here !== null) { floor.className = `floor f${here}`; floor.textContent = floorName(here); }
-  let arrow = '', text, read = '';
+  let arrow = '', text;
   if (!world.data) text = '載入地圖中…';
   else if (ui.layout === 'roam') text = walk.playing ? '走路中…' : roam.held ? '停在通道中間' : roamWhere(true);
   else if (ui.route === 'pick') text = ui.from ? '你想去哪？在下面選' : '先選出發地';
   else if (ui.route === 'same') text = '起點和目的地在同一個通道點。';
   else if (ui.route === 'none') text = '沒有符合條件的路線。';
-  else if (ui.layout === 'plan') { text = `到 ${ui.to.name}`; read = ui.to.name; }
+  else if (ui.layout === 'plan') text = `到 ${ui.to.name}`;
   else {
     const move = nextMove(walk.pts, walk.steps, walk.t, cam.i), spoken = spokenText(move);
     arrow = move.arrow; text = promptText(move);
     if (spoken !== ui.lastSpoken) say(ui.lastSpoken = spoken);
   }
-  $('hudArrow').textContent = arrow; yomi($('hudText'), read).textContent = text;
+  $('hudArrow').textContent = arrow; $('hudText').textContent = text;
 }
 
 function paintRows(box, list, chip, text, onPick) {
@@ -1588,7 +1529,7 @@ function paintRows(box, list, chip, text, onPick) {
   for (const p of rows) {
     const pic = el('canvas', { width: 64, height: 64 });
     pic.getContext('2d').drawImage(tokenImage(placeStyle(p)), 0, 0, 64, 64);
-    const row = el('button', { type: 'button' }, pic, yomi(el('span', { textContent: p.label }), p.name));
+    const row = el('button', { type: 'button' }, pic, el('span', { textContent: p.label }));
     if (p.cat || p.aka?.[0]) row.append(el('span', { className: 'cat', textContent: p.cat || p.aka[0] }));
     if (p.type !== 'shop' && p.type !== 'toilet') row.append(el('span', { className: `floor f${p.floor}`, textContent: floorName(p.floor) }));
     if (p.note) row.append(el('span', { className: 'why', textContent: p.note }));
@@ -1620,7 +1561,7 @@ function paintPlan() {
 }
 
 function paintWalk() {
-  yomi($('destText'), ui.to?.name).textContent = ui.to ? `→ ${ui.to.label}` : '';
+  $('destText').textContent = ui.to ? `→ ${ui.to.label}` : '';
   const quiet = calm();
   $('play').hidden = quiet; $('play').textContent = playLabel(walk.t, walk.total, walk.playing);
   $('next').classList.toggle('main', quiet);
@@ -1660,7 +1601,7 @@ function paintPanel() {
   const box = $('panel'), to = ui.to;
   box.hidden = !ui.panel; box.textContent = '';
   if (!ui.panel) return;
-  const head = yomi(el('h2', { tabIndex: -1, textContent: ui.panel === 'more' ? '通道畫到這裡' : `到了：${to.name}` }), ui.panel === 'more' ? '' : to.name);
+  const head = el('h2', { tabIndex: -1, textContent: ui.panel === 'more' ? '通道畫到這裡' : `到了：${to.name}` });
   const close = el('button', { type: 'button', textContent: '關閉' });
   close.addEventListener('click', leave);
   box.append(head);
@@ -1856,7 +1797,7 @@ function paintRoam() {
   if (roam.note) say1(roam.note, now);
   if (roam.put) now.append(row('直接移到這裡', () => roamPut(roam.put, null, '不是走過去的：這兩段之間怎麼走還沒有收錄。')));
   if (roam.shop?.street) say1(`${roam.shop.name.ja}（${floorName(roam.shop.floor)}）是路邊的店，不在已收錄的建物或地下通道裡，還沒有路線。`, now);
-  else if (roam.shop) { const b = row(`${roam.shop.name.ja}・從這裡找路過去`, () => toShop(roam.shop), token(roam.shop), el('span', { className: `floor f${roam.shop.floor}`, textContent: floorName(roam.shop.floor) })); yomi(b.lastChild, roam.shop.name.ja); now.append(b); }
+  else if (roam.shop) { const b = row(`${roam.shop.name.ja}・從這裡找路過去`, () => toShop(roam.shop), token(roam.shop), el('span', { className: `floor f${roam.shop.floor}`, textContent: floorName(roam.shop.floor) })); now.append(b); }
   const canPlan = !!hereAsStart();
   $('roamPlan').disabled = !canPlan;
   if (up) {
@@ -1880,7 +1821,7 @@ function paintRoam() {
   $('roamLinksHead').hidden = !links.children.length;
   if (!node || up) {
     if (!node && !links.children.length) now.append(el('p', { className: 'none', textContent: '這一區沒有已知的連接。' }));
-    for (const shop of inZone) near.append(el('p', { className: 'line' }, token(shop), yomi(el('span', { textContent: shop.name.ja }), shop.name.ja), el('span', { className: 'cat', textContent: kindZh(shop) })));
+    for (const shop of inZone) near.append(el('p', { className: 'line' }, token(shop), el('span', { textContent: shop.name.ja }), el('span', { className: 'cat', textContent: kindZh(shop) })));
     const fromGuide = inZone.filter(s => s.url || s.guide).length, from = !fromGuide ? ' OpenStreetMap' : fromGuide === inZone.length ? '官方的店舖指南' : ' OpenStreetMap 和官方的店舖指南';  // url: a building's floor guide; guide: a mall's shop guide
     if (inZone.length) near.append(el('p', { className: 'note', textContent: `店的名單來自${from}，可能不全，也可能已經換店。` }));
     return;
@@ -1889,7 +1830,7 @@ function paintRoam() {
   if (ways) $('roamExits').textContent = `這裡有 ${ways.map(x => x.name.ja).join('、')}，往上是地面。`;
   const all = nearby(world.data.shops, world.N[roam.at], NEAR_M);
   for (const { shop, m } of all.slice(0, 12)) {
-    const b = row(shop.name.ja, () => toShop(shop), token(shop)); yomi(b.lastChild, shop.name.ja);
+    const b = row(shop.name.ja, () => toShop(shop), token(shop));
     b.append(el('span', { className: 'cat', textContent: kindZh(shop) }), el('span', { className: `floor f${shop.floor}`, textContent: floorName(shop.floor) }), el('span', { className: 'why', textContent: `約 ${m} 公尺${shop.floor === floor ? '' : '・不同樓層'}${shop.osmFloor === undefined ? '' : '・樓層為推測'}` }));
     near.append(b);
   }
@@ -2522,8 +2463,6 @@ function begin(data, zones, anchors, buildings, outlines) {
     check(ok, `a shop on the flat map is an icon with its kind word after three presses of ＋ (${Math.round(thrice)} m across), an icon alone after two (${Math.round(twice)} m), and not drawn at 200 m; a shop's name is written by its icon (${seen.map(z => z.map(v => `${v.pics}${v.word ? '+word' : ''}${v.name ? '+name' : ''}`).join('/')).join(' ')})`);
     Object.assign(map, mapAt); plan();
   }
-  // Value: protects=a screen reader hears the Japanese name alone: the romaji reading under it is CSS alt text "" (rv4 adversarial-native#2); fails_when=the [data-yomi]::after rule loses its "/ ''" alt text; why_new=no check read the accessible name (mutation M4 passed); seam=reads the stylesheet text, since browsers serialize the computed content differently and a false fail would show on the phone; no_claim=that a given browser applies alt text (one without it falls back to the plain declaration), what a given screen reader says
-  check([...document.querySelectorAll('style')].some(el => el.textContent.includes("[data-yomi]::after { content: attr(data-yomi); content: attr(data-yomi) / '';")), 'the romaji reading is CSS alt text "", so a screen reader skips it ([data-yomi]::after in the stylesheet)');  // the source, not the computed value: browsers write that value differently (rv5 checklist#1)
   // Value: protects=the route line and the station, building and exit names stay on top of the shop icons: the icons are painted before the route, an icon never sits under one of those names (that shop stays a dot), and no shop name or kind word is written over the route (owner ruling on rv4 adversarial-native#1 and outside-voice#1); fails_when=drawMap paints the icons after the route again, places the icons before those names, or drops the route's boxes from the shop names; why_new=the zoom check counts what is drawn, not what is on top; seam=none; no_claim=the start and destination tags and the pin (drawn over everything), a name cut by the screen edge, names of other floors
   {
     const NAME = new Set(['#2e7d32', '#6b6452', '#8a6d1d']), SHOPWORD = new Set(['#33402c', '#5f6857']), meet = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
@@ -2551,9 +2490,9 @@ function begin(data, zones, anchors, buildings, outlines) {
     Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); $('planUi').scrollTop = 0;
     check(seen.some(v => v.icons && v.route && v.names) && seen.every(v => v.under && !v.covered && !v.overRoute), `in the most crowded views with a route (${Math.round(thrice)} m across) the shop icons are painted under the route, no icon sits under a station, building or exit name, and no shop name or kind word covers the route (${seen.map(v => `${v.q}: ${v.icons} icons, route ${v.route}, ${v.names} names, under ${v.under}, covered ${v.covered}, words on route ${v.overRoute}`).join('; ')})`);
   }
-  // Value: protects=a shop picked as the destination shows the icon of what it sells and its Chinese kind word on the wide home map, where no other shop is drawn; the top line and the arrival panel carry the reading of an all-kana name and drop it for the next name; fails_when=drawMap stops drawing the pin's icon or the word, paintHud or paintPanel stop calling yomi, or a reading stays on the top line after the destination is cleared; extended: fails_when the shop tapped in free walking loses its icon or word on a wide map, or its row loses the reading; why_new=the checks above read the 目的地 tag only, and no check read a reading on the screen; seam=none; extended: fails_when the walk's destination line loses the reading or keeps it with no destination, the 通道畫到這裡 heading gets one, a shop row or line of free walking loses it or puts it on the kind, floor or distance, or the tapped shop is drawn on another floor; no_claim=where the icon and the word sit, how the reading fits beside 改, the order of the rows (a part with no all-kana shop to read is skipped)
+  // Value: protects=a shop picked as the destination shows the icon of what it sells and its Chinese kind word on the wide home map, where no other shop is drawn, and the top line names it; fails_when=drawMap stops drawing the pin's icon or the word; extended: fails_when the shop tapped in free walking loses its icon or word on a wide map, or the tapped shop is drawn on another floor; why_new=the checks above read the 目的地 tag only; seam=none; no_claim=where the icon and the word sit
   {
-    const dest = world.places.find(q => q.shop && q.at && kindZh(q.shop) && romaji(q.name) && routeParts(routeFor(world, keepFrom.node, q.node) ?? []).length);
+    const dest = world.places.find(q => q.shop && q.at && kindZh(q.shop) && routeParts(routeFor(world, keepFrom.node, q.node) ?? []).length);
     if (dest) {
       const on = ['noStairs', 'stepFree'].map(id => $(id).checked); $('noStairs').checked = $('stepFree').checked = false;  // dest was picked with no switch on
       Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan(); const bare = words();
@@ -2572,25 +2511,18 @@ function begin(data, zones, anchors, buildings, outlines) {
       const pinOnce = pinView.icons === 0 && pinView.dots === 0 && !pinView.boxes.some(b => b.x < head.x + head.w && head.x < b.x + b.w && b.y < head.y + head.h && head.y < b.y + b.h);
       Object.assign(map, mapAt, { follow: false });
       const shown = bare.pics === 0 && said.pics === 1 && said.includes(kindZh(dest.shop)) && !bare.includes(kindZh(dest.shop));
-      const read = top.textContent === `到 ${dest.name}` && top.dataset.yomi === romaji(dest.name);
-      ui.panel = 'info'; const arrived = paintPanel().dataset.yomi === romaji(dest.name); ui.panel = 'more'; const more = paintPanel().dataset.yomi === undefined; ui.panel = null; paintPanel();
-      paintWalk(); const going = $('destText').dataset.yomi === romaji(dest.name);  // extended: the walk's destination line
+      const read = top.textContent === `到 ${dest.name}`;
       ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
       Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); $('planUi').scrollTop = 0;
-      paintWalk(); const walkLine = going && $('destText').dataset.yomi === undefined;
-      // extended: a shop tapped in free walking keeps its icon and word on a map too wide to draw shops, and its row in the panel carries the reading
+      // extended: a shop tapped in free walking keeps its icon and word on a map too wide to draw shops
       const keepRoam = { ...roam }; $('roam').click(); roam.shop = dest.shop; paintRoam();
       Object.assign(map, { floor: dest.shop.floor, cx: dest.shop.draw.x, cy: dest.shop.draw.y, span: 300, follow: false, pin: true }); const walked = words();
-      const tapped = walked.pics === 1 && walked.includes(kindZh(dest.shop)) && $('roamNow').querySelector('button span:last-child')?.dataset.yomi === romaji(dest.name);
+      const tapped = walked.pics === 1 && walked.includes(kindZh(dest.shop));
       // Value: protects=the shop tapped in free walking is drawn once at shop zoom (one icon at its point, no dot), where other shops are drawn too; fails_when=sight stops leaving picked out of scene.shops (a second copy is drawn), or held stops keeping its room (the tapped shop loses its icon); why_new=the tapped check above uses span 300, where no other shop is drawn; seam=none; no_claim=the ring's size, the kind word's spot, that it is first in sight
       const pickView = marks(), pickOnce = pickView.icons === 1 && pickView.dots === 0;
       map.floor = world.floors.find(f => f !== dest.shop.floor); const away = words().pics;  // extended: the tapped shop is not drawn on another floor
-      // extended: the 附近的店 rows of a corridor point and the shop lines of a zone carry the reading on the name alone
-      const spot = Object.keys(world.N).find(id => world.nodeById[id].piece === undefined && nearby(world.data.shops, world.N[id], NEAR_M).slice(0, 12).some(x => romaji(x.shop.name.ja)));
-      const zone = Object.keys(world.zoneShops).find(z => world.zoneShops[z].some(q => romaji(q.name.ja)));
-      const named = () => { const box = $('roamNear'), ns = [...box.querySelectorAll('span:not([class])')]; return ns.some(n => n.dataset.yomi) && ns.every(n => n.dataset.yomi === (romaji(n.textContent) || undefined)) && !box.querySelector('[class][data-yomi]'); };
-      Object.assign(roam, { shop: null, at: spot, zone: null }); if (spot) paintRoam(); const rows = !spot || named();
-      Object.assign(roam, { at: null, zone }); if (zone) paintRoam(); const lines = !zone || named();
+      const zone = Object.keys(world.zoneShops).find(z => world.zoneShops[z].length);
+      Object.assign(roam, { shop: null, at: null, zone });
       // Value: protects=the note under a zone's shop lines names where the list came from: OpenStreetMap, the official guide, or both; fails_when=paintRoam stops counting url or guide shops as guide shops, or names one source for a mixed list;
       //   why_new=no check read this note; seam=none; no_claim=the real lists (three made-up shops stand in for a zone's list), the note on a 1F or 2F corridor, that the guide page still lists the shop
       if (zone) {
@@ -2599,7 +2531,7 @@ function begin(data, zones, anchors, buildings, outlines) {
         check(said[0] === '店的名單來自 OpenStreetMap，可能不全，也可能已經換店。' && said[1] === '店的名單來自官方的店舖指南，可能不全，也可能已經換店。' && said[2] === '店的名單來自 OpenStreetMap 和官方的店舖指南，可能不全，也可能已經換店。' && said[3] === undefined, `the note under a zone's shops names their source, and a zone with no shop has no note (${said.join(' / ')})`);
       }
       plan(); Object.assign(roam, keepRoam); Object.assign(map, mapAt); $('planUi').scrollTop = 0;
-      check(ui.route === 'pick' && shown && read && arrived && more && walkLine && tapped && away === 0 && rows && lines && top.dataset.yomi === undefined && pinOnce && pickOnce, `the picked shop ${dest.label} shows its icon and 「${kindZh(dest.shop)}」 on the home map, and its reading ${romaji(dest.name)} on the top line and the arrival panel; tapped in free walking it keeps both; at shop zoom each is drawn once and no name or tag covers the pin head (icons ${bare.pics}/${said.pics}, word ${said.includes(kindZh(dest.shop))}, top line ${read}, panel ${arrived}, free walking ${tapped} with ${walked.pics} icon, left ${top.dataset.yomi}; 通道畫到這裡 without one ${more}, walk line ${walkLine}, icons on another floor ${away}, 附近的店 rows ${rows}, zone lines ${lines}; pin at shop zoom ${pinView.icons} icons ${pinView.dots} dots, on head ${pinView.boxes.filter(b => b.x < head.x + head.w && head.x < b.x + b.w && b.y < head.y + head.h && head.y < b.y + b.h).map(b => b.t).join('/')}; tapped at shop zoom ${pickView.icons} icons ${pickView.dots} dots)`);
+      check(ui.route === 'pick' && shown && read && tapped && away === 0 && pinOnce && pickOnce, `the picked shop ${dest.label} shows its icon and 「${kindZh(dest.shop)}」 on the home map, and its name on the top line; tapped in free walking it keeps its icon and word; at shop zoom each is drawn once and no name or tag covers the pin head (icons ${bare.pics}/${said.pics}, word ${said.includes(kindZh(dest.shop))}, top line ${read}, free walking ${tapped} with ${walked.pics} icon, icons on another floor ${away}; pin at shop zoom ${pinView.icons} icons ${pinView.dots} dots, on head ${pinView.boxes.filter(b => b.x < head.x + head.w && head.x < b.x + b.w && b.y < head.y + head.h && head.y < b.y + b.h).map(b => b.t).join('/')}; tapped at shop zoom ${pickView.icons} icons ${pickView.dots} dots)`);
     }
   }
   // Value: protects=a 定位我 reading moves the home start to the corridor it read, unless the start was set by hand while the reading was on its way; fails_when=findMe drops its ui.from !== from guard, or stops calling startAt on a moved fix; extended: fails_when findMe stops counting list picks (fromPicks), so picking the same start again while the reading is on its way lets the reading move it (rv18 adversarial-native#2); why_new=no check called findMe; the placeFromFix check covers only the decision; seam=none; no_claim=a real GPS fix, the poor/none/outside notes, a change of screen mid-flight
@@ -2717,8 +2649,8 @@ function begin(data, zones, anchors, buildings, outlines) {
       if (seen.length > 3) break;
       setLayout('plan'); Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: q }); plan(); const t = ui.route === 'ok' && walk.pts.length > 1 ? ahead(world.fronts.of.get(q.shop)) : undefined;
       if (t === undefined) continue;
-      setLayout('walk'); jumpTo(t); const name = q.shop.name.ja, [line, reading] = signText(name, 0, true), w = words(), i = w.lastIndexOf(line); ui.view = 'top'; const above = words();  // line: a long name is cut on its board
-      seen.push({ q: q.label, at: i, of: w.length, last: i >= 0 && w.slice(i + 1).every(x => x === reading || x === '終'), boards: above.filter(x => named[x] && x !== name) });
+      setLayout('walk'); jumpTo(t); const name = q.shop.name.ja, [line] = signText(name, 0, true), w = words(), i = w.lastIndexOf(line); ui.view = 'top'; const above = words();  // line: a long name is cut on its board
+      seen.push({ q: q.label, at: i, of: w.length, last: i >= 0 && w.slice(i + 1).every(x => x === '終'), boards: above.filter(x => named[x] && x !== name) });
     }
     ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; }); setLayout('plan'); Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); $('planUi').scrollTop = 0;
     // Value: protects=in the first-person walk the destination's name board is written, and after every other sign, so no nearer sign is painted over it (QA ISSUE-001); fails_when=drawScene paints the destination's board in distance order again, or drops it; why_new=the shop-front checks read functions, none read what a walk frame writes; seam=none; no_claim=pixels, the board's place, colour and fading. Nothing is read when no tried shop has its sign ahead on the last 25 m of its route
@@ -2753,7 +2685,7 @@ function begin(data, zones, anchors, buildings, outlines) {
 }
 
 function credit(extra = '') {
-  $('credit').textContent = $('roamCredit').textContent = $('planCredit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''}${world.zones?.shops_attribution ? ` ${world.zones.shops_attribution}。` : ''}「定位我」讀到的位置只在這台裝置上使用，不會送出。 店的圖示是依商品類別畫的，不是商標或照片。第一人稱裡的店面是示意圖：在通道的哪一邊依 OpenStreetMap，寬度、顏色和樣子不是實際的。店名下面的小字是假名的讀音（羅馬拼音），不是英文店名。桌面驗證中，尚未實地校對。` : ''}`;
+  $('credit').textContent = $('roamCredit').textContent = $('planCredit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''}${world.zones?.shops_attribution ? ` ${world.zones.shops_attribution}。` : ''}「定位我」讀到的位置只在這台裝置上使用，不會送出。 店的圖示是依商品類別畫的，不是商標或照片。第一人稱裡的店面是示意圖：在通道的哪一邊依 OpenStreetMap，寬度、顏色和樣子不是實際的。桌面驗證中，尚未實地校對。` : ''}`;
 }
 
 selfCheck();
@@ -2765,11 +2697,11 @@ Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('u
   .then(([data, zones, anchors, buildings, outlines]) => {
     try { begin(data, zones, anchors, buildings, outlines); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
     credit();
-    // Value: protects=the home panel carries the OpenStreetMap attribution, while body.full hides #credit on that screen; fails_when=credit() stops writing #planCredit; why_new=no check read any credit line, and begin()'s checks run before credit(); seam=none; no_claim=the canvas © OpenStreetMap line, the zone attribution, the credit line shown after a failed load; extended: fails_when credit() drops the sentence that the small Latin text is the kana reading, not an English shop name (no_claim: its wording on a narrow screen)
+    // Value: protects=the home panel carries the OpenStreetMap attribution, while body.full hides #credit on that screen; fails_when=credit() stops writing #planCredit; why_new=no check read any credit line, and begin()'s checks run before credit(); seam=none; no_claim=the canvas © OpenStreetMap line, the zone attribution, the credit line shown after a failed load
     //   extended 2026-12-08: fails_when credit() drops the mall shop-guide credit (shops_attribution in the zones file); no_claim: an old saved zones file without it
-    check(!!world.data && $('planCredit').textContent.includes(world.data.licence.openstreetmap) && $('planCredit').textContent.includes('店名下面的小字是假名的讀音（羅馬拼音），不是英文店名。')
+    check(!!world.data && $('planCredit').textContent.includes(world.data.licence.openstreetmap)
       && (!world.zones?.shops_attribution || $('planCredit').textContent.includes(world.zones.shops_attribution)),
-      'the home panel carries the OpenStreetMap attribution and the mall shop-guide credit, and says the small Latin text under a shop name is its kana reading, not an English name');
+      'the home panel carries the OpenStreetMap attribution and the mall shop-guide credit');
   }, err => {
     console.error(err);
     $('hudText').textContent = '資料檔讀不到。';
