@@ -2531,6 +2531,10 @@ function begin(data, zones, anchors, buildings, outlines) {
       Object.assign(map, mapAt, { follow: false });
       const shown = bare.pics === 0 && said.pics === 1 && said.includes(kindZh(dest.shop)) && !bare.includes(kindZh(dest.shop));
       const read = top.textContent === `到 ${dest.name}`;
+      // Value: protects=at the end of a route the arrival panel opens with 到了：<shop> (通道畫到這裡 when the route has a connector part), and 關閉 hides it; fails_when=arrive() picks the wrong panel, paintPanel's heading breaks, or leave() leaves the panel up; why_new=the only check that painted this panel went with the romaji reading; seam=none; no_claim=focus or what a screen reader says
+      const keepWalk = { t: walk.t, total: walk.total }, keepParts = ui.parts, landed = parts => { ui.parts = parts; ui.panel = null; arrive(); const h = $('panel').querySelector('h2')?.textContent, up = !$('panel').hidden; leave(); return up && $('panel').hidden && h; };
+      Object.assign(walk, { t: 1, total: 1 }); const arrived = landed([]) === `到了：${dest.name}` && landed([{ link: true }]) === '通道畫到這裡';
+      Object.assign(walk, keepWalk); ui.parts = keepParts;
       ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
       Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); $('planUi').scrollTop = 0;
       // extended: a shop tapped in free walking keeps its icon and word on a map too wide to draw shops
@@ -2550,7 +2554,7 @@ function begin(data, zones, anchors, buildings, outlines) {
         check(said[0] === '店的名單來自 OpenStreetMap，可能不全，也可能已經換店。' && said[1] === '店的名單來自官方的店舖指南，可能不全，也可能已經換店。' && said[2] === '店的名單來自 OpenStreetMap 和官方的店舖指南，可能不全，也可能已經換店。' && said[3] === undefined, `the note under a zone's shops names their source, and a zone with no shop has no note (${said.join(' / ')})`);
       }
       plan(); Object.assign(roam, keepRoam); Object.assign(map, mapAt); $('planUi').scrollTop = 0;
-      check(ui.route === 'pick' && shown && read && tapped && away === 0 && pinOnce && pickOnce, `the picked shop ${dest.label} shows its icon and 「${kindZh(dest.shop)}」 on the home map, and its name on the top line; tapped in free walking it keeps its icon and word; at shop zoom each is drawn once and no name or tag covers the pin head (icons ${bare.pics}/${said.pics}, word ${said.includes(kindZh(dest.shop))}, top line ${read}, free walking ${tapped} with ${walked.pics} icon, icons on another floor ${away}; pin at shop zoom ${pinView.icons} icons ${pinView.dots} dots, on head ${pinView.boxes.filter(b => b.x < head.x + head.w && head.x < b.x + b.w && b.y < head.y + head.h && head.y < b.y + b.h).map(b => b.t).join('/')}; tapped at shop zoom ${pickView.icons} icons ${pickView.dots} dots)`);
+      check(ui.route === 'pick' && shown && read && arrived && tapped && away === 0 && pinOnce && pickOnce, `the picked shop ${dest.label} shows its icon and 「${kindZh(dest.shop)}」 on the home map, and its name on the top line; at the end the arrival panel names it and closes; tapped in free walking it keeps its icon and word; at shop zoom each is drawn once and no name or tag covers the pin head (icons ${bare.pics}/${said.pics}, word ${said.includes(kindZh(dest.shop))}, top line ${read}, free walking ${tapped} with ${walked.pics} icon, icons on another floor ${away}; pin at shop zoom ${pinView.icons} icons ${pinView.dots} dots, on head ${pinView.boxes.filter(b => b.x < head.x + head.w && head.x < b.x + b.w && b.y < head.y + head.h && head.y < b.y + b.h).map(b => b.t).join('/')}; tapped at shop zoom ${pickView.icons} icons ${pickView.dots} dots)`);
     }
   }
   // Value: protects=a 定位我 reading moves the home start to the corridor it read, unless the start was set by hand while the reading was on its way; fails_when=findMe drops its ui.from !== from guard, or stops calling startAt on a moved fix; extended: fails_when findMe stops counting list picks (fromPicks), so picking the same start again while the reading is on its way lets the reading move it (rv18 adversarial-native#2); why_new=no check called findMe; the placeFromFix check covers only the decision; seam=none; no_claim=a real GPS fix, the poor/none/outside notes, a change of screen mid-flight
@@ -2705,7 +2709,7 @@ function begin(data, zones, anchors, buildings, outlines) {
 }
 
 function credit(extra = '') {
-  $('credit').textContent = $('roamCredit').textContent = $('planCredit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''}${world.zones?.shops_attribution ? ` ${world.zones.shops_attribution}。` : ''}「定位我」讀到的位置只在這台裝置上使用，不會送出。 店的圖示是依商品類別畫的，不是商標或照片。第一人稱裡的店面是示意圖：在通道的哪一邊依 OpenStreetMap，寬度、顏色和樣子不是實際的。桌面驗證中，尚未實地校對。` : ''}`;
+  $('credit').textContent = $('roamCredit').textContent = $('planCredit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''}${world.zones?.shops_attribution ? ` ${world.zones.shops_attribution}。` : ''} 「定位我」讀到的位置只在這台裝置上使用，不會送出。 店的圖示是依商品類別畫的，不是商標或照片。第一人稱裡的店面是示意圖：在通道的哪一邊依 OpenStreetMap，寬度、顏色和樣子不是實際的。桌面驗證中，尚未實地校對。` : ''}`;
 }
 
 selfCheck();
