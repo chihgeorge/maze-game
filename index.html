@@ -697,6 +697,61 @@ function cameraOf(at, ang, top) {
   return p => { const x = p.x - ex, y = p.y - ey, u = p.h - eh, f = x * dx + y * dy; return [y * dx - x * dy, u * cp + f * sp, f * cp - u * sp]; };
 }
 
+// ---- Shop fronts in the first-person view (docs/designs/scene-shopfronts.md). A shop whose point is within FRONT_M of a flat corridor on its floor
+// gets a front on that corridor's wall, on the side its point is on, and its sign stands before the front. Drawn in the colour of the shop's kind:
+// no logo, no brand colour, no photo. A shop with no such corridor, or with no point at all, gets no front.
+// shortcut: a front is FRONT_W metres wide at most and the wall is HALF metres from the path's centre line; the data has no shop width, door or corridor width. Real ones come with on-site data.
+const FRONT_M = 15, FRONT_W = 4, WALL_SEE = 50, NAME_M = 30, NAME_UNITS = 24;  // WALL_SEE: walls and fronts are drawn this far. HALF, the wall's distance from the centre line, is with the scene sizes below
+const SIGN_UP = 2.2, SIGN_D = 1.5;  // a front's round sign: the height of its middle over the floor, and its width, in metres
+const wallEnds = (e, len, degree) => [degree[e.from] > 2 ? HALF : 0, len - (degree[e.to] > 2 ? HALF : 0)];  // a wall stops short of a junction, so side corridors stay open
+// walls: [{ a, b, floor, t0, t1 }], a and b in draw units, the wall drawn from t0 to t1 metres along a-b. Returns { wall, along, side } for the nearest wall, or null.
+// side 1 is the right of a walker going from a to b, -1 the left; a point on the centre line counts as right.
+function frontOf(at, floor, walls) {
+  let best = null;
+  for (const w of walls) {
+    if (w.floor !== floor) continue;
+    const len = Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y), ux = (w.b.x - w.a.x) / len, uy = (w.b.y - w.a.y) / len, dx = at.x - w.a.x, dy = at.y - w.a.y;
+    const along = Math.max(w.t0, Math.min(w.t1, dx * ux + dy * uy)), m = Math.hypot(dx - ux * along, dy - uy * along);
+    if (m <= FRONT_M && (!best || m < best.m)) best = { wall: w, along, m, side: dy * ux - dx * uy < 0 ? -1 : 1 };
+  }
+  return best;
+}
+// Fronts on one side of a wall never overlap: each is FRONT_W wide at most, stops half-way to its neighbour and stays on the wall. alongs is sorted.
+const frontSpans = (alongs, t0, t1) => alongs.map((t, i) => [Math.max(t0, t - FRONT_W / 2, (t + (alongs[i - 1] ?? -Infinity)) / 2), Math.min(t1, t + FRONT_W / 2, (t + (alongs[i + 1] ?? Infinity)) / 2)]);
+// Every front, by shop and by corridor edge. N: node id -> { x, y, h }. A front is { shop, e, side, lo, hi, x, y }: lo to hi metres along the edge, and where the sign stands.
+function shopFronts(shops, edges, N, degree) {
+  const walls = edges.filter(e => e.type === 'flat' && N[e.from].h === N[e.to].h).map(e => {
+    const a = N[e.from], b = N[e.to], len = Math.hypot(b.x - a.x, b.y - a.y), [t0, t1] = wallEnds(e, len, degree);
+    return { e, a, b, floor: a.h / FLOOR_H, t0, t1, ux: (b.x - a.x) / len, uy: (b.y - a.y) / len };
+  }).filter(w => w.t1 - w.t0 >= 0.5);  // shorter than this, drawScene draws no wall
+  const rows = new Map(), fronts = { of: new Map(), on: new Map() };
+  for (const shop of shops) { const f = frontOf(shop.draw, shop.floor, walls); if (f) { const k = f.wall.e, row = rows.get(k) ?? []; rows.set(k, row); row.push({ shop, ...f }); } }
+  for (const [e, all] of rows) for (const side of [1, -1]) {
+    const row = all.filter(f => f.side === side).sort((p, q) => p.along - q.along);
+    frontSpans(row.map(f => f.along), row[0]?.wall.t0, row[0]?.wall.t1).forEach(([lo, hi], i) => {
+      if (hi - lo < SIGN_D) return;  // no room for its sign beside the neighbours': the shop keeps its token on a stem at its own point
+      const { shop, wall: w } = row[i], mid = (lo + hi) / 2, out = side * (HALF - 0.7);  // the sign stands 0.7 m inside the wall
+      const f = { shop, e, side, lo, hi, x: w.a.x + w.ux * mid - w.uy * out, y: w.a.y + w.uy * mid + w.ux * out };
+      fronts.of.set(shop, f); fronts.on.set(e, [...fronts.on.get(e) ?? [], f]);
+    });
+  }
+  return fronts;
+}
+// What a shop's sign says m metres ahead of the walker: the name as the shop writes it and, under a name written only in kana, its reading.
+// A name wider than NAME_UNITS (a kanji or kana counts 2, a Latin letter 1) is cut with … and gets no reading.
+// Past NAME_M the text would be too small to read on a phone, so the sign has no text; the destination's sign always has it.
+const wide = ch => ch.codePointAt(0) > 0xff ? 2 : 1;
+function signText(name, m, chosen) {
+  if (m > NAME_M && !chosen) return [];
+  const chars = [...name];
+  if (chars.reduce((n, ch) => n + wide(ch), 0) <= NAME_UNITS) return [name, romaji(name)].filter(Boolean);
+  let units = 0;
+  return [chars.filter(ch => (units += wide(ch)) <= NAME_UNITS - 2).join('') + '…'];
+}
+// A sign's board, over its icon (middle x, r wide to each side) with its bottom edge at `bottom`. It opens away from the middle of the view: to the left for an icon
+// on the left (lean -1), to the right for one on the right (lean 1), so two shops that face each other across the corridor do not take each other's room. It stays inside a view W wide.
+const signBox = (x, bottom, w, h, W, lean = 0, r = 0) => ({ x: Math.max(2, Math.min(W - w - 2, lean < 0 ? x + r - w : lean > 0 ? x - r : x - w / 2)), y: bottom - h, w, h });
+
 // ---- The flat map of free walking. A map is { cx, cy, span }: its centre in draw units, and the metres across the short side of the view. ----
 const MAP_MIN = 40, ROUTE_MIN_M = 120, HOME_SPAN = 350;  // a short route still shows its surroundings; the home screen opens wide enough for building names
 const mapScale = (map, w, h) => Math.min(w, h) / map.span;  // pixels for one metre
@@ -1149,6 +1204,38 @@ function selfCheck() {
     check(Math.sign(topCam(side)[0]) === Math.sign(eyeCam(side)[0]) && topCam(side)[0] !== 0, 'both views agree on left and right');
     check(Math.abs(eyeCam({ x: 15, y: 7, h: -4 + EYE })[1]) < 1e-9, 'the first-person eye looks level');
   }
+  {  // protects=which wall a shop front is on, how far a shop may be, that fronts never overlap and what a sign says; fails_when=a front flips sides, a far shop gets one, two fronts or two signs share room; no_claim=that OpenStreetMap has the shop on the right side
+    const wall = (ax, ay, bx, by, floor = -1, t0 = 0, t1 = Math.hypot(bx - ax, by - ay)) => ({ a: { x: ax, y: ay }, b: { x: bx, y: by }, floor, t0, t1 }), east = wall(0, 0, 40, 0);
+    const R = frontOf({ x: 10, y: 5 }, -1, [east]), L = frontOf({ x: 10, y: -5 }, -1, [east]), eye = (x, ang) => cameraOf({ x, y: 0, h: 0 }, ang, false);
+    check(R.side === 1 && L.side === -1 && R.along === 10 && frontOf({ x: 10, y: 0 }, -1, [east]).side === 1, 'shop front: a point south of a corridor that runs east is on the right, one north of it on the left, one on the centre line counts as right');
+    check(eye(0, 0)({ x: 10, y: 5, h: 0 })[0] > 0 && eye(40, Math.PI)({ x: 10, y: 5, h: 0 })[0] < 0, 'shop front: the right-hand wall is on the right of the view, and on the left when the walker comes the other way');
+    check(frontOf({ x: 10, y: FRONT_M }, -1, [east]) && !frontOf({ x: 10, y: FRONT_M + 0.1 }, -1, [east]) && !frontOf({ x: 10, y: 5 }, -2, [east]), 'shop front: none past FRONT_M from the corridor, and none from a corridor of another floor');
+    check(frontOf({ x: 50, y: 0 }, -1, [east]).along === 40 && !frontOf({ x: 40 + FRONT_M + 1, y: 0 }, -1, [east]) && frontOf({ x: 1, y: 4 }, -1, [wall(0, 0, 40, 0, -1, HALF)]).along === HALF, 'shop front: a shop past the end of a wall stands at the end, measured from there');
+    check(frontOf({ x: 10, y: 5 }, -1, [east, wall(0, 8, 40, 8)]).wall !== east && frontOf({ x: 10, y: 3 }, -1, [east, wall(0, 8, 40, 8)]).wall === east, 'shop front: the nearest corridor gets it');
+    const spans = frontSpans([10, 11, 30, 39.5], 0, 40), flat = spans.flat();
+    check(JSON.stringify(spans) === '[[8,10.5],[10.5,13],[28,32],[37.5,40]]' && flat.every((v, i) => !i || flat[i - 1] <= v), 'shop fronts on one wall: FRONT_W wide at most, half-way to a close neighbour, inside the wall, never overlapping');
+    check(frontSpans([5, 5], 0, 40).every(([lo, hi]) => lo <= hi) && frontSpans([], 0, 40).length === 0, 'two shops at one spot of a wall: no front runs backwards');
+    const N = { a: { x: 0, y: 0, h: -4 }, b: { x: 40, y: 0, h: -4 }, c: { x: 40, y: 20, h: -4 }, d: { x: 80, y: 0, h: -8 }, e: { x: 40, y: -20, h: -4 } }, ed = (from, to, type = 'flat') => ({ from, to, type });
+    const sh = (x, y, floor = -1) => ({ draw: { x, y }, floor }), shops = [sh(10, 5), sh(12, -9), sh(36, 2), sh(60, 1), sh(60, 1, -2), sh(10, 30)];
+    const fr = shopFronts(shops, [ed('a', 'b'), ed('b', 'c'), ed('b', 'd', 'stairs'), ed('b', 'e')], N, { a: 1, b: 4, c: 1, d: 1, e: 1 }), f0 = fr.of.get(shops[0]), f2 = fr.of.get(shops[2]);
+    check(fr.of.size === 3 && f0.side === 1 && f0.lo === 8 && f0.hi === 12 && f0.x === 10 && Math.abs(f0.y - (HALF - 0.7)) < 1e-9 && fr.of.get(shops[1]).y < 0, 'shop fronts: the sign stands 0.7 m inside the wall on the shop\'s side; stairs, another floor and a far shop get none');
+    check(f2.hi === 40 - HALF && fr.on.get(f0.e).length === 3 && fr.on.get(f0.e).includes(f2), 'shop fronts: a wall stops short of a junction and the front with it; a corridor lists its fronts');
+    // Value: protects=a wall and its front begin HALF after a junction at the corridor's start, and at the node itself on a bend; fails_when=wallEnds stops cutting the start back, or cuts it at a bend too; why_new=the check above reads the far end only; seam=none; no_claim=the drawn wall (drawScene calls the same wallEnds, no frame is read here)
+    check([3, 2].map(deg => [...shopFronts([sh(42, 1)], [ed('b', 'c')], N, { b: deg, c: 1 }).of.values()][0]?.lo).join() === `${HALF},0`, 'shop fronts: a wall begins HALF after a junction at its start and the front with it, and at the node itself on a bend');
+    // Value: protects=a shop beside a corridor too short for a wall takes its front on the next corridor, which has a wall; fails_when=shopFronts keeps a wall under 0.5 m long, which is never drawn, and the shop loses its front; why_new=no check had a wall that short; seam=none; no_claim=that drawScene skips the same walls (no frame is read here)
+    check((of => of.size === 1 && [...of.values()][0].e.from === 'a')(shopFronts([sh(41, 3)], [ed('a', 'b'), ed('b', 's')], { ...N, s: { x: 40, y: 6.2, h: -4 } }, { a: 1, b: 3, s: 3 }).of), 'shop fronts: a corridor too short for a wall gets no front; the shop beside it takes the next corridor\'s wall');
+    check(shopFronts([sh(10, 5), sh(10, 6), sh(10, 7), sh(20, 5), sh(21.4, 5), sh(22.8, 5)], [ed('a', 'b')], N, { a: 1, b: 1 }).of.size === 4, 'shop fronts: a front with no room for its sign is no front (the middle one of three at one spot, and one squeezed to 1.4 m), so no two signs hang at one spot');
+    check(signText('やきとり', NAME_M + 1, false).length === 0 && signText('やきとり', NAME_M + 1, true).join() === 'やきとり,yakitori' && signText('喫茶 太郎', 5, false).join() === '喫茶 太郎' && signText('CAFE', 5, false).join() === 'CAFE',
+      'sign text: none past NAME_M unless it is the destination; the reading under a kana-only name, none for kanji or Latin letters');
+    const long = signText('あ'.repeat(13), 5, false), fits = signText('あ'.repeat(12), 5, false);
+    check(long.length === 1 && long[0] === 'あ'.repeat(11) + '…' && fits[0] === 'あ'.repeat(12) && signText('A'.repeat(25), 5, false)[0] === 'A'.repeat(22) + '…' && signText('A'.repeat(24), 5, false)[0].length === 24, 'sign text: a name wider than NAME_UNITS is cut with … and has no reading');
+    const near = signBox(100, 200, 80, 30, 375), far = signBox(130, 195, 80, 30, 375), clear = signBox(260, 200, 80, 30, 375), edge = signBox(370, 200, 80, 30, 375), took = [];
+    check(placeLabels([near], 1, took).length === 1 && placeLabels([far], 1, took).length === 0 && placeLabels([clear], 1, took).length === 1, 'name signs: the nearer one is placed first and a sign that would cover it has no text');
+    check(near.x === 60 && near.y === 170 && edge.x + edge.w === 373 && signBox(3, 200, 80, 30, 375).x === 2, 'name signs: centred over the icon, and kept inside the view at its edges');
+    const lf = signBox(170, 200, 120, 30, 375, -1, 10), rt = signBox(205, 200, 120, 30, 375, 1, 10);
+    check(lf.x + lf.w === 180 && rt.x === 195 && placeLabels([lf, rt], 2).length === 2 && placeLabels([signBox(170, 200, 120, 30, 375), signBox(205, 200, 120, 30, 375)], 2).length === 1, 'name signs: two shops that face each other across the corridor both keep their text, because each board opens away from the middle');
+    check(kindStyle({ kind: 'cafe', name: { ja: 'スターバックス' } })[0] === KIND.find(k => k[2] === 'cup')[1] && kindStyle({ kind: 'cafe', name: { ja: 'スターバックス' } })[0] !== styleOf({ kind: 'cafe', name: { ja: 'スターバックス' } })[0], 'a shop front takes the colour of the shop\'s kind, not the colour kept for one named shop');
+  }
   if (store) {  // one round trip on the real storage, under a key of its own
     saveRecord(store, K, 'x', 'yes');
     check(validRecord(loadRecords(store, K), 'x')?.answer === 'yes', 'real storage round trip');
@@ -1201,7 +1288,8 @@ const OWN_ICON = {
   '青山フラワーマーケット': ['#ef5d8f', 'flower'], 'ハーブス': ['#d9534f', 'cake'], 'ダイソー': ['#e2553d', 'basket'], 'ヨドバシカメラ': ['#1f6fc2', 'camera'],
 };
 const EXIT_STYLE = ['#b8860b', 'exit'], STATION_STYLE = ['#2e7d32', 'station'];
-const styleOf = shop => OWN_ICON[shop.name.ja] ?? (KIND.find(([re]) => re.test(shop.kind)) ?? [null, '#8a7fbd', 'bag']).slice(-2);
+const kindStyle = shop => (KIND.find(([re]) => re.test(shop.kind)) ?? [null, '#8a7fbd', 'bag']).slice(-2);  // a shop front and its name sign use this colour, never one of OWN_ICON
+const styleOf = shop => OWN_ICON[shop.name.ja] ?? kindStyle(shop);
 const placeStyle = p => p.shop ? styleOf(p.shop) : p.type === 'exit' ? EXIT_STYLE : STATION_STYLE;  // a zone uses the station look
 
 // Each token is painted once into a small off-screen canvas; a frame then costs one drawImage per shop.
@@ -1225,7 +1313,7 @@ function tokenImage([color, icon]) {
 const FLOOR_H = 4, HALF = 3, NEAR = 0.4, SEE = 90, TOP_NEAR = 45, SPEED = 7, SIGN_M = 3, LOOK_MAX = Math.PI / 3;
 const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, steps: [], marked: 0, speed: 7 };
 const ui = { layout: 'plan', view: 'top', chip: null, text: '', fromText: '', from: null, to: null, route: 'none', panel: null, lastSpoken: '', parts: [] };
-const world = { street: [], edges: [], roamEdges: [], marks: [], outlines: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, counts: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map() };
+const world = { street: [], edges: [], roamEdges: [], marks: [], outlines: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, counts: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), reachIds: new Set(), flowers: new Map(), fronts: { of: new Map(), on: new Map() } };
 const store = probeStorage((() => { try { return window.localStorage; } catch { return null; } })());
 const mem = { links: loadRecords(store, LINK_KEY), records: loadRecords(store, CONFIRM_KEY), walked: loadWalked(store, WALKED_KEY) };  // read once; refreshed after each write
 const roam = { at: null, zone: null, ang: 0, note: '', exits: [], put: null, shop: null, arrows: [], scrub: null, held: false };  // arrows: where the floor arrows were last drawn; scrub: a drag forward in progress; held: stopped between two nodes, the route kept  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
@@ -1375,51 +1463,84 @@ function drawScene(ctx, W, H, cam, top) {
     if (c[2] > NEAR) { const [sx, sy] = px(c); roam.arrows.push({ x: sx, y: sy, exit: x }); }  // a tap near it takes this way out
   }
   // Walls, far ones first. They stop short of a junction so side corridors stay open.
-  // shortcut: every corridor is drawn 6 m wide and walls do not hide signs; real widths and shopfronts come with on-site data
-  const walls = top ? [] : near.filter(([e, a, b]) => e.type === 'flat' && segDist(a, b) < 50).map(([e, a, b]) => [segDist(a, b), e, a, b]).sort((x, y) => y[0] - x[0]);
+  // shortcut: every corridor is drawn 6 m wide and walls do not hide signs; real widths come with on-site data
+  const lookOf = s => shopLook(s, world.reach.has(s), confirmed(s), s === ui.to?.shop);
+  const walls = top ? [] : near.filter(([e, a, b]) => e.type === 'flat' && segDist(a, b) < WALL_SEE).map(([e, a, b]) => [segDist(a, b), e, a, b]).sort((x, y) => y[0] - x[0]);
   for (const [, e, a, b] of walls) {
     const len = Math.hypot(b.x - a.x, b.y - a.y) || 1, ux = (b.x - a.x) / len, uy = (b.y - a.y) / len;
-    const t0 = world.degree[e.from] > 2 ? HALF : 0, t1 = len - (world.degree[e.to] > 2 ? HALF : 0);
+    const [t0, t1] = wallEnds(e, len, world.degree);
     if (t1 - t0 < 0.5) continue;
-    for (const side of [1, -1]) {
+    const off = (cam.y - a.y) * ux - (cam.x - a.x) * uy;  // metres the eye is to the right of this corridor's centre line
+    for (const side of off > 0 ? [-1, 1] : [1, -1]) {  // the far wall first, so a front on it does not show through the near wall
       const at = (t, h) => ({ x: a.x + ux * t - uy * side * HALF, y: a.y + uy * t + ux * side * HALF, h: a.h + h });
-      const band = (lo, hi, fill) => fillPoly([at(t0, lo), at(t1, lo), at(t1, hi), at(t0, hi)], fill);
+      const band = (lo, hi, fill, p = t0, q = t1) => fillPoly([at(p, lo), at(q, lo), at(q, hi), at(p, hi)], fill);
       band(0, 3.2, side > 0 ? '#f8f6ef' : '#f1eee6'); band(0, 0.3, '#d9d4c5'); band(3.05, 3.2, '#e4dfd0');
+      // Shop fronts on this wall, seen from the corridor side only: a pale panel under a band, both in the colour of the shop's kind.
+      if (side * off < HALF) for (const f of world.fronts.on.get(e) ?? []) {
+        if (f.side !== side || Math.hypot(f.x - cam.x, f.y - cam.y) > WALL_SEE) continue;
+        const color = kindStyle(f.shop)[0];
+        band(0.3, 2.45, color + '40', f.lo, f.hi); band(2.45, 3.05, color, f.lo, f.hi);
+      }
     }
   }
   if (!top) for (const [e, a, b] of near) if (e.type === 'flat') strip(a, b, 0.25, 3.2, 'rgba(255,240,200,.9)');  // ceiling lights
 
   // Shop tokens, exit signs and the destination pin stand upright and face the camera.
   const things = [];
-  const stand = (pos, h, kind, item) => {
-    const c = toCam({ x: pos.x, y: pos.y, h });
+  const stand = (pos, h, kind, item, front) => {
+    const c = toCam({ x: pos.x, y: pos.y, h: h + (front ? SIGN_UP : 0) });
     if (c[2] < 1.5 || c[2] > SEE || !sameFloor(h)) return;
     if (top && Math.hypot(pos.x - cam.x, pos.y - cam.y) > TOP_NEAR) return;
-    // shortcut: a sign that would stand in the middle of the corridor is pushed to the wall; real shopfront positions come with on-site data
-    if (!top && Math.abs(c[0]) < HALF - 0.7) c[0] = (c[0] < 0 ? -1 : 1) * (HALF - 0.7);
-    things.push({ c, kind, item });
+    // shortcut: a sign with no shop front that would stand in the middle of the corridor is pushed to the wall; real positions come with on-site data
+    if (!top && !front && Math.abs(c[0]) < HALF - 0.7) c[0] = (c[0] < 0 ? -1 : 1) * (HALF - 0.7);
+    things.push({ c, kind, item, front });
   };
-  for (const s of world.data.shops) stand(s.draw, s.floor * FLOOR_H, 'shop', s);
+  for (const s of world.data.shops) { const f = top ? null : world.fronts.of.get(s); stand(f ?? s.draw, s.floor * FLOOR_H, 'shop', s, f); }  // a shop with a front hangs its sign there
   for (const x of world.data.exits) stand(x.draw, N[x.nearest_node].h, 'exit', x);
   things.sort((a, b) => b.c[2] - a.c[2]);
-  for (const { c, kind, item } of things) {
-    const [x, base] = px(c), size = SIGN_M * BIG / c[2] * F;
+  // A shop's icon: on a stem from the floor or, with a shop front, a smaller one hung at the head of the front. cy: the disc's centre; d: its diameter.
+  const exitBox = t => { const [x, y] = px(t.c), size = SIGN_M * BIG / t.c[2] * F; return { x: x - size * 0.6, y: y - size * 1.05, w: size * 1.2, h: size * 0.36 }; };
+  const discOf = t => { const [x, y] = px(t.c), size = SIGN_M * BIG / t.c[2] * F; return t.front ? { x, size, cy: y, d: size * SIGN_D / SIGN_M } : { x, size, cy: y - size * 0.62, d: size * 0.8 }; };
+  // Name signs in first person: the destination's first, then the nearest. A sign that would cover a sign already placed, or sit under a nearer shop's icon, has no text; its icon still shows.
+  const named = new Map(), nameFont = n => `700 ${n.size}px ${FONT}`, readFont = n => `600 ${n.small}px ${FONT}`, taken = [];
+  const exitSigns = top ? [] : things.filter(t => t.kind === 'exit').map(exitBox);  // a board gives way to an exit sign, unless it is the destination's
+  if (!top) for (const t of things.filter(t => t.kind === 'shop').sort((p, q) => (q.item === ui.to?.shop) - (p.item === ui.to?.shop) || p.c[2] - q.c[2])) {
+    const g = discOf(t), lines = g.x < 0 || g.x > W || g.size < 5 ? [] : signText(t.item.name.ja, t.c[2], t.item === ui.to?.shop);
+    if (lines.length) {
+      const n = { lines, size: Math.max(12, Math.min(18, g.size * 0.2)) }; n.small = Math.max(10, n.size * 0.72);
+      ctx.font = nameFont(n); let w = ctx.measureText(lines[0]).width;
+      if (lines[1]) { ctx.font = readFont(n); w = Math.max(w, ctx.measureText(lines[1]).width); }
+      n.box = signBox(g.x, g.cy - g.d * (lookOf(t.item) === 'bloom' ? 0.7 : 0.5) - 4, w + 12, n.size + (lines[1] ? n.small + 2 : 0) + 8, W, Math.sign(t.c[0]), g.d / 2);
+      if ((t.item === ui.to?.shop || placeLabels([n.box], 1, [...exitSigns]).length) && placeLabels([n.box], 1, taken).length) named.set(t, n);
+    }
+    taken.push({ x: g.x - g.d / 2, y: g.cy - g.d / 2, w: g.d, h: g.d });
+  }
+  const board = (item, n, look) => {  // the name sign: dark text on a white board with an edge in the colour of the shop's kind
+    const b = n.box, mid = b.x + b.w / 2;
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = look === 'grey' ? '#c9cdd2' : kindStyle(item)[0]; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(b.x, b.y, b.w, b.h, 5) : ctx.rect(b.x, b.y, b.w, b.h); ctx.fill(); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.fillStyle = '#33402c'; ctx.font = nameFont(n); ctx.fillText(n.lines[0], mid, b.y + 3 + n.size * 0.9);
+    if (n.lines[1]) { ctx.fillStyle = '#5f6857'; ctx.font = readFont(n); ctx.fillText(n.lines[1], mid, b.y + b.h - 5); }
+  };
+  for (const thing of things) {
+    const { c, kind, item } = thing, [x, base] = px(c), size = SIGN_M * BIG / c[2] * F;
     if (size < 5) continue;
     ctx.globalAlpha = Math.min(1, 1.6 - c[2] / SEE * 1.2);
     if (kind === 'exit') {
-      const w = size * 1.2, h = size * 0.36, y = base - size * 1.05;
+      const { w, h, y } = exitBox(thing);
       ctx.fillStyle = '#b9b3a0'; ctx.fillRect(x - size * 0.02, y, size * 0.04, size * 1.05);
       ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y, w, h, h / 2) : ctx.rect(x - w / 2, y, w, h); ctx.fill();
       if (h > 11) { ctx.font = `800 ${Math.min(20, h * 0.58)}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#3b2f00'; ctx.fillText(`${item.name.ja} ↑`, x, y + h * 0.72); }
     } else {
-      const chosen = item === ui.to?.shop, style = styleOf(item), d = size * 0.8, cy = base - size * 0.62;
-      const look = shopLook(item, world.reach.has(item), confirmed(item), chosen);
-      ctx.fillStyle = look === 'grey' ? '#c9cdd2' : style[0]; ctx.fillRect(x - size * 0.02, cy, size * 0.04, size * 0.62);
+      const chosen = item === ui.to?.shop, style = styleOf(item), { cy, d } = discOf(thing), look = lookOf(item), n = named.get(thing);
+      if (!thing.front) { ctx.fillStyle = look === 'grey' ? '#c9cdd2' : style[0]; ctx.fillRect(x - size * 0.02, cy, size * 0.04, size * 0.62); }
       drawToken(ctx, style, x, cy, d, look);
-      if ((size >= 34 && !top) || chosen) label(ctx, item.name.ja, x, cy - d * 0.5 - (look === 'bloom' ? d * 0.2 : 0) - 5, Math.max(11, Math.min(18, size * 0.2)));
+      if (top && chosen) label(ctx, item.name.ja, x, cy - d * 0.5 - (look === 'bloom' ? d * 0.2 : 0) - 5, Math.max(11, Math.min(18, size * 0.2)));
+      if (n && !chosen) board(item, n, look);
     }
     ctx.globalAlpha = 1;
   }
+  for (const [t, n] of named) if (t.item === ui.to?.shop) board(t.item, n, lookOf(t.item));  // the destination's board last and not faded, so no nearer sign is painted over it
   if (top) {
     for (const [e, a, b] of near) {  // stairs, escalators and lifts are named
       const c = toCam({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, h: (a.h + b.h) / 2 });
@@ -2385,6 +2506,11 @@ function begin(data, zones, anchors, buildings, outlines) {
     const nf = world.nodeById[s.nearest_node].height_order;
     if (s.floor !== nf && s.off_path_m <= NEAR_M && !inBuilding.has(s.source)) { s.osmFloor = s.floor; s.floor = nf; moved += isShop(s); }
   }
+  world.fronts = shopFronts(data.shops, world.edges, world.N, world.degree);  // after the floors above: a front is on the wall of the shop's own floor
+  check([...world.fronts.on.values()].every(row => row.every(f => f.hi - f.lo >= SIGN_D && world.N[f.e.from].h === f.shop.floor * FLOOR_H && row.every(g => g === f || g.side !== f.side || g.hi <= f.lo || f.hi <= g.lo))),
+    'shop fronts: one is narrower than its sign, is on a corridor of another floor than its shop, or overlaps its neighbour on the same wall');
+  // Value: protects=the real map gets shop fronts, and each shop's sign (fronts.of) is the same front as its panel on a wall (fronts.on); fails_when=begin() builds the fronts from no corridors, or the two lists disagree; why_new=the check above passes when there is no front at all; seam=none; no_claim=how many shops ought to have a front
+  check(world.fronts.of.size > 0 && (all => all.length === world.fronts.of.size && all.every(f => world.fronts.of.get(f.shop) === f))([...world.fronts.on.values()].flat()), 'shop fronts: the map has none, or a shop\'s sign and its wall panel are not the same front');
   buildPlaces(data);
   check(world.reach.size > 0 && world.reach.size === data.checks.reachable_shops + moved, `reachable shops: the page counts ${world.reach.size}, the data file says ${data.checks.reachable_shops} and ${moved} were moved to their passage's floor`);
   for (const list of [world.places, world.starts]) check(new Set(list.map(p => p.label)).size === list.length, 'two places in one list share a label');
@@ -2950,6 +3076,23 @@ function begin(data, zones, anchors, buildings, outlines) {
       check(home && bare && shown && asked && kept && quiet && refused && gone && before && passed && moved, `看附近街景 and 拍這裡 show in free walking and in the walk only, at the shown place, with its picture and a delete that asks, removes only when the store took it, stops a playing walk and does not follow the walker to another place (home ${home}, bare ${bare}, shown ${shown}, asked ${asked}, kept ${kept}, quiet ${quiet}, refused ${refused}, gone ${gone}, before ${before}, passed ${passed}, moved ${moved})`);
     } finally { real.shots = mine; real.st = mineSt; walk.playing = false; $('live').textContent = liveWas; ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; }); $('roamUi').scrollTop = 0; Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); }  // scrollTop: the focus on 留著 may have scrolled the free-walking panel
   }
+  {  // up to 4 walks to a shop that has a front, each stopped where its sign is ahead: what the first-person frame writes, then the same place seen from above
+    const on = ['noStairs', 'stepFree'].map(id => $(id).checked), named = {}, seen = []; $('noStairs').checked = $('stepFree').checked = false;
+    for (const s of world.data.shops) named[s.name.ja] = (named[s.name.ja] ?? 0) + 1;  // a name two shops share could be either one's board
+    const ahead = f => [10, 15, 20, 25].map(k => walk.total - k).find(t => { const p = t < 0 ? null : pose(t), c = p && cameraOf(p, p.ang, false)({ x: f.x, y: f.y, h: p.h }); return p && Math.abs(f.shop.floor * FLOOR_H - p.h) < 1 && c[2] > 6 && c[2] < NAME_M && Math.abs(c[0] / c[2]) < 0.4; });
+    for (const q of world.places.filter(q => q.shop && named[q.shop.name.ja] === 1 && world.fronts.of.has(q.shop)).slice(0, 12)) {
+      if (seen.length > 3) break;
+      setLayout('plan'); Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: q }); plan(); const t = ui.route === 'ok' && walk.pts.length > 1 ? ahead(world.fronts.of.get(q.shop)) : undefined;
+      if (t === undefined) continue;
+      setLayout('walk'); jumpTo(t); const name = q.shop.name.ja, [line, reading] = signText(name, 0, true), w = words(), i = w.lastIndexOf(line); ui.view = 'top'; const above = words();  // line: a long name is cut on its board
+      seen.push({ q: q.label, at: i, of: w.length, last: i >= 0 && w.slice(i + 1).every(x => x === reading || x === '終'), boards: above.filter(x => named[x] && x !== name) });
+    }
+    ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; }); setLayout('plan'); Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); $('planUi').scrollTop = 0;
+    // Value: protects=in the first-person walk the destination's name board is written, and after every other sign, so no nearer sign is painted over it (QA ISSUE-001); fails_when=drawScene paints the destination's board in distance order again, or drops it; why_new=the shop-front checks read functions, none read what a walk frame writes; seam=none; no_claim=pixels, the board's place, colour and fading. Nothing is read when no tried shop has its sign ahead on the last 25 m of its route
+    check(seen.every(v => v.last), `first person: the destination's name board is written after every other sign (${seen.map(v => `${v.q}: text ${v.at + 1} of ${v.of}`).join('; ')})`);
+    // Value: protects=the walk seen from above (俯視) writes no shop's name board, only the destination's own label; fails_when=drawScene builds name signs in the view from above too; why_new=no check read what a walk frame writes in either view; seam=none; no_claim=that shop fronts and hung signs are left out of that view (they are not text)
+    check(seen.every(v => !v.boards.length), `the walk seen from above writes no shop's name but the destination's (${seen.map(v => `${v.q}: ${v.boards.join('/') || 'none'}`).join('; ')})`);
+  }
   } finally {
     if (ui.layout !== 'plan') setLayout('plan');
     Object.assign(ui, uiAt, { parts: [] }); Object.assign(roam, roamAt); Object.assign(map, mapAt);
@@ -2978,7 +3121,7 @@ function begin(data, zones, anchors, buildings, outlines) {
 }
 
 function credit(extra = '') {
-  $('credit').textContent = $('roamCredit').textContent = $('planCredit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''}${world.zones?.shops_attribution ? ` ${world.zones.shops_attribution}。` : ''} 你按的「對／不對」會匿名送出，和其他玩家共用。「定位我」讀到的位置只在這台裝置上使用，不會送出。 店的圖示是依商品類別畫的，不是商標或照片。店名下面的小字是假名的讀音（羅馬拼音），不是英文店名。桌面驗證中，尚未實地校對。` : ''}`;
+  $('credit').textContent = $('roamCredit').textContent = $('planCredit').textContent = `${checkFailed ? '自我檢查沒過。' : ''}${extra}${world.data ? `地圖資料：${world.data.licence.openstreetmap}${world.zones ? ` 連通資料：${world.zones.attribution}。` : ''}${world.zones?.shops_attribution ? ` ${world.zones.shops_attribution}。` : ''} 你按的「對／不對」會匿名送出，和其他玩家共用。「定位我」讀到的位置只在這台裝置上使用，不會送出。 店的圖示是依商品類別畫的，不是商標或照片。第一人稱裡的店面是示意圖：在通道的哪一邊依 OpenStreetMap，寬度、顏色和樣子不是實際的。店名下面的小字是假名的讀音（羅馬拼音），不是英文店名。桌面驗證中，尚未實地校對。` : ''}`;
 }
 
 selfCheck();

@@ -163,6 +163,28 @@ Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 - Shop icons are drawn after the corridor lines and can cover parts of them (review rv1 adversarial-native#3). The route is drawn over the icons since the owner's ruling on review rv4.
 - Shop icons on the home map look tappable, but a tap there still moves the start to the nearest corridor (older behaviour; review rv1 adversarial-native#5).
 
+## Follow-ups to shop fronts in the first-person view (2026-12-09)
+
+Left out of that change on purpose, or found while building it. `docs/designs/scene-shopfronts.md` has what was built. `/review`, `/qa` and the ship review ran on 2026-12-10; what the ship review left open is at the end of this section.
+
+- Fronts for the 256 mall guide shops. They have a mall section and no point, so ディアモール大阪 and ホワイティうめだ show few fronts. Needs a sourced point for each shop, or the order of the shops along each section; the malls' own floor maps may not be traced.
+- The owner's three choices in the design note: a front keeps its kind's colour while its token is grey; the round sign of a shop with a front is 1.5 m and has no stem; the 15 m limit (102 fronts; counted before the narrow-front rule of the review: 104, and 136 at 20 m, 220 at 40 m).
+- The round signs of one wall hang in a line, so past about 12 m a nearer icon partly covers the next, and two or three signs have text at one time. Not tried: hanging neighbours at two heights, or a second row of boards.
+- A round sign still shows through a wall of another corridor, as tokens did before. Only the fronts are hidden by walls.
+- The destination pin (終) floats over the shop's own point, some metres behind the wall that carries the shop's sign.
+- No check reads a front's colour or place back from the canvas. The rules are checked as functions, and since 2026-12-10 one load-time check reads the text a walk frame writes (the destination's name board comes last; the view from above names no other shop); the rest of the drawing was looked at in screenshots. Mutants that survive the page check (ship review p1, specialist-batched#1 and #2): a front in a chain's own colour, a front seen from behind its wall, the near wall drawn first, signs hung on fronts in the view from above, a board over an exit sign, a nearer icon not blocking a board.
+- The draw time was read on a desktop in headless Chromium only. The reading on the Osaka phone before 2026-12-19 is still the owner's step.
+- The street shops (268) have a point but are not drawn in first person, as before: no route reaches them.
+- Older than this change, found while comparing pixels: in the view from above, the pixel row at the horizon (`H * 0.45`) keeps a trace of the frame drawn before it. Measured, not seen: after a switch from first person that row differs between two builds, and it is the same when both start from an empty canvas. Likely cause: `drawScene` fills the sky down to that line and the floor from it, the line is not on a whole pixel, and the canvas is not cleared first. Fix to try: round `HZ` to a device pixel, or fill the whole view first (low).
+- Left open by the ship review of 2026-12-10 (p1), none of them blocking:
+  - The two walk-frame checks pass when no walk frame was read: they try the first 12 places and read up to 4 walks (4 today). A data change could leave none and switch them off without a failure. Add `check(seen.length > 0, ...)` with the next change to the shop data (specialist-batched#3, adversarial-native#3, Codex structured).
+  - Those checks add about 35 to 40 ms to every load on a desktop, and about 200 ms with the processor slowed 4 times (adversarial-native#2). Kept on every load; capping at one walk is the cheaper choice.
+  - `shopFronts()` runs in `begin()` before the places and the buttons are set up, with no guard: a shop with no point or an edge naming a missing node would leave the page with no places. Neither exists in today's data, and the page check in CI would fail first (adversarial-native#1).
+  - The front's pale panel is the kind's colour with `40` added, which holds only while every `KIND` colour is 6-digit hex (adversarial-native#4).
+  - Fronts and walls stop at 50 m but a front's round sign is drawn to 90 m with no stem, so discs of 10 px or less float there (adversarial-native#5).
+  - A shop with no front for lack of room (2 today) keeps its token at its own point, which can overlap the round signs of the fronts beside it (Codex structured).
+  - At the end of a route the destination's sign is inside the first-person frame for 25 of the 102 shops with a front (21 with the old token place): routes end at the nearest corridor node, a median 29.7 m from the sign (adversarial-native#6; older than this change).
+
 ## Left open by the review of 2026-12-09 (ディアモール大阪 guide shops)
 
 - Floor of ディアモール大阪: OpenStreetMap puts 12 of the shops that stand for guide shops on level -2 (B2), while the mall's own guide and the zone say B1. One side is wrong. Look for leads anywhere (Google Maps may be used as a lead only), then settle it from the mall's floor map or the Osaka City barrier-free map before changing any floor in `data/`. A guide row is hidden only by an OSM shop on the same floor of the zone (the floor the page uses), so a shop the two sides put on different floors shows twice until this is settled.
