@@ -4,7 +4,7 @@
 |---|---|---|
 | `umeda-underground.json` | ODbL 1.0 | © OpenStreetMap contributors |
 | `umeda-zone-anchors.json` | ODbL 1.0 | © OpenStreetMap contributors (it points at OpenStreetMap nodes) |
-| `umeda-buildings.json` | ODbL 1.0 | © OpenStreetMap contributors |
+| `umeda-buildings.json` | ODbL 1.0 | © OpenStreetMap contributors. Shops with a `url` field are not from OpenStreetMap: only facts (name, the guide's heading, floor) were taken from that store's official floor guide, named in the entry's `url` with the date read in `seen`. |
 | `umeda-outlines.json` | ODbL 1.0 | © OpenStreetMap contributors |
 | `umeda-zones.json` | CC BY 4.0 | maze-game contributors. Based on 大阪市 梅田地区バリアフリーマップ (CC BY 4.0), changed. Other sources are listed in the file's `sources` field, and each mall shop-guide entry in a zone's `shops` list names its own guide page in `source`; only facts were taken from them. |
 

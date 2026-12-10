@@ -561,6 +561,7 @@ const KIND_ZH = {
   government: '行政服務',
   art: '藝術品', pet: '寵物', bank: '銀行', atm: 'ATM', post_office: '郵局', ticket: '售票', lottery: '彩券', travel_agency: '旅行社', pawnbroker: '當鋪',
   gold_buyer: '收購金飾', repair: '修理', psychic: '占卜', tobacco: '菸', erotic: '成人用品', doctors: '診所', insurance: '保險', toilets: '廁所',
+  fresh_food: '生鮮', fine_food: '名店食品',  // not OSM kinds: two headings of the official food-floor guides (生鮮; リカー 和洋酒・銘店・し好品, mostly tea, coffee and other food) that no OSM kind covers
 };
 // Other names visitors type for a building or station, keyed by its zone facility name. Search words only: the row shows the real name and the first of these.
 // Sources: osakastationcity.com/guide/ (大丸梅田店 in South Gate, ルクア in North Gate, the name JR大阪駅); post.japanpost.jp/enjoy/realestate/01.html (KITTE大阪 in JPタワー大阪);
@@ -623,7 +624,7 @@ const yomi = (node, name) => { const r = romaji(name ?? ''); if (r) node.dataset
 function matchRows(list, chip, text) {
   const t = norm(text.trim()), ts = t.replace(/\s+/g, ''), asChip = CHIPS.find(c => c.label === t);  // ts: an alias matches without its spaces (ルクアイーレ finds ルクア イーレ)
   const hit = list.filter(p => (!chip || chip.test(p)) && (!t || norm(p.label).includes(t) || (p.cat && norm(p.cat).includes(t)) || p.aka?.some(a => norm(a).replace(/\s+/g, '').includes(ts)) || asChip?.test(p)))
-    .sort((a, b) => (b.first - a.first) || ((b.type === 'zone') - (a.type === 'zone')) || (!!a.shop?.guide - !!b.shop?.guide) || byName(a, b));  // shop rows of a zone carry its name in their label: the zone first, so typing a mall or building still shows it; guide rows after OSM rows
+    .sort((a, b) => (b.first - a.first) || ((b.type === 'zone') - (a.type === 'zone')) || (!!(a.shop?.guide || a.shop?.url) - !!(b.shop?.guide || b.shop?.url)) || byName(a, b));  // shop rows of a zone carry its name in their label: the zone first, so typing a mall or building still shows it; guide rows after OSM rows
   return { rows: hit.slice(0, MAX_ROWS), more: Math.max(0, hit.length - MAX_ROWS) };
 }
 
@@ -1069,6 +1070,9 @@ function selfCheck() {
   check(matchRows(list, null, '６').rows[0]?.type === 'exit', 'a full-width digit matches a half-width one');
   check(matchRows(list, null, 'abc').rows[0]?.label === 'ABC Mart', 'a lower-case query matches an upper-case name');
   check(matchRows(list, CHIPS[0], '').rows.length === 1, 'the exit chip lists exits only');
+  // Value: protects=a shop from an official guide (a mall's shop guide or a building's floor guide; neither has a point) is listed after an OpenStreetMap shop of the same reach; fails_when=matchRows sorts on guide alone and the 162 floor-guide rows push OpenStreetMap rows past the 30-row cap;
+  //   why_new=no check read this order; seam=none; no_claim=the order on the real lists
+  check(matchRows(setLabels([pl('あ店', { shop: shop({ url: 'u' }) }), pl('い店', { shop: shop({ guide: 'g' }) }), pl('ん店')], false), null, '店').rows[0]?.label === 'ん店', 'guide rows, from a mall guide or a floor guide, come after an OpenStreetMap row');
   const cats = setLabels([pl('オーエスドラッグ', { cat: kindZh({ kind: 'chemist' }) }), pl('トイレ', { type: 'toilet', cat: kindZh({ kind: 'toilets' }) }), pl('ローソン', { cat: kindZh({ kind: 'convenience' }) }), pl('謎', { cat: kindZh({ kind: 'yes' }) })], false);
   check(matchRows(cats, null, '藥妝').rows.map(p => p.label).join() === 'オーエスドラッグ' && matchRows(cats, null, '廁所').rows[0]?.label === 'トイレ', 'a Chinese kind word finds the shop; 廁所 finds a toilet');
   check(matchRows(cats, null, '便利').rows[0]?.label === 'ローソン' && !matchRows(cats, null, 'ATM').rows.length && cats[3].cat === '' && kindZh({ kind: 'constructor' }) === '', 'part of a kind word matches; an unknown kind, even one named like a built-in key, has no word');
@@ -1966,7 +1970,8 @@ function paintRoam() {
   if (!node || up) {
     if (!node && !links.children.length) now.append(el('p', { className: 'none', textContent: '這一區沒有已知的連接。' }));
     for (const shop of inZone) near.append(el('p', { className: 'line' }, token(shop), yomi(el('span', { textContent: shop.name.ja }), shop.name.ja), el('span', { className: 'cat', textContent: kindZh(shop) })));
-    if (inZone.length) near.append(el('p', { className: 'note', textContent: '店的名單來自 OpenStreetMap 或商場官方的店舖指南，可能不全，也可能已經換店。' }));
+    const fromGuide = inZone.filter(s => s.url || s.guide).length, from = !fromGuide ? ' OpenStreetMap' : fromGuide === inZone.length ? '官方的店舖指南' : ' OpenStreetMap 和官方的店舖指南';  // url: a building's floor guide; guide: a mall's shop guide
+    if (inZone.length) near.append(el('p', { className: 'note', textContent: `店的名單來自${from}，可能不全，也可能已經換店。` }));
     return;
   }
   const ways = world.exitsAt[roam.at];
@@ -2426,6 +2431,13 @@ function begin(data, zones, anchors, buildings, outlines) {
   const catShop = world.places.find(p => p.cat === '便利商店'), catBox = el('div');  // painted by its own label, so it has a row and paintRows cannot reach its 找不到 line
   if (catShop) paintRows(catBox, [catShop], null, catShop.label, () => {});
   check(catBox.querySelector('.cat')?.textContent === '便利商店', 'a shop row shows its Chinese kind word');
+  // Value: protects=each shop taken from an official floor guide (it carries url in data/umeda-buildings.json) is a place on its building floor, found by its name and by its Chinese kind word;
+  //   fails_when=buildingZones or buildPlaces drops an entry, its kind has no KIND_ZH word, an entry lacks its guide heading (category) or read date (seen), or matchRows stops reading the name or cat; why_new=the kind-word checks above test OSM shops only and zone_reach.js counts shops but never searches;
+  //   seam=none; no_claim=that the shop is still there, or where on the floor it is (these entries have no point); an older saved buildings file has no such entry, and then nothing is tested
+  //   Each place is searched on its own: on the full list a broad word such as 甜點 has more matches than the 30 rows shown.
+  const official = (buildings?.buildings ?? []).flatMap(b => Object.values(b.floors).flat()).filter(s => s.url), officialPlaces = world.places.filter(p => p.shop?.url);
+  const placed = new Set(officialPlaces.map(p => p.shop.source));
+  check(!world.zones || officialPlaces.length === official.length && official.every(s => placed.has(s.source) && s.category && /^\d{4}-\d\d-\d\d$/.test(s.seen)) && officialPlaces.every(p => p.cat && matchRows([p], null, p.name).rows.length && matchRows([p], null, p.cat).rows.length), 'every shop from an official floor guide is a place, and its name and its Chinese kind word find it');
   ui.from = world.starts.find(p => p.name === START_NAME) ?? world.starts[0];
   ui.to = null;  // a first visit opens on the map round the start, with no route: the newcomer picks where to go
   ui.fromText = $('fromQ').value = ui.from.label;
@@ -2787,6 +2799,13 @@ function begin(data, zones, anchors, buildings, outlines) {
       const named = () => { const box = $('roamNear'), ns = [...box.querySelectorAll('span:not([class])')]; return ns.some(n => n.dataset.yomi) && ns.every(n => n.dataset.yomi === (romaji(n.textContent) || undefined)) && !box.querySelector('[class][data-yomi]'); };
       Object.assign(roam, { shop: null, at: spot, zone: null }); if (spot) paintRoam(); const rows = !spot || named();
       Object.assign(roam, { at: null, zone }); if (zone) paintRoam(); const lines = !zone || named();
+      // Value: protects=the note under a zone's shop lines names where the list came from: OpenStreetMap, the official guide, or both; fails_when=paintRoam stops counting url or guide shops as guide shops, or names one source for a mixed list;
+      //   why_new=no check read this note; seam=none; no_claim=the real lists (three made-up shops stand in for a zone's list), the note on a 1F or 2F corridor, that the guide page still lists the shop
+      if (zone) {
+        const real = world.zoneShops[zone], osm = { name: { ja: 'テスト' }, kind: 'convenience' }, said = [[osm], [{ ...osm, url: 'u' }, { ...osm, guide: 'g' }], [osm, { ...osm, url: 'u' }], []].map(list => { world.zoneShops[zone] = list; paintRoam(); return $('roamNear').querySelector('.note')?.textContent; });
+        world.zoneShops[zone] = real;
+        check(said[0] === '店的名單來自 OpenStreetMap，可能不全，也可能已經換店。' && said[1] === '店的名單來自官方的店舖指南，可能不全，也可能已經換店。' && said[2] === '店的名單來自 OpenStreetMap 和官方的店舖指南，可能不全，也可能已經換店。' && said[3] === undefined, `the note under a zone's shops names their source, and a zone with no shop has no note (${said.join(' / ')})`);
+      }
       plan(); Object.assign(roam, keepRoam); Object.assign(map, mapAt); $('planUi').scrollTop = 0;
       check(ui.route === 'pick' && shown && read && arrived && more && walkLine && tapped && away === 0 && rows && lines && top.dataset.yomi === undefined && pinOnce && pickOnce, `the picked shop ${dest.label} shows its icon and 「${kindZh(dest.shop)}」 on the home map, and its reading ${romaji(dest.name)} on the top line and the arrival panel; tapped in free walking it keeps both; at shop zoom each is drawn once and no name or tag covers the pin head (icons ${bare.pics}/${said.pics}, word ${said.includes(kindZh(dest.shop))}, top line ${read}, panel ${arrived}, free walking ${tapped} with ${walked.pics} icon, left ${top.dataset.yomi}; 通道畫到這裡 without one ${more}, walk line ${walkLine}, icons on another floor ${away}, 附近的店 rows ${rows}, zone lines ${lines}; pin at shop zoom ${pinView.icons} icons ${pinView.dots} dots, on head ${pinView.boxes.filter(b => b.x < head.x + head.w && head.x < b.x + b.w && b.y < head.y + head.h && head.y < b.y + b.h).map(b => b.t).join('/')}; tapped at shop zoom ${pickView.icons} icons ${pickView.dots} dots)`);
     }
