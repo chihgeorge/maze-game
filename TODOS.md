@@ -193,6 +193,17 @@ Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 - The kind word follows the guide's heading: カレーのくち under 和菓子 shows 甜點, 阪神ビールスタンド shows 速食. The 吃的 chip lists 15 of the 162. A name with a variant character (鶴屋𠮷信, 本髙砂屋, 練りもんや㐂多) is not found when the common character is typed.
 - `_check_keep_official()` runs only when `tools/extract_buildings.py` runs. CI runs the Node checks only.
 
+## Left open by the 阪急うめだ本店 B1 floor-guide shops (2026-12-09)
+
+- The row says 大阪梅田ツインタワーズ・ノース B1, not 阪急うめだ本店: `ALIASES` has no other name for this building, and each new name needs an official source that places the store in it. Typing 阪急うめだ本店 finds only the OpenStreetMap department-store row on B1.
+- `data/umeda-zones.json` has no zone for any floor of the store. The 142 shops sit on the floor the page makes from the building data (`bld:大阪梅田ツインタワーズ・ノース:-1`), entered by the 7 corridor nodes inside the building's outline; no source states a B1 door, and `hankyu-dept-passage-b1` is not joined to it. All 142 get a route from the default start (checked in the page on 2026-12-09).
+- B2 is not entered. The guide (`floorb2.html`, read 2026-12-09) has 74 rows; the page reaches B2 only by its guessed 館內上下 link from B1, and 7 rows are goods, not shop names (日本酒, 焼酎, 洋酒, ワイン, たまご, 煮魚, 焼魚). OpenStreetMap has ルピシア on B2, which the guide lists too.
+- Only what the guide shows was entered. Its page source also holds, inside comments, クラブハリエ under 洋菓子 and a 薬局（院外処方箋受付） list (共栄薬局, ヘルスマート, 馬渡はちみつ); the page title still says 薬局. Read the page again before the trip.
+- Not entered: たねや茶屋 under カフェ (OpenStreetMap has it on B1; its row has no heading or read date), and the 21 rows under そのほか, which are counters and event spaces (among them 海外お客様カウンター, 免税承り, 外貨両替機 and コインロッカー（有料）, which a visitor may look for).
+- The kind word follows the guide's heading, as on the 阪神 floor: tea and coffee names under 洋菓子 (マリアージュ フレール, ムレスナティーハウス, 中村藤吉本店, ネスプレッソ, コーヒーギャラリーヒロ) and ヨックモック and 辻利兵衛本店 under 和菓子 show 甜點. The 吃的 chip lists none of the 142. Names are kept with the guide's own brackets (＆ OKOSHI（アンド オコシ）, CASANEO（カサネオ）, 四季の折詰 徳（のり）) and its half-width dot (トアロード･デリカテッセン).
+- 20 names are on both food floors (赤福, 551蓬莱, RF1 and others); their rows differ only in the building name. This guide writes 鶴屋吉信 and 本高砂屋 with the common characters, the 阪神 guide 鶴屋𠮷信 and 本髙砂屋.
+- As with the 162: if these 142 go missing from `data/umeda-buildings.json`, every check stays green. `bld:大阪梅田ツインタワーズ・ノース:-1` could join `mustReachGuess` in `tools/zone_reach.js`.
+
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
 All P1. Research stops on 2026-12-10.
