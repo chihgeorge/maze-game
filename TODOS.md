@@ -168,7 +168,7 @@ Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 Left out of that change on purpose, or found while building it. `docs/designs/scene-shopfronts.md` has what was built. Nothing here was reviewed: `/review` and `/qa` had not run when this was written.
 
 - Fronts for the 256 mall guide shops. They have a mall section and no point, so ディアモール大阪 and ホワイティうめだ show few fronts. Needs a sourced point for each shop, or the order of the shops along each section; the malls' own floor maps may not be traced.
-- The owner's three choices in the design note: a front keeps its kind's colour while its token is grey; the round sign of a shop with a front is 1.5 m and has no stem; the 15 m limit (104 fronts; 136 at 20 m, 220 at 40 m).
+- The owner's three choices in the design note: a front keeps its kind's colour while its token is grey; the round sign of a shop with a front is 1.5 m and has no stem; the 15 m limit (102 fronts; counted before the narrow-front rule of the review: 104, and 136 at 20 m, 220 at 40 m).
 - The round signs of one wall hang in a line, so past about 12 m a nearer icon partly covers the next, and two or three signs have text at one time. Not tried: hanging neighbours at two heights, or a second row of boards.
 - A round sign still shows through a wall of another corridor, as tokens did before. Only the fronts are hidden by walls.
 - The destination pin (終) floats over the shop's own point, some metres behind the wall that carries the shop's sign.

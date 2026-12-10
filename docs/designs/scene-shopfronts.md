@@ -64,16 +64,16 @@ Measured in the page on 2026-12-09, after the page's own floor correction:
 | | Count |
 |---|---|
 | Shop entries with a point underground (`data/umeda-underground.json`): 405 shops and 9 toilets | 414 |
-| Get a front (102 shops and 2 toilets), all on B1, on 31 corridor edges | 104 |
+| Get a front (100 shops and 2 toilets), all on B1, on 31 corridor edges | 102 |
 | No front: 15 m to 40 m from the nearest B1 corridor | 116 |
 | No front: over 40 m from the nearest B1 corridor | 75 |
 | No front: on B2, where the data has one flat corridor, 3 m long, too short for a wall | 119 |
 
-All 102 shops with a front are shops the page counts as reachable (220 in all).
+All 100 shops with a front are shops the page counts as reachable (220 in all).
 
-Fronts at other values of `FRONT_M`: 76 at 10 m, 104 at 15 m, 136 at 20 m, 175 at 25 m, 191 at 30 m, 220 at 40 m.
+Fronts at other values of `FRONT_M`, counted before the narrow-front rule below (at 15 m that rule takes 2 away): 76 at 10 m, 104 at 15 m, 136 at 20 m, 175 at 25 m, 191 at 30 m, 220 at 40 m.
 
-Of the 104 fronts, 81 have the full 4 m, 21 are narrower because a neighbour or the wall's end is close, and 2 are under 0.2 m wide and draw no panel (two shops at almost the same spot; each still has its sign). The busiest wall has 14 fronts on one side.
+Of the 102 fronts, 81 have the full 4 m and 21 are narrower because a neighbour or the wall's end is close. A front left with less than 1.5 m, the width of its sign, is no front: 2 shops at one wall's end (three shops at one spot) keep their token on a stem at their own point. Before the review of 2026-12-09 those 2 had a sign and no panel, and two signs hung at exactly one spot. The busiest wall has 14 fronts on one side.
 
 Shops that cannot get a front, because they have no point on a corridor side:
 
@@ -88,7 +88,7 @@ A front for a guide shop would need a point for each shop, or at least the order
 - **Distance.** A sign has text only within 30 m (`NAME_M`). Before, the rule was "the token is 34 px or more", which is 30 m at 375 px wide and farther on a wider screen. The destination's sign has text at any distance, as before.
 - **Text size.** 18 px bold within about 11 m, then smaller, never under 12 px (it was 11 px). The reading is 0.72 of that, never under 10 px.
 - **The name is the sign's own.** The Japanese name is drawn as the data has it, because the walker matches it against the real sign. Under a name written only in kana the board has a second line with the reading from the page's existing `romaji()` (コクミン, kokumin). A name with kanji has no reading, as elsewhere on the page. 34 of the 104 shops with a front have a reading; 29 have kanji and none.
-- **Long names.** A name wider than 24 units is cut with … and gets no reading (a kanji or kana counts 2 units, a Latin letter 1). None of the 104 names is that long; 12 of the 414 are.
+- **Long names.** A name wider than 24 units is cut with … and gets no reading (a kanji or kana counts 2 units, a Latin letter 1). None of the names with a front is that long; 12 of the 414 are.
 - **Dark on white.** `#33402c` on a white board for the name and `#5f6857` for the reading, the page's two text colours. The text no longer sits on the scene's colours.
 - **Neighbours.** Signs get room in this order: the destination, then the nearest. A sign whose board would cover a board already placed, or would sit under the icon of a nearer shop, has no text; its icon and its front still show. It gets its text as the walker comes nearer. This uses the map's existing `placeLabels`.
 - **Shops that face each other.** A board opens away from the middle of the view: to the left for an icon on the left, to the right for one on the right. Two shops across the corridor from each other both keep their text.
@@ -163,5 +163,5 @@ Also checked by hand on 2026-12-09, in headless Chromium at 375 x 812: the flat 
 
 1. **Front colour and the fog.** Fronts show their kind's colour from the start, while the token stays grey with "?" until the shop is confirmed. Recommendation: keep it. A grey front was tried first and could hardly be seen against the wall, so the scenery the owner asked for was lost. The other choice is a grey front until 「在」, which fits "走過就上色" more strictly.
 2. **The round sign is smaller with a front** (1.5 m, hung at 2.2 m, no stem) than the token of `PLAN.md` section 4 (2.4 m on a stem). Recommendation: keep it. At full size the nearest token covered its own front and the two next to it.
-3. **15 m.** 104 shops get a front. At 20 m it is 136, at 40 m 220, with more fronts on the wrong corridor. Recommendation: 15 m until someone has walked there.
+3. **15 m.** 102 entries get a front. At 20 m it is 136, at 40 m 220, with more fronts on the wrong corridor. Recommendation: 15 m until someone has walked there.
 4. **Guide shops.** 256 shops of ディアモール大阪 and ホワイティうめだ have no point, so those two malls show few fronts. Recommendation: after the freeze, look for a sourced position for each (the malls' own floor maps may not be traced), or leave them as list entries.
