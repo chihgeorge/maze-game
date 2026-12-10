@@ -107,8 +107,6 @@ No connector fails the check today, so none of these shows on the page now.
 - With the step-free or no-stairs switch on, a route no longer falls back to the 1F and 2F corridors (owner's decision of 2026-12-06): it says 「沒有符合條件的路線」. To offer these corridors again under the switches, each `upper.edges` entry first needs a checked type.
 - Two of the four joins pair an underground node at B1 with a 1F node. The step list now says 「在這裡上到／下到 …（上下方式未確認）」 there, but the first-person walk still jumps one floor, and nobody knows how the floors join at that point.
 - A floor button sets `map.pin`, and `roamPut` never clears it: after a move to another floor the map stays on the old floor until 回到我.
-- `sw.js`: the activate step deletes every cache on the origin, not only those named `umeda-`; and a network answer that is not ok is returned even when a saved copy exists.
-- No check runs `sw.js`. It was checked by hand in a browser on 2026-12-06 (one cache `umeda-v4`; one saved page after visits with `?fps` and `?fps&dpr=1.5`).
 - `tools/zone_reach.js` builds the join edges by its own rule, not the page's `joinEdges`.
 - `tools/deploy.sh` does not run `node tools/zone_reach.js` before it deploys.
 - The same building name on two outlines shares one outline lookup (`drawMap`).

@@ -56,7 +56,7 @@ On 2026-12-09:
 - Chinese names for shops.
 - Textures and device-orientation look-around. (Changed 2026-12-09, owner's decision 9: the first-person view draws shop fronts and name signs as flat colours and text from the shop data. No picture is loaded or shipped, so image textures stay out of scope, and so does device-orientation look-around.)
 - On-site verification (planned for the owner's next visit).
-- A test framework in the page itself, and a split into separate script and style files. The page has neither. (Changed 2026-12-09: CI, `.github/workflows/checks.yml`, opens `index.html` in headless Chromium with `tools/page_check.mjs` only to read the page's own self-check.)
+- A test framework in the page itself, and a split into separate script and style files. The page has neither. (Changed 2026-12-09: CI, `.github/workflows/checks.yml`, opens `index.html` in headless Chromium with `tools/page_check.mjs` only to read the page's own self-check, and with `tools/sw_browser.test.mjs` only to check the offline copy across two deploys.)
 - A web font.
 - Deleting a record in the page. Answering again for the same shop replaces the record. (O21)
 - The data fields `last_confirmed` and `confirmations`. They are reserved for shared records in Product 2 and are not read or written. (O21)
@@ -442,7 +442,7 @@ Fog: (O2, O15, O95, O119)
 - When the flag is set the credit line at the bottom of the page shows "自我檢查沒過". The page still runs. (O24, O69, O108)
 - `selfCheck()` uses the storage key `umeda.confirm.selfcheck` and removes it afterwards. It never reads or writes `umeda.confirm.v1`. (O45)
 - The storage and drawing checks run after the data has loaded and use made-up shop objects, not real shops. (O53)
-- Every pull request and every push to `main` runs the route checks (`tools/zone_routes.js`, `tools/zone_reach.js`) and `tools/page_check.mjs`. It waits for the deferred screen checks and fails on `checkFailed`, a tally error, a console error, a failed load other than `api/answers`, or a skipped screen-check run. `tools/page_check.test.mjs` tests page_check itself (added 2026-12-09).
+- Every pull request and every push to `main` runs the route checks (`tools/zone_routes.js`, `tools/zone_reach.js`) and `tools/page_check.mjs`. It waits for the deferred screen checks and fails on `checkFailed`, a tally error, a console error, a failed load other than `api/answers`, or a skipped screen-check run. `tools/page_check.test.mjs` tests page_check itself (added 2026-12-09). `tools/sw_check.test.mjs` and `tools/sw_browser.test.mjs` check the offline copy (added 2026-12-09, see "Offline copy").
 
 Each of these has a check:
 
@@ -1751,3 +1751,7 @@ Pages read on 2026-12-07, before the research cutoff of 2026-12-10. The work lan
 - **Group E (department stores):** partly done. Entered: 阪神梅田本店 B1–9F by its wheelchair-priority lifts (`x06`–`x13`, `hanshin-dept-service`); 8F is not in the building data, so `x13` joins 7F to 9F. `x07` (B1–1F) stays `step_free: unknown` until a B1 door of the store has a source. A guessed B1 door at ディアモール was taken out because it gave routes a shortcut through the store. Not entered: 阪急うめだ本店 and 大丸梅田店, which publish lift drawings but no list of stops. ルクア was done earlier (`w28`–`w33`).
 
 Not yet recorded: the coverage numbers at the cutoff and a before figure for sourced-only coverage (the last item of that `TODOS.md` section).
+
+## Offline copy (2026-12-09)
+
+`sw.js` saves `index.html` and the five data files as one set at install, fetched past the browser's HTTP cache, under the cache `umeda-<version>`, and answers them from that set with no network wait. A file outside the set (`api/answers`), a POST, or another host goes to the network. `tools/deploy.sh` writes the version into the deployed copy of `sw.js`: the first 12 characters of a SHA-256 over `index.html`, `sw.js` and the data files, so a changed deploy always has a new cache name and the repo copy needs no edit. A new worker installs the whole new set and then waits until every open page has sent it `take-over` (`skipWaiting`, then `clients.claim`), and it deletes the older `umeda-` caches. A page sends `take-over` once it has read all its data, or when its data failed to load or its main script threw, so a fixed deploy is never held behind a broken one; it sends it again when its tab comes back to the front. Taking over earlier could hand a page that is still loading the page of one deploy and the data of the next. A page that is open keeps what it already loaded, and the next open gets the new set. The repo copy keeps the version `unstamped` and then leaves every request to the network, so a page edited on localhost is never hidden by a saved copy. `tools/sw_check.test.mjs` runs `sw.js` against a fake cache and network; `tools/sw_browser.test.mjs` opens the page in headless Chromium across two deploys (two open tabs hand over, an offline open gets the new set, a failed load or a throwing main script still lets a fixed deploy take over, and the page runs with no service worker); `tools/zone_reach.js` checks that `sw.js`, `deploy.sh` and the page list the same data files.
