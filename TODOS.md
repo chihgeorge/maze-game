@@ -8,11 +8,11 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 - E7 Share a route by link, and restore the route after a reload. Underground signal loss loses the route on reload; both use the route in the address.
 - E8 "走回去" return route at arrival. Not needed for the tests in this plan.
 - E9 Name the nearest exit at arrival. Not needed for the tests in this plan.
-- E10 A path for 「不在」 answers back to OpenStreetMap. Needs the backend decision.
+- E10 A path for 「不在」 answers back to OpenStreetMap. Needs the backend decision. (The 「不在」 answer: removed 2026-12-10 at the owner's request.)
 - E12 Map missing corridors upstream in OpenStreetMap, on the owner's visit. Coverage is the real gap: 243 of 367 shops have no mapped path near them.
 - F9 A feedback link. A stranger who finds a wrong turn has no way to say so; a public issue link needs the public repository (E6).
 - A layout for rotated phones. Today the page only promises that nothing is cut off and every control can be reached by scrolling.
-- A list behind 「店家圖鑑」. The counter has no list to open.
+- A list behind 「店家圖鑑」. The counter has no list to open. (The counter: removed 2026-12-10 at the owner's request.)
 - A written design system (DESIGN.md). None exists; the colours and sizes live only in the plan and the page.
 - Chinese names for shops. Left out by the owner's instruction of 2026-12-03; all names are Japanese, so the filter cannot match a Chinese shop name. Since 2026-12-07 it does match a Chinese word for the shop kind (藥妝, 便利商店, 廁所).
 - Browser Back from the walk layout returns to the plan layout. Today Back leaves the page.
@@ -31,6 +31,8 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 - At 375 px, after a destination pick the fitted route can put the green start dot under the left edge of the 回到我 button (start 梅田駅 南改札付近, destination サウスゲートビルディング 1F). Older than the search aliases. Found by /qa on 2026-12-08 (low).
 
 ## After 看附近街景 and 拍這裡 (2026-12-08)
+
+Removed 2026-12-10 at the owner's request: both features. The items below no longer apply.
 
 Not in that change; each needs its own decision.
 
@@ -123,7 +125,7 @@ No connector fails the check today, so none of these shows on the page now.
 
 The owner chose to ship with these open. None fails the load-time check on a phone-size screen today; the lines below say where one fails at another size.
 
-- `setLayout('plan')` puts `#result`, `#counter` and `#records` back into the panel on every `plan()`, so keyboard and screen-reader focus inside them is lost after each pick.
+- `setLayout('plan')` puts `#result`, `#counter` and `#records` back into the panel on every `plan()`, so keyboard and screen-reader focus inside them is lost after each pick. (`#counter` and `#records`: removed 2026-12-10 at the owner's request; `#result` is left.)
 - On a turned phone the fitted route can span up to twice `fitSpan`, so the zoom jumps back on the first pan.
 - Fixed 2026-12-08 (aa9d4b3): `playerActed` also counts a trusted `focusin` or `scroll`, and a `ResizeObserver` on `#planUi` fits a still-fitted route again when the panel changes height. Left: an iOS VoiceOver swipe that neither moves DOM focus nor scrolls the panel is still not detected, and nothing was run on VoiceOver.
 - The deferred screen checks put `map` back with `Object.assign`, which cannot remove the `map.fit` key that `fitRoute()` added. Harmless today, because `drawMap` also needs `!map.follow` and an exact match. A later handler that writes state the restore list does not cover would leak into a real session in the same way.
@@ -137,7 +139,7 @@ The owner chose to ship with these open. None fails the load-time check on a pho
 - rv23 adversarial-native#8 (`index.html:760`): a URL fragment that names a panel element (for example `#q`) scrolls the panel at load. That counts as the player acting, so the screen checks skip that load.
 - rv22 specialist-batched#2, rv24 specialist-batched#1 (`index.html:2232`): no check drives the `ResizeObserver` line, and the `render()` at the top of `screenChecks` hides its redraw from the other checks. Looked at by hand in a browser on 2026-12-08.
 - rv24 specialist-batched#2 (`index.html:1992`): standing still in 自由逛, a tap on the top line picks the map point hidden under it and can start a walk (47 of 105 grid points at 375x812). It was the same before this branch. Fix: pass a top-line tap to `mapTap` only while the walker walks.
-- rv24 adversarial-native#4 (`index.html:2565`): on a failed data load the records box (`#records`) stays under the full-screen map and cannot be touched. 重試 is in the panel. Fix: move `#records` into the panel with `#result`.
+- rv24 adversarial-native#4 (`index.html:2565`): on a failed data load the records box (`#records`) stays under the full-screen map and cannot be touched. 重試 is in the panel. Fix: move `#records` into the panel with `#result`. (The records box: removed 2026-12-10 at the owner's request.)
 
 ## Left open by the ship review of 2026-12-08 (a home-map point for the Yodobashi deck)
 
@@ -150,14 +152,14 @@ The owner chose to ship with these open. None fails the load-time check on a pho
 
 Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 
-- Readings for shop names with kanji (770 of 1,675 entries). Needs a sourced reading, for example OpenStreetMap `name:en` or `name:ja-Latn` tags (ODbL) or Wikidata labels (CC0); the page cannot work one out from kanji.
+- Readings for shop names with kanji (770 of 1,675 entries). Needs a sourced reading, for example OpenStreetMap `name:en` or `name:ja-Latn` tags (ODbL) or Wikidata labels (CC0); the page cannot work one out from kanji. (The romaji reading: removed 2026-12-10 at the owner's request.)
 - Search by romaji. The filter matches the Japanese name and the Chinese kind word only; typing "sutaba" finds nothing.
 - Pictograms for public facilities (lifts, escalators, lockers, information desks). The data has toilets only.
 - Station numbers and line colour chips for the stations and their exits.
 - Drawings of landmarks a visitor can see from far off.
-- `romaji()` reads は and へ as ha and he and hiragana おう as ō everywhere, and splits words only where the script changes (ドトールコーヒーショップ is one word). A sourced reading fixes each.
+- `romaji()` reads は and へ as ha and he and hiragana おう as ō everywhere, and splits words only where the script changes (ドトールコーヒーショップ is one word). A sourced reading fixes each. (Removed 2026-12-10 at the owner's request.)
 - The flat map names fewer shops by their Japanese name than before in a crowded view (6 or 7 where it named 11 to 16 in the densest B1 view at 375 px), because a name is no longer drawn over an icon.
-- The reading is drawn by CSS from a `data-yomi` attribute, so it cannot be selected or found with the browser's find-in-page.
+- The reading is drawn by CSS from a `data-yomi` attribute, so it cannot be selected or found with the browser's find-in-page. (Removed 2026-12-10 at the owner's request.)
 - No check reads where the destination's kind word is drawn: it moves over the 目的地 tag when the start's tag is under the pin (seen once by hand: セブン-イレブン B1 from Holly's Café). A check needs the text positions and a start close to a shop at every window size. The upper place can also fall under the top line or off the map when the pin is within about 72 px of the top edge (review rv2 red-team#1, worked out from the numbers, not seen).
 - On a short or landscape window the map names few shops or none: icons stay 22 px and a name may not cover an icon (review rv1 adversarial-native#2). The zoom check skips its name clause under 400 px of window height for that reason. The skip reads the window's height, not the map's free height: 19 window sizes from 568x193 to 2000x405 load clean, but a window just over 400 px with a taller panel is not ruled out (review rv2 adversarial-native#3).
 - Shop icons are drawn after the corridor lines and can cover parts of them (review rv1 adversarial-native#3). The route is drawn over the icons since the owner's ruling on review rv4.
@@ -168,7 +170,7 @@ Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 Left out of that change on purpose, or found while building it. `docs/designs/scene-shopfronts.md` has what was built. `/review`, `/qa` and the ship review ran on 2026-12-10; what the ship review left open is at the end of this section.
 
 - Fronts for the 256 mall guide shops. They have a mall section and no point, so ディアモール大阪 and ホワイティうめだ show few fronts. Needs a sourced point for each shop, or the order of the shops along each section; the malls' own floor maps may not be traced.
-- The owner's three choices in the design note: a front keeps its kind's colour while its token is grey; the round sign of a shop with a front is 1.5 m and has no stem; the 15 m limit (102 fronts; counted before the narrow-front rule of the review: 104, and 136 at 20 m, 220 at 40 m).
+- The owner's three choices in the design note: a front keeps its kind's colour while its token is grey; the round sign of a shop with a front is 1.5 m and has no stem; the 15 m limit (102 fronts; counted before the narrow-front rule of the review: 104, and 136 at 20 m, 220 at 40 m). (The grey token: removed 2026-12-10 at the owner's request.)
 - The round signs of one wall hang in a line, so past about 12 m a nearer icon partly covers the next, and two or three signs have text at one time. Not tried: hanging neighbours at two heights, or a second row of boards.
 - A round sign still shows through a wall of another corridor, as tokens did before. Only the fronts are hidden by walls.
 - The destination pin (終) floats over the shop's own point, some metres behind the wall that carries the shop's sign.
@@ -209,7 +211,7 @@ Left out of that change on purpose, or found while building it. `docs/designs/sc
 - The load-time check of the note under a zone's shops puts made-up lists in `world.zoneShops[zone]` and puts the real list back with a plain assignment. If `paintRoam()` throws on a made-up list, the zone keeps a made-up shop for that session. Put the swap in `try { ... } finally { ... }`, as the `marks()` helper does.
 - If the 162 hand-entered shops go missing from `data/umeda-buildings.json` (for example `tools/extract_buildings.py` writes to a path that has no old file, so it keeps 0), every check stays green. Add `twin-south-b1` to `mustReachGuess` in `tools/zone_reach.js`; it already requires a shop on each floor it lists.
 - `keep_official` counts a building as lost when OpenStreetMap still has the building but no shop with a level in it, and the update stops. The stop loses no data. Keep such a building by its OpenStreetMap id, and report it lost only when the building itself is gone.
-- `keep_official` drops a hand-entered shop when OpenStreetMap has the same name on the same floor: its `category`, `url` and `seen` go, and a player's confirmation saved under its `source` has no shop. Guide names with a note in brackets (アイズデリ（伊藤ハム）, とり鹿（焼鳥）) do not match an OpenStreetMap name without the note, so both would show.
+- `keep_official` drops a hand-entered shop when OpenStreetMap has the same name on the same floor: its `category`, `url` and `seen` go, and a player's confirmation saved under its `source` has no shop. Guide names with a note in brackets (アイズデリ（伊藤ハム）, とり鹿（焼鳥）) do not match an OpenStreetMap name without the note, so both would show. (Confirmations: removed 2026-12-10 at the owner's request.)
 - The `licence` field of `data/umeda-buildings.json` still says the whole file is ODbL from OpenStreetMap. `data/LICENCE.md` names the 162 entries as the exception and does not give their licence (the hand data of `data/umeda-zones.json` is CC BY 4.0). Decide it and write it in both places.
 - Hand-entered shops have no end date: `seen` is saved and nothing reads it. Food-floor counters change often.
 - The kind word follows the guide's heading: カレーのくち under 和菓子 shows 甜點, 阪神ビールスタンド shows 速食. The 吃的 chip lists 15 of the 162. A name with a variant character (鶴屋𠮷信, 本髙砂屋, 練りもんや㐂多) is not found when the common character is typed.
