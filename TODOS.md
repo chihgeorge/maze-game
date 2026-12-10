@@ -196,6 +196,17 @@ Left out of that change on purpose, or found while building it. `docs/designs/sc
 - A broad kind word (餐廳, 居酒屋) reaches the 30-row cap before most guide shops; worse with each mall added.
 - One guide category ends in `、` as the guide writes it (`クツ修理、カバン修理、合鍵、時計電池交換、`); `zh-Hant` is empty on every guide shop, so a later `?? name.ja` fallback would show blanks.
 
+## Left open by the ship review of 2026-12-09 (阪神梅田本店 B1 floor-guide shops)
+
+- The load-time check of the note under a zone's shops puts made-up lists in `world.zoneShops[zone]` and puts the real list back with a plain assignment. If `paintRoam()` throws on a made-up list, the zone keeps a made-up shop for that session. Put the swap in `try { ... } finally { ... }`, as the `marks()` helper does.
+- If the 162 hand-entered shops go missing from `data/umeda-buildings.json` (for example `tools/extract_buildings.py` writes to a path that has no old file, so it keeps 0), every check stays green. Add `twin-south-b1` to `mustReachGuess` in `tools/zone_reach.js`; it already requires a shop on each floor it lists.
+- `keep_official` counts a building as lost when OpenStreetMap still has the building but no shop with a level in it, and the update stops. The stop loses no data. Keep such a building by its OpenStreetMap id, and report it lost only when the building itself is gone.
+- `keep_official` drops a hand-entered shop when OpenStreetMap has the same name on the same floor: its `category`, `url` and `seen` go, and a player's confirmation saved under its `source` has no shop. Guide names with a note in brackets (アイズデリ（伊藤ハム）, とり鹿（焼鳥）) do not match an OpenStreetMap name without the note, so both would show.
+- The `licence` field of `data/umeda-buildings.json` still says the whole file is ODbL from OpenStreetMap. `data/LICENCE.md` names the 162 entries as the exception and does not give their licence (the hand data of `data/umeda-zones.json` is CC BY 4.0). Decide it and write it in both places.
+- Hand-entered shops have no end date: `seen` is saved and nothing reads it. Food-floor counters change often.
+- The kind word follows the guide's heading: カレーのくち under 和菓子 shows 甜點, 阪神ビールスタンド shows 速食. The 吃的 chip lists 15 of the 162. A name with a variant character (鶴屋𠮷信, 本髙砂屋, 練りもんや㐂多) is not found when the common character is typed.
+- `_check_keep_official()` runs only when `tools/extract_buildings.py` runs. CI runs the Node checks only.
+
 ## Deferred from plan: docs/designs/find-missing-shops-and-links.md
 
 All P1. Research stops on 2026-12-10.
