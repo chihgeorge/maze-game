@@ -2,7 +2,9 @@
 // Run from anywhere: node --test tools/sw_check.test.mjs  (no browser needed). zone_reach.js checks sw.js lists every data file the page reads.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { appendFileSync, chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -39,8 +41,8 @@ function browser() {
 }
 
 function worker(code, b) {
-  const on = {};
-  const self = { addEventListener: (type, fn) => { on[type] = fn; }, skipWaiting: async () => {}, clients: { claim: async () => {} } };
+  const on = {}, took = { over: 0 }, tabs = ['tab1'];
+  const self = { addEventListener: (type, fn) => { on[type] = fn; }, skipWaiting: async () => { took.over++; }, clients: { claim: async () => {}, matchAll: async () => tabs.map(id => ({ id })) } };
   const Req = class extends Request { constructor(u, o) { super(new URL(u, base), o); } };
   new Function('self', 'caches', 'fetch', 'location', 'Request', code)(self, b.caches, b.fetch, { origin }, Req);
   const run = async type => { let p; on[type]({ waitUntil: x => { p = x; } }); await p; };
@@ -49,12 +51,12 @@ function worker(code, b) {
     on.fetch({ request: new Request(new URL(url, base), { method }), respondWith: r => { answer = r; } });
     return answer && (await answer).text();
   };
-  return { install: () => run('install'), activate: () => run('activate'), get };
+  return { install: () => run('install'), activate: () => run('activate'), message: async (data, from = 'tab1') => { let p; on.message?.({ data, source: { id: from }, waitUntil: x => { p = x; } }); await p; }, took, tabs, get };
 }
 
 const files = JSON.parse(/FILES = (\[[^\]]+\])/.exec(source)[1].replaceAll("'", '"'));
 
-// Value: protects=the page and data on a phone come from one deploy; fails_when=a file is answered from the network or from another set, or a new set is not saved whole before the old one goes; why_new=no check ran sw.js; seam=fake caches and fetch, not a browser; no_claim=a real browser's install and update timing
+// Value: protects=the page and data on a phone come from one deploy; fails_when=a file is answered from the network or from another set, or a new set is not saved whole before the old one goes; why_new=no check ran sw.js; seam=fake caches and fetch, not a browser; no_claim=a real browser's install and update timing; extended: fails_when activate deletes a cache whose name does not start with umeda- (no_claim: caches of another app on the same origin in a real browser)
 test('the saved set is fetched past the HTTP cache, answered with no network, and replaced as a whole', async () => {
   const b = browser();
   const v1 = worker(stamp('aaaaaaaaaaaa'), b);
@@ -69,8 +71,17 @@ test('the saved set is fetched past the HTTP cache, answered with no network, an
   const v2 = worker(stamp('bbbbbbbbbbbb'), b);
   await v2.install();
   assert.equal(await v1.get('data/umeda-zones.json'), 'd1 /data/umeda-zones.json', 'while the new set installs the old worker still answers from its own set');
+  assert.equal(v2.took.over, 0, 'an installed set waits: it must not take over a page that may still be reading its data');
+  await v2.message('hello');
+  assert.equal(v2.took.over, 0, 'only the take-over message lets it take over');
+  v2.tabs.push('tab2');  // a second tab of the page is open and still loading
+  await v2.message('take-over', 'tab1');
+  assert.equal(v2.took.over, 0, 'one tab saying take-over must not switch another tab that is still reading its data');
+  await v2.message('take-over', 'tab2');
+  assert.equal(v2.took.over, 1, 'it takes over once every open tab holds all its data');
+  await b.caches.open('other-app');  // a cache this site's worker did not make
   await v2.activate();
-  assert.deepEqual([...b.store.keys()], ['umeda-bbbbbbbbbbbb'], 'activate deletes the old set');
+  assert.deepEqual([...b.store.keys()].sort(), ['other-app', 'umeda-bbbbbbbbbbbb'], 'activate deletes the old set and only caches named umeda-');
   for (const f of files) assert.match(await v2.get(f), /^d2 /, f);
 });
 
@@ -86,4 +97,32 @@ test('other hosts, POSTs, api/answers and an unstamped copy go to the network', 
   const local = worker(source, browser());
   await local.install(); await local.activate();
   assert.equal(await local.get('index.html'), null, 'the unstamped repo copy leaves every request to the network');
+});
+
+// Value: protects=every changed deploy gets a new cache name, so phones fetch the new set, and an unchanged redeploy keeps the saved one; fails_when=deploy.sh leaves index.html, sw.js or a data file out of the hash, or stops stamping the deployed sw.js; why_new=stamp() above only reads the sed line, nothing ran deploy.sh; seam=none; no_claim=the Vercel upload (a fake vercel on PATH stands in)
+test('deploy.sh stamps a new version whenever the page, sw.js or a data file changes', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'deploy-check-')), data = files.filter(f => f.startsWith('data/'));
+  try {
+    for (const f of ['index.html', 'sw.js', 'package.json', 'api/answers.mjs', 'tools/deploy.sh', ...data]) cpSync(join(repo, f), join(dir, f));
+    mkdirSync(join(dir, 'bin'));
+    writeFileSync(join(dir, 'bin', 'vercel'), '#!/bin/sh\nexit 0\n'); chmodSync(join(dir, 'bin', 'vercel'), 0o755);
+    // PATH holds only the fake vercel and the system tools, so the real vercel can never run from here
+    const deploy = () => {
+      const r = spawnSync('/bin/sh', ['tools/deploy.sh'], { cwd: dir, env: { PATH: `${join(dir, 'bin')}:/usr/bin:/bin` }, encoding: 'utf8' });
+      assert.equal(r.status, 0, r.stderr);
+      const out = readFileSync(join(dir, '.site', 'umeda-underground', 'sw.js'), 'utf8'), v = /VERSION = '([0-9a-f]{12})'/.exec(out)?.[1];
+      assert.ok(v, 'the deployed sw.js carries a 12-character hash');
+      assert.equal(out, readFileSync(join(dir, 'sw.js'), 'utf8').replace("VERSION = 'unstamped'", `VERSION = '${v}'`), 'only the version changes in the deployed sw.js');
+      return v;
+    };
+    let v = deploy();
+    assert.equal(deploy(), v, 'the same files give the same version');
+    for (const f of ['index.html', 'sw.js', ...data]) {
+      appendFileSync(join(dir, f), '\n');
+      const next = deploy();
+      assert.notEqual(next, v, `a change to ${f} gives a new version`);
+      v = next;
+    }
+    assert.ok(readFileSync(join(dir, 'sw.js'), 'utf8').includes("VERSION = 'unstamped'"), 'the repo copy of sw.js stays unstamped');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

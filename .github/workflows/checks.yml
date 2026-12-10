@@ -32,3 +32,5 @@ jobs:
         run: node tools/page_check.mjs
       - name: Page check's own tests
         run: node --test tools/page_check.test.mjs
+      - name: Offline copy in a browser
+        run: node --test tools/sw_browser.test.mjs
