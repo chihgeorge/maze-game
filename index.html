@@ -1216,6 +1216,10 @@ function selfCheck() {
     const fr = shopFronts(shops, [ed('a', 'b'), ed('b', 'c'), ed('b', 'd', 'stairs'), ed('b', 'e')], N, { a: 1, b: 4, c: 1, d: 1, e: 1 }), f0 = fr.of.get(shops[0]), f2 = fr.of.get(shops[2]);
     check(fr.of.size === 3 && f0.side === 1 && f0.lo === 8 && f0.hi === 12 && f0.x === 10 && Math.abs(f0.y - (HALF - 0.7)) < 1e-9 && fr.of.get(shops[1]).y < 0, 'shop fronts: the sign stands 0.7 m inside the wall on the shop\'s side; stairs, another floor and a far shop get none');
     check(f2.hi === 40 - HALF && fr.on.get(f0.e).length === 3 && fr.on.get(f0.e).includes(f2), 'shop fronts: a wall stops short of a junction and the front with it; a corridor lists its fronts');
+    // Value: protects=a wall and its front begin HALF after a junction at the corridor's start, and at the node itself on a bend; fails_when=wallEnds stops cutting the start back, or cuts it at a bend too; why_new=the check above reads the far end only; seam=none; no_claim=the drawn wall (drawScene calls the same wallEnds, no frame is read here)
+    check([3, 2].map(deg => [...shopFronts([sh(42, 1)], [ed('b', 'c')], N, { b: deg, c: 1 }).of.values()][0]?.lo).join() === `${HALF},0`, 'shop fronts: a wall begins HALF after a junction at its start and the front with it, and at the node itself on a bend');
+    // Value: protects=a shop beside a corridor too short for a wall takes its front on the next corridor, which has a wall; fails_when=shopFronts keeps a wall under 0.5 m long, which is never drawn, and the shop loses its front; why_new=no check had a wall that short; seam=none; no_claim=that drawScene skips the same walls (no frame is read here)
+    check((of => of.size === 1 && [...of.values()][0].e.from === 'a')(shopFronts([sh(41, 3)], [ed('a', 'b'), ed('b', 's')], { ...N, s: { x: 40, y: 6.2, h: -4 } }, { a: 1, b: 3, s: 3 }).of), 'shop fronts: a corridor too short for a wall gets no front; the shop beside it takes the next corridor\'s wall');
     check(shopFronts([sh(10, 5), sh(10, 6), sh(10, 7), sh(20, 5), sh(21.4, 5), sh(22.8, 5)], [ed('a', 'b')], N, { a: 1, b: 1 }).of.size === 4, 'shop fronts: a front with no room for its sign is no front (the middle one of three at one spot, and one squeezed to 1.4 m), so no two signs hang at one spot');
     check(signText('やきとり', NAME_M + 1, false).length === 0 && signText('やきとり', NAME_M + 1, true).join() === 'やきとり,yakitori' && signText('喫茶 太郎', 5, false).join() === '喫茶 太郎' && signText('CAFE', 5, false).join() === 'CAFE',
       'sign text: none past NAME_M unless it is the destination; the reading under a kana-only name, none for kanji or Latin letters');
@@ -2500,6 +2504,8 @@ function begin(data, zones, anchors, buildings, outlines) {
   world.fronts = shopFronts(data.shops, world.edges, world.N, world.degree);  // after the floors above: a front is on the wall of the shop's own floor
   check([...world.fronts.on.values()].every(row => row.every(f => f.hi - f.lo >= SIGN_D && world.N[f.e.from].h === f.shop.floor * FLOOR_H && row.every(g => g === f || g.side !== f.side || g.hi <= f.lo || f.hi <= g.lo))),
     'shop fronts: one is narrower than its sign, is on a corridor of another floor than its shop, or overlaps its neighbour on the same wall');
+  // Value: protects=the real map gets shop fronts, and each shop's sign (fronts.of) is the same front as its panel on a wall (fronts.on); fails_when=begin() builds the fronts from no corridors, or the two lists disagree; why_new=the check above passes when there is no front at all; seam=none; no_claim=how many shops ought to have a front
+  check(world.fronts.of.size > 0 && (all => all.length === world.fronts.of.size && all.every(f => world.fronts.of.get(f.shop) === f))([...world.fronts.on.values()].flat()), 'shop fronts: the map has none, or a shop\'s sign and its wall panel are not the same front');
   buildPlaces(data);
   check(world.reach.size > 0 && world.reach.size === data.checks.reachable_shops + moved, `reachable shops: the page counts ${world.reach.size}, the data file says ${data.checks.reachable_shops} and ${moved} were moved to their passage's floor`);
   for (const list of [world.places, world.starts]) check(new Set(list.map(p => p.label)).size === list.length, 'two places in one list share a label');
@@ -3050,6 +3056,23 @@ function begin(data, zones, anchors, buildings, outlines) {
       const moved = up && $('shotAsk').hidden && !$('shotDel').hidden;
       check(home && bare && shown && asked && kept && quiet && refused && gone && before && passed && moved, `看附近街景 and 拍這裡 show in free walking and in the walk only, at the shown place, with its picture and a delete that asks, removes only when the store took it, stops a playing walk and does not follow the walker to another place (home ${home}, bare ${bare}, shown ${shown}, asked ${asked}, kept ${kept}, quiet ${quiet}, refused ${refused}, gone ${gone}, before ${before}, passed ${passed}, moved ${moved})`);
     } finally { real.shots = mine; real.st = mineSt; walk.playing = false; $('live').textContent = liveWas; ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; }); $('roamUi').scrollTop = 0; Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); }  // scrollTop: the focus on 留著 may have scrolled the free-walking panel
+  }
+  {  // up to 4 walks to a shop that has a front, each stopped where its sign is ahead: what the first-person frame writes, then the same place seen from above
+    const on = ['noStairs', 'stepFree'].map(id => $(id).checked), named = {}, seen = []; $('noStairs').checked = $('stepFree').checked = false;
+    for (const s of world.data.shops) named[s.name.ja] = (named[s.name.ja] ?? 0) + 1;  // a name two shops share could be either one's board
+    const ahead = f => [10, 15, 20, 25].map(k => walk.total - k).find(t => { const p = t < 0 ? null : pose(t), c = p && cameraOf(p, p.ang, false)({ x: f.x, y: f.y, h: p.h }); return p && Math.abs(f.shop.floor * FLOOR_H - p.h) < 1 && c[2] > 6 && c[2] < NAME_M && Math.abs(c[0] / c[2]) < 0.4; });
+    for (const q of world.places.filter(q => q.shop && named[q.shop.name.ja] === 1 && world.fronts.of.has(q.shop)).slice(0, 12)) {
+      if (seen.length > 3) break;
+      setLayout('plan'); Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: q }); plan(); const t = ui.route === 'ok' && walk.pts.length > 1 ? ahead(world.fronts.of.get(q.shop)) : undefined;
+      if (t === undefined) continue;
+      setLayout('walk'); jumpTo(t); const name = q.shop.name.ja, [line, reading] = signText(name, 0, true), w = words(), i = w.lastIndexOf(line); ui.view = 'top'; const above = words();  // line: a long name is cut on its board
+      seen.push({ q: q.label, at: i, of: w.length, last: i >= 0 && w.slice(i + 1).every(x => x === reading || x === '終'), boards: above.filter(x => named[x] && x !== name) });
+    }
+    ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; }); setLayout('plan'); Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); $('planUi').scrollTop = 0;
+    // Value: protects=in the first-person walk the destination's name board is written, and after every other sign, so no nearer sign is painted over it (QA ISSUE-001); fails_when=drawScene paints the destination's board in distance order again, or drops it; why_new=the shop-front checks read functions, none read what a walk frame writes; seam=none; no_claim=pixels, the board's place, colour and fading. Nothing is read when no tried shop has its sign ahead on the last 25 m of its route
+    check(seen.every(v => v.last), `first person: the destination's name board is written after every other sign (${seen.map(v => `${v.q}: text ${v.at + 1} of ${v.of}`).join('; ')})`);
+    // Value: protects=the walk seen from above (俯視) writes no shop's name board, only the destination's own label; fails_when=drawScene builds name signs in the view from above too; why_new=no check read what a walk frame writes in either view; seam=none; no_claim=that shop fronts and hung signs are left out of that view (they are not text)
+    check(seen.every(v => !v.boards.length), `the walk seen from above writes no shop's name but the destination's (${seen.map(v => `${v.q}: ${v.boards.join('/') || 'none'}`).join('; ')})`);
   }
   } finally {
     if (ui.layout !== 'plan') setLayout('plan');
