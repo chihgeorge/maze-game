@@ -579,8 +579,9 @@ function matchRows(list, chip, text) {
   return { rows: hit.slice(0, MAX_ROWS), more: Math.max(0, hit.length - MAX_ROWS) };
 }
 
-// The first of a place's keywords that contains the normalised text t, or undefined.
-const kwHit = (p, t) => t ? p.kw?.find(k => norm(k).includes(t)) : undefined;
+// The first of a place's keywords that contains the normalised text t, or undefined. Latin accents and spaces do not count (pokemon finds Pokémon Center, shakeshack finds Shake Shack); kana marks do.
+const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f\s]/g, '');
+const kwHit = (p, t) => t ? p.kw?.find(k => fold(norm(k)).includes(fold(t))) : undefined;
 
 // ---- Shop keywords and opening hours (data/umeda-shop-info.json, docs/designs/keywords-hours.md). Every time is Japan time.
 const JST = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
@@ -1085,7 +1086,8 @@ function selfCheck() {
   //   why_new=keywords are new; seam=none; no_claim=keyword quality, the real lists (begin() checks every stored keyword on them)
   const kws = setLabels([pl('餃子の店', { first: true }), pl('王将', { kw: ['餃子', 'Gyoza'] }), pl('ABC餃子', { first: true })], false);
   check(matchRows(kws, null, '餃子').rows.map(p => p.label).join() === '王将,ABC餃子,餃子の店' && matchRows(kws, null, 'gyoza').rows[0]?.label === '王将' && kwHit(kws[1], norm('ＧＹＯＺＡ')) === 'Gyoza'
-    && matchRows(kws, null, '店').rows.map(p => p.label).join() === '餃子の店', 'a keyword finds its shop first, in any case or width; without a keyword hit the order is unchanged');
+    && kwHit({ kw: ['Pokémon Center'] }, norm('pokemon')) === 'Pokémon Center' && kwHit({ kw: ['Shake Shack'] }, norm('shakeshack')) === 'Shake Shack' && !kwHit({ kw: ['ドトール'] }, norm('トトール'))
+    && matchRows(kws, null, '店').rows.map(p => p.label).join() === '餃子の店', 'a keyword finds its shop first, in any case or width, with or without Latin accents and spaces (kana marks still count); without a keyword hit the order is unchanged');
   // Value: protects=the open-now badge text in every hours case, in Japan time on a phone set to any zone; fails_when=a break, a close past 24:00, an override date, a closed weekday or the day after is read wrong,
   //   or the phone's own zone or 24:00 is used; why_new=hours are new; seam=none; no_claim=that a shop keeps its published hours on the day
   const at = iso => jstNow(new Date(iso)), wk = d => [[], d, d, d, d, d, d];  // closed on Sunday
@@ -2398,9 +2400,11 @@ function begin(data, zones, anchors, buildings, outlines, info) {
     if (banded) paintRows(rowBox, [banded], null, banded.label, () => {});
     if (kwShop) paintRows(kwBox, world.places, null, kwShop.kw.zh[0], () => {});
     const openText = rowBox.querySelector('.state.on')?.textContent ?? '';
-    ui.now = new Date('2026-12-21T04:00:00+09:00'); paintStates(rowBox); ui.now = nowWas;  // a list left open: the minute update turns the row's badge to closed
-    check(!!banded && /^營業中・到 \d\d:\d\d（商場）$/.test(openText) && /^已打烊・/.test(rowBox.querySelector('.state.off')?.textContent ?? '') && (!kwShop || [...kwBox.querySelectorAll('.why')].some(w => w.textContent.startsWith(`關鍵字：${kwShop.kw.zh[0]}`))),
-      `a mall shop row shows its open-now badge and the minute update changes it, and a keyword row shows 關鍵字 (${banded?.label}: ${rowBox.textContent})`);
+    ui.now = new Date('2026-12-21T04:00:00+09:00'); paintStates(rowBox);  // a list left open: the minute update turns the row's badge to closed
+    const closedText = rowBox.querySelector('.state.off')?.textContent ?? '';
+    ui.now = new Date(Date.parse(`${world.info.use_until}T12:00:00+09:00`) + 864e5); paintStates(rowBox); const gone = !rowBox.querySelector('.state'); ui.now = nowWas;  // and after use_until it takes the badge away
+    check(!!banded && /^營業中・到 \d\d:\d\d（商場）$/.test(openText) && /^已打烊・/.test(closedText) && gone && (!kwShop || [...kwBox.querySelectorAll('.why')].some(w => w.textContent.startsWith(`關鍵字：${kwShop.kw.zh[0]}`))),
+      `a mall shop row shows its open-now badge, the minute update changes it and takes it away after use_until, and a keyword row shows 關鍵字 (${banded?.label}: ${rowBox.textContent})`);
   }
   ui.from = world.starts.find(p => p.name === START_NAME) ?? world.starts[0];
   ui.to = null;  // a first visit opens on the map round the start, with no route: the newcomer picks where to go
