@@ -1811,7 +1811,7 @@ function roamFrom() {
 
 // The shop card: a shop tapped on the home map or in free walking. It shows what the phone already holds (name, kind, floor), so it works with
 // no network; only the Google Maps link needs one. One card for both screens: setLayout moves it to the top of the shown panel.
-let cardFrom = null;  // what had focus before the card opened; ✕ and Esc hand focus back to it
+let cardFrom = null, cardFollow = false;  // cardFrom: what had focus before the card opened, ✕ and Esc hand focus back to it; cardFollow: the card's pan turned map.follow off
 const shopToken = shop => { const pic = el('canvas', { width: 64, height: 64 }); pic.getContext('2d').drawImage(tokenImage(styleOf(shop)), 0, 0, 64, 64); return pic; };
 const shopPlace = shop => world.places.find(q => q.shop === shop);
 const shopZone = shop => Object.keys(world.zoneShops ?? {}).find(z => world.zoneShops[z].includes(shop));  // the building floor whose list holds the shop, if any
@@ -1831,6 +1831,7 @@ function closeCard(back) {
   if (!ui.card) return;
   const inCard = $('card').contains(document.activeElement), was = cardFrom;
   ui.card = cardFrom = null; paintCard();
+  if (cardFollow) map.follow = true; cardFollow = false;  // the map follows the walker again (the home screen's plan() sets its own follow after this)
   if (back && inCard) (was?.isConnected && was.getClientRects().length && was !== document.body ? was : $('view')).focus({ preventScroll: true });
 }
 function paintCard() {
@@ -1859,7 +1860,7 @@ function keepCardInView() {
   if (!s || s.floor !== map.floor || !mapOn()) return;
   const v = $('view').getBoundingClientRect(), [W, H] = viewSize(), free = Math.min(H, sheet().getBoundingClientRect().top - v.top), top = $('hud').getBoundingClientRect().bottom - v.top;
   const y = toScreen(map, W, H, s.draw).y, pad = SHOP_D;
-  if (y < top + pad || y > free - pad) panBy(0, Math.max(top + pad, (top + free) / 2) - y);  // panBy turns map.follow off, so the next render keeps the move
+  if (y < top + pad || y > free - pad) { cardFollow ||= map.follow; panBy(0, Math.max(top + pad, (top + free) / 2) - y); }  // panBy turns map.follow off, so the next render keeps the move; closeCard turns it back on
 }
 
 function paintRoam() {
@@ -2632,6 +2633,7 @@ function begin(data, zones, anchors, buildings, outlines) {
     const [W, H] = viewSize(), mid = { x: W / 2, y: H / 2 }, cardEl = $('card'), fromWas = ui.from, textWas = [ui.text, ui.fromText, $('q').value, $('fromQ').value];
     const onShop = s => Object.assign(map, { floor: s.floor, cx: s.draw.x, cy: s.draw.y, span: SHOP_SPAN / 2, follow: false, pin: true });  // the shop at the middle of the map
     const shop = world.data.shops.find(s => { if (!shopPlace(s)) return false; onShop(s); const sc = mapScene(W, H), n = nearestPt(mid, sc.shops, SHOP_PX); return n && sc.shops[n.i].shop === s; });
+    if (!shop) Object.assign(map, mapAt);  // the search moved the map
     if (shop) {
       planTap(mid.x, mid.y, W, H);
       const a = $('cardMaps'), kind = kindZh(shop);
