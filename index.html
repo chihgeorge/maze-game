@@ -2656,6 +2656,50 @@ function begin(data, zones, anchors, buildings, outlines) {
       check(opened && online && offline && closed && moved && went, `a shop tapped on the home map (${shop.name.ja}) opens its card with 帶我去 and a Google Maps link (none offline), ✕ closes it, a corridor tap moves the start, and 帶我去 makes it the destination (opened ${opened}, online ${online}, offline ${offline}, closed ${closed}, moved ${moved}, went ${went})`);
     }
   }
+  {
+    const shop = world.data.shops.find(shopPlace), cardEl = $('card'), esc = () => cardEl.querySelector('h2').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    // Value: protects=Esc closes an open shop card and hands focus back to what opened it while that is still on screen, else to the map (#view); fails_when=the keydown listener drops its Escape branch,
+    //   or closeCard stops falling back to #view for an opener that left the page (focus is lost to the body); why_new=the check above closes the card with ✕ only and reads no focus after; seam=none;
+    //   no_claim=a real key press, Esc typed in a search box (left to the box), an opener that is only hidden, what a screen reader says
+    if (shop) {
+      const opener = el('button', { type: 'button', textContent: 't' }); $('here').before(opener); opener.focus(); openCard(shop); esc();
+      const back = !ui.card && cardEl.hidden && document.activeElement === opener;
+      opener.focus(); openCard(shop); opener.remove(); esc(); const toMap = !ui.card && cardEl.hidden && document.activeElement === $('view');
+      Object.assign(map, mapAt); $('planUi').scrollTop = 0;
+      check(back && toMap, `Esc closes the shop card and gives focus back to its opener, or to the map when the opener has left the page (${shop.name.ja}: opener ${back}, map ${toMap})`);
+    }
+    // Value: protects=a shop with no route (a street shop) opens a card with the 路邊的店 note and no 帶我去; fails_when=paintCard offers 帶我去 for a shop with no place (goShop then does nothing), or drops
+    //   or swaps the note; why_new=the home check opens only shops with a place; seam=none; no_claim=the other note, for a non-street shop with no place (not read), and the street shop's Google Maps link
+    const street = world.street[0];
+    if (street) {
+      ui.card = street; paintCard(); const note = cardEl.querySelector('.note')?.textContent, noGo = !cardEl.querySelector('button.main'); ui.card = null; paintCard();
+      check(note === '是路邊的店，不在已收錄的建物或地下通道裡，還沒有路線。' && noGo, `a street shop's card (${street.name.ja}) says it has no route yet and offers no 帶我去 (note ${note}, no button ${noGo})`);
+    }
+    // Value: protects=the Google Maps link: a shop with coordinates searches its encoded name at its own point at street zoom, one without lat and lon asks api=1 for "<name> 梅田"; fails_when=mapsLink
+    //   drops the encoding, the @lat,lon,19z point or 梅田, or takes a shop missing lon as one with coordinates; why_new=the home check compares the link with mapsLink itself; seam=none; no_claim=what Google finds
+    const s = { name: { ja: 'A&B 店' } }, fall = 'https://www.google.com/maps/search/?api=1&query=A%26B%20%E5%BA%97%20%E6%A2%85%E7%94%B0', links = [mapsLink(s), mapsLink({ ...s, lat: 34.7, lon: null }), mapsLink({ ...s, lat: 34.7, lon: 135.5 })];
+    check(links[0] === fall && links[1] === fall && links[2] === 'https://www.google.com/maps/search/A%26B%20%E5%BA%97/@34.7,135.5,19z', `the Google Maps link searches the shop's name at its point, or its name and 梅田 without one (${links.join(' / ')})`);
+  }
+  // Value: protects=a shop tapped on the free-walking map opens its card in the free-walking panel, and 帶我去 there goes to the home screen with a route from where the walker stands to that shop;
+  //   fails_when=mapTap stops opening the card for a shop, goShop stops calling roamFrom in free walking (the route keeps the old start), or pickTo stops planning; why_new=the picked-shop check sets
+  //   ui.card by hand and never taps or presses 帶我去 in free walking; seam=none; no_claim=real touches (mapTap gets the shop's screen point), a walker in a zone with no corridors
+  {
+    const cardEl = $('card'), textWas = [ui.text, ui.fromText, $('q').value, $('fromQ').value], keepRoam = { ...roam }; $('roam').click();
+    const [W, H] = viewSize(), mid = { x: W / 2, y: H / 2 }, onShop = s => Object.assign(map, { floor: s.floor, cx: s.draw.x, cy: s.draw.y, span: SHOP_SPAN / 2, follow: false, pin: true });
+    const shop = world.data.shops.find(s => { if (!shopPlace(s)) return false; onShop(s); const sc = mapScene(W, H), pick = pickTarget(mid, sc.marks, sc.shops, sc.segs); return pick?.kind === 'shop' && sc.shops[pick.i].shop === s; });
+    if (shop) {
+      mapTap(mid.x, mid.y, W, H); const inRoam = ui.card === shop && $('roamUi').contains(cardEl) && !cardEl.hidden && !!cardEl.querySelector('button.main');
+      // Value: protects=a free-walking move (here a new start point) closes an open shop card; fails_when=roamStart stops calling closeCard (setLayout keeps the card when the layout stays roam);
+      //   why_new=no check moved the walker with the card open; seam=none; no_claim=roamGo, scrubTo, roamPut and a walking tap, which close it the same way but are not run (they animate or need a drag)
+      roamStart(roam.at ?? roam.zone); const shut = !ui.card && cardEl.hidden;
+      check(shut, `a free-walking move closes the shop card (${shop.name.ja})`);
+      onShop(shop); mapTap(mid.x, mid.y, W, H); cardEl.querySelector('button.main')?.click();
+      const went = ui.layout === 'plan' && ui.to?.shop === shop && ui.from?.label === '你現在的位置' && ['ok', 'same'].includes(ui.route) && !ui.card && cardEl.hidden;
+      check(inRoam && went, `a shop tapped in free walking (${shop.name.ja}) opens its card in that panel, and 帶我去 plans the route from the walker to it on the home screen (card ${inRoam}, went ${went}: layout ${ui.layout}, route ${ui.route}, from ${ui.from?.label})`);
+    }
+    if (ui.layout !== 'plan') setLayout('plan');  // no shop found: still in free walking
+    [ui.text, ui.fromText, $('q').value, $('fromQ').value] = textWas; Object.assign(roam, keepRoam); Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan(); $('planUi').scrollTop = 0;
+  }
   // Value: protects=a 定位我 reading moves the home start to the corridor it read, unless the start was set by hand while the reading was on its way; fails_when=findMe drops its ui.from !== from guard, or stops calling startAt on a moved fix; extended: fails_when findMe stops counting list picks (fromPicks), so picking the same start again while the reading is on its way lets the reading move it (rv18 adversarial-native#2); why_new=no check called findMe; the placeFromFix check covers only the decision; seam=none; no_claim=a real GPS fix, the poor/none/outside notes, a change of screen mid-flight
   const geo = navigator.geolocation, fixAt = world.origin && geo && Object.keys(world.N).find(id => world.nodeById[id].height_order === mapAt.floor && world.nodeById[id].piece === undefined);
   if (fixAt) {
