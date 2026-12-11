@@ -1814,7 +1814,7 @@ function roamFrom() {
 let cardFrom = null, cardFollow = false;  // cardFrom: what had focus before the card opened, ✕ and Esc hand focus back to it; cardFollow: the card's pan turned map.follow off
 const shopToken = shop => { const pic = el('canvas', { width: 64, height: 64 }); pic.getContext('2d').drawImage(tokenImage(styleOf(shop)), 0, 0, 64, 64); return pic; };
 const shopPlace = shop => world.places.find(q => q.shop === shop);
-const shopZone = shop => Object.keys(world.zoneShops ?? {}).find(z => world.zoneShops[z].includes(shop));  // the building floor whose list holds the shop, if any
+const shopZone = shop => shop.source && Object.keys(world.zoneShops ?? {}).find(z => world.zoneShops[z].some(x => x.source === shop.source));  // the building floor whose list holds the shop, if any (the lists hold copies, so match by source)
 // The search is centred on the shop's own point at street zoom, so a chain with many Umeda branches lists the nearest one first (name + 梅田 listed 9 FamilyMarts;
 // name + coordinates in api=1's query found nothing, 2026-12-10). shortcut: this /search/<text>/@lat,lon,zoom form is the one Google redirects api=1 to, not the documented one; if it stops working, fall back to api=1 with the name only.
 const mapsLink = shop => Number.isFinite(shop.lat) && Number.isFinite(shop.lon) ? `https://www.google.com/maps/search/${encodeURIComponent(shop.name.ja)}/@${shop.lat},${shop.lon},19z`
@@ -2280,8 +2280,8 @@ function begin(data, zones, anchors, buildings, outlines) {
   // Editing the text drops the choice until a row is chosen again; the text itself is display only.
   typed($('q'), v => { ui.text = v; if (ui.to && v !== ui.to.label) { ui.to = null; plan(); } });
   typed($('fromQ'), v => { ui.fromText = v; if (ui.from && v !== ui.from.label) { ui.from = null; plan(); } });
-  for (const id of ['noStairs', 'stepFree']) $(id).addEventListener('change', () => plan());
-  for (const ev of ['online', 'offline']) addEventListener(ev, paintMapsLink);  // the card's Google Maps link follows the network  // not plan itself: its event would read as tally's count
+  for (const id of ['noStairs', 'stepFree']) $(id).addEventListener('change', () => plan());  // not plan itself: its event would read as tally's count
+  for (const ev of ['online', 'offline']) addEventListener(ev, paintMapsLink);  // the card's Google Maps link follows the network
   $('start').addEventListener('click', () => { setLayout('walk'); if (!calm()) walkTo(walk.total); });
   $('change').addEventListener('click', () => toPlan(true));
   $('roam').addEventListener('click', () => roamStart(ui.from.at?.node ?? ui.from.node));
@@ -2307,7 +2307,7 @@ function begin(data, zones, anchors, buildings, outlines) {
       e.preventDefault();
       if (act.zoom) return zoomBy(act.zoom);
       const [W, H] = viewSize(), step = Math.min(W, H) / 4;
-      panBy(act.pan[0] * step, act.pan[1] * step); return render();
+      cardFollow = false; panBy(act.pan[0] * step, act.pan[1] * step); return render();  // the player's own pan: closing the card keeps it
     }
     if (ui.layout !== 'roam' || walk.playing || roam.scrub || roam.held || e.shiftKey || !KEY[e.key]) return;
     const x = roam.exits.find(x => KEY[e.key](x.turn));
@@ -2343,7 +2343,7 @@ function begin(data, zones, anchors, buildings, outlines) {
     const [W, H] = viewSize();
     if (a.type === 'tap') return viewTap(a.x, a.y, W, H);
     if (a.type === 'zoom') Object.assign(map, zoomAt(map, W, H, world.box, a, a.factor));
-    if (a.type === 'zoom' || a.type === 'pan') { panBy(a.dx, a.dy); soon(); }
+    if (a.type === 'zoom' || a.type === 'pan') { cardFollow = false; panBy(a.dx, a.dy); soon(); }  // the player's own pan: closing the card keeps it
   };
   const view = $('view');
   let touch = IDLE;
@@ -2670,6 +2670,12 @@ function begin(data, zones, anchors, buildings, outlines) {
     }
     // Value: protects=a shop with no route (a street shop) opens a card with the 路邊的店 note and no 帶我去; fails_when=paintCard offers 帶我去 for a shop with no place (goShop then does nothing), or drops
     //   or swaps the note; why_new=the home check opens only shops with a place; seam=none; no_claim=the other note, for a non-street shop with no place (not read), and the street shop's Google Maps link
+    // Value: protects=a shop inside a known building floor shows that building floor's name on its card; fails_when=shopZone stops finding the shop (its lists hold copies, so an object
+    //   match finds none); why_new=no check read the card's zone name; seam=none; no_claim=which zone a shop listed on two floors gets
+    const zoned = [...world.data.shops, ...world.street].find(x => shopZone(x));
+    if (zoned) { ui.card = zoned; paintCard(); const sub = cardEl.querySelector('.sub')?.textContent ?? '', name = world.zoneName[shopZone(zoned)]; ui.card = null; paintCard();
+      check(!!name && sub.includes(name), `a shop in a known building floor shows its name on the card (${zoned.name.ja}: ${name}, card ${sub})`); }
+    check(!!zoned, 'some shop belongs to a known building floor, so the card can name it');
     const street = world.street[0];
     if (street) {
       ui.card = street; paintCard(); const note = cardEl.querySelector('.note')?.textContent, noGo = !cardEl.querySelector('button.main'); ui.card = null; paintCard();
