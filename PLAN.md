@@ -69,7 +69,7 @@ On 2026-12-09:
 - Positions are OpenStreetMap points rounded to 1 m; a sign that would stand in the corridor is pushed to the wall, so left and right may be wrong. (Changed 2026-12-09: in first person a shop within 15 m of a corridor on its floor has a front on that corridor's wall, on the side of the centre line its point is on, and that side no longer changes when the camera turns. Left and right still come from the same rounded points, and a front's width and look are not the real shop's. A shop with no front is still pushed as before.)
 - The start node "梅田駅 南改札付近" is an estimated position; ticket gates are not mapped.
 - The match between exit names in the data and the signs on site is unverified. (O9)
-- Nothing has been checked on site. No opening hours are known.
+- Nothing has been checked on site. (Changed 2026-12-11: 94 shops have search keywords and 119 have opening hours from their own or their mall's pages, with mall hours for the other guide shops; the credit line says the shop on the day decides, and the open-now badges stop after 2027-03-31. The list of doubtful hours and keywords is in PR #24.)
 - Frame time and animation smoothness have not been measured on a real phone.
 - `python3 -m http.server` does not gzip; the 28 KB figure needs a host that compresses.
 - O116 to O123 are the owner's decisions and have not been through the design or eng review.

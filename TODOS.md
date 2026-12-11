@@ -145,6 +145,19 @@ Below the blocking floor; listed in the PR and not fixed there. None fails the l
 - A shop name with `/` (2 shops) puts `%2F` into the Google Maps link's path. What Google does with it is not checked; the `@lat,lon` part still centres the map on the shop.
 - Not tried: a real phone's touch, real airplane mode, and whether Google lists the right branch first for every chain (checked by hand for one FamilyMart search, 2026-12-10).
 
+## Left open by the ship review of 2026-12-11 (keywords and opening hours)
+
+Below the blocking floor; listed in PR #24 and not fixed there. None fails the load-time check today.
+
+- Keyword hits sort before reachable-first and exact-name hits. A generic keyword shared by 3 to 5 shops (藥妝店, うどん, 牛丼) can push a shop whose own name matches past the 30 rows shown. Ranking is the owner's call; the design put keywords first on purpose.
+- Badges can be up to a minute stale: the timer is not aligned to the minute and pauses in a background tab. Fix: also run `paintStates` on `visibilitychange`.
+- Two load-time checks pick their test shop by data order (`banded`, `timed` in `begin()`); the `timed` one picks with the real clock and goes quiet after `use_until`. A data refresh could make them fail or skip while the code is right. Fix: pick the subject by the property under test, with `ui.now` set first, and restore `ui.now` in a `finally`.
+- A shop-info file that loads but has the wrong shape stops `begin()`, not just the badges. Needs a bad deploy; the service worker keeps page and data in one set.
+- Lookups by `source` use plain objects without `Object.hasOwn`; no current source collides with a prototype key.
+- Two OpenStreetMap shops with the same name on one floor of one zone: the guide entry (hours, keywords) goes to the first.
+- `tools/page_check.test.mjs` has no test that a lost keyword fails `page_check.mjs`.
+- Shop hours and keywords to check again before the next data refresh: see the data doubts in PR #24.
+
 ## Follow-ups to "Shops a visitor can recognise" (2026-12-08)
 
 Left out of that change on purpose. `PLAN.md` section 5 has what was built.
