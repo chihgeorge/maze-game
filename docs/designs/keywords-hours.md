@@ -75,7 +75,7 @@ Out of scope: picking which shops the map draws by popularity (goal 3 of the fin
 - A keyword match row shows 「關鍵字：肉包」 on the right, in the existing small grey `.why` text, plus the mall or floor when the shop has more than one location.
 - Every shop row that has hours also shows the status badge, small, after the name. This is where a shop with no map point (all 560 guide entries, including 551蓬莱) shows its status: picking a row still plans the route at once, as today, so the row must say open or closed before the pick. The card shows the same badge for a shop tapped on the map.
 - Ranking: `matchRows` today sorts every hit by reachability (`first`), then zone rows, then OpenStreetMap before guide rows, then name. The new order puts keyword hits first; all other hits keep today's order unchanged. So typing 餃子 lists the keyword shops before the 15 shops with 餃子 in their name. (Eng review E5: the label-before-kind tier is not added, so a search with no keyword hit returns exactly today's rows.)
-- A load-time check runs every stored keyword through `matchRows` on the real lists and fails if any of its shops is not in the visible rows; the data is fixed before ship (fewer locations or a narrower keyword).
+- A load-time check runs every stored keyword through `matchRows` on the real lists and fails if any of its shops is not in the visible rows; the data is fixed before ship (fewer locations or a narrower keyword). (Built: the run took about 300 ms on a desktop, so per E6 it is not a load-time check; `tools/page_check.mjs` runs it in CI through `keywordsLost()`.)
 - A keyword equal to a kind word in `KIND_ZH` or a chip label (for example 咖啡) is not stored: it would add nothing the kind match does not already give.
 
 ## Open Questions
