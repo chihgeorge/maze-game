@@ -2,8 +2,7726 @@
  "note": "Keywords and opening hours of the shops visitors look for most, and mall and store-floor hours. Every record names its official source page and the date it was read. Hours are Japan time; a close after midnight is written past 24:00 and belongs to the day it opened. week lists Sunday first. Not checked on site.",
  "attribution": "營業時間與關鍵字取自各店與商場的官方網頁（2026-12 讀取），實際以現場為準",
  "use_until": "2027-03-31",
- "shops": [],
- "hours": {},
+ "shops": [
+  {
+   "name": "551蓬莱",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "肉包",
+     "豚饅",
+     "蓬萊",
+     "燒賣"
+    ],
+    "ja": [
+     "豚まん",
+     "肉まん",
+     "焼売"
+    ]
+   },
+   "kw_url": "https://www.551horai.co.jp/menu/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14144667534",
+    "OpenStreetMap node 14162602582",
+    "阪神梅田本店 公式フロアガイド B1 551蓬莱",
+    "阪急うめだ本店 公式フロアガイド B1 551蓬莱"
+   ]
+  },
+  {
+   "name": "阪神名物いか焼き",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "魷魚燒",
+     "花枝燒",
+     "烏賊燒"
+    ],
+    "ja": [
+     "いか焼き",
+     "イカ焼き"
+    ]
+   },
+   "kw_url": "https://www.hanshin-dept.jp/hshonten/restaurantguide/snackpark/index.html",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "阪神梅田本店 公式フロアガイド B1 阪神名物いか焼き"
+   ]
+  },
+  {
+   "name": "ポケモンセンター",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "寶可夢中心",
+     "寶可夢",
+     "寶可夢卡牌"
+    ],
+    "ja": [
+     "ポケセン",
+     "Pokémon Center",
+     "ポケモンカード"
+    ]
+   },
+   "kw_url": "https://www.lucua.jp/shopguide/id2061.html",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 4328301119"
+   ]
+  },
+  {
+   "name": "ニンテンドーオオサカ",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "任天堂",
+     "任天堂直營店",
+     "電玩周邊"
+    ],
+    "ja": [
+     "任天堂",
+     "Nintendo OSAKA"
+    ]
+   },
+   "kw_url": "https://www.nintendo.com/jp/officialstore/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 12157787194"
+   ]
+  },
+  {
+   "name": "ちいかわベーカリー",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "吉伊卡哇",
+     "吉伊卡哇麵包店",
+     "吉伊卡哇麵包"
+    ],
+    "ja": [
+     "Chiikawa Bakery",
+     "ちいかわパン"
+    ]
+   },
+   "kw_url": "https://chiikawabakery.jp/menu/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14252516558"
+   ]
+  },
+  {
+   "name": "りくろーおじさんの店",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "起司蛋糕",
+     "乳酪蛋糕",
+     "老爺爺蛋糕"
+    ],
+    "ja": [
+     "チーズケーキ",
+     "焼きたてチーズケーキ",
+     "RIKURO"
+    ]
+   },
+   "kw_url": "https://www.rikuro.co.jp/shop/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14404999702"
+   ]
+  },
+  {
+   "name": "モンシェール",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "堂島蛋糕捲",
+     "蛋糕捲",
+     "堂島捲"
+    ],
+    "ja": [
+     "堂島ロール",
+     "ロールケーキ",
+     "Mon cher"
+    ]
+   },
+   "kw_url": "https://www.mon-cher.com/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "阪急うめだ本店 公式フロアガイド B1 モンシェール"
+   ]
+  },
+  {
+   "name": "バトンドール",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "固力果",
+     "奶油餅乾棒",
+     "奶油棒"
+    ],
+    "ja": [
+     "グリコ",
+     "Baton d'or",
+     "プレッツェル"
+    ]
+   },
+   "kw_url": "https://www.glico.com/jp/batondor/feature.html",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "阪急うめだ本店 公式フロアガイド B1 バトンドール"
+   ]
+  },
+  {
+   "name": "グランカルビー",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "卡樂比",
+     "洋芋片",
+     "厚切洋芋片"
+    ],
+    "ja": [
+     "カルビー",
+     "Calbee",
+     "ポテトチップス"
+    ]
+   },
+   "kw_url": "https://www.calbee.co.jp/grandcalbee/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "阪急うめだ本店 公式フロアガイド B1 グランカルビー"
+   ]
+  },
+  {
+   "name": "阪急うめだ本店",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "阪急百貨",
+     "阪急梅田本店",
+     "百貨公司美食街"
+    ],
+    "ja": [
+     "阪急百貨店",
+     "うめだ阪急",
+     "デパ地下"
+    ]
+   },
+   "kw_url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 9840655056"
+   ]
+  },
+  {
+   "name": "大丸",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "大丸百貨",
+     "大丸梅田"
+    ],
+    "ja": [
+     "大丸梅田店",
+     "DAIMARU"
+    ]
+   },
+   "kw_url": "https://www.daimaru.co.jp/umedamise/hours.html",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 1740969658"
+   ]
+  },
+  {
+   "name": "ヨドバシカメラ",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "友都八喜",
+     "家電量販店",
+     "相機"
+    ],
+    "ja": [
+     "ヨドバシ梅田",
+     "Yodobashi"
+    ]
+   },
+   "kw_url": "https://www.yodobashi.com/ec/store/0081/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 6991502502"
+   ]
+  },
+  {
+   "name": "エキドンキ",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "唐吉訶德",
+     "驚安殿堂",
+     "唐吉"
+    ],
+    "ja": [
+     "ドン・キホーテ",
+     "ドンキ"
+    ]
+   },
+   "kw_url": "https://www.donki.com/store/shop_detail.php?shop_id=381",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 9598562182"
+   ]
+  },
+  {
+   "name": "ユニクロ",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "優衣庫",
+     "平價服飾",
+     "休閒服飾"
+    ],
+    "ja": [
+     "UNIQLO"
+    ]
+   },
+   "kw_url": "https://www.lucua.jp/shopguide/id768.html",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 11834471403",
+    "OpenStreetMap node 11521914911",
+    "OpenStreetMap node 5152027303"
+   ]
+  },
+  {
+   "name": "マツモトキヨシ",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "松本清",
+     "藥妝店",
+     "日本藥妝"
+    ],
+    "ja": [
+     "マツキヨ",
+     "Matsukiyo",
+     "ドラッグストア"
+    ]
+   },
+   "kw_url": "https://www.matsukiyo.co.jp/map?kid=10001377",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 4955196024",
+    "OpenStreetMap node 6726515644"
+   ]
+  },
+  {
+   "name": "一蘭",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "拉麵",
+     "豚骨拉麵",
+     "一蘭拉麵"
+    ],
+    "ja": [
+     "とんこつラーメン",
+     "ラーメン",
+     "ICHIRAN"
+    ]
+   },
+   "kw_url": "https://ichiran.com/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 4927025822"
+   ]
+  },
+  {
+   "name": "大阪新世界元祖串かつ だるま",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "串炸",
+     "大阪串炸",
+     "炸串"
+    ],
+    "ja": [
+     "串かつ",
+     "串カツ",
+     "だるま"
+    ]
+   },
+   "kw_url": "https://www.kushikatu-daruma.com/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 3910232135",
+    "OpenStreetMap node 11716551807",
+    "https://whity.osaka-chikagai.jp/shopguide/245",
+    "OpenStreetMap node 4927025027"
+   ]
+  },
+  {
+   "name": "ジャンプショップ",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "少年Jump",
+     "週刊少年Jump",
+     "動漫周邊",
+     "航海王"
+    ],
+    "ja": [
+     "JUMP SHOP",
+     "ジャンプ"
+    ]
+   },
+   "kw_url": "https://jumpshop-benelic.com/pages/shop",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5896269887"
+   ]
+  },
+  {
+   "name": "中村藤吉本店",
+   "tier": 1,
+   "kw": {
+    "zh": [
+     "抹茶",
+     "中村藤吉",
+     "抹茶甜點",
+     "生茶果凍"
+    ],
+    "ja": [
+     "抹茶",
+     "生茶ゼリイ"
+    ]
+   },
+   "kw_url": "https://tokichi.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "阪急うめだ本店 公式フロアガイド B1 中村藤吉本店"
+   ]
+  },
+  {
+   "name": "GU",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "極優",
+     "平價服飾",
+     "流行服飾"
+    ],
+    "ja": [
+     "ジーユー"
+    ]
+   },
+   "kw_url": "https://www.lucua.jp/shopguide/id769.html",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 11834471405",
+    "OpenStreetMap node 14091701719",
+    "OpenStreetMap node 14419980454"
+   ]
+  },
+  {
+   "name": "無印良品",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "無印",
+     "MUJI"
+    ],
+    "ja": [
+     "MUJI",
+     "ムジ"
+    ]
+   },
+   "kw_url": "https://www.diamor.jp/shop/muji/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5291849556",
+    "https://www.diamor.jp/shop/muji/",
+    "OpenStreetMap node 8928684222",
+    "OpenStreetMap node 5152027301",
+    "OpenStreetMap node 9355260801"
+   ]
+  },
+  {
+   "name": "3COINS",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "居家雜貨",
+     "生活雜貨",
+     "廚房用品"
+    ],
+    "ja": [
+     "スリーコインズ",
+     "スリコ"
+    ]
+   },
+   "kw_url": "https://www.palcloset.jp/3coins/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14251860276",
+    "OpenStreetMap node 14091701720",
+    "OpenStreetMap node 11892985852",
+    "https://whity.osaka-chikagai.jp/shopguide/275"
+   ]
+  },
+  {
+   "name": "ロフト",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "生活雜貨",
+     "文具雜貨",
+     "美妝雜貨"
+    ],
+    "ja": [
+     "LOFT"
+    ]
+   },
+   "kw_url": "https://www.lucua.jp/shopguide/id174.html",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 7559250286",
+    "OpenStreetMap node 1734162900"
+   ]
+  },
+  {
+   "name": "ダイソー",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "大創",
+     "百元商店",
+     "百圓商店"
+    ],
+    "ja": [
+     "100円ショップ",
+     "百均",
+     "DAISO"
+    ]
+   },
+   "kw_url": "https://www.daiso-sangyo.co.jp/company/prof_hist",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 4972962721",
+    "OpenStreetMap node 14022063025",
+    "OpenStreetMap node 14330885749",
+    "OpenStreetMap node 12287786460"
+   ]
+  },
+  {
+   "name": "ココカラファイン",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "藥妝店",
+     "醫藥品",
+     "日用品"
+    ],
+    "ja": [
+     "ココカラ",
+     "医薬品"
+    ]
+   },
+   "kw_url": "https://www.gfo-sc.jp/shop-detail/cocokarafine/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14026329292",
+    "OpenStreetMap node 14026329293",
+    "OpenStreetMap node 14330885752",
+    "OpenStreetMap node 5475761039",
+    "OpenStreetMap node 14162602578",
+    "OpenStreetMap node 4959798661"
+   ]
+  },
+  {
+   "name": "ダイコクドラッグ",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "藥妝店",
+     "免稅藥妝"
+    ],
+    "ja": [
+     "ダイコク",
+     "DAIKOKU DRUG"
+    ]
+   },
+   "kw_url": "https://daikokudrug.com/store/71/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5121995204",
+    "OpenStreetMap node 2314389968",
+    "OpenStreetMap node 12153650987"
+   ]
+  },
+  {
+   "name": "スギ薬局",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "杉藥局",
+     "藥妝店",
+     "醫藥品"
+    ],
+    "ja": [
+     "スギ",
+     "医薬品"
+    ]
+   },
+   "kw_url": "https://www.sugi-net.jp/stores/001286",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 8074470216",
+    "OpenStreetMap node 2293378817",
+    "OpenStreetMap node 5874473726",
+    "OpenStreetMap node 7987126916",
+    "OpenStreetMap node 12600682015"
+   ]
+  },
+  {
+   "name": "コクミン",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "藥妝店",
+     "醫藥品",
+     "免稅藥妝"
+    ],
+    "ja": [
+     "KoKuMiN",
+     "コクミンドラッグ"
+    ]
+   },
+   "kw_url": "https://whity.osaka-chikagai.jp/shopguide/207",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14022063021",
+    "OpenStreetMap node 14022063036",
+    "OpenStreetMap node 14022063044",
+    "OpenStreetMap node 14330885757",
+    "https://www.diamor.jp/shop/kokumin/",
+    "https://whity.osaka-chikagai.jp/shopguide/142",
+    "https://whity.osaka-chikagai.jp/shopguide/207",
+    "https://whity.osaka-chikagai.jp/shopguide/113"
+   ]
+  },
+  {
+   "name": "Kirby's Pupupu Market Umeda",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "卡比",
+     "星之卡比",
+     "卡比周邊"
+    ],
+    "ja": [
+     "カービィ",
+     "プププマーケット"
+    ]
+   },
+   "kw_url": "https://www.kiddyland.co.jp/shoplist/kirby_pppmarket/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14097975147"
+   ]
+  },
+  {
+   "name": "KiddyLand Osaka Umeda",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "玩具店",
+     "角色周邊",
+     "卡通周邊"
+    ],
+    "ja": [
+     "キデイランド",
+     "キャラクターグッズ"
+    ]
+   },
+   "kw_url": "https://www.kiddyland.co.jp/shoplist/umeda/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 4750296921"
+   ]
+  },
+  {
+   "name": "カプコンコネクトスペース",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "卡普空",
+     "扭蛋",
+     "轉蛋",
+     "遊戲周邊"
+    ],
+    "ja": [
+     "カプコン",
+     "CAPCOM",
+     "カプセルトイ"
+    ]
+   },
+   "kw_url": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=131800",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14252516557"
+   ]
+  },
+  {
+   "name": "サンリオ",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "三麗鷗",
+     "三麗鷗周邊"
+    ],
+    "ja": [
+     "Sanrio",
+     "サンリオショップ"
+    ]
+   },
+   "kw_url": "https://www.lucua.jp/shopguide/id468.html",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14320699179"
+   ]
+  },
+  {
+   "name": "アニメイト",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "動漫周邊",
+     "動漫店",
+     "漫畫",
+     "安利美特"
+    ],
+    "ja": [
+     "animate",
+     "アニメグッズ"
+    ]
+   },
+   "kw_url": "https://www.animate.co.jp/shop/umeda/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14091699600"
+   ]
+  },
+  {
+   "name": "Apple Store",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "蘋果",
+     "蘋果直營店",
+     "iPhone"
+    ],
+    "ja": [
+     "アップル",
+     "Apple 梅田"
+    ]
+   },
+   "kw_url": "https://www.apple.com/jp/retail/umeda/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 13028885519"
+   ]
+  },
+  {
+   "name": "レゴストア",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "樂高",
+     "樂高積木",
+     "樂高專賣店"
+    ],
+    "ja": [
+     "LEGO",
+     "レゴ"
+    ]
+   },
+   "kw_url": "https://www.lego.com/ja-jp/stores/store/umeda",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 9836021647"
+   ]
+  },
+  {
+   "name": "トミカ",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "多美小汽車",
+     "玩具車",
+     "模型小汽車"
+    ],
+    "ja": [
+     "トミカショップ",
+     "プラレール",
+     "TOMICA"
+    ]
+   },
+   "kw_url": "https://www.takaratomy.co.jp/products/tomica_plarail_shop/shop/osaka.html",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5899709994"
+   ]
+  },
+  {
+   "name": "どうとんぼり神座",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "拉麵",
+     "神座拉麵",
+     "沾麵"
+    ],
+    "ja": [
+     "ラーメン",
+     "神座",
+     "かむくら"
+    ]
+   },
+   "kw_url": "https://kamukura.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 4358381492"
+   ]
+  },
+  {
+   "name": "道頓堀くくる",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "章魚燒",
+     "明石燒",
+     "大章魚燒"
+    ],
+    "ja": [
+     "たこ焼",
+     "明石焼",
+     "たこ家道頓堀くくる"
+    ]
+   },
+   "kw_url": "https://dotonbori-kukuru.com/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 12698866799",
+    "OpenStreetMap node 12543247037"
+   ]
+  },
+  {
+   "name": "鶴橋風月",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "大阪燒",
+     "御好燒",
+     "日式炒麵",
+     "風月"
+    ],
+    "ja": [
+     "お好み焼き",
+     "焼きそば",
+     "風月"
+    ]
+   },
+   "kw_url": "https://fugetsu.jp/?shop=p153",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 2293427531",
+    "OpenStreetMap node 4262568990"
+   ]
+  },
+  {
+   "name": "ゆかり",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "大阪燒",
+     "御好燒",
+     "日式炒麵",
+     "蔥燒"
+    ],
+    "ja": [
+     "お好み焼",
+     "焼そば",
+     "ネギ焼"
+    ]
+   },
+   "kw_url": "https://www.yukarichan.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 12181967542",
+    "OpenStreetMap node 2330456226",
+    "https://whity.osaka-chikagai.jp/shopguide/130"
+   ]
+  },
+  {
+   "name": "かに道楽",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "螃蟹料理",
+     "螃蟹",
+     "蟹肉料理"
+    ],
+    "ja": [
+     "かに料理",
+     "カニ"
+    ]
+   },
+   "kw_url": "https://douraku.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 2293430748"
+   ]
+  },
+  {
+   "name": "牛たん焼き仙台辺見",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "牛舌",
+     "烤牛舌",
+     "仙台牛舌",
+     "厚切牛舌"
+    ],
+    "ja": [
+     "牛たん",
+     "牛タン",
+     "仙台辺見"
+    ]
+   },
+   "kw_url": "https://www.sendaihenmi.com/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 11716551808",
+    "OpenStreetMap node 13266859699",
+    "https://whity.osaka-chikagai.jp/shopguide/266"
+   ]
+  },
+  {
+   "name": "京都勝牛",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "炸牛排",
+     "日式炸牛排",
+     "勝牛"
+    ],
+    "ja": [
+     "牛カツ",
+     "ぎゅうかつ",
+     "Gyukatsu"
+    ]
+   },
+   "kw_url": "https://gyukatsu-kyotokatsugyu.com/store/umeda/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5226406220",
+    "OpenStreetMap node 14091699566"
+   ]
+  },
+  {
+   "name": "つるとんたん",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "烏龍麵",
+     "創意烏龍麵",
+     "咖哩烏龍麵",
+     "明太子烏龍麵"
+    ],
+    "ja": [
+     "うどん",
+     "ツルトンタン",
+     "Tsurutontan"
+    ]
+   },
+   "kw_url": "https://www.tsurutontan.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 3910230031",
+    "OpenStreetMap node 5208153028",
+    "OpenStreetMap node 3910226813"
+   ]
+  },
+  {
+   "name": "釜たけうどん",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "烏龍麵",
+     "讚岐烏龍麵",
+     "竹輪天婦羅"
+    ],
+    "ja": [
+     "うどん",
+     "ちく玉天ぶっかけ",
+     "釜たけ"
+    ]
+   },
+   "kw_url": "https://links-umeda.jp/restaurant/%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D%E3%80%80%E9%87%9C%E3%81%9F%E3%81%91%E3%81%86%E3%81%A9%E3%82%93/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 12718308248",
+    "OpenStreetMap node 14091699554"
+   ]
+  },
+  {
+   "name": "インデアンカレー",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "咖哩飯",
+     "日式咖哩",
+     "咖哩義大利麵",
+     "牛肉燴飯"
+    ],
+    "ja": [
+     "カレー",
+     "インディアンカレー",
+     "ハヤシライス"
+    ]
+   },
+   "kw_url": "https://www.indiancurry.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 4586369390",
+    "OpenStreetMap node 14022063015"
+   ]
+  },
+  {
+   "name": "ガトーフェスタハラダ",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "法國麵包脆餅",
+     "脆餅",
+     "原田脆餅"
+    ],
+    "ja": [
+     "ラスク",
+     "グーテ・デ・ロワ",
+     "ハラダ"
+    ]
+   },
+   "kw_url": "https://shop.gateaufesta-harada.com/shop/c/cwhite/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "阪神梅田本店 公式フロアガイド B1 ガトーフェスタハラダ"
+   ]
+  },
+  {
+   "name": "ピエール・エルメ・パリ",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "馬卡龍",
+     "法式甜點",
+     "巧克力"
+    ],
+    "ja": [
+     "マカロン",
+     "Pierre Hermé",
+     "イスパハン"
+    ]
+   },
+   "kw_url": "https://www.diamor.jp/shop/pierreherme/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "https://www.diamor.jp/shop/pierreherme/"
+   ]
+  },
+  {
+   "name": "HARBS",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "水果千層蛋糕",
+     "千層蛋糕",
+     "水果蛋糕"
+    ],
+    "ja": [
+     "ミルクレープ",
+     "フルーツケーキ",
+     "ハーブス"
+    ]
+   },
+   "kw_url": "https://www.harbs.co.jp/menu_cake/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 4865948521",
+    "OpenStreetMap node 4496336591",
+    "OpenStreetMap node 4865954221",
+    "https://www.diamor.jp/shop/harbs/"
+   ]
+  },
+  {
+   "name": "Eggs ‘n Things",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "鬆餅",
+     "班尼迪克蛋",
+     "蒜味蝦"
+    ],
+    "ja": [
+     "パンケーキ",
+     "エッグスンシングス",
+     "エッグベネディクト"
+    ]
+   },
+   "kw_url": "https://www.eggsnthingsjapan.com/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5872989166"
+   ]
+  },
+  {
+   "name": "シェイクシャック",
+   "tier": 2,
+   "kw": {
+    "zh": [
+     "漢堡",
+     "奶昔",
+     "起司薯條"
+    ],
+    "ja": [
+     "バーガー",
+     "シェイク",
+     "Shake Shack"
+    ]
+   },
+   "kw_url": "https://shakeshack.jp/menu",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5785412656"
+   ]
+  },
+  {
+   "name": "スターバックス",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "星巴克",
+     "星巴克咖啡",
+     "濃縮咖啡"
+    ],
+    "ja": [
+     "スタバ",
+     "Starbucks",
+     "スターバックスコーヒー"
+    ]
+   },
+   "kw_url": "https://whity.osaka-chikagai.jp/shopguide/263",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 7037609685",
+    "OpenStreetMap node 12183308984",
+    "OpenStreetMap node 14433432247",
+    "OpenStreetMap node 14091699568",
+    "OpenStreetMap node 6048835700",
+    "OpenStreetMap node 13273936695",
+    "OpenStreetMap node 5255597321",
+    "OpenStreetMap node 14026329297",
+    "OpenStreetMap node 14320699185",
+    "OpenStreetMap node 14320699192",
+    "OpenStreetMap node 10705811363",
+    "OpenStreetMap node 5435050138",
+    "OpenStreetMap node 9355260804",
+    "OpenStreetMap node 11505453569",
+    "OpenStreetMap node 5634080297",
+    "OpenStreetMap node 9061510822",
+    "OpenStreetMap node 3254685561",
+    "OpenStreetMap node 2146215202",
+    "https://whity.osaka-chikagai.jp/shopguide/263"
+   ]
+  },
+  {
+   "name": "タリーズコーヒー",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "塔利咖啡",
+     "濃縮咖啡",
+     "自家烘焙咖啡"
+    ],
+    "ja": [
+     "タリーズ",
+     "Tully's"
+    ]
+   },
+   "kw_url": "https://www.diamor.jp/shop/tullys/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5085855925",
+    "OpenStreetMap node 5989816219",
+    "OpenStreetMap node 6333103987",
+    "OpenStreetMap node 6586380250",
+    "OpenStreetMap node 4784187237",
+    "OpenStreetMap node 4959785376",
+    "OpenStreetMap node 7516366438",
+    "OpenStreetMap node 12280356555",
+    "https://whity.osaka-chikagai.jp/shopguide/283",
+    "https://www.diamor.jp/shop/tullys/"
+   ]
+  },
+  {
+   "name": "ドトールコーヒーショップ",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "羅多倫",
+     "羅多倫咖啡",
+     "米蘭三明治"
+    ],
+    "ja": [
+     "ドトール",
+     "Doutor",
+     "ミラノサンド"
+    ]
+   },
+   "kw_url": "https://www.diamor.jp/shop/doutor/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 3664059825",
+    "OpenStreetMap node 3664062228",
+    "OpenStreetMap node 3668361221",
+    "OpenStreetMap node 8137176411",
+    "OpenStreetMap node 14330885712",
+    "OpenStreetMap node 8137176410",
+    "OpenStreetMap node 2293323538",
+    "OpenStreetMap node 3668344118",
+    "https://www.diamor.jp/shop/doutor/",
+    "https://whity.osaka-chikagai.jp/shopguide/123"
+   ]
+  },
+  {
+   "name": "コメダ珈琲店",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "客美多咖啡",
+     "客美多",
+     "冰淇淋丹麥"
+    ],
+    "ja": [
+     "コメダ",
+     "シロノワール",
+     "Komeda's Coffee"
+    ]
+   },
+   "kw_url": "https://www.komeda.co.jp/menu/detail.html?brand=1&cat=1-3&item=10216",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14252516556",
+    "OpenStreetMap node 14107163588",
+    "OpenStreetMap node 11393132977",
+    "OpenStreetMap node 13483829894"
+   ]
+  },
+  {
+   "name": "星乃珈琲店",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "星乃咖啡",
+     "舒芙蕾鬆餅",
+     "手沖咖啡"
+    ],
+    "ja": [
+     "星乃",
+     "スフレパンケーキ",
+     "Hoshino Coffee"
+    ]
+   },
+   "kw_url": "https://www.hoshinocoffee.com/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5017248161",
+    "OpenStreetMap node 11388907869",
+    "OpenStreetMap node 5017248155"
+   ]
+  },
+  {
+   "name": "丸福珈琲店",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "丸福咖啡",
+     "濾掛咖啡"
+    ],
+    "ja": [
+     "丸福",
+     "ドリップコーヒー"
+    ]
+   },
+   "kw_url": "https://www.marufukucoffeeten.com/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5085067422"
+   ]
+  },
+  {
+   "name": "にしむら珈琲店",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "西村咖啡",
+     "神戶西村咖啡",
+     "水果三明治"
+    ],
+    "ja": [
+     "にしむら",
+     "神戸にしむら珈琲店",
+     "フルーツサンド"
+    ]
+   },
+   "kw_url": "http://kobe-nishimura.jp/shop/umeda.html",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 11396024377"
+   ]
+  },
+  {
+   "name": "ミスタードーナツ",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "甜甜圈",
+     "多拿滋"
+    ],
+    "ja": [
+     "ミスド",
+     "ドーナツ",
+     "Mister Donut"
+    ]
+   },
+   "kw_url": "https://whity.osaka-chikagai.jp/shopguide/254",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 12079442299",
+    "OpenStreetMap node 14061278513",
+    "OpenStreetMap node 14076075488",
+    "OpenStreetMap node 12718146924",
+    "https://whity.osaka-chikagai.jp/shopguide/254"
+   ]
+  },
+  {
+   "name": "クリスピー・クリーム・ドーナツ",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "甜甜圈",
+     "糖霜甜甜圈",
+     "原味糖霜甜甜圈"
+    ],
+    "ja": [
+     "ドーナツ",
+     "オリジナル・グレーズド",
+     "Krispy Kreme"
+    ]
+   },
+   "kw_url": "https://www.diamor.jp/shop/krispykreme/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5085933521",
+    "OpenStreetMap node 12846493195",
+    "https://www.diamor.jp/shop/krispykreme/"
+   ]
+  },
+  {
+   "name": "貢茶",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "貢茶",
+     "奶茶",
+     "手搖飲",
+     "台灣茶"
+    ],
+    "ja": [
+     "ゴンチャ",
+     "ミルクティー",
+     "Gong cha"
+    ]
+   },
+   "kw_url": "https://www.gongcha.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "https://whity.osaka-chikagai.jp/shopguide/792",
+    "OpenStreetMap node 14091699536",
+    "OpenStreetMap node 14433432249",
+    "OpenStreetMap node 14091701704",
+    "OpenStreetMap node 14423414113"
+   ]
+  },
+  {
+   "name": "サーティワンアイスクリーム",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "冰淇淋",
+     "31冰淇淋",
+     "冰淇淋蛋糕"
+    ],
+    "ja": [
+     "アイス",
+     "アイスクリームケーキ",
+     "31"
+    ]
+   },
+   "kw_url": "https://whity.osaka-chikagai.jp/shopguide/180",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "https://whity.osaka-chikagai.jp/shopguide/180",
+    "https://www.diamor.jp/shop/31ice/"
+   ]
+  },
+  {
+   "name": "ビアードパパ20th",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "泡芙",
+     "卡士達泡芙",
+     "奶油泡芙"
+    ],
+    "ja": [
+     "シュークリーム",
+     "ビアードパパ",
+     "beard papa"
+    ]
+   },
+   "kw_url": "https://www.beardpapa.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "https://whity.osaka-chikagai.jp/shopguide/200"
+   ]
+  },
+  {
+   "name": "ゴディバ",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "巧克力",
+     "歌帝梵",
+     "巧克力飲"
+    ],
+    "ja": [
+     "GODIVA",
+     "チョコレート",
+     "ショコリキサー"
+    ]
+   },
+   "kw_url": "https://www.diamor.jp/shop/godiva/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "https://www.diamor.jp/shop/godiva/",
+    "OpenStreetMap node 14330885765",
+    "阪神梅田本店 公式フロアガイド B1 ゴディバ",
+    "阪急うめだ本店 公式フロアガイド B1 ゴディバ"
+   ]
+  },
+  {
+   "name": "御座候",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "紅豆餅",
+     "車輪餅",
+     "今川燒"
+    ],
+    "ja": [
+     "回転焼",
+     "ござそうろう",
+     "あんこ"
+    ]
+   },
+   "kw_url": "https://www.gozasoro.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "阪神梅田本店 公式フロアガイド B1 御座候",
+    "OpenStreetMap node 6024790833"
+   ]
+  },
+  {
+   "name": "赤福",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "赤福餅",
+     "紅豆麻糬",
+     "伊勢名產"
+    ],
+    "ja": [
+     "赤福餅",
+     "あかふく",
+     "伊勢名物"
+    ]
+   },
+   "kw_url": "https://www.akafuku.co.jp/product/bon/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "阪神梅田本店 公式フロアガイド B1 赤福",
+    "阪急うめだ本店 公式フロアガイド B1 赤福"
+   ]
+  },
+  {
+   "name": "餃子の王将",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "王將",
+     "餃子王將",
+     "煎餃"
+    ],
+    "ja": [
+     "王将",
+     "ぎょうざ"
+    ]
+   },
+   "kw_url": "https://www.ohsho.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 3678410015",
+    "OpenStreetMap node 3678410016"
+   ]
+  },
+  {
+   "name": "丸亀製麺",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "丸龜製麵",
+     "烏龍麵",
+     "讚岐烏龍麵",
+     "天婦羅"
+    ],
+    "ja": [
+     "うどん",
+     "讃岐うどん"
+    ]
+   },
+   "kw_url": "https://www.marugame.com/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14026329285",
+    "OpenStreetMap node 11393132976"
+   ]
+  },
+  {
+   "name": "CoCo壱番屋",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "咖哩飯",
+     "日式咖哩",
+     "CoCo壹番屋",
+     "壹番屋"
+    ],
+    "ja": [
+     "ココイチ",
+     "カレーハウス"
+    ]
+   },
+   "kw_url": "https://www.ichibanya.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14401098635",
+    "OpenStreetMap node 10879776646",
+    "OpenStreetMap node 2308953583"
+   ]
+  },
+  {
+   "name": "吉野家",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "牛丼",
+     "牛肉飯",
+     "牛肉蓋飯"
+    ],
+    "ja": [
+     "牛丼",
+     "Yoshinoya"
+    ]
+   },
+   "kw_url": "https://www.yoshinoya.com/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 6163703510",
+    "OpenStreetMap node 14014265475",
+    "OpenStreetMap node 2293377565",
+    "OpenStreetMap node 2314388400",
+    "OpenStreetMap node 2728667615"
+   ]
+  },
+  {
+   "name": "松屋",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "牛丼",
+     "牛肉飯",
+     "咖哩飯"
+    ],
+    "ja": [
+     "牛めし",
+     "Matsuya"
+    ]
+   },
+   "kw_url": "https://www.matsuyafoods.co.jp/matsuya/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 2293323593",
+    "OpenStreetMap node 1854481682",
+    "OpenStreetMap node 1976144453"
+   ]
+  },
+  {
+   "name": "スシロー",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "壽司郎",
+     "迴轉壽司"
+    ],
+    "ja": [
+     "回転寿司",
+     "Sushiro"
+    ]
+   },
+   "kw_url": "https://www.akindo-sushiro.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 2293432440",
+    "OpenStreetMap node 12153325692"
+   ]
+  },
+  {
+   "name": "くら寿司",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "藏壽司",
+     "迴轉壽司"
+    ],
+    "ja": [
+     "回転寿司",
+     "Kura Sushi"
+    ]
+   },
+   "kw_url": "https://www.kurasushi.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 8882820911"
+   ]
+  },
+  {
+   "name": "がんこ",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "頑固壽司",
+     "迴轉壽司"
+    ],
+    "ja": [
+     "がんこ寿司",
+     "回転寿司"
+    ]
+   },
+   "kw_url": "https://www.gankofood.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 1854480560",
+    "OpenStreetMap node 4262568989"
+   ]
+  },
+  {
+   "name": "マクドナルド",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "麥當勞",
+     "麥當當",
+     "漢堡",
+     "大麥克"
+    ],
+    "ja": [
+     "マクド",
+     "マック",
+     "McDonald's"
+    ]
+   },
+   "kw_url": "https://www.mcdonalds.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5085862322",
+    "OpenStreetMap node 14433432246",
+    "OpenStreetMap node 8074503817",
+    "OpenStreetMap node 2728677122"
+   ]
+  },
+  {
+   "name": "モスバーガー",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "摩斯漢堡",
+     "摩斯",
+     "漢堡"
+    ],
+    "ja": [
+     "モス",
+     "MOS BURGER"
+    ]
+   },
+   "kw_url": "https://www.mos.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 3469254238",
+    "https://whity.osaka-chikagai.jp/shopguide/260"
+   ]
+  },
+  {
+   "name": "セブン-イレブン",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "7-11",
+     "小七",
+     "711"
+    ],
+    "ja": [
+     "セブン",
+     "セブンイレブン",
+     "7-Eleven"
+    ]
+   },
+   "kw_url": "https://www.sej.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 1740980814",
+    "OpenStreetMap node 5684981478",
+    "OpenStreetMap node 5733936533",
+    "OpenStreetMap node 11739057255",
+    "OpenStreetMap node 4927165221",
+    "OpenStreetMap node 5152027302",
+    "OpenStreetMap node 8836160774",
+    "OpenStreetMap node 9598562180",
+    "OpenStreetMap node 12095159226",
+    "OpenStreetMap node 14026329300",
+    "OpenStreetMap node 11366112287",
+    "OpenStreetMap node 13608695001",
+    "OpenStreetMap node 4959785378",
+    "OpenStreetMap node 4959785377",
+    "OpenStreetMap node 3254686661",
+    "OpenStreetMap node 6044688688",
+    "OpenStreetMap node 14234707490",
+    "OpenStreetMap node 1914913088",
+    "OpenStreetMap node 1962426721",
+    "OpenStreetMap node 4819864621",
+    "OpenStreetMap node 5289805733",
+    "OpenStreetMap node 12672249798",
+    "OpenStreetMap node 14387023536",
+    "OpenStreetMap node 2314374852"
+   ]
+  },
+  {
+   "name": "ファミリーマート",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "全家",
+     "全家便利商店"
+    ],
+    "ja": [
+     "ファミマ",
+     "FamilyMart"
+    ]
+   },
+   "kw_url": "https://www.family.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 1740972029",
+    "OpenStreetMap node 5890883055",
+    "OpenStreetMap node 12154532612",
+    "OpenStreetMap node 12526219598",
+    "OpenStreetMap node 14180459985",
+    "OpenStreetMap node 14091701723",
+    "OpenStreetMap node 12546345176",
+    "OpenStreetMap node 2314355694",
+    "OpenStreetMap node 8878597295",
+    "OpenStreetMap node 1740977943",
+    "OpenStreetMap node 1800200166",
+    "OpenStreetMap node 1906149518",
+    "OpenStreetMap node 2193699502",
+    "OpenStreetMap node 1740977945",
+    "OpenStreetMap node 1741184895",
+    "OpenStreetMap node 1741177026",
+    "OpenStreetMap node 2295668572",
+    "OpenStreetMap node 2608944537",
+    "OpenStreetMap node 14141872361",
+    "OpenStreetMap node 3910191757",
+    "OpenStreetMap node 4502073589",
+    "https://www.diamor.jp/shop/famima/",
+    "https://www.diamor.jp/shop/famima2/"
+   ]
+  },
+  {
+   "name": "ローソン",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "羅森",
+     "羅森便利商店"
+    ],
+    "ja": [
+     "LAWSON"
+    ]
+   },
+   "kw_url": "https://www.lawson.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5058151890",
+    "OpenStreetMap node 9836021668",
+    "OpenStreetMap node 5824797505",
+    "OpenStreetMap node 6586380247",
+    "OpenStreetMap node 6586380249",
+    "OpenStreetMap node 5226429667",
+    "OpenStreetMap node 1906135424",
+    "OpenStreetMap node 2299292569",
+    "OpenStreetMap node 6726515643",
+    "OpenStreetMap node 10879776686",
+    "OpenStreetMap node 11500444169",
+    "OpenStreetMap node 1915002184",
+    "OpenStreetMap node 1915021503"
+   ]
+  },
+  {
+   "name": "ABC-MART GRAND STAGE",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "球鞋",
+     "運動鞋"
+    ],
+    "ja": [
+     "スニーカー",
+     "ABCマート"
+    ]
+   },
+   "kw_url": "https://www.abc-mart.net/shop/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 4870411421"
+   ]
+  },
+  {
+   "name": "ナイキ ウメダ",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "耐吉",
+     "運動鞋",
+     "運動服飾"
+    ],
+    "ja": [
+     "NIKE",
+     "スニーカー"
+    ]
+   },
+   "kw_url": "https://www.nike.com/jp/retail/s/nike-umeda",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 12698900320"
+   ]
+  },
+  {
+   "name": "ニトリ",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "宜得利",
+     "宜得利家居"
+    ],
+    "ja": [
+     "NITORI"
+    ]
+   },
+   "kw_url": "https://www.nitori.com.tw/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 6991502498",
+    "OpenStreetMap node 13515984604"
+   ]
+  },
+  {
+   "name": "成城石井",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "高級超市",
+     "進口食品"
+    ],
+    "ja": [
+     "輸入食品",
+     "惣菜"
+    ]
+   },
+   "kw_url": "https://corporate.seijoishii.com/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5023923386",
+    "OpenStreetMap node 14251860274",
+    "OpenStreetMap node 7514508623",
+    "https://whity.osaka-chikagai.jp/shopguide/140"
+   ]
+  },
+  {
+   "name": "カルディコーヒーファーム",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "進口食品",
+     "進口零食"
+    ],
+    "ja": [
+     "KALDI",
+     "輸入食品",
+     "コーヒー豆"
+    ]
+   },
+   "kw_url": "https://www.kaldi.co.jp/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14320699186"
+   ]
+  },
+  {
+   "name": "よーじや",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "吸油面紙",
+     "吸油紙",
+     "京都保養品"
+    ],
+    "ja": [
+     "あぶらとり紙",
+     "yojiya"
+    ]
+   },
+   "kw_url": "https://www.yojiyacosme.com/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 14320699184"
+   ]
+  },
+  {
+   "name": "紀伊國屋書店",
+   "tier": 3,
+   "kw": {
+    "zh": [
+     "日文書",
+     "外文書",
+     "雜誌",
+     "紀伊國屋"
+    ],
+    "ja": [
+     "紀伊国屋",
+     "Kinokuniya",
+     "本屋"
+    ]
+   },
+   "kw_url": "https://store.kinokuniya.co.jp/store/umeda-main-store/",
+   "kw_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap way 362616258",
+    "OpenStreetMap node 4634857449"
+   ]
+  }
+ ],
+ "hours": {
+  "OpenStreetMap node 14144667534": {
+   "week": [
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ]
+   ],
+   "url": "https://www.551horai.co.jp/shop/search/?area%5B%5D=umeda&paged=2",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 14162602582": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://www.551horai.co.jp/shop/search/?area%5B%5D=umeda&paged=2",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 4328301119": {
+   "week": [
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ]
+   ],
+   "url": "https://shop.pokemon.co.jp/ja/shop/pokemoncenter-osaka/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 12157787194": {
+   "week": [
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ]
+   ],
+   "url": "https://www.nintendo.com/jp/officialstore/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 14252516558": {
+   "week": [
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [
+     [
+      "11:00",
+      "18:00"
+     ]
+    ],
+    "2027-01-01": []
+   },
+   "url": "https://chiikawabakery.jp/information-osaka/",
+   "seen": "2026-12-11",
+   "dates_url": "https://chiikawabakery.jp/20261125_news/"
+  },
+  "OpenStreetMap node 14404999702": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://www.rikuro.co.jp/shoplist/6197.html",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 9840655056": {
+   "week": [
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [
+     [
+      "09:30",
+      "18:00"
+     ]
+    ],
+    "2027-01-01": [],
+    "2027-01-02": [],
+    "2027-01-03": [
+     [
+      "09:30",
+      "19:00"
+     ]
+    ]
+   },
+   "url": "https://www.hankyu-dept.co.jp/honten/map/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 1740969658": {
+   "week": [
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [
+     [
+      "09:30",
+      "18:00"
+     ]
+    ],
+    "2027-01-01": [],
+    "2027-01-02": [],
+    "2027-01-03": [
+     [
+      "09:30",
+      "19:00"
+     ]
+    ]
+   },
+   "url": "https://www.daimaru.co.jp/umedamise/hours.html",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 9598562182": {
+   "week": [
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ]
+   ],
+   "url": "https://www.donki.com/store/shop_detail.php?shop_id=381",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 11834471403": {
+   "week": [
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ]
+   ],
+   "url": "https://www.lucua.jp/shopguide/id768.html",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 4927025822": {
+   "week": [
+    [
+     [
+      "10:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "23:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2027-01-01": [],
+    "2027-01-02": []
+   },
+   "url": "https://ichiran.com/shop/kinki/umeda-shibata/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 3910232135": {
+   "week": [
+    [],
+    [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "17:00",
+      "23:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": [],
+    "2027-01-02": []
+   },
+   "url": "https://www.kushikatu-daruma.com/location/kiwami",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 11716551807": {
+   "week": [
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2027-01-01": []
+   },
+   "url": "https://www.kushikatu-daruma.com/location/whityumeda",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/245": {
+   "week": [
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2027-01-01": []
+   },
+   "url": "https://www.kushikatu-daruma.com/location/whityumeda",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 4927025027": {
+   "week": [
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2027-01-01": []
+   },
+   "url": "https://www.kushikatu-daruma.com/location/lucua",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 5896269887": {
+   "week": [
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "irregular": true,
+   "url": "https://jumpshop-benelic.com/pages/shop",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 11834471405": {
+   "week": [
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ]
+   ],
+   "url": "https://www.lucua.jp/shopguide/id769.html",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 5291849556": {
+   "week": [
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://www.gfo-sc.jp/shop-detail/muji-cafe/",
+   "seen": "2026-12-11"
+  },
+  "https://www.diamor.jp/shop/muji/": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "url": "https://www.diamor.jp/shop/muji/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 8928684222": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "url": "https://www.diamor.jp/shop/muji/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 5152027301": {
+   "week": [
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ]
+   ],
+   "url": "https://www.lucua.jp/shopguide/id166.html",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/275": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://whity.osaka-chikagai.jp/shopguide/275",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 7559250286": {
+   "week": [
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ]
+   ],
+   "url": "https://www.loft.co.jp/shop_list/detail.php?shop_id=111",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 1734162900": {
+   "week": [
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [
+     [
+      "10:00",
+      "18:00"
+     ]
+    ],
+    "2027-01-01": [],
+    "2027-01-02": [],
+    "2027-01-03": [
+     [
+      "09:30",
+      "19:00"
+     ]
+    ]
+   },
+   "url": "https://www.loft.co.jp/shop_list/detail.php?shop_id=143",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 4959798661": {
+   "week": [
+    [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://www.gfo-sc.jp/shop-detail/cocokarafine/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 2314389968": {
+   "week": [
+    [
+     [
+      "10:05",
+      "22:50"
+     ]
+    ],
+    [
+     [
+      "08:05",
+      "22:50"
+     ]
+    ],
+    [
+     [
+      "08:05",
+      "22:50"
+     ]
+    ],
+    [
+     [
+      "08:05",
+      "22:50"
+     ]
+    ],
+    [
+     [
+      "08:05",
+      "22:50"
+     ]
+    ],
+    [
+     [
+      "08:05",
+      "22:50"
+     ]
+    ],
+    [
+     [
+      "10:05",
+      "22:50"
+     ]
+    ]
+   ],
+   "url": "https://daikokudrug.com/store/71/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 12153650987": {
+   "week": [
+    [
+     [
+      "09:05",
+      "22:50"
+     ]
+    ],
+    [
+     [
+      "09:05",
+      "22:50"
+     ]
+    ],
+    [
+     [
+      "09:05",
+      "22:50"
+     ]
+    ],
+    [
+     [
+      "09:05",
+      "22:50"
+     ]
+    ],
+    [
+     [
+      "09:05",
+      "22:50"
+     ]
+    ],
+    [
+     [
+      "09:05",
+      "22:50"
+     ]
+    ],
+    [
+     [
+      "09:05",
+      "22:50"
+     ]
+    ]
+   ],
+   "url": "https://daikokudrug.com/store/642/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 8074470216": {
+   "week": [
+    [
+     [
+      "09:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "09:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "09:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "09:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "09:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "09:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "09:30",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://www.sugi-net.jp/stores/001577",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 2293378817": {
+   "week": [
+    [
+     [
+      "10:00",
+      "23:30"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "23:30"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "23:30"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "23:30"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "23:30"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "23:30"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "23:30"
+     ]
+    ]
+   ],
+   "url": "https://www.sugi-net.jp/stores/002197",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 5874473726": {
+   "week": [
+    [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ],
+    [
+     [
+      "00:00",
+      "24:00"
+     ]
+    ]
+   ],
+   "url": "https://www.sugi-net.jp/stores/001286",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 7987126916": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://www.sugi-net.jp/stores/001635",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 14022063021": {
+   "week": [
+    [],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2027-01-01": []
+   },
+   "url": "https://dotica.osaka-chikagai.jp/shopguide/347",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 14022063036": {
+   "week": [
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2027-01-01": []
+   },
+   "url": "https://dotica.osaka-chikagai.jp/shopguide/326",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 14022063044": {
+   "week": [
+    [],
+    [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "18:00"
+     ]
+    ]
+   ],
+   "url": "https://dotica.osaka-chikagai.jp/shopguide/321",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 14330885757": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "url": "https://www.diamor.jp/shop/kokumin/",
+   "seen": "2026-12-11"
+  },
+  "https://www.diamor.jp/shop/kokumin/": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "url": "https://www.diamor.jp/shop/kokumin/",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/142": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2027-01-01": []
+   },
+   "url": "https://store.welcia.co.jp/welcia/spot/detail?code=7704D",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/207": {
+   "week": [
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2027-01-01": []
+   },
+   "url": "https://store.welcia.co.jp/welcia/spot/detail?code=7873D&category=13",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/113": {
+   "week": [
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2027-01-01": []
+   },
+   "url": "https://store.welcia.co.jp/welcia/spot/detail?code=7681D",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 14097975147": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://www.kiddyland.co.jp/shoplist/kirby_pppmarket/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 4750296921": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://www.kiddyland.co.jp/shoplist/umeda/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 14252516557": {
+   "week": [
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ]
+   ],
+   "url": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=131800",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 14320699179": {
+   "week": [
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ]
+   ],
+   "url": "https://www.lucua.jp/shopguide/id468.html",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 13028885519": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://www.apple.com/jp/retail/umeda/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 9836021647": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://www.lego.com/ja-jp/stores/store/umeda",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 5899709994": {
+   "week": [
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "20:00"
+     ]
+    ]
+   ],
+   "url": "https://www.takaratomy.co.jp/products/tomica_plarail_shop/shop/osaka.html",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 4585414698": {
+   "week": [
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "27:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "27:00"
+     ]
+    ]
+   ],
+   "url": "https://stores.ippudo.com/1022",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 2293323590": {
+   "week": [
+    [
+     [
+      "11:00",
+      "27:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "27:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "27:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "27:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "27:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "27:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "27:30"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "url": "https://www.tenkaippin.co.jp/shop/831/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 1705342002": {
+   "week": [
+    [
+     [
+      "11:00",
+      "23:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "27:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "27:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "27:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "27:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "28:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "27:30"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "url": "https://www.tenkaippin.co.jp/shop/837/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 4358381492": {
+   "week": [
+    [
+     [
+      "10:00",
+      "23:30"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "23:30"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "23:30"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "23:30"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "23:30"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "23:30"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "23:30"
+     ]
+    ]
+   ],
+   "url": "https://kamukura.co.jp/category/shop/kinki/osaka/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 12698866799": {
+   "week": [
+    [
+     [
+      "10:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "24:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "24:00"
+     ]
+    ]
+   ],
+   "url": "https://dotonbori-kukuru.com/shop/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 12543247037": {
+   "week": [
+    [
+     [
+      "10:45",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:45",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://dotonbori-kukuru.com/shop/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 2330456226": {
+   "week": [
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ]
+   ],
+   "irregular": true,
+   "url": "https://www.yukarichan.co.jp/shop/fukoku.html",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 12181967542": {
+   "week": [
+    [
+     [
+      "11:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:30"
+     ]
+    ]
+   ],
+   "url": "https://www.yukarichan.co.jp/shop/whity.html",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/130": {
+   "week": [
+    [
+     [
+      "11:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:30"
+     ]
+    ]
+   ],
+   "url": "https://whity.osaka-chikagai.jp/shopguide/130",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 2293430748": {
+   "week": [
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2027-01-01": [],
+    "2027-01-02": [
+     [
+      "12:00",
+      "22:00"
+     ]
+    ]
+   },
+   "url": "https://douraku.co.jp/area/shop/?id=4",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 11716551808": {
+   "week": [
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://www.sendaihenmi.com/shop.html",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/266": {
+   "week": [
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://whity.osaka-chikagai.jp/shopguide/266",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 13266859699": {
+   "week": [
+    [
+     [
+      "11:00",
+      "15:00"
+     ],
+     [
+      "17:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "15:00"
+     ],
+     [
+      "17:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "15:00"
+     ],
+     [
+      "17:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "15:00"
+     ],
+     [
+      "17:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "15:00"
+     ],
+     [
+      "17:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "15:00"
+     ],
+     [
+      "17:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "15:00"
+     ],
+     [
+      "17:00",
+      "22:30"
+     ]
+    ]
+   ],
+   "url": "https://www.sendaihenmi.com/shop.html",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 5226406220": {
+   "week": [
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://gyukatsu-kyotokatsugyu.com/store/umeda/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 14091699566": {
+   "week": [
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ]
+   ],
+   "url": "https://gyukatsu-kyotokatsugyu.com/store/yodobashilinksumeda/",
+   "seen": "2026-12-11"
+  },
+  "https://www.diamor.jp/shop/pierreherme/": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "url": "https://www.diamor.jp/shop/pierreherme/",
+   "seen": "2026-12-11"
+  },
+  "https://www.diamor.jp/shop/harbs/": {
+   "week": [
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "url": "https://www.diamor.jp/shop/harbs/",
+   "seen": "2026-12-11"
+  },
+  "https://www.diamor.jp/shop/tullys/": {
+   "week": [
+    [
+     [
+      "08:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "url": "https://www.diamor.jp/shop/tullys/",
+   "seen": "2026-12-11"
+  },
+  "https://www.diamor.jp/shop/doutor/": {
+   "week": [
+    [
+     [
+      "08:30",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "url": "https://www.diamor.jp/shop/doutor/",
+   "seen": "2026-12-11"
+  },
+  "https://www.diamor.jp/shop/krispykreme/": {
+   "week": [
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "url": "https://www.diamor.jp/shop/krispykreme/",
+   "seen": "2026-12-11"
+  },
+  "https://www.diamor.jp/shop/31ice/": {
+   "week": [
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "url": "https://www.diamor.jp/shop/31ice/",
+   "seen": "2026-12-11"
+  },
+  "https://www.diamor.jp/shop/godiva/": {
+   "week": [
+    [
+     [
+      "08:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "url": "https://www.diamor.jp/shop/godiva/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 14330885765": {
+   "week": [
+    [
+     [
+      "08:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "url": "https://www.diamor.jp/shop/godiva/",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/263": {
+   "week": [
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ]
+   ],
+   "url": "https://whity.osaka-chikagai.jp/shopguide/263",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/283": {
+   "week": [
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://whity.osaka-chikagai.jp/shopguide/283",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/254": {
+   "week": [
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://whity.osaka-chikagai.jp/shopguide/254",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/792": {
+   "week": [
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://whity.osaka-chikagai.jp/shopguide/792",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/180": {
+   "week": [
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://whity.osaka-chikagai.jp/shopguide/180",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/200": {
+   "week": [
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://whity.osaka-chikagai.jp/shopguide/200",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/123": {
+   "week": [
+    [
+     [
+      "07:30",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "21:30"
+     ]
+    ]
+   ],
+   "url": "https://shop.doutor.co.jp/doutor/spot/detail?code=2010117",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 3664059825": {
+   "week": [
+    [
+     [
+      "07:30",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "21:30"
+     ]
+    ]
+   ],
+   "url": "https://shop.doutor.co.jp/doutor/spot/detail?code=2010117",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 3668361221": {
+   "week": [
+    [
+     [
+      "08:30",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://shop.doutor.co.jp/doutor/spot/detail?code=2010472",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 3664062228": {
+   "week": [
+    [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "07:15",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:15",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:15",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:15",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:15",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "07:15",
+      "21:30"
+     ]
+    ]
+   ],
+   "dates": {
+    "2027-01-01": [],
+    "2027-01-02": [],
+    "2027-01-03": []
+   },
+   "url": "https://shop.doutor.co.jp/doutor/spot/detail?code=2011829",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 8137176411": {
+   "week": [
+    [
+     [
+      "08:00",
+      "18:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "19:00"
+     ]
+    ]
+   ],
+   "url": "https://shop.doutor.co.jp/doutor/spot/detail?code=2011151",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 14330885712": {
+   "week": [
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "06:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "06:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "06:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "06:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "06:30",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ]
+   ],
+   "url": "https://shop.doutor.co.jp/doutor/spot/detail?code=2012452",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 8137176410": {
+   "week": [
+    [
+     [
+      "09:00",
+      "19:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "19:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "19:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "19:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "19:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "19:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "19:00"
+     ]
+    ]
+   ],
+   "url": "https://shop.doutor.co.jp/doutor/spot/detail?code=2010347",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 2293323538": {
+   "week": [
+    [
+     [
+      "07:30",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "21:30"
+     ]
+    ]
+   ],
+   "url": "https://shop.doutor.co.jp/doutor/spot/detail?code=2011366",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 3668344118": {
+   "week": [
+    [
+     [
+      "08:00",
+      "19:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "07:30",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "19:00"
+     ]
+    ]
+   ],
+   "url": "https://shop.doutor.co.jp/doutor/spot/detail?code=2011951",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 6333103987": {
+   "week": [
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ]
+   ],
+   "url": "https://shop.tullys.co.jp/detail/1000743",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 6586380250": {
+   "week": [
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://shop.tullys.co.jp/detail/1003071",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 9061510822": {
+   "week": [
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ]
+   ],
+   "irregular": true,
+   "url": "https://store.starbucks.co.jp/detail-1762/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 11505453569": {
+   "week": [
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "irregular": true,
+   "url": "https://store.starbucks.co.jp/detail-4074/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 9355260804": {
+   "week": [
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "irregular": true,
+   "url": "https://store.starbucks.co.jp/detail-1836/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 3254685561": {
+   "week": [
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:30"
+     ]
+    ]
+   ],
+   "irregular": true,
+   "url": "https://store.starbucks.co.jp/detail-388/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 5255597321": {
+   "week": [
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "22:30"
+     ]
+    ]
+   ],
+   "irregular": true,
+   "url": "https://store.starbucks.co.jp/detail-2313/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 4496336591": {
+   "week": [
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://www.harbs.co.jp/shop_kansai",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 4865954221": {
+   "week": [
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ]
+   ],
+   "url": "https://www.harbs.co.jp/shop_kansai",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 4586369390": {
+   "week": [
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "irregular": true,
+   "url": "https://www.indiancurry.jp/sambangai",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 5872989166": {
+   "week": [
+    [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "20:00"
+     ]
+    ]
+   ],
+   "irregular": true,
+   "url": "https://www.eggsnthingsjapan.com/umedachayamachi",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 5785412656": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:30"
+     ]
+    ]
+   ],
+   "url": "https://shakeshack.jp/locations/osaka-umeda/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 5085067422": {
+   "week": [
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://marufukucoffeeten.com/store/marufukucoffee-herbis",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 11396024377": {
+   "week": [
+    [
+     [
+      "08:30",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "08:30",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "08:30",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "08:30",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "08:30",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "08:30",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "08:30",
+      "23:00"
+     ]
+    ]
+   ],
+   "dates": {
+    "2026-12-28": []
+   },
+   "url": "http://kobe-nishimura.jp/shop/umeda.html",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 3910226813": {
+   "week": [
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "29:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "29:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "29:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "29:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "29:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "29:00"
+     ]
+    ]
+   ],
+   "url": "https://www.tsurutontan.co.jp/shop/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 5017248155": {
+   "week": [
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://www.hoshinocoffee.com/shop.html",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 11388907869": {
+   "week": [
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ]
+   ],
+   "url": "https://www.hoshinocoffee.com/shop.html",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 3678410015": {
+   "week": [
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ]
+   ],
+   "url": "https://map.ohsho.co.jp/b/ohsho/info/1423/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 3678410016": {
+   "week": [
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:30"
+     ]
+    ]
+   ],
+   "url": "https://map.ohsho.co.jp/b/ohsho/info/1433/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap way 362616258": {
+   "week": [
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "10:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://store.kinokuniya.co.jp/store/umeda-main-store/",
+   "seen": "2026-12-11",
+   "dates": {
+    "2026-12-31": [
+     [
+      "10:00",
+      "18:00"
+     ]
+    ],
+    "2027-01-01": []
+   }
+  },
+  "OpenStreetMap node 4634857449": {
+   "week": [
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://store.kinokuniya.co.jp/store/grand-front-osaka-store/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 2293432440": {
+   "week": [
+    [
+     [
+      "10:30",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "23:00"
+     ]
+    ]
+   ],
+   "url": "https://www.akindo-sushiro.co.jp/shop/detail.php?id=2442",
+   "seen": "2026-12-11",
+   "dates": {
+    "2026-12-31": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "2027-01-01": [
+     [
+      "12:00",
+      "21:00"
+     ]
+    ],
+    "2027-01-02": [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    "2027-01-03": [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ]
+   }
+  },
+  "OpenStreetMap node 12153325692": {
+   "week": [
+    [
+     [
+      "10:30",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "23:00"
+     ]
+    ]
+   ],
+   "url": "https://www.akindo-sushiro.co.jp/shop/detail.php?id=2369",
+   "seen": "2026-12-11",
+   "dates": {
+    "2026-12-31": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "2027-01-01": [
+     [
+      "12:00",
+      "21:00"
+     ]
+    ],
+    "2027-01-02": [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    "2027-01-03": [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ]
+   }
+  },
+  "OpenStreetMap node 1854480560": {
+   "week": [
+    [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ]
+   ],
+   "url": "https://www.gankofood.co.jp/shop/detail/wa-hankyuhigashidori",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 4262568989": {
+   "week": [
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "23:00"
+     ]
+    ]
+   ],
+   "url": "https://www.gankofood.co.jp/shop/detail/kaiten-jrosaka",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/260": {
+   "week": [
+    [
+     [
+      "09:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "09:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://whity.osaka-chikagai.jp/shopguide/260",
+   "seen": "2026-12-11"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/140": {
+   "week": [
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ],
+    [
+     [
+      "08:00",
+      "22:00"
+     ]
+    ]
+   ],
+   "url": "https://whity.osaka-chikagai.jp/shopguide/140",
+   "seen": "2026-12-11"
+  },
+  "https://www.diamor.jp/shop/famima/": {
+   "week": [
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ]
+   ],
+   "url": "https://www.diamor.jp/shop/famima/",
+   "seen": "2026-12-11"
+  },
+  "https://www.diamor.jp/shop/famima2/": {
+   "week": [
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ],
+    [
+     [
+      "07:00",
+      "23:00"
+     ]
+    ]
+   ],
+   "url": "https://www.diamor.jp/shop/famima2/",
+   "seen": "2026-12-11"
+  },
+  "OpenStreetMap node 14320699184": {
+   "week": [
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ],
+    [
+     [
+      "10:30",
+      "20:30"
+     ]
+    ]
+   ],
+   "url": "https://www.yojiya.co.jp/archives/shop/214",
+   "seen": "2026-12-11",
+   "irregular": true
+  },
+  "OpenStreetMap node 12698900320": {
+   "week": [
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ]
+   ],
+   "url": "https://www.nike.com/jp/retail/s/nike-umeda",
+   "seen": "2026-12-11"
+  }
+ },
  "malls": [
   {
    "id": "whity",

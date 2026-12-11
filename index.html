@@ -2372,10 +2372,10 @@ function begin(data, zones, anchors, buildings, outlines, info) {
     const all = new Set([...data.shops, ...world.street, ...Object.values(world.zoneShops).flat()].map(s => s.source)), time = /^([01]\d|2\d|3[0-5]):[0-5]\d$/;
     const okDays = days => days.every(d => d.every(([a, b]) => time.test(a) && time.test(b) && toMin(a) < toMin(b))), okWeek = h => h.week?.length === 7 && okDays([...h.week, ...Object.values(h.dates ?? {})]);
     const banned = new Set([...Object.values(KIND_ZH), ...CHIPS.map(c => c.label)]), date = /^\d{4}-\d\d-\d\d$/;
-    check(world.info.shops.every(s => s.at.length && s.at.every(k => world.places.some(p => p.shop && kwOf(p.shop) === s)) && s.kw.zh.length && s.kw_url && date.test(s.kw_seen) && [...s.kw.zh, ...s.kw.ja].every(w => !banned.has(w)))
+    check(world.info.shops.every(s => s.at.every(k => all.has(k)) && world.places.some(p => p.shop && kwOf(p.shop) === s) && s.kw.zh.length && s.kw_url && date.test(s.kw_seen) && [...s.kw.zh, ...s.kw.ja].every(w => !banned.has(w)))
       && Object.entries(world.info.hours).every(([k, h]) => all.has(k) && okWeek(h) && h.url && date.test(h.seen))
       && world.info.malls.every(m => (m.prefix || m.guide_url) && m.bands.every(b => okWeek(b) && (b.sources ?? []).every(k => all.has(k)))) && date.test(world.info.use_until),
-      'every shop-info record names a shop in the data, keyword shops are places, keywords are not kind words, and hours are well formed');
+      'every shop-info record names a shop in the data, every keyword shop has a search row, keywords are not kind words, and hours are well formed');
     // Value: protects=success criterion 3, typing any stored keyword lists every place of that shop among the 30 rows shown; fails_when=a keyword is too common, or matchRows drops the keyword tier; why_new=new data; seam=none; no_claim=keyword quality
     const kwPlaces = new Map();
     for (const p of world.places) if (p.shop && p.kw) { const k = kwOf(p.shop); kwPlaces.set(k, [...kwPlaces.get(k) ?? [], p]); }
