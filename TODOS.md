@@ -14,7 +14,7 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 - A layout for rotated phones. Today the page only promises that nothing is cut off and every control can be reached by scrolling.
 - A list behind 「店家圖鑑」. The counter has no list to open. (The counter: removed 2026-12-10 at the owner's request.)
 - A written design system (DESIGN.md). None exists; the colours and sizes live only in the plan and the page.
-- Chinese names for shops. Left out by the owner's instruction of 2026-12-03; all names are Japanese, so the filter cannot match a Chinese shop name. Since 2026-12-07 it does match a Chinese word for the shop kind (藥妝, 便利商店, 廁所).
+- Chinese names for shops. Left out by the owner's instruction of 2026-12-03; all names are Japanese, so the filter cannot match a Chinese shop name. Since 2026-12-07 it does match a Chinese word for the shop kind (藥妝, 便利商店, 廁所), and since 2026-12-11 the Chinese and Japanese keywords of 94 shops (肉包 finds 551蓬萊).
 - Browser Back from the walk layout returns to the plan layout. Today Back leaves the page.
 - Tell ramps from flat paths in the extractor. `tools/extract_corridor.py` says to fill this in by hand.
 - Back from free walking with 從這裡找路, the home panel reads 「你在 你現在的位置」: hereAsStart names the start 你現在的位置 and the new start line puts 你在 in front. Found by /qa on 2026-12-08 (low).
@@ -149,6 +149,10 @@ Below the blocking floor; listed in the PR and not fixed there. None fails the l
 
 Below the blocking floor; listed in PR #24 and not fixed there. None fails the load-time check today.
 
+- **Before 2026-12-31:** 16 ホワイティうめだ shops with their own hours ignore the mall's 12-31 early close (`null` in the mall's `dates`), so on that evening they can say 營業中 after the mall closes. Diamor's two FamilyMart records also lack the mall's 12-31 and 01-01 days (they may really stay open). Fix: add `"2026-12-31": null` to those records in `data/umeda-shop-info.json`, or make `badgeOf` also return null when the shop's mall has a null day today.
+- A `null` day counts as a normal day for the 「明天 10:00」 text and the overnight check: on 12-30 evening a ホワイティ shop says 已打烊・明天 10:00（商場）. Fix: say 已打烊 with no time when the next day is `null`.
+- A query of only combining accents folds to an empty string and matches every keyword shop. Fix: `kwHit` returns undefined when `fold(t)` is empty.
+- A badge the minute update removed (a `null` day, or after `use_until`) does not come back until the list or card is painted again.
 - Keyword hits sort before reachable-first and exact-name hits. A generic keyword shared by 3 to 5 shops (藥妝店, うどん, 牛丼) can push a shop whose own name matches past the 30 rows shown. Ranking is the owner's call; the design put keywords first on purpose.
 - Badges can be up to a minute stale: the timer is not aligned to the minute and pauses in a background tab. Fix: also run `paintStates` on `visibilitychange`.
 - Two load-time checks pick their test shop by data order (`banded`, `timed` in `begin()`); the `timed` one picks with the real clock and goes quiet after `use_until`. A data refresh could make them fail or skip while the code is right. Fix: pick the subject by the property under test, with `ui.now` set first, and restore `ui.now` in a `finally`.
@@ -163,7 +167,7 @@ Below the blocking floor; listed in PR #24 and not fixed there. None fails the l
 Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 
 - Readings for shop names with kanji (770 of 1,675 entries). Needs a sourced reading, for example OpenStreetMap `name:en` or `name:ja-Latn` tags (ODbL) or Wikidata labels (CC0); the page cannot work one out from kanji. (The romaji reading: removed 2026-12-10 at the owner's request.)
-- Search by romaji. The filter matches the Japanese name and the Chinese kind word only; typing "sutaba" finds nothing.
+- Search by romaji. The filter matches the Japanese name, the Chinese kind word and, for 94 shops, their keywords (Latin ones without accents or spaces); typing "sutaba" finds nothing.
 - Pictograms for public facilities (lifts, escalators, lockers, information desks). The data has toilets only.
 - Station numbers and line colour chips for the stations and their exits.
 - Drawings of landmarks a visitor can see from far off.
