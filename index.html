@@ -1860,7 +1860,7 @@ function keepCardInView() {
   if (!s || s.floor !== map.floor || !mapOn()) return;
   const v = $('view').getBoundingClientRect(), [W, H] = viewSize(), free = Math.min(H, sheet().getBoundingClientRect().top - v.top), top = $('hud').getBoundingClientRect().bottom - v.top;
   const y = toScreen(map, W, H, s.draw).y, pad = SHOP_D;
-  if (y < top + pad || y > free - pad) { cardFollow ||= map.follow; panBy(0, Math.max(top + pad, (top + free) / 2) - y); }  // panBy turns map.follow off, so the next render keeps the move; closeCard turns it back on
+  if (y < top + pad || y > free - pad) { cardFollow ||= map.follow; panBy(0, (y > free - pad ? free - 2 * pad : top + 2 * pad) - y); }  // only as far as needed, so the walker or start more likely stays in sight  // panBy turns map.follow off, so the next render keeps the move; closeCard turns it back on
 }
 
 function paintRoam() {
