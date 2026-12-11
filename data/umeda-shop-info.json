@@ -1,0 +1,1242 @@
+{
+ "note": "Keywords and opening hours of the shops visitors look for most, and mall and store-floor hours. Every record names its official source page and the date it was read. Hours are Japan time; a close after midnight is written past 24:00 and belongs to the day it opened. week lists Sunday first. Not checked on site.",
+ "attribution": "營業時間與關鍵字取自各店與商場的官方網頁（2026-12 讀取），實際以現場為準",
+ "use_until": "2027-03-31",
+ "shops": [],
+ "hours": {},
+ "malls": [
+  {
+   "id": "whity",
+   "name": "ホワイティうめだ",
+   "url": "https://whity.osaka-chikagai.jp/service",
+   "seen": "2026-12-11",
+   "prefix": "https://whity.osaka-chikagai.jp/shopguide/",
+   "bands": [
+    {
+     "name": "NOMOKA",
+     "week": [
+      [
+       [
+        "11:00",
+        "23:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "23:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "23:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "23:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "23:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "23:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "23:00"
+       ]
+      ]
+     ],
+     "area": "NOMOKA"
+    },
+    {
+     "name": "グルメ・カフェ",
+     "week": [
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ]
+     ],
+     "sources": [
+      "https://whity.osaka-chikagai.jp/shopguide/792",
+      "https://whity.osaka-chikagai.jp/shopguide/126",
+      "https://whity.osaka-chikagai.jp/shopguide/308",
+      "https://whity.osaka-chikagai.jp/shopguide/175",
+      "https://whity.osaka-chikagai.jp/shopguide/127",
+      "https://whity.osaka-chikagai.jp/shopguide/202",
+      "https://whity.osaka-chikagai.jp/shopguide/129",
+      "https://whity.osaka-chikagai.jp/shopguide/307",
+      "https://whity.osaka-chikagai.jp/shopguide/131",
+      "https://whity.osaka-chikagai.jp/shopguide/159",
+      "https://whity.osaka-chikagai.jp/shopguide/285",
+      "https://whity.osaka-chikagai.jp/shopguide/319",
+      "https://whity.osaka-chikagai.jp/shopguide/160",
+      "https://whity.osaka-chikagai.jp/shopguide/297",
+      "https://whity.osaka-chikagai.jp/shopguide/210",
+      "https://whity.osaka-chikagai.jp/shopguide/147",
+      "https://whity.osaka-chikagai.jp/shopguide/143",
+      "https://whity.osaka-chikagai.jp/shopguide/124",
+      "https://whity.osaka-chikagai.jp/shopguide/249",
+      "https://whity.osaka-chikagai.jp/shopguide/673",
+      "https://whity.osaka-chikagai.jp/shopguide/681",
+      "https://whity.osaka-chikagai.jp/shopguide/180",
+      "https://whity.osaka-chikagai.jp/shopguide/132",
+      "https://whity.osaka-chikagai.jp/shopguide/278",
+      "https://whity.osaka-chikagai.jp/shopguide/246",
+      "https://whity.osaka-chikagai.jp/shopguide/302",
+      "https://whity.osaka-chikagai.jp/shopguide/678",
+      "https://whity.osaka-chikagai.jp/shopguide/283",
+      "https://whity.osaka-chikagai.jp/shopguide/198",
+      "https://whity.osaka-chikagai.jp/shopguide/153",
+      "https://whity.osaka-chikagai.jp/shopguide/123",
+      "https://whity.osaka-chikagai.jp/shopguide/178",
+      "https://whity.osaka-chikagai.jp/shopguide/206",
+      "https://whity.osaka-chikagai.jp/shopguide/200",
+      "https://whity.osaka-chikagai.jp/shopguide/146",
+      "https://whity.osaka-chikagai.jp/shopguide/148",
+      "https://whity.osaka-chikagai.jp/shopguide/114",
+      "https://whity.osaka-chikagai.jp/shopguide/254",
+      "https://whity.osaka-chikagai.jp/shopguide/179",
+      "https://whity.osaka-chikagai.jp/shopguide/250",
+      "https://whity.osaka-chikagai.jp/shopguide/130",
+      "https://whity.osaka-chikagai.jp/shopguide/162",
+      "https://whity.osaka-chikagai.jp/shopguide/737",
+      "https://whity.osaka-chikagai.jp/shopguide/317",
+      "https://whity.osaka-chikagai.jp/shopguide/266",
+      "https://whity.osaka-chikagai.jp/shopguide/245",
+      "https://whity.osaka-chikagai.jp/shopguide/165",
+      "https://whity.osaka-chikagai.jp/shopguide/247",
+      "https://whity.osaka-chikagai.jp/shopguide/243",
+      "https://whity.osaka-chikagai.jp/shopguide/176",
+      "https://whity.osaka-chikagai.jp/shopguide/117",
+      "https://whity.osaka-chikagai.jp/shopguide/257",
+      "https://whity.osaka-chikagai.jp/shopguide/171",
+      "https://whity.osaka-chikagai.jp/shopguide/233",
+      "https://whity.osaka-chikagai.jp/shopguide/301",
+      "https://whity.osaka-chikagai.jp/shopguide/300",
+      "https://whity.osaka-chikagai.jp/shopguide/232",
+      "https://whity.osaka-chikagai.jp/shopguide/223",
+      "https://whity.osaka-chikagai.jp/shopguide/221",
+      "https://whity.osaka-chikagai.jp/shopguide/227",
+      "https://whity.osaka-chikagai.jp/shopguide/263",
+      "https://whity.osaka-chikagai.jp/shopguide/140",
+      "https://whity.osaka-chikagai.jp/shopguide/216",
+      "https://whity.osaka-chikagai.jp/shopguide/219",
+      "https://whity.osaka-chikagai.jp/shopguide/225",
+      "https://whity.osaka-chikagai.jp/shopguide/144",
+      "https://whity.osaka-chikagai.jp/shopguide/133",
+      "https://whity.osaka-chikagai.jp/shopguide/654",
+      "https://whity.osaka-chikagai.jp/shopguide/220",
+      "https://whity.osaka-chikagai.jp/shopguide/238",
+      "https://whity.osaka-chikagai.jp/shopguide/170",
+      "https://whity.osaka-chikagai.jp/shopguide/260",
+      "https://whity.osaka-chikagai.jp/shopguide/235",
+      "https://whity.osaka-chikagai.jp/shopguide/218",
+      "https://whity.osaka-chikagai.jp/shopguide/213"
+     ],
+     "list_url": "https://whity.osaka-chikagai.jp/gourmet"
+    },
+    {
+     "name": "ファッション・グッズ・コスメ・サービスその他・フード",
+     "week": [
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ]
+     ],
+     "rest": true
+    }
+   ],
+   "dates": {},
+   "note": "Page: 12月は休まず営業いたします。12月31日は営業終了時間が早まります (no time given, so 12-31 is not in dates). Nothing stated for January. 一部の店舗では早朝営業、短縮営業; hours may change or shops close without notice. The グルメガイド lists 90 shops over 3 pages; the 15 tagged [NOMOKA] are left out of the グルメ・カフェ sources (NOMOKA band covers them). All 75 sources are in our whity-b1 data."
+  },
+  {
+   "id": "diamor",
+   "name": "ディアモール大阪",
+   "url": "https://www.diamor.jp/about/",
+   "seen": "2026-12-11",
+   "prefix": "https://www.diamor.jp/shop/",
+   "bands": [
+    {
+     "name": "飲食店 11:00-22:00（各店頁）",
+     "week": [
+      [
+       [
+        "11:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "22:00"
+       ]
+      ]
+     ],
+     "sources": [
+      "https://www.diamor.jp/shop/31ice/",
+      "https://www.diamor.jp/shop/musi-vege/",
+      "https://www.diamor.jp/shop/sojibou/",
+      "https://www.diamor.jp/shop/tea18/",
+      "https://www.diamor.jp/shop/totheherbs/",
+      "https://www.diamor.jp/shop/withgreen/"
+     ],
+     "list_url": "https://www.diamor.jp/shop/"
+    },
+    {
+     "name": "10:00-21:00（各店頁）",
+     "week": [
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ]
+     ],
+     "sources": [
+      "https://www.diamor.jp/shop/ace/",
+      "https://www.diamor.jp/shop/aoyama-fm/",
+      "https://www.diamor.jp/shop/italstyle/",
+      "https://www.diamor.jp/shop/kashiyama/",
+      "https://www.diamor.jp/shop/kuzefuku/",
+      "https://www.diamor.jp/shop/misugic/",
+      "https://www.diamor.jp/shop/misugim/",
+      "https://www.diamor.jp/shop/misugis/",
+      "https://www.diamor.jp/shop/muji/",
+      "https://www.diamor.jp/shop/newera/",
+      "https://www.diamor.jp/shop/orihica/",
+      "https://www.diamor.jp/shop/pierreherme/",
+      "https://www.diamor.jp/shop/queensway/",
+      "https://www.diamor.jp/shop/rh/",
+      "https://www.diamor.jp/shop/shopin/",
+      "https://www.diamor.jp/shop/tutuanna/",
+      "https://www.diamor.jp/shop/ucc/",
+      "https://www.diamor.jp/shop/venchi/",
+      "https://www.diamor.jp/shop/wws/",
+      "https://www.diamor.jp/shop/antico/"
+     ],
+     "list_url": "https://www.diamor.jp/shop/"
+    },
+    {
+     "name": "07:00-23:00（各店頁）",
+     "week": [
+      [
+       [
+        "07:00",
+        "23:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "23:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "23:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "23:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "23:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "23:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "23:00"
+       ]
+      ]
+     ],
+     "sources": [
+      "https://www.diamor.jp/shop/famima/",
+      "https://www.diamor.jp/shop/famima2/"
+     ],
+     "list_url": "https://www.diamor.jp/shop/"
+    },
+    {
+     "name": "10:00-22:00（各店頁）",
+     "week": [
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ]
+     ],
+     "sources": [
+      "https://www.diamor.jp/shop/krispykreme/"
+     ],
+     "list_url": "https://www.diamor.jp/shop/"
+    },
+    {
+     "name": "11:00-21:00（各店頁）",
+     "week": [
+      [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "11:00",
+        "21:00"
+       ]
+      ]
+     ],
+     "sources": [
+      "https://www.diamor.jp/shop/harbs/"
+     ],
+     "list_url": "https://www.diamor.jp/shop/"
+    },
+    {
+     "name": "07:00-22:00（各店頁）",
+     "week": [
+      [
+       [
+        "07:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "22:00"
+       ]
+      ]
+     ],
+     "sources": [
+      "https://www.diamor.jp/shop/saintmarc/"
+     ],
+     "list_url": "https://www.diamor.jp/shop/"
+    },
+    {
+     "name": "08:00-22:00（各店頁）",
+     "week": [
+      [
+       [
+        "08:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "08:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "08:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "08:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "08:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "08:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "08:00",
+        "22:00"
+       ]
+      ]
+     ],
+     "sources": [
+      "https://www.diamor.jp/shop/subway/"
+     ],
+     "list_url": "https://www.diamor.jp/shop/"
+    },
+    {
+     "name": "月～土 7:30-22:00、日 8:30-22:00（各店頁）",
+     "week": [
+      [
+       [
+        "08:30",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:30",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:30",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:30",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:30",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:30",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:30",
+        "22:00"
+       ]
+      ]
+     ],
+     "sources": [
+      "https://www.diamor.jp/shop/godiva/",
+      "https://www.diamor.jp/shop/tullys/"
+     ],
+     "list_url": "https://www.diamor.jp/shop/"
+    },
+    {
+     "name": "月～土 7:30-22:00、日 8:30-21:30（各店頁）",
+     "week": [
+      [
+       [
+        "08:30",
+        "21:30"
+       ]
+      ],
+      [
+       [
+        "07:30",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:30",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:30",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:30",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:30",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:30",
+        "22:00"
+       ]
+      ]
+     ],
+     "sources": [
+      "https://www.diamor.jp/shop/doutor/"
+     ],
+     "list_url": "https://www.diamor.jp/shop/"
+    },
+    {
+     "name": "平日 7:00-22:00、土日 7:30-22:00（各店頁）",
+     "week": [
+      [
+       [
+        "07:30",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "07:30",
+        "22:00"
+       ]
+      ]
+     ],
+     "sources": [
+      "https://www.diamor.jp/shop/zetteria/"
+     ],
+     "list_url": "https://www.diamor.jp/shop/"
+    },
+    {
+     "name": "平日 8:00-21:00、土日 10:00-21:00（各店頁）",
+     "week": [
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "08:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "08:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "08:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "08:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "08:00",
+        "21:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "21:00"
+       ]
+      ]
+     ],
+     "sources": [
+      "https://www.diamor.jp/shop/kokumin/"
+     ],
+     "list_url": "https://www.diamor.jp/shop/"
+    },
+    {
+     "name": "平日 9:00-19:00、土日 10:00-19:00（各店頁）",
+     "week": [
+      [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ],
+      [
+       [
+        "09:00",
+        "19:00"
+       ]
+      ],
+      [
+       [
+        "09:00",
+        "19:00"
+       ]
+      ],
+      [
+       [
+        "09:00",
+        "19:00"
+       ]
+      ],
+      [
+       [
+        "09:00",
+        "19:00"
+       ]
+      ],
+      [
+       [
+        "09:00",
+        "19:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "19:00"
+       ]
+      ]
+     ],
+     "sources": [
+      "https://www.diamor.jp/shop/osakacity/"
+     ],
+     "list_url": "https://www.diamor.jp/shop/"
+    },
+    {
+     "name": "平日 12-14/16-19、土日 10-12/14-17（各店頁）",
+     "week": [
+      [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ],
+      [
+       [
+        "12:00",
+        "14:00"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      [
+       [
+        "12:00",
+        "14:00"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      [
+       [
+        "12:00",
+        "14:00"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      [
+       [
+        "12:00",
+        "14:00"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      [
+       [
+        "12:00",
+        "14:00"
+       ],
+       [
+        "16:00",
+        "19:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "12:00"
+       ],
+       [
+        "14:00",
+        "17:00"
+       ]
+      ]
+     ],
+     "sources": [
+      "https://www.diamor.jp/shop/watanabe/"
+     ],
+     "list_url": "https://www.diamor.jp/shop/"
+    },
+    {
+     "name": "ショッピング (物販) 10:00-20:00",
+     "week": [
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ]
+     ],
+     "rest": true
+    }
+   ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
+   "note": "Mall pages state: 営業時間 ショッピング 10:00-20:00 / 飲食店 11:00-22:00 / 一部店舗 7:00～ (※一部営業時間の異なる店舗がございます); 休館日 12月31日(木)、1月1日(金); 定休日 不定休. The site does not list shops by hours band, so every sourced band comes from the 営業時間 line on that shop's own page (all 86 diamor-b1 shop pages read 2026-12-11); 43 pages state 10:00-20:00 and fall in the rest band. Shop pages give no holiday (祝日) hours apart from the weekday/Sunday split, and any 祝日 in the window (1/1) is closed anyway. Shop-level closures: osakacity (大阪市 office) page says 休業 2026-12-29 to 2027-01-03. atelierharuka page says 平日 10:00-20:00, 土日祝 8:00-10:00 予約可 (weekend hours unclear; left in rest). antico 10:00-21:00 (LO 21:00); harbs LO 20:00; godiva/tullys LO 21:30."
+  },
+  {
+   "id": "hankyu-b1",
+   "name": "阪急うめだ本店 地下1階 食品",
+   "url": "https://www.hankyu-dept.co.jp/honten/map/index.html",
+   "seen": "2026-12-11",
+   "guide_url": "https://www.hankyu-dept.co.jp/honten/floor/floorb1.html",
+   "bands": [
+    {
+     "name": "全館",
+     "week": [
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ]
+     ],
+     "rest": true
+    }
+   ],
+   "dates": {
+    "2026-12-31": [
+     [
+      "09:30",
+      "18:00"
+     ]
+    ],
+    "2027-01-01": [],
+    "2027-01-02": [],
+    "2027-01-03": [
+     [
+      "09:30",
+      "19:00"
+     ]
+    ]
+   },
+   "note": "Page: 連日 全館 午前10時～午後8時 (12・13階 レストランは11時～22時). 年末年始: 地下2階・地下1階 12月31日(木) 9:30-18:00; 1月1日(金・祝)、2日(土) 全館休業; 初売り 地下2階・地下1階 1月3日(日) 9:30-19:00. ※一部の売場の営業時間を変更しております; hours may change. No other special day stated for 12-19..01-05."
+  },
+  {
+   "id": "hanshin-b1",
+   "name": "阪神梅田本店 地下1階 阪神食品館",
+   "url": "https://www.hanshin-dept.jp/hshonten/map/",
+   "seen": "2026-12-11",
+   "guide_url": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html",
+   "bands": [
+    {
+     "name": "地下1階 スナックパーク",
+     "week": [
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ]
+     ],
+     "category": "スナックパーク",
+     "dates": {
+      "2026-12-30": [
+       [
+        "10:00",
+        "22:00"
+       ]
+      ],
+      "2026-12-31": [
+       [
+        "10:00",
+        "18:00"
+       ]
+      ],
+      "2027-01-03": [
+       [
+        "09:30",
+        "20:00"
+       ]
+      ]
+     }
+    },
+    {
+     "name": "全館",
+     "week": [
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ],
+      [
+       [
+        "10:00",
+        "20:00"
+       ]
+      ]
+     ],
+     "rest": true
+    }
+   ],
+   "dates": {
+    "2026-12-30": [
+     [
+      "09:30",
+      "20:00"
+     ]
+    ],
+    "2026-12-31": [
+     [
+      "09:30",
+      "18:00"
+     ]
+    ],
+    "2027-01-01": [],
+    "2027-01-02": [],
+    "2027-01-03": [
+     [
+      "09:30",
+      "19:00"
+     ]
+    ]
+   },
+   "note": "Page: 連日 午前10時～午後8時 (※一部、営業時間が異なる売場). 地下1階 スナックパーク: 10:00-22:00 (LO 21:30) and keeps other hours on special days: 12-30 normal (excluded from the 9:30 open), 12-31 10:00-18:00, 01-03 9:30-20:00. 年末年始: 12月30日(水) 地下1階・1階 9:30-20:00; 12月31日(木) 地下1階・1階 9:30-18:00; 1月1日(金・祝)、2日(土) 全館休業; 1月3日(日) 地下1階 9:30-19:00. Hours may change. The スナックパーク band matches the floor-guide entries whose \"category\" is スナックパーク in data/umeda-buildings.json (the field there is category, not area). The mall-level dates are for the B1 food hall; スナックパーク differs on those days as above (12-30 10:00-22:00, 12-31 10:00-18:00, 01-03 09:30-20:00)."
+  }
+ ]
+}
