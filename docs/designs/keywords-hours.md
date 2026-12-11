@@ -330,7 +330,7 @@ matchRows: keyword tier first     paintRows: 「關鍵字：…」 + badge(openS
                                   paintCard: badge + chips; setInterval 60 s → badge text only (closeCard clears it)
 ```
 
-File shape: `{ note, attribution, shops: [{ name, tier, kw: { zh: [], ja: [] }, kw_url, kw_seen, at: [source…] }], hours: { <source>: { week: [7 × [[open, close]…]] (Sunday first, "26:00" past midnight), dates: { "YYYY-MM-DD": [[…]] }, irregular, url, seen } }, malls: [{ id, name, url, seen, match: { zone } | { url }, bands: [{ name, week, area | sources | rest }], dates, note }] }`.
+File shape: `{ note, attribution, shops: [{ name, tier, kw: { zh: [], ja: [] }, kw_url, kw_seen, at: [source…] }], hours: { <source>: { week: [7 × [[open, close]…]] (Sunday first, "26:00" past midnight), dates: { "YYYY-MM-DD": [[…]] or null (the source says that day differs but gives no hours: no badge that day) }, irregular, url, seen } }, malls: [{ id, name, url, seen, match: { zone } | { url }, bands: [{ name, week, area | sources | rest }], dates, note }] }`.
 
 Failure per new path: the info file fails to load → no chips, no badges, search as today (`optional()` logs the error; silent to the user, as for the other optional files). A wrong Japan-time computation → wrong badge; covered by the fixed-time `selfCheck` rows. A band source missing from the data → load-time check fails (self-check line). No critical gap.
 

@@ -623,12 +623,13 @@ function mallBand(malls, e) {
   const b = m.bands.find(b => b.area ? b.area === e.area : b.category && b.category === e.category) ?? m.bands.find(b => b.sources?.includes(e.source)) ?? m.bands.find(b => b.rest);
   return b ? { week: b.week, dates: { ...m.dates, ...b.dates }, mall: true } : null;
 }
-// The badge for shop s at a Date, or null: its own hours (keyed by source), else its mall's. also: the guide entries an OpenStreetMap shop stands in for. After use_until the hours are too old to show.
+// The badge for shop s at a Date, or null: its own hours (keyed by source), else its mall's. also: the guide entries an OpenStreetMap shop stands in for. After use_until the hours are too old to show,
+// and a date set to null (the source says that day differs but gives no hours) shows none that day.
 function badgeOf(info, s, also, date) {
   const now = jstNow(date);
   if (!info || now.day > info.use_until) return null;
   const h = [s, ...also].map(e => info.hours[e.source]).find(Boolean) ?? [s, ...also].map(e => mallBand(info.malls, e)).find(Boolean);
-  return h ? openState(h, now) : null;
+  return h && h.dates?.[now.day] !== null ? openState(h, now) : null;
 }
 const badgeAt = s => badgeOf(world.info, s, world.alsoOf[s.source] ?? [], ui.now ?? new Date());
 const badgeEl = (b, shop) => el('span', { className: `state ${b.open ? 'on' : 'off'}`, textContent: b.text, shop });  // shop: read by paintStates
@@ -1104,7 +1105,9 @@ function selfCheck() {
     && openState({ ...mallH, mall: false, irregular: true }, at('2026-12-21T12:00:00+09:00')).text === '營業中・到 21:00（不定休）'
     && openState({ week: Array(7).fill([['00:00', '24:00']]) }, at('2026-12-21T23:59:00+09:00')).text === '24 小時營業'
     && openState({ week: [[['00:00', '24:00']], [['00:00', '24:00']], [['00:00', '22:00']], [], [], [], []] }, at('2026-12-21T12:00:00+09:00')).text === '營業中・到 22:00'
-    && openState({ week: Array(7).fill([['10:00', '24:00']]) }, at('2026-12-21T23:00:00+09:00')).text === '營業中・到 00:00', 'mall badges end with （商場） and keep the mall override day; a 不定休 shop ends with （不定休）; the next opening tomorrow; a close at midnight followed by a 00:00 opening runs on, and with no close in a week is 24 小時營業');
+    && openState({ week: Array(7).fill([['10:00', '24:00']]) }, at('2026-12-21T23:00:00+09:00')).text === '營業中・到 00:00'
+    && !badgeOf({ use_until: '2027-03-31', hours: {}, malls: [{ prefix: 'https://w/', dates: { '2026-12-31': null }, bands: [{ rest: true, week: Array(7).fill([['10:00', '21:00']]) }] }] }, { source: 'https://w/2' }, [], new Date('2026-12-31T12:00:00+09:00'))
+    && badgeOf({ use_until: '2027-03-31', hours: {}, malls: [{ prefix: 'https://w/', dates: { '2026-12-31': null }, bands: [{ rest: true, week: Array(7).fill([['10:00', '21:00']]) }] }] }, { source: 'https://w/2' }, [], new Date('2026-12-30T12:00:00+09:00'))?.text === '營業中・到 21:00（商場）', 'mall badges end with （商場） and keep the mall override day; a 不定休 shop ends with （不定休）; the next opening tomorrow; a close at midnight followed by a 00:00 opening runs on, and with no close in a week is 24 小時營業; a date set to null shows no badge that day only');
   // Value: protects=which mall entries get which band; fails_when=area loses to a shop list, a listed shop gets the rest band, an ATM or another mall's entry gets one, or a floor-guide heading is not read; why_new=new; seam=none; no_claim=the mall's real per-shop hours
   const malls = [{ prefix: 'https://w/', bands: [{ name: 'a', area: 'NOMOKA', week: [] }, { name: 's', sources: ['https://w/1'], week: [] }, { name: 'r', rest: true, week: [] }] }, { guide_url: 'U', bands: [{ name: 'c', category: 'スナックパーク', week: [] }, { name: 'u', rest: true, week: [] }] }];
   const band = e => { const m = mallBand(malls, e); return m && malls.flatMap(x => x.bands).find(b => b.week === m.week).name; };
@@ -2384,7 +2387,7 @@ function begin(data, zones, anchors, buildings, outlines, info) {
   //   or a chip label; fails_when=a source is mistyped, a keyword shop has no place, a day is missing or written the wrong way round; why_new=the shop-info file is new; seam=none; no_claim=that the hours are right on the day
   if (world.info) {
     const all = new Set([...data.shops, ...world.street, ...Object.values(world.zoneShops).flat()].map(s => s.source)), time = /^([01]\d|2\d|3[0-5]):[0-5]\d$/;
-    const okDays = days => days.every(d => d.every(([a, b]) => time.test(a) && time.test(b) && toMin(a) < toMin(b))), okWeek = h => h.week?.length === 7 && okDays([...h.week, ...Object.values(h.dates ?? {})]);
+    const okDays = days => days.every(d => d.every(([a, b]) => time.test(a) && time.test(b) && toMin(a) < toMin(b))), okWeek = h => h.week?.length === 7 && okDays([...h.week, ...Object.values(h.dates ?? {}).filter(d => d !== null)]);
     const banned = new Set([...Object.values(KIND_ZH), ...CHIPS.map(c => c.label)]), date = /^\d{4}-\d\d-\d\d$/;
     check(world.info.shops.every(s => s.at.every(k => all.has(k)) && world.places.some(p => p.shop && kwOf(p.shop) === s) && s.kw.zh.length && s.kw_url && date.test(s.kw_seen) && [...s.kw.zh, ...s.kw.ja].every(w => !banned.has(w)))
       && Object.entries(world.info.hours).every(([k, h]) => all.has(k) && okWeek(h) && h.url && date.test(h.seen))

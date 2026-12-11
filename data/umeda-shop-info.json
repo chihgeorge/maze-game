@@ -8311,8 +8311,10 @@
      "rest": true
     }
    ],
-   "dates": {},
-   "note": "Page: 12月は休まず営業いたします。12月31日は営業終了時間が早まります (no time given, so 12-31 is not in dates). Nothing stated for January. 一部の店舗では早朝営業、短縮営業; hours may change or shops close without notice. The グルメガイド lists 90 shops over 3 pages; the 15 tagged [NOMOKA] are left out of the グルメ・カフェ sources (NOMOKA band covers them). All 75 sources are in our whity-b1 data."
+   "dates": {
+    "2026-12-31": null
+   },
+   "note": "Page: 12月は休まず営業いたします。12月31日は営業終了時間が早まります (no time given, so 12-31 is null in dates: no badge that day). Nothing stated for January. 一部の店舗では早朝営業、短縮営業; hours may change or shops close without notice. The グルメガイド lists 90 shops over 3 pages; the 15 tagged [NOMOKA] are left out of the グルメ・カフェ sources (NOMOKA band covers them). All 75 sources are in our whity-b1 data."
   },
   {
    "id": "diamor",
