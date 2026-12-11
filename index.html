@@ -600,7 +600,10 @@ const daySpans = (h, day, dow) => (h.dates?.[day] ?? h.week[dow]).map(([a, b]) =
 function openState(h, now) {
   const tail = h.mall ? '（商場）' : h.irregular ? '（不定休）' : '', today = daySpans(h, now.day, now.dow);
   const late = daySpans(h, dayAfter(now.day, -1), (now.dow + 6) % 7).find(([, b]) => now.min + 1440 < b);
-  const until = late ? late[1] - 1440 : today.find(([a, b]) => a <= now.min && now.min < b)?.[1];
+  let until = late ? late[1] - 1440 : today.find(([a, b]) => a <= now.min && now.min < b)?.[1];
+  // A close at midnight with the next day opening at 00:00 is no close: follow it, and a week without one is 24 小時營業.
+  for (let n = 1; until !== undefined && until === 1440 * n && n <= 7; n++) { const first = daySpans(h, dayAfter(now.day, n), (now.dow + n) % 7)[0]; if (first?.[0] === 0) until = 1440 * n + first[1]; }
+  if (until !== undefined && until > 1440 * 7) return { open: true, text: `24 小時營業${tail}` };
   if (until !== undefined) return { open: true, text: `營業中・到 ${clockOf(until)}${tail}` };
   const next = today.find(([a]) => a > now.min);
   if (next) return { open: false, text: `${today.some(([, b]) => b <= now.min) ? '休息中' : '已打烊'}・${clockOf(next[0])} 開${tail}` };
@@ -627,7 +630,14 @@ function badgeOf(info, s, also, date) {
   return h ? openState(h, now) : null;
 }
 const badgeAt = s => badgeOf(world.info, s, world.alsoOf[s.source] ?? [], ui.now ?? new Date());
-const badgeEl = b => el('span', { className: `state ${b.open ? 'on' : 'off'}`, textContent: b.text });
+const badgeEl = (b, shop) => el('span', { className: `state ${b.open ? 'on' : 'off'}`, textContent: b.text, shop });  // shop: read by paintStates
+// Every open-now badge on the page (search rows and the card), changed in place: run each minute, so a list or card left open stays right and a focused row keeps its focus.
+function paintStates(root = document) {
+  for (const e of root.querySelectorAll('.state')) {
+    const b = e.shop && badgeAt(e.shop);
+    if (!b) e.remove(); else { e.className = `state ${b.open ? 'on' : 'off'}`; e.textContent = b.text; }
+  }
+}
 // The keyword set of shop s (its own source, or a guide entry it stands in for), or undefined.
 const kwOf = s => world.info && [s, ...world.alsoOf[s.source] ?? []].map(e => world.info.kw[e.source]).find(Boolean);
 
@@ -1089,7 +1099,10 @@ function selfCheck() {
     'badge on a closed weekday (open from the night before until 02:00), on an override date, and with the next opening two days ahead');
   const mallH = mallBand([{ prefix: 'https://w/', dates: { '2027-01-01': [['10:00', '18:00']] }, bands: [{ area: 'NOMOKA', week: wk([['11:00', '23:00']]) }, { sources: ['https://w/1'], week: Array(7).fill([['10:00', '22:00']]) }, { rest: true, week: Array(7).fill([['10:00', '21:00']]) }] }], { source: 'https://w/2', kind: 'clothes' });
   check(openState(mallH, at('2026-12-21T22:00:00+09:00')).text === '已打烊・明天 10:00（商場）' && openState(mallH, at('2027-01-01T17:00:00+09:00')).text === '營業中・到 18:00（商場）'
-    && openState({ ...mallH, mall: false, irregular: true }, at('2026-12-21T12:00:00+09:00')).text === '營業中・到 21:00（不定休）', 'mall badges end with （商場） and keep the mall override day; a 不定休 shop ends with （不定休）; the next opening tomorrow');
+    && openState({ ...mallH, mall: false, irregular: true }, at('2026-12-21T12:00:00+09:00')).text === '營業中・到 21:00（不定休）'
+    && openState({ week: Array(7).fill([['00:00', '24:00']]) }, at('2026-12-21T23:59:00+09:00')).text === '24 小時營業'
+    && openState({ week: [[['00:00', '24:00']], [['00:00', '24:00']], [['00:00', '22:00']], [], [], [], []] }, at('2026-12-21T12:00:00+09:00')).text === '營業中・到 22:00'
+    && openState({ week: Array(7).fill([['10:00', '24:00']]) }, at('2026-12-21T23:00:00+09:00')).text === '營業中・到 00:00', 'mall badges end with （商場） and keep the mall override day; a 不定休 shop ends with （不定休）; the next opening tomorrow; a close at midnight followed by a 00:00 opening runs on, and with no close in a week is 24 小時營業');
   // Value: protects=which mall entries get which band; fails_when=area loses to a shop list, a listed shop gets the rest band, an ATM or another mall's entry gets one, or a floor-guide heading is not read; why_new=new; seam=none; no_claim=the mall's real per-shop hours
   const malls = [{ prefix: 'https://w/', bands: [{ name: 'a', area: 'NOMOKA', week: [] }, { name: 's', sources: ['https://w/1'], week: [] }, { name: 'r', rest: true, week: [] }] }, { guide_url: 'U', bands: [{ name: 'c', category: 'スナックパーク', week: [] }, { name: 'u', rest: true, week: [] }] }];
   const band = e => { const m = mallBand(malls, e); return m && malls.flatMap(x => x.bands).find(b => b.week === m.week).name; };
@@ -1645,7 +1658,7 @@ function paintRows(box, list, chip, text, onPick) {
     const pic = el('canvas', { width: 64, height: 64 });
     pic.getContext('2d').drawImage(tokenImage(placeStyle(p)), 0, 0, 64, 64);
     const row = el('button', { type: 'button' }, pic, el('span', { textContent: p.label })), open = p.type === 'shop' && badgeAt(p.shop), kw = kwHit(p, t);
-    if (open) row.append(badgeEl(open));  // picking a row plans the route at once, so the row says open or closed first
+    if (open) row.append(badgeEl(open, p.shop));  // picking a row plans the route at once, so the row says open or closed first
     if (p.cat || p.aka?.[0]) row.append(el('span', { className: 'cat', textContent: p.cat || p.aka[0] }));
     if (p.type !== 'shop' && p.type !== 'toilet') row.append(el('span', { className: `floor f${p.floor}`, textContent: floorName(p.floor) }));
     if (kw || p.note) row.append(el('span', { className: 'why', textContent: [kw && `關鍵字：${kw}`, p.note].filter(Boolean).join('・') }));
@@ -1793,6 +1806,14 @@ function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('pl
   if (focus) $('q').focus(); }
 // For the console: plans a route from the start place to every place, both switches off, and counts the outcomes.
 // The line must stay the same when a change is not meant to touch routes. The page is put back as it was.
+// Value: protects=success criterion 3, typing any stored keyword lists every place of that shop among the 30 rows shown; fails_when=a keyword is too common, or matchRows drops the keyword tier;
+//   why_new=new data; seam=none; no_claim=keyword quality. Run by tools/page_check.mjs, not on each load (eng review E6). Returns "shop:keyword" for each keyword that misses a place.
+function keywordsLost() {
+  if (!world.info) return [];
+  const placesOf = new Map();
+  for (const p of world.places) if (p.shop && p.kw) { const k = kwOf(p.shop); placesOf.set(k, [...placesOf.get(k) ?? [], p]); }
+  return world.info.shops.flatMap(s => [...s.kw.zh, ...s.kw.ja].filter(w => { const rows = matchRows(world.places, null, w).rows; return !(placesOf.get(s) ?? []).every(p => rows.includes(p)); }).map(w => `${s.name}:${w}`));
+}
 function tally() {
   const keep = { from: ui.from, to: ui.to, layout: ui.layout, map: { ...map }, note: $('planNote').textContent, on: ['noStairs', 'stepFree'].map(id => $(id).checked) }, n = { ok: 0, same: 0, none: 0, error: 0 };
   $('noStairs').checked = $('stepFree').checked = false;
@@ -1898,7 +1919,7 @@ function roamFrom() {
 
 // The shop card: a shop tapped on the home map or in free walking. It shows what the phone already holds (name, kind, floor), so it works with
 // no network; only the Google Maps link needs one. One card for both screens: setLayout moves it to the top of the shown panel.
-let cardFrom = null, cardFollow = false, cardTimer = 0;  // cardFrom: what had focus before the card opened, ✕ and Esc hand focus back to it; cardFollow: the card's pan turned map.follow off; cardTimer: the minute update of the card's open-now badge
+let cardFrom = null, cardFollow = false;  // cardFrom: what had focus before the card opened, ✕ and Esc hand focus back to it; cardFollow: the card's pan turned map.follow off
 const shopToken = shop => { const pic = el('canvas', { width: 64, height: 64 }); pic.getContext('2d').drawImage(tokenImage(styleOf(shop)), 0, 0, 64, 64); return pic; };
 const shopPlace = shop => world.places.find(q => q.shop === shop);
 const shopZone = shop => shop.source && Object.keys(world.zoneShops ?? {}).find(z => world.zoneShops[z].some(x => x.source === shop.source));  // the building floor whose list holds the shop, if any (the lists hold copies, so match by source)
@@ -1923,12 +1944,11 @@ function closeCard(back) {
 }
 function paintCard() {
   const box = $('card'), s = ui.card;
-  clearInterval(cardTimer); cardTimer = 0;
   box.hidden = !s; box.replaceChildren(); if (!s) return;
   const place = shopPlace(s), kind = kindZh(s), zone = shopZone(s);
   const x = el('button', { type: 'button', className: 'x', textContent: '✕', ariaLabel: '關閉店家卡' }); x.addEventListener('click', () => { closeCard(true); render(); });
   const open = badgeAt(s), kw = kwOf(s);
-  const sub = el('p', { className: 'sub' }, el('span', { className: `floor f${s.floor}`, textContent: floorName(s.floor) }), ...(open ? [Object.assign(badgeEl(open), { id: 'cardOpen' })] : []),
+  const sub = el('p', { className: 'sub' }, el('span', { className: `floor f${s.floor}`, textContent: floorName(s.floor) }), ...(open ? [Object.assign(badgeEl(open, s), { id: 'cardOpen' })] : []),
     ...[kind, zone && world.zoneName[zone]].filter(Boolean).map(t => el('span', { textContent: t })));
   const acts = el('div', { className: 'acts' }), maps = el('a', { id: 'cardMaps', target: '_blank', rel: 'noopener', role: 'link' });
   if (place) { const go = el('button', { type: 'button', className: 'main', textContent: '帶我去' }); go.addEventListener('click', () => goShop(s)); acts.append(go); }
@@ -1937,14 +1957,6 @@ function paintCard() {
     ...(kw ? [el('p', { className: 'kws' }, ...[...kw.kw.zh.slice(0, 3), ...kw.kw.ja.slice(0, 2)].map(w => el('span', { textContent: w })))] : []),
     ...(place ? [] : [el('p', { className: 'note', textContent: s.street ? '是路邊的店，不在已收錄的建物或地下通道裡，還沒有路線。' : '還沒有到這家店的路線。' })]), acts);
   paintMapsLink();
-  if (open) cardTimer = setInterval(paintCardOpen, 60000);
-}
-// The card's open-now badge, changed in place each minute so a focused card keeps its focus.
-function paintCardOpen() {
-  const e = $('cardOpen'), open = ui.card && badgeAt(ui.card);
-  if (!e) return;
-  if (!open) { e.remove(); return; }
-  e.className = `state ${open.open ? 'on' : 'off'}`; e.textContent = open.text;
 }
 // The Google Maps link, changed in place so a focused card keeps its focus. With no network it is greyed and has no address, so no menu can open it either.
 function paintMapsLink() {
@@ -2376,20 +2388,19 @@ function begin(data, zones, anchors, buildings, outlines, info) {
       && Object.entries(world.info.hours).every(([k, h]) => all.has(k) && okWeek(h) && h.url && date.test(h.seen))
       && world.info.malls.every(m => (m.prefix || m.guide_url) && m.bands.every(b => okWeek(b) && (b.sources ?? []).every(k => all.has(k)))) && date.test(world.info.use_until),
       'every shop-info record names a shop in the data, every keyword shop has a search row, keywords are not kind words, and hours are well formed');
-    // Value: protects=success criterion 3, typing any stored keyword lists every place of that shop among the 30 rows shown; fails_when=a keyword is too common, or matchRows drops the keyword tier; why_new=new data; seam=none; no_claim=keyword quality
+    // Every keyword through matchRows takes about 300 ms on a desktop, too long for each phone load: tools/page_check.mjs runs it, through keywordsLost() below.
     const kwPlaces = new Map();
     for (const p of world.places) if (p.shop && p.kw) { const k = kwOf(p.shop); kwPlaces.set(k, [...kwPlaces.get(k) ?? [], p]); }
-    const lost = world.info.shops.flatMap(s => [...s.kw.zh, ...s.kw.ja].filter(w => { const rows = matchRows(world.places, null, w).rows; return !(kwPlaces.get(s) ?? []).every(p => rows.includes(p)); }).map(w => `${s.name}:${w}`));
-    check(!lost.length, `every keyword lists all places of its shop among the rows shown (${lost.slice(0, 5).join(', ')})`);
-    // Value: protects=a shop row says open or closed before the pick (picking plans the route at once), and a keyword row says which keyword matched; fails_when=paintRows drops the badge or the 關鍵字 line;
+    // Value: protects=a shop row says open or closed before the pick (picking plans the route at once), the minute update keeps it right, and a keyword row says which keyword matched; fails_when=paintRows drops the badge or the 關鍵字 line, or paintStates skips row badges;
     //   why_new=new row parts; seam=none; no_claim=the badge on a real phone clock (ui.now fixes it here)
     const nowWas = ui.now; ui.now = new Date('2026-12-21T12:00:00+09:00');
     const banded = world.places.find(p => p.type === 'shop' && p.shop.guide && badgeAt(p.shop)), kwShop = world.info.shops.find(s => kwPlaces.get(s)), rowBox = el('div'), kwBox = el('div');
     if (banded) paintRows(rowBox, [banded], null, banded.label, () => {});
     if (kwShop) paintRows(kwBox, world.places, null, kwShop.kw.zh[0], () => {});
-    ui.now = nowWas;
-    check(!!banded && /^營業中・到 \d\d:\d\d（商場）$/.test(rowBox.querySelector('.state.on')?.textContent ?? '') && (!kwShop || [...kwBox.querySelectorAll('.why')].some(w => w.textContent.startsWith(`關鍵字：${kwShop.kw.zh[0]}`))),
-      `a mall shop row shows its open-now badge, and a keyword row shows 關鍵字 (${banded?.label}: ${rowBox.textContent})`);
+    const openText = rowBox.querySelector('.state.on')?.textContent ?? '';
+    ui.now = new Date('2026-12-21T04:00:00+09:00'); paintStates(rowBox); ui.now = nowWas;  // a list left open: the minute update turns the row's badge to closed
+    check(!!banded && /^營業中・到 \d\d:\d\d（商場）$/.test(openText) && /^已打烊・/.test(rowBox.querySelector('.state.off')?.textContent ?? '') && (!kwShop || [...kwBox.querySelectorAll('.why')].some(w => w.textContent.startsWith(`關鍵字：${kwShop.kw.zh[0]}`))),
+      `a mall shop row shows its open-now badge and the minute update changes it, and a keyword row shows 關鍵字 (${banded?.label}: ${rowBox.textContent})`);
   }
   ui.from = world.starts.find(p => p.name === START_NAME) ?? world.starts[0];
   ui.to = null;  // a first visit opens on the map round the start, with no route: the newcomer picks where to go
@@ -2810,17 +2821,17 @@ function begin(data, zones, anchors, buildings, outlines, info) {
       ui.card = street; paintCard(); const note = cardEl.querySelector('.note')?.textContent, noGo = !cardEl.querySelector('button.main'); ui.card = null; paintCard();
       check(note === '是路邊的店，不在已收錄的建物或地下通道裡，還沒有路線。' && noGo, `a street shop's card (${street.name.ja}) says it has no route yet and offers no 帶我去 (note ${note}, no button ${noGo})`);
     }
-    // Value: protects=a shop with hours shows its open-now badge right after the floor badge and its keyword chips (3 Chinese, 2 Japanese at most); the minute update changes the badge in place, and closing
-    //   the card stops it; fails_when=paintCard drops the badge or chips, paintCardOpen rebuilds the card (focus is lost), or closeCard leaves the timer running; why_new=the card is new to hours; seam=none;
-    //   no_claim=a real minute passing (paintCardOpen is called by hand), a shop with chips and no hours
+    // Value: protects=a shop with hours shows its open-now badge right after the floor badge and its keyword chips (3 Chinese, 2 Japanese at most); the minute update changes the badge in place;
+    //   fails_when=paintCard drops the badge or chips, or paintStates rebuilds the card (focus is lost) or misses the card's badge; why_new=the card is new to hours; seam=none;
+    //   no_claim=a real minute passing (paintStates is called by hand), a shop with chips and no hours
     const timed = world.info && [...world.data.shops, ...world.street].find(x => badgeAt(x));
     if (timed) {
       const nowWas = ui.now; ui.now = new Date('2026-12-21T12:00:00+09:00'); openCard(timed);
-      const badge = $('cardOpen'), afterFloor = badge?.previousElementSibling?.classList.contains('floor'), chips = cardEl.querySelectorAll('.kws span').length, kw = kwOf(timed), ticking = cardTimer !== 0;
-      ui.now = new Date('2026-12-21T04:00:00+09:00'); paintCardOpen(); const same = $('cardOpen') === badge, moved = badge?.textContent !== '' && badge?.className.startsWith('state');
+      const badge = $('cardOpen'), afterFloor = badge?.previousElementSibling?.classList.contains('floor'), chips = cardEl.querySelectorAll('.kws span').length, kw = kwOf(timed), before = badge?.textContent;
+      ui.now = new Date('2026-12-21T04:00:00+09:00'); paintStates(); const same = $('cardOpen') === badge, moved = badge?.textContent !== before && badge?.className.startsWith('state');
       closeCard(); ui.now = nowWas; Object.assign(map, mapAt);
-      check(!!badge && afterFloor && chips === (kw ? Math.min(3, kw.kw.zh.length) + Math.min(2, kw.kw.ja.length) : 0) && ticking && same && moved && cardTimer === 0,
-        `a shop with hours shows its badge after the floor badge and its keyword chips; the minute update keeps the badge node, and closing stops it (${timed.name.ja}: badge ${!!badge}, chips ${chips}, same ${same}, stopped ${cardTimer === 0})`);
+      check(!!badge && afterFloor && chips === (kw ? Math.min(3, kw.kw.zh.length) + Math.min(2, kw.kw.ja.length) : 0) && same && moved,
+        `a shop with hours shows its badge after the floor badge and its keyword chips; the minute update changes it and keeps its node (${timed.name.ja}: badge ${!!badge}, chips ${chips}, same ${same}, changed ${moved})`);
     }
     // Value: protects=the Google Maps link: a shop with coordinates searches its encoded name at its own point at street zoom, one without lat and lon asks api=1 for "<name> 梅田"; fails_when=mapsLink
     //   drops the encoding, the @lat,lon,19z point or 梅田, or takes a shop missing lon as one with coordinates; why_new=the home check compares the link with mapsLink itself; seam=none; no_claim=what Google finds
@@ -3003,6 +3014,7 @@ function credit(extra = '') {
 }
 
 selfCheck();
+setInterval(paintStates, 60000);  // open-now badges on rows and the card follow the clock
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(err => console.error(err));  // offline copy; needs https or localhost
 const firstClass = document.body.className;  // the layout the HTML opens in, read before the data arrives and setLayout sets one
 const readData = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
