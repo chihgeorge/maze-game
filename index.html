@@ -35,6 +35,16 @@
   .floor.f-1 { background: var(--b1); } .floor.f-2 { background: var(--b2); } .floor.f0 { background: var(--g0); } .floor.f1 { background: #7a5a9e; }
   .none { background: var(--error); padding: 12px; border-radius: 12px; }
   .note { font-size: 13px; color: var(--small); margin: 6px 0; }
+  #card { position: relative; border: 1.5px solid var(--line); border-radius: 16px; background: var(--card); padding: 10px 52px 10px 10px; margin: 4px 0 8px; }
+  #card .head { display: flex; align-items: center; gap: 10px; }
+  #card canvas { width: 40px; height: 40px; flex: none; }
+  #card h2 { font-size: 18px; margin: 0; overflow-wrap: anywhere; }
+  #card .sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; color: var(--small); margin: 2px 0 0; }
+  #card .x { position: absolute; top: 4px; right: 4px; width: 44px; padding: 0; }
+  #card .acts { display: flex; gap: 8px; margin: 10px -42px 0 0; }
+  #card .acts > * { flex: 1; }
+  #card a { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1.5px solid var(--line); border-radius: 24px; padding: 6px 14px; font-weight: 700; color: inherit; text-decoration: none; white-space: nowrap; }
+  #card a[aria-disabled="true"] { opacity: .5; }
   ol { padding-left: 24px; } li { margin-bottom: 8px; }
   #stage { position: relative; }
   #view { width: 100%; height: 38vh; height: 38dvh; min-height: 220px; display: block; background: #f8f6ef; touch-action: pan-y; cursor: grab; border-radius: 14px; }
@@ -101,7 +111,7 @@
 <body class="full">  <!-- the home screen's layout from the first paint: no jump when the data arrives, and 重試 on a failed load shows in it too -->
 <h1>梅田地下街導航（原型）</h1>
 <div id="stage">
-  <canvas id="view" role="img" aria-label="地圖和走廊畫面：路線另有文字說明"></canvas>
+  <canvas id="view" tabindex="-1" role="img" aria-label="地圖和走廊畫面：路線另有文字說明"></canvas>  <!-- tabindex -1: closing the shop card can hand focus back to the map -->
   <div id="fps" hidden></div>
   <button type="button" id="viewMode">俯視</button>
   <div id="floors" role="group" aria-label="地圖顯示的樓層" hidden></div>
@@ -117,6 +127,7 @@
 <div id="live" class="sr" aria-live="polite"></div>
 
 <section id="planUi" aria-label="找路">
+  <div id="card" role="group" aria-label="地圖上選到的店" hidden></div>  <!-- moves to the top of the shown panel (setLayout) -->
   <p id="here"><span class="floor" id="hereFloor"></span><span id="hereText"></span><button type="button" id="hereFind" hidden>定位我</button></p>
   <p id="planNote" class="note"></p>
   <label class="ask" for="q">你想去哪？</label>
@@ -1138,9 +1149,9 @@ function tokenImage([color, icon]) {
 // ---- State. The page is painted from these objects; no decision reads a value back from the page. ----
 const FLOOR_H = 4, HALF = 3, NEAR = 0.4, SEE = 90, TOP_NEAR = 45, SPEED = 7, SIGN_M = 3, LOOK_MAX = Math.PI / 3;
 const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, steps: [], marked: 0, speed: 7 };
-const ui = { layout: 'plan', view: 'top', chip: null, text: '', fromText: '', from: null, to: null, route: 'none', panel: null, lastSpoken: '', parts: [] };
+const ui = { layout: 'plan', view: 'top', chip: null, text: '', fromText: '', from: null, to: null, route: 'none', panel: null, lastSpoken: '', parts: [], card: null };  // card: the shop tapped on either flat map, shown on the shop card
 const world = { street: [], edges: [], roamEdges: [], marks: [], outlines: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), fronts: { of: new Map(), on: new Map() } };
-const roam = { at: null, zone: null, ang: 0, note: '', exits: [], put: null, shop: null, arrows: [], scrub: null, held: false };  // arrows: where the floor arrows were last drawn; scrub: a drag forward in progress; held: stopped between two nodes, the route kept  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
+const roam = { at: null, zone: null, ang: 0, note: '', exits: [], put: null, arrows: [], scrub: null, held: false };  // arrows: where the floor arrows were last drawn; scrub: a drag forward in progress; held: stopped between two nodes, the route kept  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
 // The flat map of free walking. pin: the player chose the floor, so it no longer follows the walker. follow: the centre follows the walker.
 const map = { cx: 0, cy: 0, span: HOME_SPAN, floor: -1, follow: true, pin: false, fix: null, heading: null };  // fix: the last position { x, y, acc }; heading: compass degrees
 const mapOn = () => ui.layout !== 'walk' && ui.view === 'top';  // the home screen and free walking show the flat map; the walk view is first person or seen from above
@@ -1440,8 +1451,8 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
   ctx.setLineDash([]); ctx.globalAlpha = 1;
   const scene = mapScene(W, H), dot = (p, r, fill, line) => { ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fillStyle = fill; ctx.fill(); if (line) { ctx.lineWidth = 2.5; ctx.strokeStyle = line; ctx.stroke(); } };
   // A shop is the icon of what it sells. Where shops crowd, one whose icon would cover an icon already drawn stays a dot.
-  // The shop picked in free walking comes first, at any zoom; the home destination wears its icon on the pin below.
-  const picked = !home && roam.shop?.floor === map.floor ? { ...toScreen(map, W, H, roam.shop.draw), shop: roam.shop } : null, pinned = home && ui.to?.at ? ui.to.shop : null;
+  // The shop on the shop card comes first, at any zoom; the home destination wears its icon on the pin below (a card on that same shop leaves it to the pin).
+  const pinned = home && ui.to?.at ? ui.to.shop : null, picked = ui.card && ui.card !== pinned && ui.card.floor === map.floor ? { ...toScreen(map, W, H, ui.card.draw), shop: ui.card } : null;
   const goal = home ? placePoint(ui.to) : null, pinTop = ui.to?.shop ? 38 : 28;  // how far the pin stands over its point
   // Names, by zoom: stations and buildings always; exits under 400 m across; shops of the shown floor under 160 m, and the Chinese word for their kind under 110 m.
   const me = centre ? toScreen(map, W, H, centre) : null, taken = me ? [{ x: me.x - 14, y: me.y - 14, w: 28, h: 28 }] : [], later = [];
@@ -1639,7 +1650,9 @@ function setLayout(layout) {
   if (layout !== ui.layout) {
     ui.view = layout === 'walk' ? 'first' : 'top';  // each screen opens in its own view: the walk in first person (O120), the home screen and free walking on the map
     gpsPress++; if ($('planNote').textContent === GPS_WAIT) $('planNote').textContent = '';  // a 定位我 reading on its way is dropped, and its waiting note with it
+    closeCard();
   }
+  if (layout === 'plan') $('here').before($('card')); else if (layout === 'roam') $('roamNow').before($('card'));  // the card sits at the top of the shown panel
   ui.layout = layout;
   document.body.classList.toggle('walk', layout !== 'plan'); document.body.classList.toggle('roam', layout === 'roam'); document.body.classList.toggle('full', layout !== 'walk');
   $('planUi').hidden = layout !== 'plan'; $('walkUi').hidden = layout !== 'walk'; $('roamUi').hidden = layout !== 'roam';
@@ -1664,7 +1677,7 @@ function routeFor(w, from, to, ban = []) {
 }
 // Works out the route from the chosen start, destination and switches, and shows it from 0 metres in the plan layout.
 function plan(count) {  // count: tally() only counts outcomes, so no fit, paint or scroll
-  leave();
+  leave(); if (!count) closeCard();  // a new start, destination or switch: the card's shop is no longer what the screen is about
   const ban = $('stepFree').checked ? STEP_FREE_BAN : $('noStairs').checked ? ['stairs'] : [];
   const steps = !ui.from || !ui.to ? null : ui.from.node === ui.to.node ? [] : routeFor(world, ui.from.node, ui.to.node, ban);
   ui.parts = routeParts(steps ?? []);
@@ -1684,8 +1697,8 @@ function fitRoute([W, H] = viewSize()) {
   const m = fitMap(map, W, H, routeRuns().flat(), ROUTE_MIN_M, Math.min(80, Math.min(W, H) / 4));  // 80 px clears the buttons; a turned phone's short map (under 320 px) keeps half of it for the route instead of ~1 px (rv17 adversarial-native#1)
   Object.assign(map, m, { fit: { cx: m.cx, cy: m.cy, span: m.span } });
 }
-// The home panel changed height (late text under the route) while the map still shows the fit: fit again, so no end of the route sits under the panel. A map the player moved stays put.
-function refitPanel() { const f = map.fit; if (!f || ui.layout !== 'plan' || ui.route !== 'ok' || !mapOn() || map.follow || map.cx !== f.cx || map.cy !== f.cy || map.span !== f.span) return false; fitRoute(); render(); return true; }
+// The home panel changed height (late text under the route) while the map still shows the fit: fit again, so no end of the route sits under the panel. A map the player moved stays put. An open shop card stays put too: the player is looking at the shop.
+function refitPanel() { const f = map.fit; if (!f || ui.card || ui.layout !== 'plan' || ui.route !== 'ok' || !mapOn() || map.follow || map.cx !== f.cx || map.cy !== f.cy || map.span !== f.span) return false; fitRoute(); render(); return true; }
 function pickTo(p) { ui.to = p; ui.chip = null; ui.text = $('q').value = p.label; plan(); }
 let fromPicks = 0;  // counts starts picked from the list: picking the same start again keeps ui.from the same object, so findMe cannot tell by identity alone
 function pickFrom(p) { fromPicks++; ui.from = p; ui.fromText = $('fromQ').value = p.label; plan(); }
@@ -1796,6 +1809,60 @@ function roamFrom() {
   ui.fromText = $('fromQ').value = ui.from.label;
 }
 
+// The shop card: a shop tapped on the home map or in free walking. It shows what the phone already holds (name, kind, floor), so it works with
+// no network; only the Google Maps link needs one. One card for both screens: setLayout moves it to the top of the shown panel.
+let cardFrom = null, cardFollow = false;  // cardFrom: what had focus before the card opened, ✕ and Esc hand focus back to it; cardFollow: the card's pan turned map.follow off
+const shopToken = shop => { const pic = el('canvas', { width: 64, height: 64 }); pic.getContext('2d').drawImage(tokenImage(styleOf(shop)), 0, 0, 64, 64); return pic; };
+const shopPlace = shop => world.places.find(q => q.shop === shop);
+const shopZone = shop => shop.source && Object.keys(world.zoneShops ?? {}).find(z => world.zoneShops[z].some(x => x.source === shop.source));  // the building floor whose list holds the shop, if any (the lists hold copies, so match by source)
+// The search is centred on the shop's own point at street zoom, so a chain with many Umeda branches lists the nearest one first (name + 梅田 listed 9 FamilyMarts;
+// name + coordinates in api=1's query found nothing, 2026-12-10). shortcut: this /search/<text>/@lat,lon,zoom form is the one Google redirects api=1 to, not the documented one; if it stops working, fall back to api=1 with the name only.
+const mapsLink = shop => Number.isFinite(shop.lat) && Number.isFinite(shop.lon) ? `https://www.google.com/maps/search/${encodeURIComponent(shop.name.ja)}/@${shop.lat},${shop.lon},19z`
+  : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name.ja} 梅田`)}`;
+// 帶我去: the shop becomes the destination and the home screen draws the route. In free walking the route starts where the walker stands.
+function goShop(shop) { const p = shopPlace(shop); if (!p) return; if (ui.layout === 'roam') roamFrom(); pickTo(p); }  // pickTo plans, and plan closes the card
+function openCard(shop) {
+  if (!ui.card) cardFrom = document.activeElement;
+  ui.card = shop; paintCard(); $('card').querySelector('h2').focus({ preventScroll: true }); $(ui.layout === 'plan' ? 'planUi' : 'roamUi').scrollTop = 0;
+  keepCardInView();
+}
+// back: the player closed it (✕, Esc): focus goes back where it was, if it is still on screen, else to the map. Other closes leave focus alone.
+function closeCard(back) {
+  if (!ui.card) return;
+  const inCard = $('card').contains(document.activeElement), was = cardFrom;
+  ui.card = cardFrom = null; paintCard();
+  if (cardFollow) map.follow = true; cardFollow = false;  // the map follows the walker again (the home screen's plan() sets its own follow after this)
+  if (back && inCard) (was?.isConnected && was.getClientRects().length && was !== document.body ? was : $('view')).focus({ preventScroll: true });
+}
+function paintCard() {
+  const box = $('card'), s = ui.card;
+  box.hidden = !s; box.replaceChildren(); if (!s) return;
+  const place = shopPlace(s), kind = kindZh(s), zone = shopZone(s);
+  const x = el('button', { type: 'button', className: 'x', textContent: '✕', ariaLabel: '關閉店家卡' }); x.addEventListener('click', () => { closeCard(true); render(); });
+  const sub = el('p', { className: 'sub' }, el('span', { className: `floor f${s.floor}`, textContent: floorName(s.floor) }), ...[kind, zone && world.zoneName[zone]].filter(Boolean).map(t => el('span', { textContent: t })));
+  const acts = el('div', { className: 'acts' }), maps = el('a', { id: 'cardMaps', target: '_blank', rel: 'noopener', role: 'link' });
+  if (place) { const go = el('button', { type: 'button', className: 'main', textContent: '帶我去' }); go.addEventListener('click', () => goShop(s)); acts.append(go); }
+  acts.append(maps);
+  box.append(x, el('div', { className: 'head' }, shopToken(s), el('div', {}, el('h2', { tabIndex: -1, textContent: s.name.ja }), sub)),
+    ...(place ? [] : [el('p', { className: 'note', textContent: s.street ? '是路邊的店，不在已收錄的建物或地下通道裡，還沒有路線。' : '還沒有到這家店的路線。' })]), acts);
+  paintMapsLink();
+}
+// The Google Maps link, changed in place so a focused card keeps its focus. With no network it is greyed and has no address, so no menu can open it either.
+function paintMapsLink() {
+  const a = $('cardMaps'), on = navigator.onLine;
+  if (!a || !ui.card) return;
+  a.textContent = on ? 'Google 地圖 ↗' : 'Google 地圖・沒網路';
+  if (on) { a.href = mapsLink(ui.card); a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+}
+// The card made the panel taller: if the shop's ring is now under the panel (or the top line), the map moves so it shows above it.
+function keepCardInView() {
+  const s = ui.card;
+  if (!s || s.floor !== map.floor || !mapOn()) return;
+  const v = $('view').getBoundingClientRect(), [W, H] = viewSize(), free = Math.min(H, sheet().getBoundingClientRect().top - v.top), top = $('hud').getBoundingClientRect().bottom - v.top;
+  const y = toScreen(map, W, H, s.draw).y, pad = SHOP_D;
+  if (y < top + pad || y > free - pad) { cardFollow ||= map.follow; panBy(0, (y > free - pad ? free - 2 * pad : top + 2 * pad) - y); }  // only as far as needed, so the walker or start more likely stays in sight  // panBy turns map.follow off, so the next render keeps the move; closeCard turns it back on
+}
+
 function paintRoam() {
   const held = roam.held && !walk.playing, moving = walk.playing || held, node = roam.at ? world.nodeById[roam.at] : null, floor = node ? node.height_order : zoneFloor(roam.zone);
   const row = (text, onClick, ...kids) => { const b = el('button', { type: 'button' }, ...kids, el('span', { textContent: text })); b.addEventListener('click', onClick); return b; };
@@ -1811,12 +1878,8 @@ function paintRoam() {
   if (held) { const back = walk.pts[walk.marked].node.id; now.append(row('繼續往前走', roamResume), row('回到上一個點（不是走回去的）', () => roamPut(back, null, ''))); }
   if (moving) return;
   const say1 = (text, box = info) => box.append(el('p', { className: 'note', textContent: text }));
-  const token = shop => { const pic = el('canvas', { width: 64, height: 64 }); pic.getContext('2d').drawImage(tokenImage(styleOf(shop)), 0, 0, 64, 64); return pic; };
-  const toShop = shop => { const p = world.places.find(q => q.shop === shop); roamFrom(); if (p) pickTo(p); };
   if (roam.note) say1(roam.note, now);
   if (roam.put) now.append(row('直接移到這裡', () => roamPut(roam.put, null, '不是走過去的：這兩段之間怎麼走還沒有收錄。')));
-  if (roam.shop?.street) say1(`${roam.shop.name.ja}（${floorName(roam.shop.floor)}）是路邊的店，不在已收錄的建物或地下通道裡，還沒有路線。`, now);
-  else if (roam.shop) { const b = row(`${roam.shop.name.ja}・從這裡找路過去`, () => toShop(roam.shop), token(roam.shop), el('span', { className: `floor f${roam.shop.floor}`, textContent: floorName(roam.shop.floor) })); now.append(b); }
   const canPlan = !!hereAsStart();
   $('roamPlan').disabled = !canPlan;
   if (up) {
@@ -1840,7 +1903,7 @@ function paintRoam() {
   $('roamLinksHead').hidden = !links.children.length;
   if (!node || up) {
     if (!node && !links.children.length) now.append(el('p', { className: 'none', textContent: '這一區沒有已知的連接。' }));
-    for (const shop of inZone) near.append(el('p', { className: 'line' }, token(shop), el('span', { textContent: shop.name.ja }), el('span', { className: 'cat', textContent: kindZh(shop) })));
+    for (const shop of inZone) near.append(el('p', { className: 'line' }, shopToken(shop), el('span', { textContent: shop.name.ja }), el('span', { className: 'cat', textContent: kindZh(shop) })));
     const fromGuide = inZone.filter(s => s.url || s.guide).length, from = !fromGuide ? ' OpenStreetMap' : fromGuide === inZone.length ? '官方的店舖指南' : ' OpenStreetMap 和官方的店舖指南';  // url: a building's floor guide; guide: a mall's shop guide
     if (inZone.length) near.append(el('p', { className: 'note', textContent: `店的名單來自${from}，可能不全，也可能已經換店。` }));
     return;
@@ -1849,7 +1912,7 @@ function paintRoam() {
   if (ways) $('roamExits').textContent = `這裡有 ${ways.map(x => x.name.ja).join('、')}，往上是地面。`;
   const all = nearby(world.data.shops, world.N[roam.at], NEAR_M);
   for (const { shop, m } of all.slice(0, 12)) {
-    const b = row(shop.name.ja, () => toShop(shop), token(shop));
+    const b = row(shop.name.ja, () => goShop(shop), shopToken(shop));
     b.append(el('span', { className: 'cat', textContent: kindZh(shop) }), el('span', { className: `floor f${shop.floor}`, textContent: floorName(shop.floor) }), el('span', { className: 'why', textContent: `約 ${m} 公尺${shop.floor === floor ? '' : '・不同樓層'}${shop.osmFloor === undefined ? '' : '・樓層為推測'}` }));
     near.append(b);
   }
@@ -1860,14 +1923,14 @@ const faceWay = () => { if (roam.at) roam.ang = roamExits()[0]?.ang ?? roam.ang;
 function roamStart(id) {  // id: a corridor node, or a zone
   const node = world.N[id] ? id : world.roamAnchors?.zone_nodes[id]?.[0] ?? null;
   leave(); walk.playing = false; setRoute(null);
-  Object.assign(roam, { at: node, zone: node ? null : id, note: '', put: null, shop: null, scrub: null, held: false });
+  Object.assign(roam, { at: node, zone: node ? null : id, note: '', put: null, scrub: null, held: false }); closeCard();
   Object.assign(map, { follow: true, pin: false });
   faceWay();
   setLayout('roam');
 }
 function roamGo(x) {
   if (roam.scrub) return;  // a finger is dragging the walker forward: the buttons and keys wait
-  Object.assign(roam, { ang: x.ang, note: '', put: null, shop: null });
+  Object.assign(roam, { ang: x.ang, note: '', put: null }); closeCard();
   setRoute(x.steps);
   walkTo(walk.total);
   paintRoam();
@@ -1948,7 +2011,7 @@ function scrubTo(px) {
     const exit = scrubExit(roam.exits, roam.ang + walk.look);
     roam.scrub = { exit, ang: roam.ang, look: walk.look };
     if (!exit) { roam.note = '前面沒有路，請先轉向。'; paintRoam(); return say(roam.note); }
-    Object.assign(roam, { ang: exit.ang, note: '', put: null, shop: null });
+    Object.assign(roam, { ang: exit.ang, note: '', put: null }); closeCard();
     setRoute(exit.steps);
   }
   if (roam.scrub.exit) { jumpTo(scrubMetres(px, walk.total)); render(); }
@@ -1971,22 +2034,25 @@ function mapTap(x, y, W, H) {
   if (roam.held) return;  // stopped between two nodes: the panel has the two ways on
   const scene = mapScene(W, H), move = tapMove(pickTarget({ x, y }, scene.marks, scene.shops, scene.segs), scene, roam.at, to => findRoute(world.roamEdges, roam.at, to));
   if (!move) return;
-  Object.assign(roam, { put: null, shop: null });
+  roam.put = null; if (move.type !== 'shop') closeCard();  // another shop swaps the card in place
   if (move.type === 'walk') {
     roam.note = ''; setRoute(move.steps);
     walk.speed = Math.max(SPEED, walk.total / 6);  // a long walk is shown in at most 6 seconds
     map.follow = true; walkTo(walk.total);
     return paintRoam();
   }
-  if (move.type === 'shop') roam.shop = move.shop;
+  if (move.type === 'shop') openCard(move.shop);
   if (move.type === 'put') { roam.put = move.node; roam.note = roam.at ? '從這裡沿通道走不到那裡。' : `你在 ${world.zoneName[roam.zone]}，這一層沒有通道資料，請用下面的連接離開。`; }
-  paintRoam(); render();
+  paintRoam(); if (move.type === 'shop') keepCardInView();  // after paintRoam: the panel has its new height
+  render();
   if (move.type === 'panel') { if ($('roamUi').dataset.h === 'low') setPanel('half'); $('roamLinksHead').scrollIntoView({ block: 'nearest' }); $('roamLinks').querySelector('button')?.focus(); }
   else say(move.type === 'shop' ? move.shop.name.ja : roam.note);
 }
-// A tap on the home screen's map: you are at the nearest corridor node of the shown floor, and the route starts there.
+// A tap on the home screen's map: a shop opens its card; elsewhere you are at the nearest corridor node of the shown floor, and the route starts there.
 function planTap(x, y, W, H) {
-  const segs = mapScene(W, H).segs, hit = pickOnEdges({ x, y }, segs, EDGE_PX);
+  const scene = mapScene(W, H), shop = nearestPt({ x, y }, scene.shops, SHOP_PX);  // a shop's icon first (shown under 160 m across): it opens the shop card
+  if (shop) { openCard(scene.shops[shop.i].shop); return render(); }
+  const segs = scene.segs, hit = pickOnEdges({ x, y }, segs, EDGE_PX);
   if (!hit) return gpsSay('那裡沒有收錄的通道。請點在灰色的通道線上。');
   const e = segs[hit.i].edge, id = hit.f < 0.5 ? e.from : e.to;  // the end of the line nearer the tap
   startAt(id, `出發地改成你點的位置（${floorName(Math.round(world.N[id].h / FLOOR_H))}）。`);  // a stair line's far end is on another floor
@@ -2014,7 +2080,7 @@ function panBy(dx, dy) { const [W, H] = viewSize(), k = mapScale(map, W, H); Obj
 function roamPut(node, zone, note) {  // the walker now stands on a node, or in a zone that has no corridors
   if (roam.scrub) return;
   setRoute(null);
-  Object.assign(roam, { at: node, zone, note, put: null, shop: null, held: false });
+  Object.assign(roam, { at: node, zone, note, put: null, held: false }); closeCard();
   faceWay();
   paintRoam(); render();
   say(`你在 ${roamWhere()}`);
@@ -2215,6 +2281,7 @@ function begin(data, zones, anchors, buildings, outlines) {
   typed($('q'), v => { ui.text = v; if (ui.to && v !== ui.to.label) { ui.to = null; plan(); } });
   typed($('fromQ'), v => { ui.fromText = v; if (ui.from && v !== ui.from.label) { ui.from = null; plan(); } });
   for (const id of ['noStairs', 'stepFree']) $(id).addEventListener('change', () => plan());  // not plan itself: its event would read as tally's count
+  for (const ev of ['online', 'offline']) addEventListener(ev, paintMapsLink);  // the card's Google Maps link follows the network
   $('start').addEventListener('click', () => { setLayout('walk'); if (!calm()) walkTo(walk.total); });
   $('change').addEventListener('click', () => toPlan(true));
   $('roam').addEventListener('click', () => roamStart(ui.from.at?.node ?? ui.from.node));
@@ -2233,13 +2300,14 @@ function begin(data, zones, anchors, buildings, outlines) {
   // Arrow keys in free walking: up takes the straightest way, left and right the best way on that side, down turns back.
   const KEY = { ArrowUp: t => Math.abs(t) < 60, ArrowDown: t => Math.abs(t) > 150, ArrowLeft: t => t <= -30 && t >= -150, ArrowRight: t => t >= 30 && t <= 150 };
   addEventListener('keydown', e => {
-    if (ui.layout === 'walk' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.target.closest?.('#planUi')) return;  // Ctrl, Cmd and Alt shortcuts stay with the browser; keys pressed in the home panel stay with the panel
+    if (e.key === 'Escape' && ui.card && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) { e.preventDefault(); closeCard(true); return render(); }  // Esc closes the shop card, from the card or the map
+    if (ui.layout === 'walk' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.target.closest?.('#planUi, #card')) return;  // Ctrl, Cmd and Alt shortcuts stay with the browser; keys pressed in the home panel stay with the panel
     const act = mapOn() && mapKey(e.key, e.shiftKey);
     if (act) {
       e.preventDefault();
       if (act.zoom) return zoomBy(act.zoom);
       const [W, H] = viewSize(), step = Math.min(W, H) / 4;
-      panBy(act.pan[0] * step, act.pan[1] * step); return render();
+      cardFollow = false; panBy(act.pan[0] * step, act.pan[1] * step); return render();  // the player's own pan: closing the card keeps it
     }
     if (ui.layout !== 'roam' || walk.playing || roam.scrub || roam.held || e.shiftKey || !KEY[e.key]) return;
     const x = roam.exits.find(x => KEY[e.key](x.turn));
@@ -2275,7 +2343,7 @@ function begin(data, zones, anchors, buildings, outlines) {
     const [W, H] = viewSize();
     if (a.type === 'tap') return viewTap(a.x, a.y, W, H);
     if (a.type === 'zoom') Object.assign(map, zoomAt(map, W, H, world.box, a, a.factor));
-    if (a.type === 'zoom' || a.type === 'pan') { panBy(a.dx, a.dy); soon(); }
+    if (a.type === 'zoom' || a.type === 'pan') { cardFollow = false; panBy(a.dx, a.dy); soon(); }  // the player's own pan: closing the card keeps it
   };
   const view = $('view');
   let touch = IDLE;
@@ -2538,14 +2606,14 @@ function begin(data, zones, anchors, buildings, outlines) {
       ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
       Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); plan(); $('planUi').scrollTop = 0;
       // extended: a shop tapped in free walking keeps its icon and word on a map too wide to draw shops
-      const keepRoam = { ...roam }; $('roam').click(); roam.shop = dest.shop; paintRoam();
+      const keepRoam = { ...roam }; $('roam').click(); ui.card = dest.shop; paintCard(); paintRoam(); const inRoam = $('roamUi').contains($('card')) && !$('card').hidden && $('card').textContent.includes(dest.shop.name.ja);  // extended: the card moves into the free-walking panel
       Object.assign(map, { floor: dest.shop.floor, cx: dest.shop.draw.x, cy: dest.shop.draw.y, span: 300, follow: false, pin: true }); const walked = words();
       const tapped = walked.pics === 1 && walked.includes(kindZh(dest.shop));
       // Value: protects=the shop tapped in free walking is drawn once at shop zoom (one icon at its point, no dot), where other shops are drawn too; fails_when=sight stops leaving picked out of scene.shops (a second copy is drawn), or held stops keeping its room (the tapped shop loses its icon); why_new=the tapped check above uses span 300, where no other shop is drawn; seam=none; no_claim=the ring's size, the kind word's spot, that it is first in sight
       const pickView = marks(), pickOnce = pickView.icons === 1 && pickView.dots === 0;
       map.floor = world.floors.find(f => f !== dest.shop.floor); const away = words().pics;  // extended: the tapped shop is not drawn on another floor
       const zone = Object.keys(world.zoneShops).find(z => world.zoneShops[z].length);
-      Object.assign(roam, { shop: null, at: null, zone });
+      ui.card = null; paintCard(); Object.assign(roam, { at: null, zone });
       // Value: protects=the note under a zone's shop lines names where the list came from: OpenStreetMap, the official guide, or both; fails_when=paintRoam stops counting url or guide shops as guide shops, or names one source for a mixed list;
       //   why_new=no check read this note; seam=none; no_claim=the real lists (three made-up shops stand in for a zone's list), the note on a 1F or 2F corridor, that the guide page still lists the shop
       if (zone) {
@@ -2554,8 +2622,89 @@ function begin(data, zones, anchors, buildings, outlines) {
         check(said[0] === '店的名單來自 OpenStreetMap，可能不全，也可能已經換店。' && said[1] === '店的名單來自官方的店舖指南，可能不全，也可能已經換店。' && said[2] === '店的名單來自 OpenStreetMap 和官方的店舖指南，可能不全，也可能已經換店。' && said[3] === undefined, `the note under a zone's shops names their source, and a zone with no shop has no note (${said.join(' / ')})`);
       }
       plan(); Object.assign(roam, keepRoam); Object.assign(map, mapAt); $('planUi').scrollTop = 0;
-      check(ui.route === 'pick' && shown && read && arrived && tapped && away === 0 && pinOnce && pickOnce, `the picked shop ${dest.label} shows its icon and 「${kindZh(dest.shop)}」 on the home map, and its name on the top line; at the end the arrival panel names it and closes; tapped in free walking it keeps its icon and word; at shop zoom each is drawn once and no name or tag covers the pin head (icons ${bare.pics}/${said.pics}, word ${said.includes(kindZh(dest.shop))}, top line ${read}, free walking ${tapped} with ${walked.pics} icon, icons on another floor ${away}; pin at shop zoom ${pinView.icons} icons ${pinView.dots} dots, on head ${pinView.boxes.filter(b => b.x < head.x + head.w && head.x < b.x + b.w && b.y < head.y + head.h && head.y < b.y + b.h).map(b => b.t).join('/')}; tapped at shop zoom ${pickView.icons} icons ${pickView.dots} dots)`);
+      check(ui.route === 'pick' && shown && read && arrived && tapped && inRoam && away === 0 && pinOnce && pickOnce, `the picked shop ${dest.label} shows its icon and 「${kindZh(dest.shop)}」 on the home map, and its name on the top line; at the end the arrival panel names it and closes; tapped in free walking it keeps its icon and word; at shop zoom each is drawn once and no name or tag covers the pin head (icons ${bare.pics}/${said.pics}, word ${said.includes(kindZh(dest.shop))}, top line ${read}, free walking ${tapped} with ${walked.pics} icon, icons on another floor ${away}; pin at shop zoom ${pinView.icons} icons ${pinView.dots} dots, on head ${pinView.boxes.filter(b => b.x < head.x + head.w && head.x < b.x + b.w && b.y < head.y + head.h && head.y < b.y + b.h).map(b => b.t).join('/')}; tapped at shop zoom ${pickView.icons} icons ${pickView.dots} dots)`);
     }
+  }
+  // Value: protects=a shop tapped on the home map opens its card (name, kind word, 帶我去, a Google Maps link that has no address offline), ✕ closes it, a corridor tap away from the shops
+  //   still moves the start and closes an open card, and 帶我去 makes the shop the destination and closes the card; fails_when=planTap stops testing shops before corridors, paintCard or
+  //   paintMapsLink breaks, goShop stops planning, or plan stops closing the card; why_new=no check tapped a shop on the home map; seam=none;
+  //   no_claim=real touches on a phone (planTap gets the shop's screen point), the shop Google finds, a weak connection that still reports online
+  {
+    const [W, H] = viewSize(), mid = { x: W / 2, y: H / 2 }, cardEl = $('card'), fromWas = ui.from, textWas = [ui.text, ui.fromText, $('q').value, $('fromQ').value];
+    const onShop = s => Object.assign(map, { floor: s.floor, cx: s.draw.x, cy: s.draw.y, span: SHOP_SPAN / 2, follow: false, pin: true });  // the shop at the middle of the map
+    const shop = world.data.shops.find(s => { if (!shopPlace(s)) return false; onShop(s); const sc = mapScene(W, H), n = nearestPt(mid, sc.shops, SHOP_PX); return n && sc.shops[n.i].shop === s; });
+    if (!shop) Object.assign(map, mapAt);  // the search moved the map
+    if (shop) {
+      planTap(mid.x, mid.y, W, H);
+      const a = $('cardMaps'), kind = kindZh(shop);
+      const opened = ui.card === shop && !cardEl.hidden && cardEl.textContent.includes(shop.name.ja) && (!kind || cardEl.textContent.includes(kind)) && !!cardEl.querySelector('button.main')
+        && document.activeElement === cardEl.querySelector('h2') && ui.from === fromWas;
+      const online = !navigator.onLine || (a.getAttribute('href') === mapsLink(shop) && !a.hasAttribute('aria-disabled'));
+      let offline = false;
+      Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => false });
+      try { paintMapsLink(); offline = !a.hasAttribute('href') && a.getAttribute('aria-disabled') === 'true' && a.textContent === 'Google 地圖・沒網路'; } finally { delete navigator.onLine; paintMapsLink(); }
+      cardEl.querySelector('.x').click(); const closed = !ui.card && cardEl.hidden;
+      onShop(shop); planTap(mid.x, mid.y, W, H);  // open again, then tap a corridor away from every shop
+      const sc = mapScene(W, H), endOf = p => { const hit = pickOnEdges(p, sc.segs, EDGE_PX), e = hit && sc.segs[hit.i].edge; return e && (hit.f < 0.5 ? e.from : e.to); };
+      const off = sc.segs.map(g => ({ x: (g.a.x + g.b.x) / 2, y: (g.a.y + g.b.y) / 2 })).find(p => p.x > 0 && p.x < W && p.y > 0 && p.y < H && !onHud(p.x, p.y) && !nearestPt(p, sc.shops, SHOP_PX) && endOf(p) && hereAsStart(endOf(p), null));
+      if (off) planTap(off.x, off.y, W, H);
+      const moved = !off || (ui.from !== fromWas && !ui.card && cardEl.hidden);
+      Object.assign(ui, { from: fromWas, to: null }); plan(); onShop(shop); planTap(mid.x, mid.y, W, H); cardEl.querySelector('button.main')?.click();
+      const went = ui.to?.shop === shop && !ui.card && cardEl.hidden;
+      [ui.text, ui.fromText, $('q').value, $('fromQ').value] = textWas;  // 帶我去 and the corridor tap wrote the boxes
+      Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan(); $('planUi').scrollTop = 0;
+      check(opened && online && offline && closed && moved && went, `a shop tapped on the home map (${shop.name.ja}) opens its card with 帶我去 and a Google Maps link (none offline), ✕ closes it, a corridor tap moves the start, and 帶我去 makes it the destination (opened ${opened}, online ${online}, offline ${offline}, closed ${closed}, moved ${moved}, went ${went})`);
+    }
+  }
+  {
+    const shop = world.data.shops.find(shopPlace), cardEl = $('card'), esc = () => cardEl.querySelector('h2').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    // Value: protects=Esc closes an open shop card and hands focus back to what opened it while that is still on screen, else to the map (#view); fails_when=the keydown listener drops its Escape branch,
+    //   or closeCard stops falling back to #view for an opener that left the page (focus is lost to the body); why_new=the check above closes the card with ✕ only and reads no focus after; seam=none;
+    //   no_claim=a real key press, Esc typed in a search box (left to the box), an opener that is only hidden, what a screen reader says
+    if (shop) {
+      const opener = el('button', { type: 'button', textContent: 't' }); $('here').before(opener); opener.focus(); openCard(shop); esc();
+      const back = !ui.card && cardEl.hidden && document.activeElement === opener;
+      opener.focus(); openCard(shop); opener.remove(); esc(); const toMap = !ui.card && cardEl.hidden && document.activeElement === $('view');
+      Object.assign(map, mapAt); $('planUi').scrollTop = 0;
+      check(back && toMap, `Esc closes the shop card and gives focus back to its opener, or to the map when the opener has left the page (${shop.name.ja}: opener ${back}, map ${toMap})`);
+    }
+    // Value: protects=a shop with no route (a street shop) opens a card with the 路邊的店 note and no 帶我去; fails_when=paintCard offers 帶我去 for a shop with no place (goShop then does nothing), or drops
+    //   or swaps the note; why_new=the home check opens only shops with a place; seam=none; no_claim=the other note, for a non-street shop with no place (not read), and the street shop's Google Maps link
+    // Value: protects=a shop inside a known building floor shows that building floor's name on its card; fails_when=shopZone stops finding the shop (its lists hold copies, so an object
+    //   match finds none); why_new=no check read the card's zone name; seam=none; no_claim=which zone a shop listed on two floors gets
+    const zoned = [...world.data.shops, ...world.street].find(x => shopZone(x));
+    if (zoned) { ui.card = zoned; paintCard(); const sub = cardEl.querySelector('.sub')?.textContent ?? '', name = world.zoneName[shopZone(zoned)]; ui.card = null; paintCard();
+      check(!!name && sub.includes(name), `a shop in a known building floor shows its name on the card (${zoned.name.ja}: ${name}, card ${sub})`); }
+    check(!!zoned, 'some shop belongs to a known building floor, so the card can name it');
+    const street = world.street[0];
+    if (street) {
+      ui.card = street; paintCard(); const note = cardEl.querySelector('.note')?.textContent, noGo = !cardEl.querySelector('button.main'); ui.card = null; paintCard();
+      check(note === '是路邊的店，不在已收錄的建物或地下通道裡，還沒有路線。' && noGo, `a street shop's card (${street.name.ja}) says it has no route yet and offers no 帶我去 (note ${note}, no button ${noGo})`);
+    }
+    // Value: protects=the Google Maps link: a shop with coordinates searches its encoded name at its own point at street zoom, one without lat and lon asks api=1 for "<name> 梅田"; fails_when=mapsLink
+    //   drops the encoding, the @lat,lon,19z point or 梅田, or takes a shop missing lon as one with coordinates; why_new=the home check compares the link with mapsLink itself; seam=none; no_claim=what Google finds
+    const s = { name: { ja: 'A&B 店' } }, fall = 'https://www.google.com/maps/search/?api=1&query=A%26B%20%E5%BA%97%20%E6%A2%85%E7%94%B0', links = [mapsLink(s), mapsLink({ ...s, lat: 34.7, lon: null }), mapsLink({ ...s, lat: 34.7, lon: 135.5 })];
+    check(links[0] === fall && links[1] === fall && links[2] === 'https://www.google.com/maps/search/A%26B%20%E5%BA%97/@34.7,135.5,19z', `the Google Maps link searches the shop's name at its point, or its name and 梅田 without one (${links.join(' / ')})`);
+  }
+  // Value: protects=a shop tapped on the free-walking map opens its card in the free-walking panel, and 帶我去 there goes to the home screen with a route from where the walker stands to that shop;
+  //   fails_when=mapTap stops opening the card for a shop, goShop stops calling roamFrom in free walking (the route keeps the old start), or pickTo stops planning; why_new=the picked-shop check sets
+  //   ui.card by hand and never taps or presses 帶我去 in free walking; seam=none; no_claim=real touches (mapTap gets the shop's screen point), a walker in a zone with no corridors
+  {
+    const cardEl = $('card'), textWas = [ui.text, ui.fromText, $('q').value, $('fromQ').value], keepRoam = { ...roam }; $('roam').click();
+    const [W, H] = viewSize(), mid = { x: W / 2, y: H / 2 }, onShop = s => Object.assign(map, { floor: s.floor, cx: s.draw.x, cy: s.draw.y, span: SHOP_SPAN / 2, follow: false, pin: true });
+    const shop = world.data.shops.find(s => { if (!shopPlace(s)) return false; onShop(s); const sc = mapScene(W, H), pick = pickTarget(mid, sc.marks, sc.shops, sc.segs); return pick?.kind === 'shop' && sc.shops[pick.i].shop === s; });
+    if (shop) {
+      mapTap(mid.x, mid.y, W, H); const inRoam = ui.card === shop && $('roamUi').contains(cardEl) && !cardEl.hidden && !!cardEl.querySelector('button.main');
+      // Value: protects=a free-walking move (here a new start point) closes an open shop card; fails_when=roamStart stops calling closeCard (setLayout keeps the card when the layout stays roam);
+      //   why_new=no check moved the walker with the card open; seam=none; no_claim=roamGo, scrubTo, roamPut and a walking tap, which close it the same way but are not run (they animate or need a drag)
+      roamStart(roam.at ?? roam.zone); const shut = !ui.card && cardEl.hidden;
+      check(shut, `a free-walking move closes the shop card (${shop.name.ja})`);
+      onShop(shop); mapTap(mid.x, mid.y, W, H); cardEl.querySelector('button.main')?.click();
+      const went = ui.layout === 'plan' && ui.to?.shop === shop && ui.from?.label === '你現在的位置' && ['ok', 'same'].includes(ui.route) && !ui.card && cardEl.hidden;
+      check(inRoam && went, `a shop tapped in free walking (${shop.name.ja}) opens its card in that panel, and 帶我去 plans the route from the walker to it on the home screen (card ${inRoam}, went ${went}: layout ${ui.layout}, route ${ui.route}, from ${ui.from?.label})`);
+    }
+    if (ui.layout !== 'plan') setLayout('plan');  // no shop found: still in free walking
+    [ui.text, ui.fromText, $('q').value, $('fromQ').value] = textWas; Object.assign(roam, keepRoam); Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan(); $('planUi').scrollTop = 0;
   }
   // Value: protects=a 定位我 reading moves the home start to the corridor it read, unless the start was set by hand while the reading was on its way; fails_when=findMe drops its ui.from !== from guard, or stops calling startAt on a moved fix; extended: fails_when findMe stops counting list picks (fromPicks), so picking the same start again while the reading is on its way lets the reading move it (rv18 adversarial-native#2); why_new=no check called findMe; the placeFromFix check covers only the decision; seam=none; no_claim=a real GPS fix, the poor/none/outside notes, a change of screen mid-flight
   const geo = navigator.geolocation, fixAt = world.origin && geo && Object.keys(world.N).find(id => world.nodeById[id].height_order === mapAt.floor && world.nodeById[id].piece === undefined);
@@ -2688,7 +2837,7 @@ function begin(data, zones, anchors, buildings, outlines) {
     ['q', 'fromQ'].forEach((id, i) => { $(id).value = boxesAt[i]; }); ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = switchesAt[i]; });
     say('');  // the taps above spoke into the live region; a screen reader must not read them on load
     plan();
-    $('planUi').scrollTop = scrollAt; if (focusAt !== document.activeElement) focusAt?.focus?.();
+    $('planUi').scrollTop = scrollAt; if (focusAt !== document.activeElement) { if (focusAt?.isConnected && focusAt !== document.body) focusAt.focus(); else document.activeElement?.blur?.(); }  // body cannot take focus: blur what a check focused (the card's name)
   }
   // Value: protects=the deferred screen checks hand back the screen they found (the first screen, or what the player set before they ran); fails_when=the finally stops clearing the live region (the taps' words would be read on load), or a check leaks its route, start, view, scroll or map past its own restore and the finally's; why_new=the first-screen check now runs before these checks, so it no longer reads what they leave; seam=none; no_claim=what the canvas draws
   check(ui.layout === uiAt.layout && ui.view === uiAt.view && ui.to === uiAt.to && ui.from === uiAt.from && ui.route === uiAt.route && $('planUi').scrollTop === scrollAt && $('live').textContent === '' && (ui.route === 'ok' || map.span === mapAt.span && map.cx === mapAt.cx && map.cy === mapAt.cy && map.follow === mapAt.follow),

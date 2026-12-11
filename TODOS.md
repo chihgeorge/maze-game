@@ -134,6 +134,17 @@ The owner chose to ship with these open. None fails the load-time check on a pho
 - `tools/deploy.sh` does not run `node tools/zone_reach.js`, so its self-checks (a mistyped `zone_points` id among them) stop a release only when someone runs the tool. True before this branch (low).
 - A `zone_points` entry that is `null` or not an object throws in the load-time check (自我檢查沒過 shows and the later screen checks are skipped) and in `tools/zone_reach.js` (a stack trace, not the message). `pt?.node` and `p?.node` would fix it; the final review was read-only, so it was left (low).
 
+## Left open by the ship review of 2026-12-11 (shop card)
+
+Below the blocking floor; listed in the PR and not fixed there. None fails the load-time check on a phone-size screen today.
+
+- A mouse-wheel zoom while the card is open does not clear `cardFollow`, so closing the card can move the map back to the walker or start. Touch and key pans already keep the player's view. Fix: `cardFollow = false` in the wheel listener (`index.html`, the `view` wheel handler).
+- The screen check that the card names a shop's building floor fails, and the page shows 自我檢查沒過, when the zones, anchors or buildings file does not load. Fix: run it only when `world.zoneShops` has a shop.
+- Turning the phone while the card is open fits the route again and can move the card's shop off screen (`refitPanel` skips while the card is open; the resize handler does not).
+- After 帶我去, focus falls to the page body, because the focused button is removed. The old 自由逛 shop row did the same.
+- A shop name with `/` (2 shops) puts `%2F` into the Google Maps link's path. What Google does with it is not checked; the `@lat,lon` part still centres the map on the shop.
+- Not tried: a real phone's touch, real airplane mode, and whether Google lists the right branch first for every chain (checked by hand for one FamilyMart search, 2026-12-10).
+
 ## Follow-ups to "Shops a visitor can recognise" (2026-12-08)
 
 Left out of that change on purpose. `PLAN.md` section 5 has what was built.
@@ -149,7 +160,7 @@ Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 - No check reads where the destination's kind word is drawn: it moves over the 目的地 tag when the start's tag is under the pin (seen once by hand: セブン-イレブン B1 from Holly's Café). A check needs the text positions and a start close to a shop at every window size. The upper place can also fall under the top line or off the map when the pin is within about 72 px of the top edge (review rv2 red-team#1, worked out from the numbers, not seen).
 - On a short or landscape window the map names few shops or none: icons stay 22 px and a name may not cover an icon (review rv1 adversarial-native#2). The zoom check skips its name clause under 400 px of window height for that reason. The skip reads the window's height, not the map's free height: 19 window sizes from 568x193 to 2000x405 load clean, but a window just over 400 px with a taller panel is not ruled out (review rv2 adversarial-native#3).
 - Shop icons are drawn after the corridor lines and can cover parts of them (review rv1 adversarial-native#3). The route is drawn over the icons since the owner's ruling on review rv4.
-- Shop icons on the home map look tappable, but a tap there still moves the start to the nearest corridor (older behaviour; review rv1 adversarial-native#5).
+- Done 2026-12-11 (shop card): a tap on a shop icon on the home map, or in 自由逛's top-down map, opens the shop card. ~~Shop icons on the home map look tappable, but a tap there still moves the start to the nearest corridor (older behaviour; review rv1 adversarial-native#5).~~
 
 ## Follow-ups to shop fronts in the first-person view (2026-12-09)
 
