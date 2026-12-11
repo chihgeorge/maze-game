@@ -580,7 +580,7 @@ function matchRows(list, chip, text) {
 }
 
 // The first of a place's keywords that contains the normalised text t, or undefined. Latin accents and spaces do not count (pokemon finds Pokémon Center, shakeshack finds Shake Shack); kana marks do.
-const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f\s]/g, '');
+const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f\s]/g, '').normalize('NFC');
 const kwHit = (p, t) => t ? p.kw?.find(k => fold(norm(k)).includes(fold(t))) : undefined;
 
 // ---- Shop keywords and opening hours (data/umeda-shop-info.json, docs/designs/keywords-hours.md). Every time is Japan time.
@@ -1086,7 +1086,7 @@ function selfCheck() {
   //   why_new=keywords are new; seam=none; no_claim=keyword quality, the real lists (begin() checks every stored keyword on them)
   const kws = setLabels([pl('餃子の店', { first: true }), pl('王将', { kw: ['餃子', 'Gyoza'] }), pl('ABC餃子', { first: true })], false);
   check(matchRows(kws, null, '餃子').rows.map(p => p.label).join() === '王将,ABC餃子,餃子の店' && matchRows(kws, null, 'gyoza').rows[0]?.label === '王将' && kwHit(kws[1], norm('ＧＹＯＺＡ')) === 'Gyoza'
-    && kwHit({ kw: ['Pokémon Center'] }, norm('pokemon')) === 'Pokémon Center' && kwHit({ kw: ['Shake Shack'] }, norm('shakeshack')) === 'Shake Shack' && !kwHit({ kw: ['ドトール'] }, norm('トトール'))
+    && kwHit({ kw: ['Pokémon Center'] }, norm('pokemon')) === 'Pokémon Center' && kwHit({ kw: ['Shake Shack'] }, norm('shakeshack')) === 'Shake Shack' && !kwHit({ kw: ['ドトール'] }, norm('トトール')) && !kwHit({ kw: ['ハドソン'] }, norm('ハト')) && kwHit({ kw: ['ドトール'] }, norm('ド')) === 'ドトール'
     && matchRows(kws, null, '店').rows.map(p => p.label).join() === '餃子の店', 'a keyword finds its shop first, in any case or width, with or without Latin accents and spaces (kana marks still count); without a keyword hit the order is unchanged');
   // Value: protects=the open-now badge text in every hours case, in Japan time on a phone set to any zone; fails_when=a break, a close past 24:00, an override date, a closed weekday or the day after is read wrong,
   //   or the phone's own zone or 24:00 is used; why_new=hours are new; seam=none; no_claim=that a shop keeps its published hours on the day
