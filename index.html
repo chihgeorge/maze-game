@@ -581,7 +581,7 @@ function matchRows(list, chip, text) {
 
 // The first of a place's keywords that contains the normalised text t, or undefined. Latin accents and spaces do not count (pokemon finds Pokémon Center, shakeshack finds Shake Shack); kana marks do.
 const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f\s]/g, '').normalize('NFC');
-const kwHit = (p, t) => t ? p.kw?.find(k => fold(norm(k)).includes(fold(t))) : undefined;
+const kwHit = (p, t) => { const f = t && fold(t); return f ? p.kw?.find(k => fold(norm(k)).includes(f)) : undefined; };  // f empty: only accents or spaces, which match nothing
 
 // ---- Shop keywords and opening hours (data/umeda-shop-info.json, docs/designs/keywords-hours.md). Every time is Japan time.
 const JST = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
@@ -594,23 +594,24 @@ function jstNow(date) {
 const toMin = t => { const [h, m] = t.split(':'); return h * 60 + +m; };  // "26:00" is 1560: a close after midnight is written past 24:00
 const clockOf = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 const dayAfter = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
-// One day's opening intervals in minutes: that date's override when the source lists one, else its weekday's.
-const daySpans = (h, day, dow) => (h.dates?.[day] ?? h.week[dow]).map(([a, b]) => [toMin(a), toMin(b)]);
+// One day's opening intervals in minutes: that date's override when the source lists one, else its weekday's. null: the source says that day differs but gives no hours.
+const daySpans = (h, day, dow) => { const d = h.dates?.[day]; return d === null ? null : (d ?? h.week[dow]).map(([a, b]) => [toMin(a), toMin(b)]); };
 // The badge for hours h at Japan time now ({ day, dow, min }): { open, text }. An interval closing past 24:00 belongs to the day it opened.
 // h.mall: the mall's hours, not the shop's own (the mall pages say some shops keep other hours); h.irregular: the source says the shop also closes on days it does not list (不定休).
 function openState(h, now) {
   const tail = h.mall ? '（商場）' : h.irregular ? '（不定休）' : '', today = daySpans(h, now.day, now.dow);
-  const late = daySpans(h, dayAfter(now.day, -1), (now.dow + 6) % 7).find(([, b]) => now.min + 1440 < b);
+  const late = (daySpans(h, dayAfter(now.day, -1), (now.dow + 6) % 7) ?? []).find(([, b]) => now.min + 1440 < b);
   let until = late ? late[1] - 1440 : today.find(([a, b]) => a <= now.min && now.min < b)?.[1];
   // A close at midnight with the next day opening at 00:00 is no close: follow it, and a week without one is 24 小時營業.
-  for (let n = 1; until !== undefined && until === 1440 * n && n <= 7; n++) { const first = daySpans(h, dayAfter(now.day, n), (now.dow + n) % 7)[0]; if (first?.[0] === 0) until = 1440 * n + first[1]; }
+  for (let n = 1; until !== undefined && until === 1440 * n && n <= 7; n++) { const first = daySpans(h, dayAfter(now.day, n), (now.dow + n) % 7)?.[0]; if (first?.[0] === 0) until = 1440 * n + first[1]; }
   if (until !== undefined && until > 1440 * 7) return { open: true, text: `24 小時營業${tail}` };
   if (until !== undefined) return { open: true, text: `營業中・到 ${clockOf(until)}${tail}` };
   const next = today.find(([a]) => a > now.min);
   if (next) return { open: false, text: `${today.some(([, b]) => b <= now.min) ? '休息中' : '已打烊'}・${clockOf(next[0])} 開${tail}` };
   if (!today.length) return { open: false, text: `今天公休${tail}` };
   for (let n = 1; n <= 7; n++) {
-    const first = daySpans(h, dayAfter(now.day, n), (now.dow + n) % 7)[0];
+    const spans = daySpans(h, dayAfter(now.day, n), (now.dow + n) % 7), first = spans?.[0];
+    if (!spans) break;  // a null day: the next opening is not known
     if (first) return { open: false, text: `已打烊・${n === 1 ? '明天' : DOW_ZH[(now.dow + n) % 7]} ${clockOf(first[0])}${tail}` };
   }
   return { open: false, text: `已打烊${tail}` };
@@ -624,11 +625,12 @@ function mallBand(malls, e) {
   return b ? { week: b.week, dates: { ...m.dates, ...b.dates }, mall: true } : null;
 }
 // The badge for shop s at a Date, or null: its own hours (keyed by source), else its mall's. also: the guide entries an OpenStreetMap shop stands in for. After use_until the hours are too old to show,
-// and a date set to null (the source says that day differs but gives no hours) shows none that day.
+// and a date set to null (the source says that day differs but gives no hours) shows none that day. A shop's own hours take its mall's null days unless they list that day.
 function badgeOf(info, s, also, date) {
   const now = jstNow(date);
   if (!info || now.day > info.use_until) return null;
-  const h = [s, ...also].map(e => info.hours[e.source]).find(Boolean) ?? [s, ...also].map(e => mallBand(info.malls, e)).find(Boolean);
+  const es = [s, ...also], own = es.map(e => info.hours[e.source]).find(Boolean), band = es.map(e => mallBand(info.malls, e)).find(Boolean);
+  const h = own ? { ...own, dates: { ...Object.fromEntries(Object.entries(band?.dates ?? {}).filter(([, v]) => v === null)), ...own.dates } } : band;
   return h && h.dates?.[now.day] !== null ? openState(h, now) : null;
 }
 const badgeAt = s => badgeOf(world.info, s, world.alsoOf[s.source] ?? [], ui.now ?? new Date());
@@ -1087,7 +1089,7 @@ function selfCheck() {
   //   why_new=keywords are new; seam=none; no_claim=keyword quality, the real lists (begin() checks every stored keyword on them)
   const kws = setLabels([pl('餃子の店', { first: true }), pl('王将', { kw: ['餃子', 'Gyoza'] }), pl('ABC餃子', { first: true })], false);
   check(matchRows(kws, null, '餃子').rows.map(p => p.label).join() === '王将,ABC餃子,餃子の店' && matchRows(kws, null, 'gyoza').rows[0]?.label === '王将' && kwHit(kws[1], norm('ＧＹＯＺＡ')) === 'Gyoza'
-    && kwHit({ kw: ['Pokémon Center'] }, norm('pokemon')) === 'Pokémon Center' && kwHit({ kw: ['Shake Shack'] }, norm('shakeshack')) === 'Shake Shack' && !kwHit({ kw: ['ドトール'] }, norm('トトール')) && !kwHit({ kw: ['ハドソン'] }, norm('ハト')) && kwHit({ kw: ['ドトール'] }, norm('ド')) === 'ドトール'
+    && kwHit({ kw: ['Pokémon Center'] }, norm('pokemon')) === 'Pokémon Center' && kwHit({ kw: ['Shake Shack'] }, norm('shakeshack')) === 'Shake Shack' && !kwHit({ kw: ['ドトール'] }, norm('トトール')) && !kwHit({ kw: ['ハドソン'] }, norm('ハト')) && kwHit({ kw: ['ドトール'] }, norm('ド')) === 'ドトール' && !kwHit({ kw: ['Pokémon'] }, '́')
     && matchRows(kws, null, '店').rows.map(p => p.label).join() === '餃子の店', 'a keyword finds its shop first, in any case or width, with or without Latin accents and spaces (kana marks still count); without a keyword hit the order is unchanged');
   // Value: protects=the open-now badge text in every hours case, in Japan time on a phone set to any zone; fails_when=a break, a close past 24:00, an override date, a closed weekday or the day after is read wrong,
   //   or the phone's own zone or 24:00 is used; why_new=hours are new; seam=none; no_claim=that a shop keeps its published hours on the day
@@ -1116,6 +1118,12 @@ function selfCheck() {
   const infoT = { use_until: '2027-03-31', hours: { k: shopH }, malls };
   check(badgeOf(infoT, { source: 'x' }, [{ source: 'k' }], new Date('2026-12-21T12:00:00+09:00'))?.text === '營業中・到 14:00' && badgeOf(infoT, { source: 'k' }, [], new Date('2027-04-01T12:00:00+09:00')) === null
     && badgeOf(infoT, { source: 'none' }, [], new Date('2026-12-21T12:00:00+09:00')) === null && badgeOf(null, { source: 'k' }, [], new Date()) === null, 'a shop standing in for a guide entry takes its hours; after use_until, with no hours or with no file there is no badge');
+  // Value: protects=a ホワイティ shop with its own hours on the mall's 12-31 early close; fails_when=own hours ignore the mall's null day, or a null day reads as a normal day for 明天 or the night before; why_new=new; seam=none; no_claim=the real 12-31 hours
+  const nullMall = [{ prefix: 'https://w/', dates: { '2026-12-31': null }, bands: [{ rest: true, week: Array(7).fill([['10:00', '21:00']]) }] }], ownH = { week: Array(7).fill([['11:00', '26:00']]) };
+  const infoN = { use_until: '2027-03-31', hours: { 'https://w/3': ownH, 'https://w/4': { ...ownH, dates: { '2026-12-31': [['11:00', '15:00']] } } }, malls: nullMall };
+  check(badgeOf(infoN, { source: 'https://w/3' }, [], new Date('2026-12-31T12:00:00+09:00')) === null && badgeOf(infoN, { source: 'https://w/4' }, [], new Date('2026-12-31T12:00:00+09:00'))?.text === '營業中・到 15:00'
+    && badgeOf(infoN, { source: 'https://w/2' }, [], new Date('2026-12-30T22:00:00+09:00'))?.text === '已打烊（商場）' && badgeOf(infoN, { source: 'https://w/3' }, [], new Date('2027-01-01T01:00:00+09:00'))?.text === '已打烊・11:00 開'
+    && badgeOf(infoN, { source: 'https://w/3' }, [], new Date('2026-12-30T12:00:00+09:00'))?.text === '營業中・到 02:00', 'own hours take the mall\'s null day unless they list it; after a null day there is no 明天 time and no overnight run from it');
 
   check(playLabel(0, 100, false) === '開始走' && playLabel(40, 100, true) === '停' && playLabel(40, 100, false) === '繼續走' && playLabel(100, 100, false) === '從頭再走', 'the four play labels');
   check(holdAt(40, 317) === 40 && holdAt(316.8, 317) === 317 && holdAt(0, 15) === 0, '停 holds the walker where it is, not at the next node');

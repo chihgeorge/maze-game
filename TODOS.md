@@ -149,9 +149,8 @@ Below the blocking floor; listed in the PR and not fixed there. None fails the l
 
 Below the blocking floor; listed in PR #24 and not fixed there. None fails the load-time check today.
 
-- **Before 2026-12-31:** 16 ホワイティうめだ shops with their own hours ignore the mall's 12-31 early close (`null` in the mall's `dates`), so on that evening they can say 營業中 after the mall closes. Diamor's two FamilyMart records also lack the mall's 12-31 and 01-01 days (they may really stay open). Fix: add `"2026-12-31": null` to those records in `data/umeda-shop-info.json`, or make `badgeOf` also return null when the shop's mall has a null day today.
-- A `null` day counts as a normal day for the 「明天 10:00」 text and the overnight check: on 12-30 evening a ホワイティ shop says 已打烊・明天 10:00（商場）. Fix: say 已打烊 with no time when the next day is `null`.
-- A query of only combining accents folds to an empty string and matches every keyword shop. Fix: `kwHit` returns undefined when `fold(t)` is empty.
+- Fixed 2026-12-11 on the same branch: shops with their own hours now take their mall's `null` days (the 16 ホワイティうめだ shops show no badge on 12-31 unless their record lists that day); after a `null` day the badge says 已打烊 with no 明天 time and no overnight run; a query of only accents matches no keyword.
+- Diamor's two FamilyMart records lack the mall's 12-31 and 01-01 closed days. They may really stay open; settle it from FamilyMart's or Diamor's page, not by copying the mall's days.
 - A badge the minute update removed (a `null` day, or after `use_until`) does not come back until the list or card is painted again.
 - Keyword hits sort before reachable-first and exact-name hits. A generic keyword shared by 3 to 5 shops (藥妝店, うどん, 牛丼) can push a shop whose own name matches past the 30 rows shown. Ranking is the owner's call; the design put keywords first on purpose.
 - Badges can be up to a minute stale: the timer is not aligned to the minute and pauses in a background tab. Fix: also run `paintStates` on `visibilitychange`.
