@@ -159,6 +159,9 @@ Below the blocking floor; listed in PR #24 and not fixed there. None fails the l
 - Lookups by `source` use plain objects without `Object.hasOwn`; no current source collides with a prototype key.
 - Two OpenStreetMap shops with the same name on one floor of one zone: the guide entry (hours, keywords) goes to the first.
 - `tools/page_check.test.mjs` has no test that a lost keyword fails `page_check.mjs`.
+- An OpenStreetMap shop that is not linked to its mall's guide entry gets no mall days. 串かつだるま (node 11716551807, its ホワイティ branch page) shows 營業中 on 12-31 while its guide row shows no badge; its own page lists 01-01 but not 12-31, so which is right is a data question. 牛たん焼き 仙台 辺見 (node 11716551808) may be the same case. Fix in the data from the shop's or mall's page, or match the mall by the hours record's URL.
+- `jstNow` relies on `hourCycle: 'h23'`; an old WebKit without it would read afternoons as 12-hour time (the load-time check catches it). Fix: add `hour12: false`.
+- The hours check (`okDays`) does not require a day's spans to be sorted and not to overlap, which `openState` assumes. Today's data meets both.
 - Shop hours and keywords to check again before the next data refresh: see the data doubts in PR #24.
 
 ## Follow-ups to "Shops a visitor can recognise" (2026-12-08)
