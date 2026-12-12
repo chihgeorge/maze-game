@@ -164,6 +164,9 @@ Below the blocking floor; listed in PR #24 and not fixed there. None fails the l
 - The hours check (`okDays`) does not require a day's spans to be sorted and not to overlap, which `openState` assumes. Today's data meets both.
 - Shop hours and keywords to check again before the next data refresh: see the data doubts in PR #24.
 
+## Left open by the eng review of 2026-12-12 (Chinese shop-name search)
+- Context-aware Simplified matching. A Simplified character that stands for two Traditional ones that both occur in the data (发 for 発 and 髪) matches only itself, even when the rest of the query would tell which one is meant. The visitor types Traditional, where this does not happen. OpenCC's phrase tables (`STPhrases`) could settle it per word; the page matches substrings, so it needs a word step first.
+
 ## Follow-ups to "Shops a visitor can recognise" (2026-12-08)
 
 Left out of that change on purpose. `PLAN.md` section 5 has what was built.
