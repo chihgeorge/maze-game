@@ -625,12 +625,13 @@ function mallBand(malls, e) {
   return b ? { week: b.week, dates: { ...m.dates, ...b.dates }, mall: true } : null;
 }
 // The badge for shop s at a Date, or null: its own hours (keyed by source), else its mall's. also: the guide entries an OpenStreetMap shop stands in for. After use_until the hours are too old to show,
-// and a date set to null (the source says that day differs but gives no hours) shows none that day. A shop's own hours take its mall's null days unless they list that day.
+// and a date set to null (the source says that day differs but gives no hours) shows none that day. A shop's own hours that do not list a day its mall
+// closes or gives no hours for show no badge that day: the shop may close with the mall or stay open (Diamor's FamilyMart), and the badge must not guess.
 function badgeOf(info, s, also, date) {
   const now = jstNow(date);
   if (!info || now.day > info.use_until) return null;
   const es = [s, ...also], own = es.map(e => info.hours[e.source]).find(Boolean), band = es.map(e => mallBand(info.malls, e)).find(Boolean);
-  const h = own ? { ...own, dates: { ...Object.fromEntries(Object.entries(band?.dates ?? {}).filter(([, v]) => v === null)), ...own.dates } } : band;
+  const h = own ? { ...own, dates: { ...Object.fromEntries(Object.entries(band?.dates ?? {}).filter(([, v]) => !v?.length).map(([d]) => [d, null])), ...own.dates } } : band;
   return h && h.dates?.[now.day] !== null ? openState(h, now) : null;
 }
 const badgeAt = s => badgeOf(world.info, s, world.alsoOf[s.source] ?? [], ui.now ?? new Date());
@@ -1119,8 +1120,12 @@ function selfCheck() {
   check(badgeOf(infoT, { source: 'x' }, [{ source: 'k' }], new Date('2026-12-21T12:00:00+09:00'))?.text === '營業中・到 14:00' && badgeOf(infoT, { source: 'k' }, [], new Date('2027-04-01T12:00:00+09:00')) === null
     && badgeOf(infoT, { source: 'none' }, [], new Date('2026-12-21T12:00:00+09:00')) === null && badgeOf(null, { source: 'k' }, [], new Date()) === null, 'a shop standing in for a guide entry takes its hours; after use_until, with no hours or with no file there is no badge');
   // Value: protects=a ホワイティ shop with its own hours on the mall's 12-31 early close; fails_when=own hours ignore the mall's null day, or a null day reads as a normal day for 明天 or the night before; why_new=new; seam=none; no_claim=the real 12-31 hours
-  const nullMall = [{ prefix: 'https://w/', dates: { '2026-12-31': null }, bands: [{ rest: true, week: Array(7).fill([['10:00', '21:00']]) }] }], ownH = { week: Array(7).fill([['11:00', '26:00']]) };
-  const infoN = { use_until: '2027-03-31', hours: { 'https://w/3': ownH, 'https://w/4': { ...ownH, dates: { '2026-12-31': [['11:00', '15:00']] } } }, malls: nullMall };
+  const nullMall = [{ prefix: 'https://w/', dates: { '2026-12-31': null, '2027-01-02': [], '2027-01-03': [['10:00', '18:00']] }, bands: [{ rest: true, week: Array(7).fill([['10:00', '21:00']]) }] }], ownH = { week: Array(7).fill([['11:00', '26:00']]) };
+  const infoN = { use_until: '2027-03-31', hours: { 'https://w/3': ownH, 'https://w/4': { ...ownH, dates: { '2026-12-31': [['11:00', '15:00']] } }, osm: ownH }, malls: nullMall };
+  // Value: protects=an OpenStreetMap shop standing in for a mall entry on the mall's closed day (Diamor ドトール, 12-31); fails_when=own hours say 營業中 on a day the mall is closed, or take the mall's shortened hours; why_new=new; seam=none; no_claim=whether the real shop opens that day
+  check(badgeOf(infoN, { source: 'https://w/3' }, [], new Date('2027-01-02T12:00:00+09:00')) === null && badgeOf(infoN, { source: 'osm' }, [{ source: 'https://w/5' }], new Date('2027-01-02T12:00:00+09:00')) === null
+    && badgeOf(infoN, { source: 'https://w/3' }, [], new Date('2027-01-03T12:00:00+09:00'))?.text === '營業中・到 02:00'
+    && openState({ week: Array(7).fill([['10:00', '24:00']]), dates: { '2026-12-22': null } }, at('2026-12-21T23:00:00+09:00')).text === '營業中・到 00:00', 'own hours show no badge on a day their mall closes and they do not list, keep their own hours on a day the mall only shortens, and a 24:00 close before a null day does not run on');
   check(badgeOf(infoN, { source: 'https://w/3' }, [], new Date('2026-12-31T12:00:00+09:00')) === null && badgeOf(infoN, { source: 'https://w/4' }, [], new Date('2026-12-31T12:00:00+09:00'))?.text === '營業中・到 15:00'
     && badgeOf(infoN, { source: 'https://w/2' }, [], new Date('2026-12-30T22:00:00+09:00'))?.text === '已打烊（商場）' && badgeOf(infoN, { source: 'https://w/3' }, [], new Date('2027-01-01T01:00:00+09:00'))?.text === '已打烊・11:00 開'
     && badgeOf(infoN, { source: 'https://w/3' }, [], new Date('2026-12-30T12:00:00+09:00'))?.text === '營業中・到 02:00', 'own hours take the mall\'s null day unless they list it; after a null day there is no 明天 time and no overnight run from it');
