@@ -303,6 +303,15 @@ issues verified: 4 of 4
 Verification is deterministic: a fix counts when its `applied_text` is in the current design and absent from the round-2 snapshot. It confirms applied edits, never a review verdict; no reviewer was launched past the cap.
 <!-- gstack:office-hours:concerns:end -->
 
+## Research result (2026-12-11 and 12)
+
+- Checked: 47 food brands and 72 retail brands (the brands with two or more places first, then brands known in Taiwan or Hong Kong), and the official sites of 14 Umeda malls and department stores.
+- Stored: 23 brands with an official Chinese name, each with `zh_name_url` and `zh_name_seen` in `data/umeda-shop-info.json`. 8 come from a Taiwan or Hong Kong page in Traditional (美體小舖, 嵐舒, 碧慕絲, 哥倫比亞, 新秀麗, 漢堡王, 亞瑟士, 索尼), 2 from the Japanese brand's own Traditional page (摩洛索夫, 種屋); 13 come from the brand's mainland China site in Simplified (萨莉亚, 迪奥, 路易威登, 古驰, 宝格丽, 蒂芙尼, 飒拉, 乐播诗, 卡帕, 安克, 蝶翠诗, 祖玛珑, 其乐). `CHAR_FORM` lets Traditional typing find the Simplified ones (薩莉亞, 寶格麗, 颯拉).
+- Left out: docomo's 都科摩 and 都客夢 (names of its China subsidiaries, not of the shops), Levi's 李维斯 (only in the page's meta keywords), CASIO's 卡西欧 for the G-Shock store (the parent brand, not in the shop's name).
+- Mall guides: no Umeda mall publishes Chinese shop names of its own. 阪急うめだ本店's Traditional list is machine-translated (ヘラ given as 刮刀, a floor label mistranslated); LUCUA, HEP FIVE, ディアモール and EST list shops in Latin or Japanese only. None is used.
+- Not reached in the time box: about 12 food brands and 15 Japan-only retail chains; most Japan-only chains have no Chinese name. Listed in TODOS.
+- Known gap: 种屋 (Simplified) does not find たねや, because 种 stands for two Traditional characters that both occur in the data; 種屋 does.
+
 ## Eng Review (/plan-eng-review, 2026-12-12)
 
 Target: this design doc, on `claude/chinese-names` at 4837d6f (stacked on `claude/keywords-hours`, PR #24). The owner approved the design on 2026-12-12 and asked for plan, build, research, review, QA and PR without further questions ("Approve, go all the way to the PR"); the reversible engineering choices below were decided under that instruction and are listed for the owner, not asked. The body above already carries them.

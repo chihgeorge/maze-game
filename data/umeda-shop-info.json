@@ -1,5 +1,5 @@
 {
- "note": "Keywords and opening hours of the shops visitors look for most, and mall and store-floor hours. Every record names its official source page and the date it was read. Hours are Japan time; a close after midnight is written past 24:00 and belongs to the day it opened. week lists Sunday first. Not checked on site.",
+ "note": "Keywords and opening hours of the shops visitors look for most, official Chinese names of brands (zh_name, each from the brand's own Chinese-language page), and mall and store-floor hours. Every record names its official source page and the date it was read. Hours are Japan time; a close after midnight is written past 24:00 and belongs to the day it opened. week lists Sunday first. Not checked on site.",
  "attribution": "營業時間與關鍵字取自各店與商場的官方網頁（2026-12 讀取），實際以現場為準",
  "use_until": "2027-03-31",
  "shops": [
@@ -2112,6 +2112,276 @@
    "kw_seen": "2026-12-11",
    "at": [
     "阪神梅田本店 公式フロアガイド B1 とんかつ まい泉"
+   ]
+  },
+  {
+   "name": "THE BODY SHOP",
+   "zh_name": [
+    "美體小舖"
+   ],
+   "zh_name_url": "https://shop.thebodyshop.com.tw/index.php",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 14320699174"
+   ]
+  },
+  {
+   "name": "LUSH",
+   "zh_name": [
+    "嵐舒"
+   ],
+   "zh_name_url": "https://weare.lush.com/zh-tw/press-releases/lush-taiwan-is-back/",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "https://whity.osaka-chikagai.jp/shopguide/163"
+   ]
+  },
+  {
+   "name": "ビームス",
+   "zh_name": [
+    "碧慕絲"
+   ],
+   "zh_name_url": "https://www.beams.tw/",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 7028385412",
+    "OpenStreetMap node 5178187484",
+    "OpenStreetMap node 5634080300"
+   ],
+   "match": [
+    "Beams"
+   ]
+  },
+  {
+   "name": "Columbia",
+   "zh_name": [
+    "哥倫比亞"
+   ],
+   "zh_name_url": "https://www.columbiasportswear.com.tw/v2/official/SalePageCategory/247377",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 5915951815"
+   ]
+  },
+  {
+   "name": "Samsonite",
+   "zh_name": [
+    "新秀麗"
+   ],
+   "zh_name_url": "https://www.samsonite.com.hk/zh/home",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 5200000751"
+   ]
+  },
+  {
+   "name": "バーガーキング",
+   "zh_name": [
+    "漢堡王"
+   ],
+   "zh_name_url": "https://www.burgerking.com.tw/",
+   "zh_name_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 12833518025"
+   ]
+  },
+  {
+   "name": "サイゼリヤ",
+   "zh_name": [
+    "萨莉亚"
+   ],
+   "zh_name_url": "https://www.saizeriya.com.cn/",
+   "zh_name_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5085052121",
+    "OpenStreetMap node 6158655091",
+    "OpenStreetMap node 3889659140",
+    "OpenStreetMap node 6158682598"
+   ]
+  },
+  {
+   "name": "モロゾフ",
+   "zh_name": [
+    "摩洛索夫"
+   ],
+   "zh_name_url": "https://www.morozoff.co.jp/ch/",
+   "zh_name_seen": "2026-12-11",
+   "at": [
+    "阪神梅田本店 公式フロアガイド B1 モロゾフエクラ",
+    "OpenStreetMap node 5785412659",
+    "阪急うめだ本店 公式フロアガイド B1 モロゾフ"
+   ],
+   "match": [
+    "カフェ モロゾフ"
+   ]
+  },
+  {
+   "name": "たねや",
+   "zh_name": [
+    "種屋"
+   ],
+   "zh_name_url": "https://taneya.jp/zhtw/",
+   "zh_name_seen": "2026-12-11",
+   "at": [
+    "OpenStreetMap node 5208153029",
+    "阪神梅田本店 公式フロアガイド B1 たねや",
+    "阪急うめだ本店 公式フロアガイド B1 たねや"
+   ]
+  },
+  {
+   "name": "DIOR",
+   "zh_name": [
+    "迪奥"
+   ],
+   "zh_name_url": "https://www.dior.cn/zh_cn/fashion/exhibitions?page=1",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 14320699194"
+   ]
+  },
+  {
+   "name": "Louis Vuitton",
+   "zh_name": [
+    "路易威登"
+   ],
+   "zh_name_url": "https://www.louisvuitton.cn/zhs-cn/homepage",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 12167701964"
+   ]
+  },
+  {
+   "name": "Gucci",
+   "zh_name": [
+    "古驰"
+   ],
+   "zh_name_url": "https://www.gucci.cn/zh/",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 12167706032",
+    "OpenStreetMap node 6024811135"
+   ]
+  },
+  {
+   "name": "Bvlgari",
+   "zh_name": [
+    "宝格丽"
+   ],
+   "zh_name_url": "https://www.bulgari.cn/zh-cn/page/magazine",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 12167701321"
+   ]
+  },
+  {
+   "name": "TIFFANY&CO.",
+   "zh_name": [
+    "蒂芙尼"
+   ],
+   "zh_name_url": "https://www.tiffany.cn/",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 6024811134"
+   ]
+  },
+  {
+   "name": "Zara",
+   "zh_name": [
+    "飒拉"
+   ],
+   "zh_name_url": "https://www.zara.cn/cn/",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 5121103971",
+    "OpenStreetMap node 12698900319"
+   ]
+  },
+  {
+   "name": "LE SPORTSAC",
+   "zh_name": [
+    "乐播诗"
+   ],
+   "zh_name_url": "https://www.lesportsac.com.cn/about.php",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 14320699178"
+   ]
+  },
+  {
+   "name": "Kappa",
+   "zh_name": [
+    "卡帕"
+   ],
+   "zh_name_url": "http://www.kappa.com.cn/",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 5647703852"
+   ]
+  },
+  {
+   "name": "Anker Store",
+   "zh_name": [
+    "安克"
+   ],
+   "zh_name_url": "https://www.anker.com.cn/posts/57",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "https://whity.osaka-chikagai.jp/shopguide/320"
+   ]
+  },
+  {
+   "name": "DHC",
+   "zh_name": [
+    "蝶翠诗"
+   ],
+   "zh_name_url": "https://www.dhc.net.cn/info/ystk1.jsp",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "https://whity.osaka-chikagai.jp/shopguide/118"
+   ]
+  },
+  {
+   "name": "JO MALONE LONDON",
+   "zh_name": [
+    "祖玛珑"
+   ],
+   "zh_name_url": "https://www.jomalone.com.cn/",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 14320699195"
+   ]
+  },
+  {
+   "name": "Clarks",
+   "zh_name": [
+    "其乐"
+   ],
+   "zh_name_url": "https://www.clarks.com.cn/index.php/Home/Index/search.html",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 5200000755"
+   ]
+  },
+  {
+   "name": "ASICS WALKING",
+   "zh_name": [
+    "亞瑟士"
+   ],
+   "zh_name_url": "https://www.asics.com.tw/v2/Official/BrandStory?lang=zh-TW",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 14091699575"
+   ]
+  },
+  {
+   "name": "ソニーストア",
+   "zh_name": [
+    "索尼"
+   ],
+   "zh_name_url": "https://store.sony.com.tw/channelStore/index",
+   "zh_name_seen": "2026-12-12",
+   "at": [
+    "OpenStreetMap node 5370502688"
    ]
   }
  ],
