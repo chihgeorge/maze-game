@@ -538,6 +538,7 @@ const CHAR_FORM_PAIRS = '㭴樫㳽弥专専业業东東丝糸两両丰豊为為�
 const CHAR_FORM = new Map(Array.from(CHAR_FORM_PAIRS).flatMap((c, i, a) => i % 2 ? [] : [[c, a[i + 1]]]));
 const charForm = s => Array.from(s, c => CHAR_FORM.get(c) ?? c).join('');
 // The form search compares: norm, then charForm. Search only: nameKey (which merges a guide shop into the OpenStreetMap one) stays on norm.
+// Memoised for the stored side only (labels, kind words, aliases, keywords, names: a bounded set); typed text is mapped each time, so the memo does not grow with every query.
 const formMemo = new Map();
 const form = s => formMemo.get(s) ?? (formMemo.set(s, charForm(norm(s))), formMemo.get(s));
 const byName = (a, b) => a.label.localeCompare(b.label, 'ja', { numeric: true });
@@ -581,7 +582,7 @@ const kindZh = shop => Object.hasOwn(KIND_ZH, shop.kind) ? KIND_ZH[shop.kind] : 
 // The text matches the name, the Chinese kind word, another name from ALIASES, a chip's label (「吃的」 lists what the chip lists), one of the shop's keywords (p.kw) or one of its official Chinese names (p.zh).
 // A keyword or Chinese-name hit comes before every other hit; without one the order is the one above.
 function matchRows(list, chip, text) {
-  const t = form(text.trim()), ts = t.replace(/\s+/g, ''), asChip = CHIPS.find(c => form(c.label) === t);  // ts: an alias matches without its spaces (ルクアイーレ finds ルクア イーレ)
+  const t = charForm(norm(text.trim())), ts = t.replace(/\s+/g, ''), asChip = CHIPS.find(c => form(c.label) === t);  // ts: an alias matches without its spaces (ルクアイーレ finds ルクア イーレ)
   const hit = list.filter(p => (!chip || chip.test(p)) && (!t || form(p.label).includes(t) || (p.cat && form(p.cat).includes(t)) || p.aka?.some(a => form(a).replace(/\s+/g, '').includes(ts)) || asChip?.test(p) || !!kwHit(p, t) || !!zhHit(p, t)))
     .sort((a, b) => (!!(kwHit(b, t) || zhHit(b, t)) - !!(kwHit(a, t) || zhHit(a, t))) || (b.first - a.first) || ((b.type === 'zone') - (a.type === 'zone')) || (!!(a.shop?.guide || a.shop?.url) - !!(b.shop?.guide || b.shop?.url)) || byName(a, b));  // shop rows of a zone carry its name in their label: the zone first, so typing a mall or building still shows it; guide rows after OSM rows
   return { rows: hit.slice(0, MAX_ROWS), more: Math.max(0, hit.length - MAX_ROWS) };
@@ -1690,7 +1691,7 @@ function paintHud(cam) {
 function paintRows(box, list, chip, text, onPick) {
   box.textContent = '';
   if (!chip && !text.trim()) return;
-  const { rows, more } = matchRows(list, chip, text), t = form(text.trim());
+  const { rows, more } = matchRows(list, chip, text), t = charForm(norm(text.trim()));
   for (const p of rows) {
     const pic = el('canvas', { width: 64, height: 64 });
     pic.getContext('2d').drawImage(tokenImage(placeStyle(p)), 0, 0, 64, 64);
@@ -1848,7 +1849,7 @@ function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('pl
 function keywordsLost() {
   if (!world.info) return [];
   const placesOf = new Map();
-  for (const p of world.places) if (p.shop && p.kw) { const k = kwOf(p.shop); placesOf.set(k, [...placesOf.get(k) ?? [], p]); }
+  for (const p of world.places) if (p.shop && (p.kw || p.zh)) { const k = kwOf(p.shop); placesOf.set(k, [...placesOf.get(k) ?? [], p]); }
   return world.info.shops.flatMap(s => [...s.kw?.zh ?? [], ...s.kw?.ja ?? [], ...s.zh_name ?? []].filter(w => { const rows = matchRows(world.places, null, w).rows; return !(placesOf.get(s) ?? []).every(p => rows.includes(p)); }).map(w => `${s.name}:${w}`));
 }
 // Value: protects=character forms only add rows: no stored name, its first two characters, alias, chip label, kind word or keyword finds fewer rows than with CHAR_FORM emptied, and a row shown before
