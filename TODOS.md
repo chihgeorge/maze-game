@@ -14,7 +14,7 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 - A layout for rotated phones. Today the page only promises that nothing is cut off and every control can be reached by scrolling.
 - A list behind 「店家圖鑑」. The counter has no list to open. (The counter: removed 2026-12-10 at the owner's request.)
 - A written design system (DESIGN.md). None exists; the colours and sizes live only in the plan and the page.
-- Chinese names for shops. Left out by the owner's instruction of 2026-12-03; all names are Japanese, so the filter cannot match a Chinese shop name. Since 2026-12-07 it does match a Chinese word for the shop kind (藥妝, 便利商店, 廁所).
+- Chinese names for shops. Left out by the owner's instruction of 2026-12-03; all names are Japanese, so the filter cannot match a Chinese shop name. Since 2026-12-07 it does match a Chinese word for the shop kind (藥妝, 便利商店, 廁所), and since 2026-12-11 the Chinese and Japanese keywords of 94 shops (肉包 finds 551蓬萊).
 - Browser Back from the walk layout returns to the plan layout. Today Back leaves the page.
 - Tell ramps from flat paths in the extractor. `tools/extract_corridor.py` says to fill this in by hand.
 - Back from free walking with 從這裡找路, the home panel reads 「你在 你現在的位置」: hereAsStart names the start 你現在的位置 and the new start line puts 你在 in front. Found by /qa on 2026-12-08 (low).
@@ -145,12 +145,36 @@ Below the blocking floor; listed in the PR and not fixed there. None fails the l
 - A shop name with `/` (2 shops) puts `%2F` into the Google Maps link's path. What Google does with it is not checked; the `@lat,lon` part still centres the map on the shop.
 - Not tried: a real phone's touch, real airplane mode, and whether Google lists the right branch first for every chain (checked by hand for one FamilyMart search, 2026-12-10).
 
+## Left open by the ship review of 2026-12-11 (keywords and opening hours)
+
+Below the blocking floor; listed in PR #24 and not fixed there. None fails the load-time check today.
+
+- Fixed 2026-12-11 on the same branch: shops with their own hours now take their mall's `null` days (the 16 ホワイティうめだ shops show no badge on 12-31 unless their record lists that day); after a `null` day the badge says 已打烊 with no 明天 time and no overnight run; a query of only accents matches no keyword.
+- Diamor's two FamilyMart records lack the mall's 12-31 and 01-01 closed days, so since 2026-12-11 they show no badge on those days (a shop's own hours that do not list a day its mall closes give no badge). They may really stay open; settle it from FamilyMart's or Diamor's page and add those days to the records, not by copying the mall's days. The same rule hides the badge of the OpenStreetMap ドトール that stands in for Diamor's on those days.
+- A badge the minute update removed (a `null` day, or after `use_until`) does not come back until the list or card is painted again.
+- Keyword hits sort before reachable-first and exact-name hits. A generic keyword shared by 3 to 5 shops (藥妝店, うどん, 牛丼) can push a shop whose own name matches past the 30 rows shown. Ranking is the owner's call; the design put keywords first on purpose.
+- Badges can be up to a minute stale: the timer is not aligned to the minute and pauses in a background tab. Fix: also run `paintStates` on `visibilitychange`.
+- Two load-time checks pick their test shop by data order (`banded`, `timed` in `begin()`); the `timed` one picks with the real clock and goes quiet after `use_until`. A data refresh could make them fail or skip while the code is right. Fix: pick the subject by the property under test, with `ui.now` set first, and restore `ui.now` in a `finally`.
+- A shop-info file that loads but has the wrong shape stops `begin()`, not just the badges. Needs a bad deploy; the service worker keeps page and data in one set.
+- Lookups by `source` use plain objects without `Object.hasOwn`; no current source collides with a prototype key.
+- Two OpenStreetMap shops with the same name on one floor of one zone: the guide entry (hours, keywords) goes to the first.
+- `tools/page_check.test.mjs` has no test that a lost keyword fails `page_check.mjs`.
+- An OpenStreetMap shop that is not linked to its mall's guide entry gets no mall days. 串かつだるま (node 11716551807, its ホワイティ branch page) shows 營業中 on 12-31 while its guide row shows no badge; its own page lists 01-01 but not 12-31, so which is right is a data question. 牛たん焼き 仙台 辺見 (node 11716551808) may be the same case. Fix in the data from the shop's or mall's page, or match the mall by the hours record's URL.
+- `jstNow` relies on `hourCycle: 'h23'`; an old WebKit without it would read afternoons as 12-hour time (the load-time check catches it). Fix: add `hour12: false`.
+- The hours check (`okDays`) does not require a day's spans to be sorted and not to overlap, which `openState` assumes. Today's data meets both.
+- Shop hours and keywords to check again before the next data refresh: see the data doubts in PR #24.
+
+## Left open by the eng review of 2026-12-12 (Chinese shop-name search)
+- More official Chinese names. The research of 2026-12-11 and 12 stopped at its time box; not reached: デメル, ヴィタメール, bills, ベルアメール, KIEFEL, PAUL and Ice Monster (Taiwan presence only on social pages that could not be read), and about 15 Japan-only chains. サイゼリヤ has only the mainland 萨莉亚 on an official page; its Taiwan and Hong Kong sites did not load. Rules and the research list: `docs/designs/chinese-names.md`.
+- Context-aware Simplified matching. A Simplified character that stands for two Traditional ones that both occur in the data (发 for 発 and 髪) matches only itself, even when the rest of the query would tell which one is meant. The visitor types Traditional, where this does not happen. OpenCC's phrase tables (`STPhrases`) could settle it per word; the page matches substrings, so it needs a word step first.
+- Japanese pairs the class rule still joins. The Japanese table's edges are always kept, so 庄 and 荘 count as one (荘 also finds うなぎの中庄), and so do 塩 and 䀋. The ship review of 2026-12-13 took out the 7 OpenCC pairs of two distinct characters (坂 and 阪, 村 and 邨, and 5 more). A per-character list of left-out pairs in `tools/char_form.mjs` would settle the rest once a visitor hits one.
+
 ## Follow-ups to "Shops a visitor can recognise" (2026-12-08)
 
 Left out of that change on purpose. `PLAN.md` section 5 has what was built.
 
 - Readings for shop names with kanji (770 of 1,675 entries). Needs a sourced reading, for example OpenStreetMap `name:en` or `name:ja-Latn` tags (ODbL) or Wikidata labels (CC0); the page cannot work one out from kanji. (The romaji reading: removed 2026-12-10 at the owner's request.)
-- Search by romaji. The filter matches the Japanese name and the Chinese kind word only; typing "sutaba" finds nothing.
+- Search by romaji. The filter matches the Japanese name, the Chinese kind word and, for 94 shops, their keywords (Latin ones without accents or spaces); typing "sutaba" finds nothing.
 - Pictograms for public facilities (lifts, escalators, lockers, information desks). The data has toilets only.
 - Station numbers and line colour chips for the stations and their exits.
 - Drawings of landmarks a visitor can see from far off.

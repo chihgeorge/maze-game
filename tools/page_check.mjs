@@ -35,7 +35,7 @@ let result;
 try {
   await page.goto(url);
   await page.waitForFunction(() => typeof screenChecksRan !== 'undefined' && screenChecksRan, null, { timeout: 90000 });
-  result = await page.evaluate(() => ({ checkFailed, tally: tally() }));
+  result = await page.evaluate(() => ({ checkFailed, tally: tally(), lost: keywordsLost(), formsLost: formsLost() }));
 } catch (e) {  // e.g. the page died before its deferred checks: show what it logged, not only the timeout
   console.error(`page check failed: ${e.message.split('\n')[0]}`);
   for (const line of errors.concat(missing)) console.error('  ' + line);
@@ -48,6 +48,8 @@ if (!result) process.exit(1);
 const real = errors.filter(e => !/^Failed to load resource/.test(e)).concat(missing);
 console.log(result.tally);
 const tallyErrors = Number(/error (\d+)/.exec(result.tally)?.[1] ?? NaN);
+if (result.lost.length) real.push(`keywords that miss a place of their shop in the rows shown: ${result.lost.join(', ')}`);
+if (result.formsLost.length) real.push(`searches that lose rows to character forms: ${result.formsLost.slice(0, 20).join(', ')}`);
 if (result.checkFailed || tallyErrors !== 0 || real.length) {
   console.error(`page check failed: checkFailed=${result.checkFailed}, tally errors=${tallyErrors}`);
   for (const e of real) console.error('  ' + e);

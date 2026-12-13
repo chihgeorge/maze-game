@@ -119,6 +119,8 @@ test('deploy.sh stamps a new version whenever the page, sw.js or a data file cha
     mkdirSync(join(site, 'api'), { recursive: true }); writeFileSync(join(site, 'api', 'answers.mjs'), '');  // left by an older deploy
     let v = deploy();
     assert.deepEqual(readdirSync(site).sort(), ['data', 'index.html', 'package.json', 'sw.js'], 'the deployed folder holds only the page, sw.js, package.json and data/: an old api/ function is gone');
+    // extended 2026-12-11 (eng review E3): fails_when a data file is in sw.js FILES but deploy.sh does not copy it (the install's addAll gets a 404 and phones never take the new set), or the other way round
+    assert.deepEqual(readdirSync(join(site, 'data')).sort(), data.map(f => f.slice('data/'.length)).sort(), 'the deployed data/ holds exactly the data files sw.js saves for offline use');
     assert.equal(deploy(), v, 'the same files give the same version');
     for (const f of ['index.html', 'sw.js', ...data]) {
       appendFileSync(join(dir, f), '\n');
