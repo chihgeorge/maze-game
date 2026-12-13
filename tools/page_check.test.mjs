@@ -90,3 +90,29 @@ test('a dot-led path is refused', () => {
   assert.equal(r.code, 1);
   assert.match(r.err, /403 \S+\/\.git\/config/);
 });
+
+// Value: protects=CHAR_FORM_PAIRS in index.html matches the current data and OpenCC tables; fails_when=data or the page gains a character form, or tools/char_form.mjs changes, without a rerun;
+//   why_new=new generated constant; seam=none; no_claim=variant pairs OpenCC lacks
+test('CHAR_FORM_PAIRS is up to date', () => {
+  const r = spawnSync(process.execPath, [join(repo, 'tools', 'char_form.mjs'), '--check'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+});
+
+// Value: protects=the class rule: Japanese-table edges are kept, a shared Simplified character joins a class only when exactly one candidate occurs in the text, and 划 stays out of 画;
+//   fails_when=麺 is treated as shared again, 面 joins 麺, 发 joins a class when both 発 and 髪 occur, or the 划 exception is dropped; why_new=new rule; seam=the searchable text passed in; no_claim=OpenCC's pairs
+test('the character-form class rule', async () => {
+  const { pairs } = await import('./char_form.mjs');
+  const map = text => new Map(pairs(new Set(text)).pairs);
+  const a = map('面方麺麵发発髪画');
+  assert.equal(a.get('麵'), '麺');
+  assert.equal(a.get('面'), undefined);
+  assert.equal(a.get('发'), undefined);
+  assert.equal(a.get('划'), undefined);
+  const b = map('发発');
+  assert.equal(b.get('发'), '発');
+  assert.equal(b.get('發'), '発');
+  // 阪 is also one of its own Simplified forms (阪 -> 阪 坂), so 坂 stays its own character.
+  const c = map('阪坂');
+  assert.equal(c.get('坂'), undefined);
+  assert.equal(c.get('阪'), undefined);
+});

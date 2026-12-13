@@ -164,6 +164,11 @@ Below the blocking floor; listed in PR #24 and not fixed there. None fails the l
 - The hours check (`okDays`) does not require a day's spans to be sorted and not to overlap, which `openState` assumes. Today's data meets both.
 - Shop hours and keywords to check again before the next data refresh: see the data doubts in PR #24.
 
+## Left open by the eng review of 2026-12-12 (Chinese shop-name search)
+- More official Chinese names. The research of 2026-12-11 and 12 stopped at its time box; not reached: デメル, ヴィタメール, bills, ベルアメール, KIEFEL, PAUL and Ice Monster (Taiwan presence only on social pages that could not be read), and about 15 Japan-only chains. サイゼリヤ has only the mainland 萨莉亚 on an official page; its Taiwan and Hong Kong sites did not load. Rules and the research list: `docs/designs/chinese-names.md`.
+- Context-aware Simplified matching. A Simplified character that stands for two Traditional ones that both occur in the data (发 for 発 and 髪) matches only itself, even when the rest of the query would tell which one is meant. The visitor types Traditional, where this does not happen. OpenCC's phrase tables (`STPhrases`) could settle it per word; the page matches substrings, so it needs a word step first.
+- Japanese pairs the class rule still joins. The Japanese table's edges are always kept, so 庄 and 荘 count as one (荘 also finds うなぎの中庄), and so do 塩 and 䀋. The ship review of 2026-12-13 took out the 7 OpenCC pairs of two distinct characters (坂 and 阪, 村 and 邨, and 5 more). A per-character list of left-out pairs in `tools/char_form.mjs` would settle the rest once a visitor hits one.
+
 ## Follow-ups to "Shops a visitor can recognise" (2026-12-08)
 
 Left out of that change on purpose. `PLAN.md` section 5 has what was built.

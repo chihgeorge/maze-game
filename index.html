@@ -532,6 +532,15 @@ function setLabels(list, useMark) {
 
 const norm = s => s.normalize('NFKC').toLowerCase();
 const nameKey = s => norm(s).replace(/\s/g, '');  // one shop written with or without spaces (GINZA Global Style / GINZA GlobalStyle)
+// Search treats the Japanese, Traditional and Simplified forms of a character as one (551蓬萊 finds 551蓬莱, 纪伊国屋 finds 紀伊國屋書店).
+// Pairs of (form, the form it counts as), written by tools/char_form.mjs from the OpenCC character tables (https://github.com/BYVoid/OpenCC, Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0; copies in tools/opencc/); do not edit by hand.
+const CHAR_FORM_PAIRS = '㭴樫㳽弥专専业業东東丝糸两両丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亚亜亞亜产産仅僅从従仓倉价価优優伞傘伦倫來来侧側侭尽俯頫俱倶價価儘尽儿児兒児內内兩両兰蘭关関兴興养養冈岡农農冰氷况況冻凍创創务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁厕厠厨廚县県參参变変响響單単噹当园園围囲图図圆円圈圏國国圍囲圓円圖図圣聖场場塩䀋壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵宫宮宽寛實実寫写寬寛寶宝对対导導將将專専對対层層屬属岚嵐岛島嶽岳巢巣师師带帯帶帯并並广広库庫应応廁厠廣広廳庁开開异異张張彌弥录録彥彦彻徹從従德徳总総惊驚應応戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸托託报報拔抜损損换換捨舎捲巻揭掲搖揺携攜摇揺擔担擧挙收収教敎斋斎无無时時显顕晄晃晓暁晝昼暂暫曉暁曾曽會会机機杂雑权権构構查査标標栋棟树樹样様档檔桥橋條条梦夢检検榮栄樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢测測浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滬沪滿満澀渋澁渋澤沢濾沪瀧滝瀰弥灣湾烟煙烧焼烩燴热熱燈灯燒焼營営爐炉爭争爲為爷爺狀状狮獅猪豬玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矶磯硏研祿禄禦御禪禅禮礼离離积積稅税稱称稻稲竝並笼籠类類糖醣絲糸經経綠緑緣縁縣県總総繩縄繼継續続纔才红紅约約级級纪紀纳納纸紙纹紋纺紡线線练練组組细細终終绍紹经経结結络絡继継续続绳縄绿緑缐線缘縁缩縮网網罗羅联連聯連肴餚脑脳腦脳臺台與与舉挙舊旧舍舎舗舖艺芸芜蕪苹蘋茑蔦荘庄荞蕎荣栄药薬莊庄菸煙萊莱营営萨薩萬万蔘参蔥葱蕓芸藏蔵藝芸藥薬蘆芦處処號号虾蝦衞衛裝装覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証讀読變変计計认認讬託议議记記设設证証诃訶诊診试試诗詩诘詰话話详詳语語误誤诱誘说説请請读読调調谈談谚諺谜謎谨謹豐豊豫予賣売贡貢财財货貨质質贩販购購贯貫贵貴贷貸贺賀贼賊輕軽轉転车車轩軒转転轮輪轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣醉酔醫医鋪舖錄録鐵鉄鑪炉钓釣铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋键鍵镜鏡长長閱閲關関门門闭閉闲閒间間闻聞阁閣阅閲阳陽阵陣阶階际際陆陸险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧韩韓顏顔顯顕页頁顺順顽頑顿頓领領颜顔额額颱台风風飒颯餠餅饨飩饭飯饮飲饰飾饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲜鮮鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹽䀋麥麦麪麺麵麺麸麩黑黒點点黨党齋斎齒歯齿歯龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉';
+const CHAR_FORM = new Map(Array.from(CHAR_FORM_PAIRS).flatMap((c, i, a) => i % 2 ? [] : [[c, a[i + 1]]]));
+const charForm = s => Array.from(s, c => CHAR_FORM.get(c) ?? c).join('');
+// The form search compares: norm, then charForm. Search only: nameKey (which merges a guide shop into the OpenStreetMap one) stays on norm.
+// Memoised for the stored side only (labels, kind words, aliases, keywords, names: a bounded set); typed text is mapped each time, so the memo does not grow with every query.
+const formMemo = new Map();
+const form = s => formMemo.get(s) ?? (formMemo.set(s, charForm(norm(s))), formMemo.get(s));
 const byName = (a, b) => a.label.localeCompare(b.label, 'ja', { numeric: true });
 const CHIPS = [
   { label: '出口', test: p => p.type === 'exit' },
@@ -570,18 +579,20 @@ const ALIASES = {
 };
 const kindZh = shop => Object.hasOwn(KIND_ZH, shop.kind) ? KIND_ZH[shop.kind] : '';  // own keys only: a kind named 'constructor' must not return a function
 // Places a walker can reach to the door come first, then name order. At most MAX_ROWS rows.
-// The text matches the name, the Chinese kind word, another name from ALIASES, a chip's label (「吃的」 lists what the chip lists), or one of the shop's keywords (p.kw).
-// A keyword hit comes before every other hit; without one the order is the one above.
+// The text matches the name, the Chinese kind word, another name from ALIASES, a chip's label (「吃的」 lists what the chip lists), one of the shop's keywords (p.kw) or one of its official Chinese names (p.zh).
+// A keyword or Chinese-name hit comes before every other hit; without one the order is the one above.
 function matchRows(list, chip, text) {
-  const t = norm(text.trim()), ts = t.replace(/\s+/g, ''), asChip = CHIPS.find(c => c.label === t);  // ts: an alias matches without its spaces (ルクアイーレ finds ルクア イーレ)
-  const hit = list.filter(p => (!chip || chip.test(p)) && (!t || norm(p.label).includes(t) || (p.cat && norm(p.cat).includes(t)) || p.aka?.some(a => norm(a).replace(/\s+/g, '').includes(ts)) || asChip?.test(p) || !!kwHit(p, t)))
-    .sort((a, b) => (!!kwHit(b, t) - !!kwHit(a, t)) || (b.first - a.first) || ((b.type === 'zone') - (a.type === 'zone')) || (!!(a.shop?.guide || a.shop?.url) - !!(b.shop?.guide || b.shop?.url)) || byName(a, b));  // shop rows of a zone carry its name in their label: the zone first, so typing a mall or building still shows it; guide rows after OSM rows
+  const t = charForm(norm(text.trim())), ts = t.replace(/\s+/g, ''), asChip = CHIPS.find(c => form(c.label) === t);  // ts: an alias matches without its spaces (ルクアイーレ finds ルクア イーレ)
+  const hit = list.filter(p => (!chip || chip.test(p)) && (!t || form(p.label).includes(t) || (p.cat && form(p.cat).includes(t)) || p.aka?.some(a => form(a).replace(/\s+/g, '').includes(ts)) || asChip?.test(p) || !!kwHit(p, t) || !!zhHit(p, t)))
+    .sort((a, b) => (!!(kwHit(b, t) || zhHit(b, t)) - !!(kwHit(a, t) || zhHit(a, t))) || (b.first - a.first) || ((b.type === 'zone') - (a.type === 'zone')) || (!!(a.shop?.guide || a.shop?.url) - !!(b.shop?.guide || b.shop?.url)) || byName(a, b));  // shop rows of a zone carry its name in their label: the zone first, so typing a mall or building still shows it; guide rows after OSM rows
   return { rows: hit.slice(0, MAX_ROWS), more: Math.max(0, hit.length - MAX_ROWS) };
 }
 
-// The first of a place's keywords that contains the normalised text t, or undefined. Latin accents and spaces do not count (pokemon finds Pokémon Center, shakeshack finds Shake Shack); kana marks do.
+// The first of a place's keywords that contains the text t (already through form()), or undefined. Latin accents and spaces do not count (pokemon finds Pokémon Center, shakeshack finds Shake Shack); kana marks do.
 const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f\s]/g, '').normalize('NFC');
-const kwHit = (p, t) => { const f = t && fold(t); return f ? p.kw?.find(k => fold(norm(k)).includes(f)) : undefined; };  // f empty: only accents or spaces, which match nothing
+const kwHit = (p, t, key = 'kw') => { const f = t && fold(t); return f ? p[key]?.find(k => fold(form(k)).includes(f)) : undefined; };  // f empty: only accents or spaces, which match nothing
+// The first of a place's official Chinese names (p.zh) that contains t, or undefined. Matched as keywords are; kept apart so 關鍵字 stays keywords only.
+const zhHit = (p, t) => kwHit(p, t, 'zh');
 
 // ---- Shop keywords and opening hours (data/umeda-shop-info.json, docs/designs/keywords-hours.md). Every time is Japan time.
 const JST = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
@@ -1086,6 +1097,15 @@ function selfCheck() {
   const akas = setLabels([pl('北の建物', { aka: ['LUCUA', 'ルクア イーレ'] }), pl('南の建物')], false);
   check(['lucua', 'ＬＵＣＵＡ', 'イーレ', 'ルクアイーレ', 'ルクア イーレ'].every(t => matchRows(akas, null, t).rows.map(p => p.label).join() === '北の建物') && !matchRows(akas, null, '大丸').rows.length, 'an alias matches in any case or width, with or without its spaces, a later alias counts, and other text finds no aliased place');
 
+  // Value: protects=the Japanese, Traditional and Simplified forms of a character find each other, a chip label in another form selects the chip, an unrelated character stays apart, and the guide/OpenStreetMap merge key is untouched;
+  //   fails_when=form() is skipped on the typed or the stored side, the chip test compares raw text, a shared Simplified character joins a class (面 finding 麺), or charForm leaks into nameKey; why_new=character forms are new; seam=none; no_claim=the OpenCC pairs themselves
+  const forms = setLabels([pl('551蓬莱'), pl('丸亀製麺'), pl('方面'), pl('X', { shop: shop({ kind: 'chemist' }), cat: '化妝品' })], false), found = q => matchRows(forms, null, q).rows.map(p => p.label).join();
+  check(found('551蓬萊') === '551蓬莱' && found('麵') === '丸亀製麺' && found('面') === '方面' && found('药妆') === 'X' && kwHit({ kw: ['纪伊国屋'] }, form('紀伊國屋')) === '纪伊国屋' && nameKey('驛') !== nameKey('駅'),
+    'Japanese, Traditional and Simplified forms of a character find each other (面 stays apart from 麺), a chip label in another form selects the chip, and nameKey keeps the forms apart');
+  // Value: protects=an official Chinese name finds its shop in either script, ahead of name hits; fails_when=matchRows stops reading p.zh or form() is skipped on it; why_new=Chinese names are new; seam=none; no_claim=real names (begin() checks them)
+  const zhs = setLabels([pl('紀伊国屋の前', { first: true }), pl('Kinokuniya', { zh: ['紀伊國屋書店'] })], false);
+  check(['纪伊国屋', '紀伊國屋書店'].every(q => matchRows(zhs, null, q).rows.map(p => p.label).join() === 'Kinokuniya' + (q === '纪伊国屋' ? ',紀伊国屋の前' : '')) && zhHit(zhs[1], form('书店')) === '紀伊國屋書店',
+    'a Chinese name finds its shop in Traditional or Simplified, ahead of name hits');
   // Value: protects=a keyword lists its shop, and a keyword hit comes before name hits, while a search with no keyword hit keeps the order above; fails_when=matchRows stops reading p.kw, or sorts every hit by it;
   //   why_new=keywords are new; seam=none; no_claim=keyword quality, the real lists (begin() checks every stored keyword on them)
   const kws = setLabels([pl('餃子の店', { first: true }), pl('王将', { kw: ['餃子', 'Gyoza'] }), pl('ABC餃子', { first: true })], false);
@@ -1671,15 +1691,15 @@ function paintHud(cam) {
 function paintRows(box, list, chip, text, onPick) {
   box.textContent = '';
   if (!chip && !text.trim()) return;
-  const { rows, more } = matchRows(list, chip, text), t = norm(text.trim());
+  const { rows, more } = matchRows(list, chip, text), t = charForm(norm(text.trim()));
   for (const p of rows) {
     const pic = el('canvas', { width: 64, height: 64 });
     pic.getContext('2d').drawImage(tokenImage(placeStyle(p)), 0, 0, 64, 64);
-    const row = el('button', { type: 'button' }, pic, el('span', { textContent: p.label })), open = p.type === 'shop' && badgeAt(p.shop), kw = kwHit(p, t);
+    const row = el('button', { type: 'button' }, pic, el('span', { textContent: p.label })), open = p.type === 'shop' && badgeAt(p.shop), zh = zhHit(p, t), kw = !zh && kwHit(p, t);
     if (open) row.append(badgeEl(open, p.shop));  // picking a row plans the route at once, so the row says open or closed first
     if (p.cat || p.aka?.[0]) row.append(el('span', { className: 'cat', textContent: p.cat || p.aka[0] }));
     if (p.type !== 'shop' && p.type !== 'toilet') row.append(el('span', { className: `floor f${p.floor}`, textContent: floorName(p.floor) }));
-    if (kw || p.note) row.append(el('span', { className: 'why', textContent: [kw && `關鍵字：${kw}`, p.note].filter(Boolean).join('・') }));
+    if (zh || kw || p.note) row.append(el('span', { className: 'why', textContent: [zh && `中文名：${zh}`, kw && `關鍵字：${kw}`, p.note].filter(Boolean).join('・') }));
     row.addEventListener('click', () => onPick(p));
     box.append(row);
   }
@@ -1829,8 +1849,24 @@ function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('pl
 function keywordsLost() {
   if (!world.info) return [];
   const placesOf = new Map();
-  for (const p of world.places) if (p.shop && p.kw) { const k = kwOf(p.shop); placesOf.set(k, [...placesOf.get(k) ?? [], p]); }
-  return world.info.shops.flatMap(s => [...s.kw.zh, ...s.kw.ja].filter(w => { const rows = matchRows(world.places, null, w).rows; return !(placesOf.get(s) ?? []).every(p => rows.includes(p)); }).map(w => `${s.name}:${w}`));
+  for (const p of world.places) if (p.shop && (p.kw || p.zh)) { const k = kwOf(p.shop); placesOf.set(k, [...placesOf.get(k) ?? [], p]); }
+  return world.info.shops.flatMap(s => [...s.kw?.zh ?? [], ...s.kw?.ja ?? [], ...s.zh_name ?? []].filter(w => { const rows = matchRows(world.places, null, w).rows; return !(placesOf.get(s) ?? []).every(p => rows.includes(p)); }).map(w => `${s.name}:${w}`));
+}
+// Value: protects=character forms only add rows: no stored name, its first two characters, alias, chip label, kind word or keyword finds fewer rows than with CHAR_FORM emptied, and a row shown before
+//   leaves the first 30 only for a new hit; fails_when=form() is applied to one side only, or a new hit tier pushes old rows out; why_new=character forms are new; seam=CHAR_FORM emptied and put back;
+//   no_claim=every query a visitor might type (a bounded sample). Run by tools/page_check.mjs (thousands of searches). Returns "query" for each query that loses.
+function formsLost() {
+  const names = world.places.map(p => p.name ?? p.label), info = world.info?.shops ?? [];
+  const qs = [...new Set([...names, ...names.map(n => Array.from(n).slice(0, 2).join('')), ...Object.values(ALIASES).flat(), ...CHIPS.map(c => c.label), ...Object.values(KIND_ZH),
+    ...info.flatMap(s => [...s.kw?.zh ?? [], ...s.kw?.ja ?? [], ...s.zh_name ?? []]), '551蓬萊', '紀伊国屋', 'JR大阪驛', '阪急梅田駅'])].filter(q => q.trim());
+  const saved = [...CHAR_FORM];
+  CHAR_FORM.clear(); formMemo.clear();
+  let before;
+  try { before = qs.map(q => matchRows(world.places, null, q)); } finally { for (const [a, b] of saved) CHAR_FORM.set(a, b); formMemo.clear(); }
+  return qs.filter((q, i) => {
+    const b = before[i], a = matchRows(world.places, null, q), total = m => m.rows.length + m.more;
+    return total(a) < total(b) || b.rows.filter(p => !a.rows.includes(p)).length > a.rows.filter(p => !b.rows.includes(p)).length;
+  });
 }
 function tally() {
   const keep = { from: ui.from, to: ui.to, layout: ui.layout, map: { ...map }, note: $('planNote').textContent, on: ['noStairs', 'stepFree'].map(id => $(id).checked) }, n = { ok: 0, same: 0, none: 0, error: 0 };
@@ -1972,7 +2008,7 @@ function paintCard() {
   if (place) { const go = el('button', { type: 'button', className: 'main', textContent: '帶我去' }); go.addEventListener('click', () => goShop(s)); acts.append(go); }
   acts.append(maps);
   box.append(x, el('div', { className: 'head' }, shopToken(s), el('div', {}, el('h2', { tabIndex: -1, textContent: s.name.ja }), sub)),
-    ...(kw ? [el('p', { className: 'kws' }, ...[...kw.kw.zh.slice(0, 3), ...kw.kw.ja.slice(0, 2)].map(w => el('span', { textContent: w })))] : []),
+    ...(kw?.kw ? [el('p', { className: 'kws' }, ...[...kw.kw.zh.slice(0, 3), ...kw.kw.ja.slice(0, 2)].map(w => el('span', { textContent: w })))] : []),
     ...(place ? [] : [el('p', { className: 'note', textContent: s.street ? '是路邊的店，不在已收錄的建物或地下通道裡，還沒有路線。' : '還沒有到這家店的路線。' })]), acts);
   paintMapsLink();
 }
@@ -2251,7 +2287,7 @@ function buildPlaces(data) {
   // A zone is offered only when a route can reach it: it has corridor nodes or a connector that routing uses.
   const usable = new Set(world.zones ? [...Object.keys(world.anchors.zone_nodes), ...world.zones.connectors.filter(c => !c.conflict && !world.anchors.in_osm.includes(c.id)).flatMap(c => [c.from, c.to])] : []);
   const zones = setLabels((world.zones?.zones ?? []).filter(z => usable.has(z.id)).map(z => ({ type: 'zone', node: z.id, name: world.zoneName[z.id], base: world.zoneName[z.id], floor: floorNum(z.floor), first: false, aka: Object.hasOwn(ALIASES, z.facility) ? ALIASES[z.facility] : undefined })), false);
-  for (const p of shops) { const k = kwOf(p.shop); if (k) p.kw = [...k.kw.zh, ...k.kw.ja]; }  // after the loop above: kwOf reads world.alsoOf
+  for (const p of shops) { const k = kwOf(p.shop); if (k?.kw) p.kw = [...k.kw.zh, ...k.kw.ja]; if (k?.zh_name) p.zh = k.zh_name; }  // after the loop above: kwOf reads world.alsoOf
   world.starts = [...stations, ...exits, ...zones];
   world.places = [...stations, ...exits, ...zones, ...shops];
   world.reach = new Set(shops.filter(p => p.reach).map(p => p.shop));
@@ -2396,23 +2432,30 @@ function begin(data, zones, anchors, buildings, outlines, info) {
   const official = (buildings?.buildings ?? []).flatMap(b => Object.values(b.floors).flat()).filter(s => s.url), officialPlaces = world.places.filter(p => p.shop?.url);
   const placed = new Set(officialPlaces.map(p => p.shop.source));
   check(!world.zones || officialPlaces.length === official.length && official.every(s => placed.has(s.source) && s.category && /^\d{4}-\d\d-\d\d$/.test(s.seen)) && officialPlaces.every(p => p.cat && matchRows([p], null, p.name).rows.length && matchRows([p], null, p.cat).rows.length), 'every shop from an official floor guide is a place, and its name and its Chinese kind word find it');
+  // Value: protects=on the real data, Traditional and Simplified typing finds the shops of the Japanese form (these queries found nothing before), and 面 stays apart from 麺; fails_when=CHAR_FORM is stale or emptied,
+  //   or form() is skipped on either side; why_new=character forms are new; seam=none; no_claim=queries outside this list
+  const rowsOf = q => matchRows(world.places, null, q).rows, finds = (q, ok) => rowsOf(q).some(ok), named = n => p => p.name?.startsWith(n), sameRows = (a, b) => a.length === b.length && a.every((p, i) => p === b[i]);
+  check(!world.zones || finds('551蓬萊', named('551蓬莱')) && finds('橫丁', named('阪急かっぱ横丁')) && finds('驛', p => p.type === 'station') && finds('纪伊国屋', named('紀伊國屋書店')) && finds('无印良品', named('無印良品'))
+    && rowsOf('药妆').length && sameRows(rowsOf('药妆'), rowsOf('藥妝')) && !finds('面', named('丸亀製麺')), 'Traditional and Simplified forms find the shops of the Japanese form on the real data, and 面 does not find 丸亀製麺');
   // Value: protects=every keyword set, hours record and mall shop list names a shop in the data, every keyword set is searchable, and hours are 7 weekdays of opening before closing; no keyword repeats a kind word
   //   or a chip label; fails_when=a source is mistyped, a keyword shop has no place, a day is missing or written the wrong way round; why_new=the shop-info file is new; seam=none; no_claim=that the hours are right on the day
   if (world.info) {
     const all = new Set([...data.shops, ...world.street, ...Object.values(world.zoneShops).flat()].map(s => s.source)), time = /^([01]\d|2\d|3[0-5]):[0-5]\d$/;
     const okDays = days => days.every(d => d.every(([a, b]) => time.test(a) && time.test(b) && toMin(a) < toMin(b))), okWeek = h => h.week?.length === 7 && okDays([...h.week, ...Object.values(h.dates ?? {}).filter(d => d !== null)]);
     const banned = new Set([...Object.values(KIND_ZH), ...CHIPS.map(c => c.label)]), date = /^\d{4}-\d\d-\d\d$/;
-    check(world.info.shops.every(s => s.at.every(k => all.has(k)) && world.places.some(p => p.shop && kwOf(p.shop) === s) && s.kw.zh.length && s.kw_url && date.test(s.kw_seen) && [...s.kw.zh, ...s.kw.ja].every(w => !banned.has(w)))
+    check(world.info.shops.every(s => s.at.every(k => all.has(k)) && world.places.some(p => p.shop && kwOf(p.shop) === s) && (s.kw || s.zh_name) && (!s.kw || s.kw.zh.length && s.kw_url && date.test(s.kw_seen) && [...s.kw.zh, ...s.kw.ja].every(w => !banned.has(w)))
+      && (!s.zh_name || s.zh_name.length && s.zh_name.every(w => w && !banned.has(w)) && s.zh_name_url && date.test(s.zh_name_seen)))
       && Object.entries(world.info.hours).every(([k, h]) => all.has(k) && okWeek(h) && h.url && date.test(h.seen))
-      && world.info.malls.every(m => (m.prefix || m.guide_url) && m.bands.every(b => okWeek(b) && (b.sources ?? []).every(k => all.has(k)))) && date.test(world.info.use_until),
-      'every shop-info record names a shop in the data, every keyword shop has a search row, keywords are not kind words, and hours are well formed');
+      && world.info.malls.every(m => (m.prefix || m.guide_url) && m.bands.every(b => okWeek(b) && (b.sources ?? []).every(k => all.has(k)))) && date.test(world.info.use_until)
+      && new Set(world.info.shops.flatMap(s => s.at)).size === world.info.shops.flatMap(s => s.at).length,
+      'every shop-info record names a shop in the data, no shop is in two records (the later one would hide the first), every keyword or Chinese-name shop has a search row, keywords and names have a source and are not kind words, and hours are well formed');
     // Every keyword through matchRows takes about 300 ms on a desktop, too long for each phone load: tools/page_check.mjs runs it, through keywordsLost() below.
     const kwPlaces = new Map();
     for (const p of world.places) if (p.shop && p.kw) { const k = kwOf(p.shop); kwPlaces.set(k, [...kwPlaces.get(k) ?? [], p]); }
     // Value: protects=a shop row says open or closed before the pick (picking plans the route at once), the minute update keeps it right, and a keyword row says which keyword matched; fails_when=paintRows drops the badge or the 關鍵字 line, or paintStates skips row badges;
     //   why_new=new row parts; seam=none; no_claim=the badge on a real phone clock (ui.now fixes it here)
     const nowWas = ui.now; ui.now = new Date('2026-12-21T12:00:00+09:00');
-    const banded = world.places.find(p => p.type === 'shop' && p.shop.guide && badgeAt(p.shop)), kwShop = world.info.shops.find(s => kwPlaces.get(s)), rowBox = el('div'), kwBox = el('div');
+    const banded = world.places.find(p => p.type === 'shop' && p.shop.guide && badgeAt(p.shop)), kwShop = world.info.shops.find(s => s.kw && kwPlaces.get(s)), rowBox = el('div'), kwBox = el('div');
     if (banded) paintRows(rowBox, [banded], null, banded.label, () => {});
     if (kwShop) paintRows(kwBox, world.places, null, kwShop.kw.zh[0], () => {});
     const openText = rowBox.querySelector('.state.on')?.textContent ?? '';
@@ -2421,6 +2464,15 @@ function begin(data, zones, anchors, buildings, outlines, info) {
     ui.now = new Date(Date.parse(`${world.info.use_until}T12:00:00+09:00`) + 864e5); paintStates(rowBox); const gone = !rowBox.querySelector('.state'); ui.now = nowWas;  // and after use_until it takes the badge away
     check(!!banded && /^營業中・到 \d\d:\d\d（商場）$/.test(openText) && /^已打烊・/.test(closedText) && gone && (!kwShop || [...kwBox.querySelectorAll('.why')].some(w => w.textContent.startsWith(`關鍵字：${kwShop.kw.zh[0]}`))),
       `a mall shop row shows its open-now badge, the minute update changes it and takes it away after use_until, and a keyword row shows 關鍵字 (${banded?.label}: ${rowBox.textContent})`);
+    // Value: protects=typing a brand's Chinese name lists every branch on the map, and its rows say 中文名; fails_when=a branch is left out of at (a place whose name starts with the entry's name or a match name),
+    //   or paintRows drops the note; why_new=Chinese names are new; seam=none; no_claim=that the name is the brand's own (zh_name_url says where it was read)
+    const shopKeys = world.places.filter(p => p.type === 'shop').map(p => [p, nameKey(p.name)]), named = world.info.shops.filter(s => s.zh_name);
+    const branchLost = named.flatMap(s => { const keys = [s.name, ...s.match ?? []].map(nameKey), not = (s.not ?? []).map(nameKey);
+      return shopKeys.filter(([p, k]) => keys.some(b => k.startsWith(b)) && !not.some(b => k.startsWith(b)) && kwOf(p.shop) !== s).map(([p]) => `${s.name}: ${p.label}`); });
+    const zhShop = named.find(s => kwPlaces.get(s) || world.places.some(p => p.zh === s.zh_name)), zhBox = el('div');
+    if (zhShop) paintRows(zhBox, world.places, null, zhShop.zh_name[0], () => {});
+    check(!branchLost.length && (!zhShop || [...zhBox.querySelectorAll('.why')].some(w => w.textContent.startsWith(`中文名：${zhShop.zh_name[0]}`))),
+      `every place of a brand with a Chinese name gets the name, and its row shows 中文名 (${branchLost.slice(0, 5).join(', ')})`);
   }
   ui.from = world.starts.find(p => p.name === START_NAME) ?? world.starts[0];
   ui.to = null;  // a first visit opens on the map round the start, with no route: the newcomer picks where to go
@@ -2850,7 +2902,7 @@ function begin(data, zones, anchors, buildings, outlines, info) {
       const badge = $('cardOpen'), afterFloor = badge?.previousElementSibling?.classList.contains('floor'), chips = cardEl.querySelectorAll('.kws span').length, kw = kwOf(timed), before = badge?.textContent;
       ui.now = new Date('2026-12-21T04:00:00+09:00'); paintStates(); const same = $('cardOpen') === badge, moved = badge?.textContent !== before && badge?.className.startsWith('state');
       closeCard(); ui.now = nowWas; Object.assign(map, mapAt);
-      check(!!badge && afterFloor && chips === (kw ? Math.min(3, kw.kw.zh.length) + Math.min(2, kw.kw.ja.length) : 0) && same && moved,
+      check(!!badge && afterFloor && chips === (kw?.kw ? Math.min(3, kw.kw.zh.length) + Math.min(2, kw.kw.ja.length) : 0) && same && moved,
         `a shop with hours shows its badge after the floor badge and its keyword chips; the minute update changes it and keeps its node (${timed.name.ja}: badge ${!!badge}, chips ${chips}, same ${same}, changed ${moved})`);
     }
     // Value: protects=the Google Maps link: a shop with coordinates searches its encoded name at its own point at street zoom, one without lat and lon asks api=1 for "<name> 梅田"; fails_when=mapsLink
