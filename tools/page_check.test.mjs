@@ -111,4 +111,8 @@ test('the character-form class rule', async () => {
   const b = map('发発');
   assert.equal(b.get('发'), '発');
   assert.equal(b.get('發'), '発');
+  // 阪 is also one of its own Simplified forms (阪 -> 阪 坂), so 坂 stays its own character.
+  const c = map('阪坂');
+  assert.equal(c.get('坂'), undefined);
+  assert.equal(c.get('阪'), undefined);
 });

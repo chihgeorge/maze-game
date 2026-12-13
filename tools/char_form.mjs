@@ -13,7 +13,12 @@ const LEFT_OUT = new Set(['划']);
 
 // One OpenCC table: [key, [values]] per line.
 const table = name => readFileSync(join(repo, 'tools', 'opencc', `${name}.txt`), 'utf8').split('\n')
-  .filter(l => l && !l.startsWith('#')).map(l => { const [k, v] = l.split('\t'); return [k, v.split(' ')]; });
+  .filter(l => l && !l.startsWith('#')).map(l => {
+    const [k, v] = l.split('\t'), vs = v.split(' ');
+    // CHAR_FORM_PAIRS is read back two code points at a time, so a longer entry would shift every pair after it.
+    if ([k, ...vs].some(c => Array.from(c).length !== 1)) throw new Error(`${name}: not one character: ${l}`);
+    return [k, vs];
+  });
 
 // Every character the page could search: the string values of the data files and index.html itself (labels are built from
 // names, floor and zone names in these; KIND_ZH, ALIASES and the chip labels are in the page). A superset is safe: it only keeps more classes.
@@ -34,8 +39,10 @@ export function pairs(text) {
   // Shared: a Simplified character that stands for two or more Traditional ones (发 for 發 and 髮). A Japanese-table character never is.
   const shared = new Set([...ST.filter(([k, vs]) => vs.length >= 2).map(([k]) => k), ...[...tsOf].filter(([, ks]) => ks.size >= 2).map(([v]) => v)]
     .filter(c => !jpAll.has(c)));
+  // A Traditional key that is also one of its own Simplified forms (阪 -> 阪 坂) is not joined to the others: 坂 is its own character.
+  const selfKept = new Set(TS.filter(([k, vs]) => vs.length >= 2 && vs.includes(k)).map(([k]) => k));
   const parent = new Map(), find = x => { if (!parent.has(x)) parent.set(x, x); while (parent.get(x) !== x) { parent.set(x, parent.get(parent.get(x))); x = parent.get(x); } return x; };
-  for (const [k, vs] of [...JP, ...TS, ...ST]) for (const v of vs)
+  for (const [k, vs] of [...JP, ...TS.filter(([k]) => !selfKept.has(k)), ...ST]) for (const v of vs)
     if (v !== k && !shared.has(k) && !shared.has(v) && !LEFT_OUT.has(k) && !LEFT_OUT.has(v)) parent.set(find(k), find(v));
   const classes = new Map();
   for (const x of [...parent.keys()]) { const r = find(x); if (!classes.has(r)) classes.set(r, new Set()); classes.get(r).add(x); }

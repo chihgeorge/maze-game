@@ -2291,8 +2291,10 @@
    ],
    "zh_name_url": "https://www.zara.cn/cn/",
    "zh_name_seen": "2026-12-12",
+   "not": [
+    "Zara Home"
+   ],
    "at": [
-    "OpenStreetMap node 5121103971",
     "OpenStreetMap node 12698900319"
    ]
   },
