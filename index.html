@@ -29,6 +29,7 @@
   .rows canvas { width: 32px; height: 32px; flex: none; }
   .cat { font-size: 13px; font-weight: 400; color: var(--small); white-space: nowrap; }
   .rows .why { font-size: 13px; font-weight: 400; color: var(--small); margin-left: auto; }
+  .rows button:has(.cat.wide) { flex-wrap: wrap; } .rows button:has(.cat.wide) > canvas + span { flex: 1 1 200px; } .rows .cat.wide { white-space: normal; }  /* a place off the map: its exit line goes under the name */
   .rows button:has(.state) { flex-wrap: wrap; } .rows button:has(.state) > canvas + span { flex: 1 1 200px; } .rows .state { font-size: 12px; }  /* a row with an open-now badge wraps so the name keeps its width on a phone */
   .toggles label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
   .toggles input { width: 22px; height: 22px; flex: none; }
@@ -1795,7 +1796,7 @@ function paintRows(box, list, chip, text, onPick) {
     pic.getContext('2d').drawImage(tokenImage(placeStyle(p)), 0, 0, 64, 64);
     const row = el('button', { type: 'button' }, pic, el('span', { textContent: p.label })), open = p.type === 'shop' && badgeAt(p.shop), zh = zhHit(p, t), kw = !zh && kwHit(p, t);
     if (open) row.append(badgeEl(open, p.shop));  // picking a row plans the route at once, so the row says open or closed first
-    if (p.cat || p.aka?.[0]) row.append(el('span', { className: 'cat', textContent: p.cat || p.aka[0] }));
+    if (p.cat || p.aka?.[0]) row.append(el('span', { className: p.type === 'off' ? 'cat wide' : 'cat', textContent: p.cat || p.aka[0] }));
     if (p.type !== 'shop' && p.type !== 'toilet') row.append(el('span', { className: `floor f${p.floor}`, textContent: floorName(p.floor) }));
     if (zh || kw || p.note) row.append(el('span', { className: 'why', textContent: [zh && `中文名：${zh}`, kw && `關鍵字：${kw}`, p.note].filter(Boolean).join('・') }));
     row.addEventListener('click', () => onPick(p));
@@ -3238,7 +3239,7 @@ function begin(data, zones, anchors, buildings, outlines, info) {
   }
   // Value: protects=a place pasted off the map routes to its nearest exit and the arrival panel hands off with the walk and a Google Maps link from that exit, worded for where the visitor stands ('info' at the exit,
   //   'more' before it), with no near() line and no item 7 exit lines, and the exit's sign banded only in 'info'; every exit has a position; fails_when=paintPanel shows near() or 最近的出口 for a place, the link
-  //   leaves from the place instead of the exit, 'more' says 要去 as if at the exit, arrive() stops banding the place's exit, or a start already at the exit gets no link; why_new=new panel lines (docs/designs/offmap-exit.md); seam=none;
+  //   leaves from the place instead of the exit, 'more' says 要去 as if at the exit, arrive() stops banding the place's exit, a start already at the exit gets no link, or the row's exit line squeezes the name (QA ISSUE-001); why_new=new panel lines (docs/designs/offmap-exit.md); seam=none;
   //   no_claim=the link greyed offline (navigator.onLine cannot be set here: QA), the walk on the street (Google Maps)
   {
     const e = world.data.exits.find(x => world.N[x.nearest_node] && Number.isFinite(x.lat)), o = e && offExit(world.data.exits, world.N, e.lat, e.lon);
@@ -3248,11 +3249,13 @@ function begin(data, zones, anchors, buildings, outlines, info) {
     Object.assign(walk, { t: 1, total: 1 }); const info = p && open([]), more = p && open([{ link: {} }]);
     const keepRoute = ui.route; Object.assign(ui, { to: p, route: 'same' }); paintSteps(); const same = $('result').textContent, sameHref = $('panelMaps')?.getAttribute('href');  // a start already on the exit's node
     Object.assign(walk, keepWalk); Object.assign(ui, { to: keepTo, parts: keepParts, route: keepRoute }); paintSteps();
+    const rowBox = el('div', { className: 'rows' }); $('rows').after(rowBox); if (p) paintRows(rowBox, [p], null, p.label, () => {});  // a 375 px panel: the long exit line must not squeeze the name to one character a line
+    const name = rowBox.querySelector('button > span')?.getBoundingClientRect(), nameFits = !!name && name.height > 0 && name.width >= name.height; rowBox.remove();
     const m = p?.off.m, url = p && `https://www.google.com/maps/dir/?api=1&origin=${p.exit.lat},${p.exit.lon}&destination=${p.off.lat},${p.off.lon}&travelmode=walking`;
     const words = !!p && info.t.includes(`到了：${p.name}`) && info.t.includes('要去：テスト') && info.t.includes(`從這個出口上去，再走約 ${m} 公尺（直線）`) && !info.t.includes('從這裡往上走') && !info.t.includes('最近的出口')
       && info.t.includes('改名') && (!navigator.onLine || info.href === url) && info.band?.exit === p.exit
       && more.t.includes(`目的地出口：${p.name}`) && more.t.includes(`從 ${p.name} 上去，再走約 ${m} 公尺（直線）到 テスト`) && !more.t.includes('要去：') && more.band === null
-      && same.includes(`你已經在 ${p.name}。從這裡上去，再走約 ${m} 公尺（直線）到 テスト`) && (!navigator.onLine || sameHref === url);
+      && same.includes(`你已經在 ${p.name}。從這裡上去，再走約 ${m} 公尺（直線）到 テスト`) && (!navigator.onLine || sameHref === url) && nameFits;
     check(placed && words, `a place off the map hands off at its exit (exits placed ${placed}; panel ${words}: ${info?.t.slice(0, 80)} / ${more?.t.slice(0, 80)})`);
   }
   } finally {
