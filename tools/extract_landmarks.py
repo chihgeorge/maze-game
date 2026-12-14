@@ -70,15 +70,16 @@ def main(dump_path, network_path, out_path):
             skipped.append(f"{name} ({gap} m)")
             continue
         zh = list(dict.fromkeys(clean(t[k]) for k in ("name:zh-Hant", "name:zh", "name:zh-Hans") if t.get(k) and clean(t[k]) != name))
-        aka = list(dict.fromkeys([clean(t[k]) for k in ("name:en", "alt_name", "official_name") if t.get(k) and clean(t[k]) != name] + EXTRA.get(key, [])))
+        aka = list(dict.fromkeys([clean(t[k]) for k in ("name:en", "alt_name", "official_name") if t.get(k) and clean(t[k]) != name] + EXTRA.get(key, [])
+                                  + ["".join(name.split())] * (name != "".join(name.split()))))  # 露 天神社: the page matches other names without spaces, so typing 露天神社 finds it
         out.append({"name": {"ja": name, "zh": zh, "aka": aka}, "kind": PICK.get(key, "飯店"), "lat": round(where[0], 7), "lon": round(where[1], 7),
                     "draw": draw_at(where), "exit": ex["name"]["ja"], "exit_node": ex["nearest_node"], "exit_m": gap,
                     "source": f"OpenStreetMap {key}"})
-    # one place per name: OSM has some twice (a node and the building)
-    seen, uniq = set(), []
+    # one place per name and spot: OSM may have one twice (a node and the building); two of a name further apart are two places
+    uniq = []
     for x in sorted(out, key=lambda x: (x["kind"], x["name"]["ja"])):
-        if x["name"]["ja"] not in seen:
-            seen.add(x["name"]["ja"]); uniq.append(x)
+        if not any(u["name"]["ja"] == x["name"]["ja"] and dist((u["lat"], u["lon"]), (x["lat"], x["lon"])) < 150 for u in uniq):
+            uniq.append(x)
     json.dump({"licence": "ODbL 1.0 (derived from OpenStreetMap). © OpenStreetMap contributors. https://www.openstreetmap.org/copyright",
                "note": "Landmarks above ground, each with the nearest station exit (exit_m: straight-line metres). Chosen by tools/extract_landmarks.py.",
                "source_date": datetime.date.today().isoformat(), "landmarks": uniq}, open(out_path, "w"), ensure_ascii=False, indent=1)

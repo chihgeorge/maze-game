@@ -25,7 +25,9 @@
    "name": {
     "ja": "うめきた公園 サウスパーク",
     "zh": [],
-    "aka": []
+    "aka": [
+     "うめきた公園サウスパーク"
+    ]
    },
    "kind": "公園",
    "lat": 34.7037403,
@@ -43,7 +45,9 @@
    "name": {
     "ja": "うめきた公園 ノースパーク",
     "zh": [],
-    "aka": []
+    "aka": [
+     "うめきた公園ノースパーク"
+    ]
    },
    "kind": "公園",
    "lat": 34.7053332,
@@ -121,7 +125,9 @@
    "name": {
     "ja": "HEP Hall",
     "zh": [],
-    "aka": []
+    "aka": [
+     "HEPHall"
+    ]
    },
    "kind": "劇場",
    "lat": 34.7037977,
@@ -197,7 +203,9 @@
    "name": {
     "ja": "HANKYU BRICK MUSEUM",
     "zh": [],
-    "aka": []
+    "aka": [
+     "HANKYUBRICKMUSEUM"
+    ]
    },
    "kind": "博物館",
    "lat": 34.7061139,
@@ -216,7 +224,8 @@
     "ja": "絹谷幸二 天空美術館",
     "zh": [],
     "aka": [
-     "Koji Kinutani Tenku Art Museum"
+     "Koji Kinutani Tenku Art Museum",
+     "絹谷幸二天空美術館"
     ]
    },
    "kind": "博物館",
@@ -254,7 +263,8 @@
     "ja": "HEP NAVIO",
     "zh": [],
     "aka": [
-     "HEP Navio"
+     "HEP Navio",
+     "HEPNAVIO"
     ]
    },
    "kind": "商場",
@@ -394,7 +404,8 @@
     "ja": "阪急三番街 北館",
     "zh": [],
     "aka": [
-     "Hankyu San Bangai North"
+     "Hankyu San Bangai North",
+     "阪急三番街北館"
     ]
    },
    "kind": "商場",
@@ -414,7 +425,8 @@
     "ja": "阪急三番街 南館",
     "zh": [],
     "aka": [
-     "Hankyu San Bangai South"
+     "Hankyu San Bangai South",
+     "阪急三番街南館"
     ]
    },
    "kind": "商場",
@@ -531,7 +543,9 @@
    "name": {
     "ja": "Hankyu Tourist Center, OSAKA-UMEDA",
     "zh": [],
-    "aka": []
+    "aka": [
+     "HankyuTouristCenter,OSAKA-UMEDA"
+    ]
    },
    "kind": "旅客服務中心",
    "lat": 34.7039307,
@@ -570,7 +584,8 @@
      "HEP FIVE摩天轮"
     ],
     "aka": [
-     "HEP FIVE Ferris Wheel"
+     "HEP FIVE Ferris Wheel",
+     "HEPFIVE観覧車"
     ]
    },
    "kind": "景點",
@@ -829,7 +844,8 @@
     "zh": [],
     "aka": [
      "Tsuyuno Tenjin Shrine",
-     "お初天神"
+     "お初天神",
+     "露天神社"
     ]
    },
    "kind": "景點",
@@ -848,7 +864,9 @@
    "name": {
     "ja": "GRAND FRONT OSAKA Information",
     "zh": [],
-    "aka": []
+    "aka": [
+     "GRANDFRONTOSAKAInformation"
+    ]
    },
    "kind": "服務台",
    "lat": 34.7051689,
@@ -1056,7 +1074,9 @@
    "name": {
     "ja": "APA Hotel",
     "zh": [],
-    "aka": []
+    "aka": [
+     "APAHotel"
+    ]
    },
    "kind": "飯店",
    "lat": 34.6983112,
@@ -1074,7 +1094,9 @@
    "name": {
     "ja": "Canopy by Hilton Osaka Umeda",
     "zh": [],
-    "aka": []
+    "aka": [
+     "CanopybyHiltonOsakaUmeda"
+    ]
    },
    "kind": "飯店",
    "lat": 34.7058495,
@@ -1092,7 +1114,9 @@
    "name": {
     "ja": "DEL style大阪新梅田",
     "zh": [],
-    "aka": []
+    "aka": [
+     "DELstyle大阪新梅田"
+    ]
    },
    "kind": "飯店",
    "lat": 34.7006199,
@@ -1110,7 +1134,9 @@
    "name": {
     "ja": "First Cabin",
     "zh": [],
-    "aka": []
+    "aka": [
+     "FirstCabin"
+    ]
    },
    "kind": "飯店",
    "lat": 34.6970565,
@@ -1128,7 +1154,9 @@
    "name": {
     "ja": "TONES OSAKA",
     "zh": [],
-    "aka": []
+    "aka": [
+     "TONESOSAKA"
+    ]
    },
    "kind": "飯店",
    "lat": 34.703577,
@@ -1146,7 +1174,9 @@
    "name": {
     "ja": "The Rise Osaka Kitashinchi",
     "zh": [],
-    "aka": []
+    "aka": [
+     "TheRiseOsakaKitashinchi"
+    ]
    },
    "kind": "飯店",
    "lat": 34.6960222,
@@ -1164,7 +1194,9 @@
    "name": {
     "ja": "UMEDAHOLIC HOTEL",
     "zh": [],
-    "aka": []
+    "aka": [
+     "UMEDAHOLICHOTEL"
+    ]
    },
    "kind": "飯店",
    "lat": 34.7008393,
@@ -1183,7 +1215,8 @@
     "ja": "アパホテル&リゾート 大阪梅田駅タワー",
     "zh": [],
     "aka": [
-     "APA Hotel & Resort Osaka Umeda Eki Tower"
+     "APA Hotel & Resort Osaka Umeda Eki Tower",
+     "アパホテル&リゾート大阪梅田駅タワー"
     ]
    },
    "kind": "飯店",
@@ -1423,7 +1456,8 @@
     "ja": "ホテル イビス 大阪 梅田",
     "zh": [],
     "aka": [
-     "ibis Osaka Umeda Hotel"
+     "ibis Osaka Umeda Hotel",
+     "ホテルイビス大阪梅田"
     ]
    },
    "kind": "飯店",
@@ -1443,7 +1477,8 @@
     "ja": "ホテル エルシエント大阪",
     "zh": [],
     "aka": [
-     "Hotel Elcient Osaka Umeda"
+     "Hotel Elcient Osaka Umeda",
+     "ホテルエルシエント大阪"
     ]
    },
    "kind": "飯店",
@@ -1463,7 +1498,8 @@
     "ja": "ホテル グランヴィア 大阪",
     "zh": [],
     "aka": [
-     "Hotel Granvia Osaka"
+     "Hotel Granvia Osaka",
+     "ホテルグランヴィア大阪"
     ]
    },
    "kind": "飯店",
@@ -1482,7 +1518,9 @@
    "name": {
     "ja": "ホテル ドンルクール 大阪梅田",
     "zh": [],
-    "aka": []
+    "aka": [
+     "ホテルドンルクール大阪梅田"
+    ]
    },
    "kind": "飯店",
    "lat": 34.701827,
@@ -1501,7 +1539,8 @@
     "ja": "ホテル ファインガーデン",
     "zh": [],
     "aka": [
-     "Hotel Fine Garden"
+     "Hotel Fine Garden",
+     "ホテルファインガーデン"
     ]
    },
    "kind": "飯店",
@@ -1521,7 +1560,8 @@
     "ja": "ホテル ブイアール　オオサカ",
     "zh": [],
     "aka": [
-     "Hotel VR Osaka"
+     "Hotel VR Osaka",
+     "ホテルブイアールオオサカ"
     ]
    },
    "kind": "飯店",
@@ -1541,7 +1581,8 @@
     "ja": "ホテル 近畿",
     "zh": [],
     "aka": [
-     "Hotel Kinki"
+     "Hotel Kinki",
+     "ホテル近畿"
     ]
    },
    "kind": "飯店",
@@ -1598,7 +1639,9 @@
    "name": {
     "ja": "ホテルモントレ ル・フレール大阪",
     "zh": [],
-    "aka": []
+    "aka": [
+     "ホテルモントレル・フレール大阪"
+    ]
    },
    "kind": "飯店",
    "lat": 34.6978767,
@@ -1715,7 +1758,8 @@
     "ja": "ホテル阪急 レスパイア大阪",
     "zh": [],
     "aka": [
-     "Hotel Hankyu RESPIRE OSAKA"
+     "Hotel Hankyu RESPIRE OSAKA",
+     "ホテル阪急レスパイア大阪"
     ]
    },
    "kind": "飯店",
