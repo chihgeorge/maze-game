@@ -1,6 +1,6 @@
 {
  "licence": "ODbL: this file refers to OpenStreetMap node ids. © OpenStreetMap contributors",
- "note": "Hand-made on 2026-12-03 by comparing the OSM corridor network with the Osaka city barrier-free map. Not checked on site. 2026-12-06: daimaru-front-passage-b1 added the same way (map 05-3, photo 1: the single corridor from the round plaza of ディアモール north-west to the station; node at exit D-13). 2026-12-08: zone_points added: a map point (not a route node) for a zone that has no corridor node and no building outline, so the home map can draw its 你在這裡. Routing does not read it.",
+ "note": "Hand-made on 2026-12-03 by comparing the OSM corridor network with the Osaka city barrier-free map. Not checked on site. 2026-12-06: daimaru-front-passage-b1 added the same way (map 05-3, photo 1: the single corridor from the round plaza of ディアモール north-west to the station; node at exit D-13). 2026-12-08: zone_points added: a map point (not a route node) for a zone that has no corridor node and no building outline, so the home map can draw its 你在這裡. Routing does not read it. 2026-12-14: shop_points added: a map point for a shop known only from its mall's own shop guide, read from that mall's official floor map (shop_point_maps says which map and how it was fitted). The page treats such a shop like an OpenStreetMap shop: a point, a nearest corridor node and a distance to the corridor. Routing between zones does not read it.",
  "zone_nodes": {
   "kitashinchi-b1": [
    "osm-9320740012",
@@ -87,6 +87,414 @@
    "node": "up-5203859254",
    "source": "OpenStreetMap way 850399264 (Bデッキ, bridge, level 1) and way 788888925 (ヨドバシ梅田タワー) share node 5203859254 (entrance=main, level 1): the deck's end at the tower's 2F door. The city map osaka-city-bf-umeda05-3 draws a deck round the tower. Which point of the deck a player stands on is not known; this is one point on it.",
    "date": "2026-12-08"
+  }
+ },
+ "shop_point_maps": {
+  "diamor": {
+   "source": "https://www.diamor.jp/about/floor-map/",
+   "read": "2026-12-14",
+   "map_date": "2026-11-29",
+   "method": "The page's SVG draws each numbered shop as a shape linked to its shop page. The centre of each shape was mapped onto the map's metres by one affine fit to 46 shops that both the SVG and OpenStreetMap place (the guide entry the page merges with an OpenStreetMap shop, or the same shop under another spelling, e.g. チュチュアンナ and tutu anna). Leave-one-out error over those 46: median 4.9 m, max 12.7 m. Two pairs over 15 m were left out of the fit (ドトール, ジンズ: the OpenStreetMap point may be another branch or misplaced). A shop that OpenStreetMap already has, merged or under another spelling, gets no point here.",
+   "control": 46,
+   "median_m": 4.9,
+   "max_m": 12.7
+  },
+  "whity-northmall2": {
+   "source": "https://whity.osaka-chikagai.jp/floor?area=6",
+   "read": "2026-12-14",
+   "method": "ホワイティうめだ's floor page for ノースモール2 draws each shop as a shape linked to its shop page, in its own frame for that area only. The centre of each shape was mapped onto the map's metres by a similarity fit (scale, turn, shift) to 6 shops of that area that OpenStreetMap also places. Leave-one-out error: median 3.9 m, max 5.2 m. The other eight areas have fewer than three shops that OpenStreetMap places, too few to fit, so their shops have no point.",
+   "control": 6,
+   "median_m": 3.9,
+   "max_m": 5.2
+  }
+ },
+ "shop_points": {
+  "https://www.diamor.jp/shop/31ice/": {
+   "draw": {
+    "x": 8,
+    "y": 108
+   },
+   "nearest_node": "osm-9320747519",
+   "off_path_m": 12,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/aiicosme/": {
+   "draw": {
+    "x": -16,
+    "y": 142
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 5,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/antico/": {
+   "draw": {
+    "x": -6,
+    "y": 311
+   },
+   "nearest_node": "osm-9320740015",
+   "off_path_m": 24,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/aoyama-fm/": {
+   "draw": {
+    "x": 53,
+    "y": 97
+   },
+   "nearest_node": "osm-9320747519",
+   "off_path_m": 1,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/atelierharuka/": {
+   "draw": {
+    "x": -36,
+    "y": 155
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 6,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/docomo/": {
+   "draw": {
+    "x": 26,
+    "y": 343
+   },
+   "nearest_node": "osm-9320740015",
+   "off_path_m": 10,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/famima2/": {
+   "draw": {
+    "x": 36,
+    "y": 108
+   },
+   "nearest_node": "osm-9320747519",
+   "off_path_m": 2,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/felissimo/": {
+   "draw": {
+    "x": -51,
+    "y": 146
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 10,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/footdesign/": {
+   "draw": {
+    "x": -37,
+    "y": 138
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 10,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/hokenc/": {
+   "draw": {
+    "x": 37,
+    "y": 89
+   },
+   "nearest_node": "osm-12300527177",
+   "off_path_m": 8,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/jilpurple/": {
+   "draw": {
+    "x": -87,
+    "y": 243
+   },
+   "nearest_node": "osm-9320747517",
+   "off_path_m": 5,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/jpbank/": {
+   "draw": {
+    "x": -48,
+    "y": 162
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 5,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/krispykreme/": {
+   "draw": {
+    "x": -57,
+    "y": 169
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 7,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/kuzefuku/": {
+   "draw": {
+    "x": -6,
+    "y": 136
+   },
+   "nearest_node": "osm-9320747519",
+   "off_path_m": 4,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/misugic/": {
+   "draw": {
+    "x": -17,
+    "y": 124
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 11,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/misugim/": {
+   "draw": {
+    "x": -9,
+    "y": 119
+   },
+   "nearest_node": "osm-9320747519",
+   "off_path_m": 11,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/misugis/": {
+   "draw": {
+    "x": -26,
+    "y": 149
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 5,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/muji/": {
+   "draw": {
+    "x": -53,
+    "y": 285
+   },
+   "nearest_node": "osm-9320747517",
+   "off_path_m": 2,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/newera/": {
+   "draw": {
+    "x": -100,
+    "y": 161
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 10,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/osakacity/": {
+   "draw": {
+    "x": -18,
+    "y": 281
+   },
+   "nearest_node": "osm-9320740015",
+   "off_path_m": 6,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/pierreherme/": {
+   "draw": {
+    "x": -73,
+    "y": 162
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 8,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/queensway/": {
+   "draw": {
+    "x": 4,
+    "y": 129
+   },
+   "nearest_node": "osm-9320747519",
+   "off_path_m": 4,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/resona/": {
+   "draw": {
+    "x": -79,
+    "y": 342
+   },
+   "nearest_node": "osm-9320747517",
+   "off_path_m": 5,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/rh/": {
+   "draw": {
+    "x": -96,
+    "y": 342
+   },
+   "nearest_node": "osm-9320747517",
+   "off_path_m": 12,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/ropepicnic/": {
+   "draw": {
+    "x": -45,
+    "y": 285
+   },
+   "nearest_node": "osm-9320747517",
+   "off_path_m": 2,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/salute/": {
+   "draw": {
+    "x": -44,
+    "y": 142
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 10,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/smbc/": {
+   "draw": {
+    "x": -97,
+    "y": 132
+   },
+   "nearest_node": "osm-12183308982",
+   "off_path_m": 7,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/sp-repair/": {
+   "draw": {
+    "x": -13,
+    "y": 288
+   },
+   "nearest_node": "osm-9320740015",
+   "off_path_m": 1,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/stola/": {
+   "draw": {
+    "x": -88,
+    "y": 224
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 7,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/subway/": {
+   "draw": {
+    "x": 16,
+    "y": 310
+   },
+   "nearest_node": "osm-9320740015",
+   "off_path_m": 10,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/techichi/": {
+   "draw": {
+    "x": -87,
+    "y": 260
+   },
+   "nearest_node": "osm-9320747517",
+   "off_path_m": 4,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/tullys/": {
+   "draw": {
+    "x": -62,
+    "y": 154
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 9,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/ucc/": {
+   "draw": {
+    "x": -42,
+    "y": 159
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 6,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/uq/": {
+   "draw": {
+    "x": -2,
+    "y": 115
+   },
+   "nearest_node": "osm-9320747519",
+   "off_path_m": 12,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/venchi/": {
+   "draw": {
+    "x": -66,
+    "y": 175
+   },
+   "nearest_node": "osm-9320739992",
+   "off_path_m": 8,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/watanabe/": {
+   "draw": {
+    "x": 38,
+    "y": 283
+   },
+   "nearest_node": "osm-9320740015",
+   "off_path_m": 4,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/yeccavecca/": {
+   "draw": {
+    "x": -88,
+    "y": 233
+   },
+   "nearest_node": "osm-9320747517",
+   "off_path_m": 6,
+   "map": "diamor"
+  },
+  "https://www.diamor.jp/shop/zetteria/": {
+   "draw": {
+    "x": 51,
+    "y": 307
+   },
+   "nearest_node": "osm-9320740016",
+   "off_path_m": 20,
+   "map": "diamor"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/116": {
+   "draw": {
+    "x": 149,
+    "y": -75
+   },
+   "nearest_node": "osm-9320739978",
+   "off_path_m": 4,
+   "map": "whity-northmall2"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/117": {
+   "draw": {
+    "x": 144,
+    "y": -45
+   },
+   "nearest_node": "osm-9320747526",
+   "off_path_m": 12,
+   "map": "whity-northmall2"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/165": {
+   "draw": {
+    "x": 149,
+    "y": -55
+   },
+   "nearest_node": "osm-9320739978",
+   "off_path_m": 10,
+   "map": "whity-northmall2"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/243": {
+   "draw": {
+    "x": 141,
+    "y": -63
+   },
+   "nearest_node": "osm-9320739978",
+   "off_path_m": 3,
+   "map": "whity-northmall2"
+  },
+  "https://whity.osaka-chikagai.jp/shopguide/737": {
+   "draw": {
+    "x": 155,
+    "y": -63
+   },
+   "nearest_node": "osm-9320739978",
+   "off_path_m": 8,
+   "map": "whity-northmall2"
   }
  }
 }

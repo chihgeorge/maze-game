@@ -2271,7 +2271,7 @@ function buildPlaces(data) {
   for (const [z, ids] of Object.entries(world.anchors?.zone_nodes ?? {})) for (const id of ids) (nodeZones[id] ??= []).push(z);
   // The OSM shop keeps the guide entry it replaced (world.alsoOf), for that entry's keywords and mall hours.
   const osmLeft = new Map(), osmKey = (z, s) => `${z}|${s.floor}|${nameKey(s.name.ja)}`;
-  for (const s of data.shops) for (const z of new Set([zoneOf[s.source], ...nodeZones[s.nearest_node] ?? []].filter(Boolean))) osmLeft.set(osmKey(z, s), [...osmLeft.get(osmKey(z, s)) ?? [], s.source]);
+  for (const s of data.shops.filter(s => !s.guide)) for (const z of new Set([zoneOf[s.source], ...nodeZones[s.nearest_node] ?? []].filter(Boolean))) osmLeft.set(osmKey(z, s), [...osmLeft.get(osmKey(z, s)) ?? [], s.source]);
   world.alsoOf = {};
   const osmTakes = (z, s) => { const o = osmLeft.get(osmKey(z, s))?.shift(); if (o) (world.alsoOf[o] ??= []).push(s); return !!o; };
   const inside = z => linked.has(z) ? `在 ${world.zoneName[z]} 內` : '從地下通道過去的路還沒有收錄';
@@ -2306,6 +2306,8 @@ function begin(data, zones, anchors, buildings, outlines, info) {
   if (zones && anchors && buildings) {
     const b = buildingZones(zones, buildings.buildings);
     zones.zones.push(...b.zones); zones.connectors.push(...b.connectors); world.zoneShops = b.shops;
+    // A guide shop placed from its mall's own floor map (anchors.shop_points) is a map shop like an OpenStreetMap one: a point, a door to walk to, a start.
+    data.shops.push(...Object.values(b.shops).flat().filter(s => anchors.shop_points?.[s.source]).map(s => ({ ...s, ...anchors.shop_points[s.source] })));
     const bad = badConnectors(zones);
     check(!bad.length && new Set(zones.zones.map(z => z.id)).size === zones.zones.length, 'a zone id is used twice, or a connector is left out of routing: it names a zone or a source key the zone file does not have, has no source, or repeats an id');
     zones.connectors = zones.connectors.filter(c => !bad.includes(c));
@@ -2380,7 +2382,8 @@ function begin(data, zones, anchors, buildings, outlines, info) {
   // Value: protects=the real map gets shop fronts, and each shop's sign (fronts.of) is the same front as its panel on a wall (fronts.on); fails_when=begin() builds the fronts from no corridors, or the two lists disagree; why_new=the check above passes when there is no front at all; seam=none; no_claim=how many shops ought to have a front
   check(world.fronts.of.size > 0 && (all => all.length === world.fronts.of.size && all.every(f => world.fronts.of.get(f.shop) === f))([...world.fronts.on.values()].flat()), 'shop fronts: the map has none, or a shop\'s sign and its wall panel are not the same front');
   buildPlaces(data);
-  check(world.reach.size > 0 && world.reach.size === data.checks.reachable_shops + moved, `reachable shops: the page counts ${world.reach.size}, the data file says ${data.checks.reachable_shops} and ${moved} were moved to their passage's floor`);
+  const placedReach = [...world.reach].filter(s => s.guide).length;  // guide shops placed from a floor map (anchors.shop_points) are not in the data file's count
+  check(world.reach.size > 0 && world.reach.size - placedReach === data.checks.reachable_shops + moved, `reachable shops: the page counts ${world.reach.size} (${placedReach} placed from floor maps), the data file says ${data.checks.reachable_shops} and ${moved} were moved to their passage's floor`);
   for (const list of [world.places, world.starts]) check(new Set(list.map(p => p.label)).size === list.length, 'two places in one list share a label');
   // Value: protects=typing a Chinese kind word finds real shops (OSM and zone-only); fails_when=buildPlaces drops cat; seam=none
   check(world.places.every(p => !p.shop || p.cat === kindZh(p.shop)) && world.places.some(p => p.cat === '便利商店'), 'every shop place carries its Chinese kind word');
@@ -2390,16 +2393,17 @@ function begin(data, zones, anchors, buildings, outlines, info) {
   const placeOf = new Map(world.places.filter(p => p.shop).map(p => [p.shop.source, p]));
   const countBy = (list, key) => list.reduce((m, x) => m.set(key(x), (m.get(key(x)) ?? 0) + 1), new Map());
   const guide = (world.zones?.zones ?? []).filter(z => z.shops?.length).map(z => {
-    const s = z.shops.find(x => placeOf.has(x.source));
+    const own = z.shops.filter(x => !world.anchors.shop_points?.[x.source]), s = own.find(x => placeOf.has(x.source));  // a shop with a floor-map point is a map shop, checked below by its point
     // per name in this zone on its floor: OSM shops buildPlaces counts here (by nearest corridor node or the zone's own list), and guide rows hidden for them
-    const osmHere = countBy(world.data.shops.filter(q => q.floor === floorNum(z.floor) && (world.anchors.zone_nodes[z.id]?.includes(q.nearest_node) || world.zoneShops[z.id]?.some(x => x.source === q.source))), q => nameKey(q.name.ja));
+    const osmHere = countBy(world.data.shops.filter(q => !q.guide && q.floor === floorNum(z.floor) && (world.anchors.zone_nodes[z.id]?.includes(q.nearest_node) || world.zoneShops[z.id]?.some(x => x.source === q.source))), q => nameKey(q.name.ja));
     const hidden = countBy(z.shops.filter(x => !placeOf.has(x.source)), x => nameKey(x.name.ja));
-    return { z, s, p: placeOf.get(s?.source), osmHere, hidden };
+    return { z, own, s, p: placeOf.get(s?.source), osmHere, hidden };
   });
-  check(!world.zones || !buildings || guide.every(({ z, s, p, osmHere, hidden }) => z.shops.every(kindZh) && (!s || p.node === z.id && matchRows(world.places.filter(q => q.node === z.id), null, s.name.ja).rows.includes(p))
-    && z.shops.every(x => !placeOf.has(x.source) || placeOf.get(x.source).note === `在 ${world.zoneName[z.id]} 內${x.area ? `，商場分區：${x.area}` : ''}`)
+  check(!world.zones || !buildings || guide.every(({ z, own, s, p, osmHere, hidden }) => z.shops.every(kindZh) && (!s || p.node === z.id && matchRows(world.places.filter(q => q.node === z.id), null, s.name.ja).rows.includes(p))
+    && z.shops.every(x => own.includes(x) || placeOf.get(x.source)?.at?.x === world.anchors.shop_points[x.source].draw.x)
+    && own.every(x => !placeOf.has(x.source) || placeOf.get(x.source).note === `在 ${world.zoneName[z.id]} 內${x.area ? `，商場分區：${x.area}` : ''}`)
     && [...hidden].every(([k, n]) => n <= (osmHere.get(k) ?? 0))
-    && z.shops.every(x => !placeOf.has(x.source) || (osmHere.get(nameKey(x.name.ja)) ?? 0) <= (hidden.get(nameKey(x.name.ja)) ?? 0))),
+    && own.every(x => !placeOf.has(x.source) || (osmHere.get(nameKey(x.name.ja)) ?? 0) <= (hidden.get(nameKey(x.name.ja)) ?? 0))),
     'a mall\'s guide shops each have a kind word, are each a place in their zone with a route and their mall section, or are stood for by an OSM shop of the same name in that zone (one OSM shop for one guide shop), and typing a shop\'s name finds it');
   // Value: protects=typing a mall's or building's name shows its zone, not only its shops (each zone shop row's label holds the zone name; 166 ホワイティ guide rows, 92 ヨドバシ梅田タワー rows buried the zone past the 30-row cap);
   //   fails_when=matchRows stops sorting zone rows first; seam=none; skipped when the zone file did not load; no_claim=a zone no route reaches (not a place), or a zone whose name is shared by more than 30 zones
