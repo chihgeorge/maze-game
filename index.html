@@ -3257,6 +3257,14 @@ function begin(data, zones, anchors, buildings, outlines, info) {
       && more.t.includes(`目的地出口：${p.name}`) && more.t.includes(`從 ${p.name} 上去，再走約 ${m} 公尺（直線）到 テスト`) && !more.t.includes('要去：') && more.band === null
       && same.includes(`你已經在 ${p.name}。從這裡上去，再走約 ${m} 公尺（直線）到 テスト`) && (!navigator.onLine || sameHref === url) && nameFits;
     check(placed && words, `a place off the map hands off at its exit (exits placed ${placed}; panel ${words}: ${info?.t.slice(0, 80)} / ${more?.t.slice(0, 80)})`);
+    // Value: protects=a text pasted into the destination box lists the one place it holds with its exit line, a short link says how to get a long one, and a place too far away is told and cannot be picked; fails_when=paintPlan stops
+    //   sending a pasted text to paintPasted (the place searched as a name finds nothing), matchRows drops the place's own row, a far place is listed as a row, or a short link shows nothing; why_new=no check painted
+    //   the pasted list (audit 2026-12-14); seam=none; no_claim=picking the row (it would write this phone's saved places on every load), 我的地點
+    const pasteText = ui.text, pasteTo = ui.to, pasted = t => { Object.assign(ui, { to: null, text: t }); paintPlan(); const b = $('rows'); return { rows: b.querySelectorAll('button').length, cat: b.querySelector('.cat.wide')?.textContent, none: b.querySelector('.none')?.textContent }; };
+    const nearP = e && pasted(`${p.off.lat.toFixed(6)}, ${p.off.lon.toFixed(6)}`), shortP = pasted('https://maps.app.goo.gl/abc123'), farP = e && pasted(`${(e.lat + 0.03).toFixed(6)},${e.lon.toFixed(6)}`);
+    Object.assign(ui, { to: pasteTo, text: pasteText }); paintPlan();
+    const pasteOk = !!p && nearP.rows === 1 && nearP.cat === p.cat && shortP.rows === 0 && shortP.none === SHORT_HELP && farP.rows === 0 && !!farP.none?.includes('離梅田地下太遠');
+    check(pasteOk, `a pasted place lists as its one row, a short link and a far place as a note (near ${JSON.stringify(nearP)}, short ${shortP.rows}, far ${JSON.stringify(farP)})`);
   }
   } finally {
     if (ui.layout !== 'plan') setLayout('plan');
