@@ -587,8 +587,8 @@ const kindZh = shop => Object.hasOwn(KIND_ZH, shop.kind) ? KIND_ZH[shop.kind] : 
 function matchRows(list, chip, text) {
   const t = charForm(norm(text.trim())), ts = t.replace(/\s+/g, ''), asChip = CHIPS.find(c => form(c.label) === t);  // ts: an alias matches without its spaces (ルクアイーレ finds ルクア イーレ)
   const hit = list.filter(p => (!chip || chip.test(p)) && (!t || form(p.label).includes(t) || (p.cat && form(p.cat).includes(t)) || p.aka?.some(a => form(a).replace(/\s+/g, '').includes(ts)) || asChip?.test(p) || !!kwHit(p, t) || !!zhHit(p, t)))
-    .sort((a, b) => (!!(kwHit(b, t) || zhHit(b, t)) - !!(kwHit(a, t) || zhHit(a, t))) || (b.first - a.first) || ((b.type === 'zone') - (a.type === 'zone')) || (!!(a.shop?.guide || a.shop?.url) - !!(b.shop?.guide || b.shop?.url)) || byName(a, b));  // shop rows of a zone carry its name in their label: the zone first, so typing a mall or building still shows it; guide rows after OSM rows
-  return { rows: hit.slice(0, MAX_ROWS), more: Math.max(0, hit.length - MAX_ROWS) };
+    .sort((a, b) => (!!(kwHit(b, t) || zhHit(b, t)) - !!(kwHit(a, t) || zhHit(a, t))) || (list === world.starts && (!!a.shop - !!b.shop)) || (b.first - a.first) || ((b.type === 'zone') - (a.type === 'zone')) || (!!(a.shop?.guide || a.shop?.url) - !!(b.shop?.guide || b.shop?.url)) || byName(a, b));  // shop rows of a zone carry its name in their label: the zone first, so typing a mall or building still shows it; guide rows after OSM rows
+  return { rows: hit.slice(0, MAX_ROWS), more: Math.max(0, hit.length - MAX_ROWS) };  // in the start list a shop row comes after stations, exits and floors unless its keyword or Chinese name matched: 出口 lists exits, not shops whose label holds 出口
 }
 
 // The first of a place's keywords that contains the text t (already through form()), or undefined. Latin accents and spaces do not count (pokemon finds Pokémon Center, shakeshack finds Shake Shack); kana marks do.
@@ -2898,6 +2898,7 @@ function begin(data, zones, anchors, buildings, outlines, info) {
     const offered = shopStarts.length > 0 && shopStarts.every(p => world.N[p.node] || world.starts.some(z => z.type === 'zone' && z.node === p.node))
       && world.places.filter(p => p.shop && !shopStarts.includes(p)).every(p => !world.N[p.node] && !world.starts.some(z => z.type === 'zone' && z.node === p.node));
     const zhOne = shopStarts.find(p => p.zh?.length), found = !zhOne || matchRows(world.starts, null, zhOne.zh[0]).rows.includes(zhOne);
+    const exitsFirst = matchRows(world.starts, null, '出口').rows.filter(p => !p.shop).length === Math.min(MAX_ROWS, world.starts.filter(p => !p.shop && p.label.includes('出口')).length);  // the 30-row cap: shops whose label holds 出口 do not push exits out
     const nf = p => world.nodeById[p.node].height_order, corr = shopStarts.filter(p => world.N[p.node]);
     const plainOne = corr.find(p => p.type === 'toilet' && p.shop.off_path_m <= NEAR_M && p.shop.floor === nf(p)) ?? corr.find(p => p.shop.off_path_m <= NEAR_M && p.shop.floor === nf(p));
     const farOne = corr.find(p => p.shop.off_path_m > NEAR_M && p.shop.floor === nf(p)), otherOne = corr.find(p => p.shop.off_path_m <= NEAR_M && p.shop.floor !== nf(p));
@@ -2916,7 +2917,7 @@ function begin(data, zones, anchors, buildings, outlines, info) {
       const layoutWas = ui.layout; ui.layout = 'roam'; openCard(shop); roamless = !$('cardHere'); ui.layout = layoutWas; closeCard();
     }
     [ui.text, ui.fromText, $('q').value, $('fromQ').value] = textWas; Object.assign(map, mapAt); Object.assign(ui, { from: fromWas, to: null }); plan(); $('planUi').scrollTop = 0;
-    check(offered && found && plain && far && other && rough && bare && kept && roamless, `我在哪: ${shopStarts.length} shops are starts and the rest cannot be left from; 從哪裡出發 finds ${zhOne?.label} by its Chinese name; the 你在 line says where a far or other-floor shop's route starts and that a building-floor shop's dot is rough (大概, on the map too); 我在這裡 on a card keeps the tapped point and is not in free walking (offered ${offered}, found ${found}, plain ${plain}, far ${far}, other ${other}, rough ${rough}, bare ${bare}, kept ${kept}, roamless ${roamless})`);
+    check(offered && found && exitsFirst && plain && far && other && rough && bare && kept && roamless, `我在哪: ${shopStarts.length} shops are starts and the rest cannot be left from; 從哪裡出發 finds ${zhOne?.label} by its Chinese name; the 你在 line says where a far or other-floor shop's route starts and that a building-floor shop's dot is rough (大概, on the map too); 我在這裡 on a card keeps the tapped point and is not in free walking (offered ${offered}, found ${found}, exits first ${exitsFirst}, plain ${plain}, far ${far}, other ${other}, rough ${rough}, bare ${bare}, kept ${kept}, roamless ${roamless})`);
   }
   {
     const shop = world.data.shops.find(shopPlace), cardEl = $('card'), esc = () => cardEl.querySelector('h2').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
