@@ -45,6 +45,7 @@ Pick the shop on your left and on your right; stand between them and know which 
 1. **Shops join the start list.** In the place builder (`world.starts = [...stations, ...exits, ...zones]`), append the shop and toilet places whose `node` is a corridor node (`world.N[node]`) or a building floor already offered as a start (the `usable` zone set). Measured on d8c8ef8: 1,546 of 1,703 shop/toilet places qualify (262 on a corridor node, 1,284 in a usable building floor); 157 whose building floor no route reaches are left out, as such floors are today. Of the 1,546, 1,380 route to a station; 166 (for example the shops of 梅田楽天地ビル) get the existing no-route answer, as a tap on their corridor does today.
    - The same place objects as in `world.places` are used, so `kw` and `zh` (keywords and Chinese names) are already on them and `matchRows` searches them the same way.
    - Labels stay unique: `world.places` already holds every one of these labels once, and the existing check `two places in one list share a label` runs on `world.starts` too.
+   - Row order (added in the build): in 「從哪裡出發？」 a shop row comes after the station, exit and building-floor rows unless its keyword or Chinese name matched (`matchRows`, only when the list is `world.starts`). Typing 出口 then lists exits, not shops whose label holds 出口, and 大丸梅田 still lists 大丸 first. The destination list keeps its order.
 2. **The start a shop gives, and what the screen says about it.** `pickFrom(place)` as for any list pick (it also bumps `fromPicks`, so a 定位我 reading on its way does not override it). Three cases, told apart by the place itself:
    - *Corridor place* (`world.N[node]`; 262 shop and toilet places): green dot at the shop (`placePoint` reads `.at`), route from its `nearest_node`. The case is read from the place's own data, the inputs of `reachNote`, not from `reach` (which is false for every toilet): far = `shop.off_path_m > NEAR_M` (40 m), other floor = `shop.floor` differs from the floor of `nearest_node`. Measured on d8c8ef8: 226 neither (toilets included), 31 far only, 4 other floor only, 1 both. These are real underground shops a visitor can stand at, so all 262 are starts.
      - Neither: 你在 line `你在 <name>`, map tag 你在這裡, as today.
@@ -58,6 +59,7 @@ Pick the shop on your left and on your right; stand between them and know which 
 4. **Words.**
    - 「從哪裡出發？」 box placeholder: `店名、車站或出口（例：551蓬萊）`.
    - 你在 line with no start: `你在哪？打你看到的店名，或點地圖上你的位置`.
+   - 你在 line for the guessed start (added in the build): `你在 <name>？（猜的，打店名或點地圖可改）`, so a first visit, where the start box holds the guess and shows no placeholder, also says a shop name can be typed.
 
 ## Success Criteria
 
