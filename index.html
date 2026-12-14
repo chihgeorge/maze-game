@@ -829,7 +829,7 @@ const OFF_PAIRS = ['!3d(N)!4d(N)', '[?&](?:q|query|destination|daddr|ll)=(N)(?:,
   .map(s => new RegExp(s.replaceAll('N', '-?\\d{1,3}\\.\\d+'), 'i'));  // in this order: the place's pin before the map view's centre (@), which can be far from it
 // { lat, lon, name } for a pasted text that holds a place, { short: true } for a short link, else null. Never throws.
 function placeFrom(text) {
-  const s = String(text ?? '');
+  const s = String(text ?? '').normalize('NFKC');  // a Japanese keyboard types full-width digits and points
   for (const re of OFF_PAIRS) {
     const m = s.match(re), lat = m && +m[1], lon = m && +m[2];
     if (!m || !(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) continue;
@@ -1152,7 +1152,7 @@ function selfCheck() {
     const reads = [
       ['https://www.google.com/maps/place/%E3%83%9B%E3%83%86%E3%83%AB+A/@34.71,135.51,17z/data=!3m1!4b1!4m6!3m5!8m2!3d34.7024!4d135.4959', 34.7024, 135.4959, 'ホテル A'],
       ['https://www.google.com/maps/search/?api=1&query=34.7031%2C135.4977', 34.7031, 135.4977, OFF_NAME],
-      ['https://www.google.com/maps/@34.7,135.5,16z', 34.7, 135.5, OFF_NAME], ['34.7024, 135.4959', 34.7024, 135.4959, OFF_NAME], ['34.7024，135.4959', 34.7024, 135.4959, OFF_NAME],
+      ['https://www.google.com/maps/@34.7,135.5,16z', 34.7, 135.5, OFF_NAME], ['34.7024, 135.4959', 34.7024, 135.4959, OFF_NAME], ['34.7024，135.4959', 34.7024, 135.4959, OFF_NAME], ['３４．７０２４，１３５．４９５９', 34.7024, 135.4959, OFF_NAME],
       ['https://www.google.com/maps/search/34.70,+135.49', 34.7, 135.49, OFF_NAME], ['https://www.google.com/maps/place/%E0%A4%A/@34.7,135.5,17z', 34.7, 135.5, OFF_NAME]];
     const badRead = reads.filter(([t, lat, lon, name]) => { const g = placeFrom(t); return !(g && g.lat === lat && g.lon === lon && g.name === name); }).map(r => r[0]);
     const none = ['@134.7,135.4', 'B2, 3', '2026, 12', 'ルクア', ''].every(t => placeFrom(t) === null) && placeFrom('https://maps.app.goo.gl/abc123')?.short === true;
@@ -1351,7 +1351,7 @@ const OWN_ICON = {
 const EXIT_STYLE = ['#b8860b', 'exit'], STATION_STYLE = ['#2e7d32', 'station'];
 const kindStyle = shop => (KIND.find(([re]) => re.test(shop.kind)) ?? [null, '#8a7fbd', 'bag']).slice(-2);  // a shop front and its name sign use this colour, never one of OWN_ICON
 const styleOf = shop => OWN_ICON[shop.name.ja] ?? kindStyle(shop);
-const placeStyle = p => p.shop ? styleOf(p.shop) : p.type === 'exit' ? EXIT_STYLE : STATION_STYLE;  // a zone uses the station look
+const placeStyle = p => p.shop ? styleOf(p.shop) : p.type === 'exit' || p.type === 'off' ? EXIT_STYLE : STATION_STYLE;  // a place off the map is reached by its exit  // a zone uses the station look
 
 // Each token is painted once into a small off-screen canvas; a frame then costs one drawImage per shop.
 const tokenCache = new Map();
@@ -1837,6 +1837,10 @@ function paintSteps() {
   const out = $('result');
   out.textContent = '';
   if (ui.route === 'none') { out.append(el('p', { className: 'none', textContent: '沒有符合條件的路線。' })); return; }
+  if (ui.route === 'same' && ui.to?.type === 'off') {  // the start is already at the place's exit: no walk, so no arrival panel, and the hand-off is here
+    out.append(el('p', { textContent: `你已經在 ${ui.to.name}。從這裡上去，再走約 ${ui.to.off.m} 公尺（直線）到 ${ui.to.label}。` }), el('p', {}, el('a', { id: 'panelMaps', target: '_blank', rel: 'noopener', role: 'link' })));
+    paintOffLink(); return;
+  }
   if (ui.route !== 'ok') return;
   const ol = el('ol');
   const add = (text, floor) => ol.append(el('li', {}, el('span', { className: `floor f${floor}`, textContent: floorName(floor) }), ' ' + text));
@@ -3234,7 +3238,7 @@ function begin(data, zones, anchors, buildings, outlines, info) {
   }
   // Value: protects=a place pasted off the map routes to its nearest exit and the arrival panel hands off with the walk and a Google Maps link from that exit, worded for where the visitor stands ('info' at the exit,
   //   'more' before it), with no near() line and no item 7 exit lines, and the exit's sign banded only in 'info'; every exit has a position; fails_when=paintPanel shows near() or 最近的出口 for a place, the link
-  //   leaves from the place instead of the exit, 'more' says 要去 as if at the exit, or arrive() stops banding the place's exit; why_new=new panel lines (docs/designs/offmap-exit.md); seam=none;
+  //   leaves from the place instead of the exit, 'more' says 要去 as if at the exit, arrive() stops banding the place's exit, or a start already at the exit gets no link; why_new=new panel lines (docs/designs/offmap-exit.md); seam=none;
   //   no_claim=the link greyed offline (navigator.onLine cannot be set here: QA), the walk on the street (Google Maps)
   {
     const e = world.data.exits.find(x => world.N[x.nearest_node] && Number.isFinite(x.lat)), o = e && offExit(world.data.exits, world.N, e.lat, e.lon);
@@ -3242,11 +3246,13 @@ function begin(data, zones, anchors, buildings, outlines, info) {
     const p = e && offPlace({ lat: e.lat + 0.0009, lon: e.lon, name: 'テスト' }, true), keepWalk = { t: walk.t, total: walk.total }, keepParts = ui.parts, keepTo = ui.to;
     const open = parts => { Object.assign(ui, { to: p, parts, panel: null }); arrive(); const t = $('panel').textContent, href = $('panelMaps')?.getAttribute('href'), band = ui.exit; leave(); return { t, href, band }; };
     Object.assign(walk, { t: 1, total: 1 }); const info = p && open([]), more = p && open([{ link: {} }]);
-    Object.assign(walk, keepWalk); Object.assign(ui, { to: keepTo, parts: keepParts });
+    const keepRoute = ui.route; Object.assign(ui, { to: p, route: 'same' }); paintSteps(); const same = $('result').textContent, sameHref = $('panelMaps')?.getAttribute('href');  // a start already on the exit's node
+    Object.assign(walk, keepWalk); Object.assign(ui, { to: keepTo, parts: keepParts, route: keepRoute }); paintSteps();
     const m = p?.off.m, url = p && `https://www.google.com/maps/dir/?api=1&origin=${p.exit.lat},${p.exit.lon}&destination=${p.off.lat},${p.off.lon}&travelmode=walking`;
     const words = !!p && info.t.includes(`到了：${p.name}`) && info.t.includes('要去：テスト') && info.t.includes(`從這個出口上去，再走約 ${m} 公尺（直線）`) && !info.t.includes('從這裡往上走') && !info.t.includes('最近的出口')
       && info.t.includes('改名') && (!navigator.onLine || info.href === url) && info.band?.exit === p.exit
-      && more.t.includes(`目的地出口：${p.name}`) && more.t.includes(`從 ${p.name} 上去，再走約 ${m} 公尺（直線）到 テスト`) && !more.t.includes('要去：') && more.band === null;
+      && more.t.includes(`目的地出口：${p.name}`) && more.t.includes(`從 ${p.name} 上去，再走約 ${m} 公尺（直線）到 テスト`) && !more.t.includes('要去：') && more.band === null
+      && same.includes(`你已經在 ${p.name}。從這裡上去，再走約 ${m} 公尺（直線）到 テスト`) && (!navigator.onLine || sameHref === url);
     check(placed && words, `a place off the map hands off at its exit (exits placed ${placed}; panel ${words}: ${info?.t.slice(0, 80)} / ${more?.t.slice(0, 80)})`);
   }
   } finally {
