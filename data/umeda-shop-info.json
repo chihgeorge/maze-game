@@ -2243,7 +2243,6 @@
      "布丁",
      "起司蛋糕",
      "巧克力",
-     "咖啡廳",
      "蛋糕",
      "餅乾"
     ],
@@ -2251,7 +2250,6 @@
      "プリン",
      "チーズケーキ",
      "チョコレート",
-     "カフェ",
      "ケーキ"
     ]
    },
@@ -3586,8 +3584,7 @@
     "zh": [
      "義大利菜",
      "法式料理",
-     "早餐",
-     "咖啡廳"
+     "早餐"
     ],
     "ja": [
      "イタリアン",
@@ -3802,7 +3799,7 @@
      "マドレーヌ"
     ]
    },
-   "kw_url": "https://masahiko-ozumi.com/ (live site did not respond 2026-12-14; read from Wayback snapshot https://web.archive.org/web/20260306173054/https://masahiko-ozumi.com/)",
+   "kw_url": "https://web.archive.org/web/20260306173054/https://masahiko-ozumi.com/",
    "kw_seen": "2026-12-14",
    "at": [
     "阪急うめだ本店 公式フロアガイド B1 マサヒコ オズミ パリ"
@@ -3885,14 +3882,12 @@
    "tier": 3,
    "kw": {
     "zh": [
-     "咖啡廳",
      "蛋包飯",
      "鬆餅炸雞"
     ],
     "ja": [
      "オムライス",
-     "パスタ",
-     "カフェ"
+     "パスタ"
     ]
    },
    "kw_url": "https://www.cafecompany.co.jp/assets/pdf/wc/umeda/menu/menu.pdf",
@@ -3968,8 +3963,7 @@
     "zh": [
      "焗烤飯",
      "鬆餅",
-     "三明治",
-     "咖啡廳"
+     "三明治"
     ],
     "ja": [
      "ドリア",
