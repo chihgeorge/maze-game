@@ -151,6 +151,7 @@ Below the blocking floor; listed in PR #24 and not fixed there. None fails the l
 
 - Fixed 2026-12-11 on the same branch: shops with their own hours now take their mall's `null` days (the 16 ホワイティうめだ shops show no badge on 12-31 unless their record lists that day); after a `null` day the badge says 已打烊 with no 明天 time and no overnight run; a query of only accents matches no keyword.
 - Settled 2026-12-14: both FamilyMart pages of ディアモール大阪 (`/shop/famima/`, `/shop/famima2/`) state 休館日 12月31日(木)、1月1日(金), so both records list those days as closed.
+- The OpenStreetMap ドトール that stands in for Diamor's (node 3668361221, own hours from shop.doutor.co.jp) has no 12-31 or 01-01 in its record, so it takes the mall's closed days as no badge on those days, while Diamor's own ドトール record says closed. Settle from Doutor's or Diamor's page. Its OpenStreetMap point also lies about 27 m from where Diamor's floor map puts its ドトール, so it may be another branch.
 - A badge the minute update removed (a `null` day, or after `use_until`) does not come back until the list or card is painted again.
 - Keyword hits sort before reachable-first and exact-name hits. A generic keyword shared by 3 to 5 shops (藥妝店, うどん, 牛丼) can push a shop whose own name matches past the 30 rows shown. Ranking is the owner's call; the design put keywords first on purpose.
 - Badges can be up to a minute stale: the timer is not aligned to the minute and pauses in a background tab. Fix: also run `paintStates` on `visibilitychange`.
