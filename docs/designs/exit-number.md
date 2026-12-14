@@ -10,7 +10,7 @@ Mode: Builder
 
 A visitor walks a route to a shop in the Umeda underground and arrives. The next thing they usually do is go up to the street, and the signs underground name exits by code (出口M-6, 出口H-80). The page shows the exits on the map, but nothing at the end of a route says which one is closest. The visitor has to scan the map for gold labels and guess which one is the shortest walk, without knowing that a wall may sit between them and the nearest label.
 
-This is item 7 of the finish round. Item 8 (an off-map destination: walk to the nearest exit, then a Google Maps link from there) uses the same "nearest exit by walking" lookup.
+This is item 7 of the finish round. Item 8 (an off-map destination: walk to the nearest exit, then a Google Maps link from there) uses the same "nearest exit by walking" lookup. (Built: item 8 picks the exit nearest the place in a straight line, `offExit`, not by walking, because the place is above ground and off the corridors; `docs/designs/offmap-exit.md`.)
 
 ## What Makes This Cool
 

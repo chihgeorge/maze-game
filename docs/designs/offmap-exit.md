@@ -51,17 +51,17 @@ A pure function `placeFrom(text)` returns `{ lat, lon, name }`, `{ short: true }
   1. `!3d<lat>!4d<lon>` (the pin of a place link; preferred over `@`, which is the map view's centre)
   2. `q=`, `query=`, `destination=`, `daddr=` or `ll=` followed by `<lat>,<lon>`
   3. `@<lat>,<lon>`
-  4. a bare pair `<lat>, <lon>` anywhere in the text (comma, optional spaces; also the full-width comma)
-- A pair counts only if both are finite numbers with lat in [-90, 90] and lon in [-180, 180].
-- Name: the `/maps/place/<name>/` path segment, URL-decoded with `+` read as a space, trimmed, at most 40 characters. Otherwise `地圖外的地點`.
+  4. a bare pair `<lat>, <lon>` anywhere in the text (comma, optional spaces; also the full-width comma) (Built: the last bare pair in the text is read, because a `/maps/dir/<start>/<goal>` link lists the start first; `+` after the comma is accepted, as in `/maps/search/34.70,+135.49`.)
+- A pair counts only if both are finite numbers with lat in [-90, 90] and lon in [-180, 180]. (Built: one of the two numbers must also have a decimal part, so `B2, 3` or `2026, 12` is never read as a place; the text is NFKC-normalised first, so the full-width digits and points of a Japanese keyboard read too.)
+- Name: the `/maps/place/<name>/` path segment, URL-decoded with `+` read as a space, trimmed, at most 40 characters. Otherwise `地圖外的地點`. (Built: a broken %-sequence also gives `地圖外的地點`; `placeFrom` never throws.)
 - A text with no pair that contains `maps.app.goo.gl` or `goo.gl/maps` returns `{ short: true }`.
 - Anything else returns `null`, and the box searches as it does today.
 
 ### The exit and the distance
 
-`offExit(lat, lon)` picks, over `world.data.exits` whose `nearest_node` is in `world.N`, the exit with the smallest straight-line distance from its `lat`/`lon` to the place (flat-earth metres, the same projection as `drawAt`). Ties: first in data order. The distance is rounded to 10 m with a minimum of 10 m (the item 7 rule).
+`offExit(lat, lon)` picks, over `world.data.exits` whose `nearest_node` is in `world.N`, the exit with the smallest straight-line distance from its `lat`/`lon` to the place (flat-earth metres, the same projection as `drawAt`). Ties: first in data order. The distance is rounded to 10 m with a minimum of 10 m (the item 7 rule). (Built: `offExit(exits, N, lat, lon)` takes the exit list and the node table as arguments, skips an exit with no finite `lat`/`lon`, and returns `{ exit, m, far, km }`, or `null` when no exit qualifies.)
 
-If even the closest exit is farther than `OFF_MAX_M` = 2000 m, the place is out of reach: the row says 「離梅田地下太遠（約 N 公里）」 and cannot be picked.
+If even the closest exit is farther than `OFF_MAX_M` = 2000 m, the place is out of reach: the row says 「離梅田地下太遠（約 N 公里）」 and cannot be picked. (Built: N has one decimal, for example 3.3; a saved place that is out of reach is left out of the list.)
 
 ### What the visitor sees
 
@@ -71,20 +71,22 @@ In the texts below, `出口X` stands for the exit's `name.ja` as written in the 
    - A readable place: the place's name and 「從 出口X 上去，再走約 N 公尺」. Picking it plans the route to that exit's `nearest_node`, as picking the exit itself does.
    - A short link: a row that cannot be picked: 「這是短網址，讀不出位置。請在 Google 地圖長按那個地點，複製座標貼上；或在瀏覽器打開連結，複製網址列的長網址。」
    - An out-of-reach place: the 離梅田地下太遠 row, which cannot be picked.
-2. **Saved places.** Picking a pasted place saves it (`name`, `lat`, `lon`) in `localStorage` under `umeda.places.v1`, newest first, at most 20, one entry per point (coordinates rounded to 5 decimals). A missing, unreadable or wrongly shaped store is treated as empty, and a failed write (private mode, full storage) only skips saving.
+   - (Built: the exit line of a readable place is the row's `cat` text, with the class `wide` so it wraps under the name on a phone, and the row's icon is the exit's (`EXIT_STYLE`). The short-link and too-far texts are a note line in the list, not a button. A place with no exit on a corridor node gets the note 「地圖裡沒有出口，算不出要從哪裡上去。」.)
+2. **Saved places.** Picking a pasted place saves it (`name`, `lat`, `lon`) in `localStorage` under `umeda.places.v1`, newest first, at most 20, one entry per point (coordinates rounded to 5 decimals). A missing, unreadable or wrongly shaped store is treated as empty, and a failed write (private mode, full storage) only skips saving. (Built: picking a point already saved moves it to the front and keeps its saved name; `off.saved` is true exactly when the save on pick succeeded.)
    - Saved places never join `world.places`. They are a separate list, read from the store and turned into place objects (see State) each time the destination list is painted, and put in front of `world.places` for `matchRows`. So the load checks on `world.places` (unique labels) and `tally()` do not see them.
    - Labels are made with `setLabels` over the saved list alone, so two saved places with one name read `名（1）`, `名（2）`. A saved label equal to a map place's label is allowed: both rows show, and picking sets `ui.to` to the object picked.
    - The chip 「我的地點」 (test: `p.type === 'off'`) is built in `begin()` with the other chips but is hidden while the store is empty; every store write (save, 改名, 刪掉) repaints the chips and the list.
 3. **The arrival panel.** The route ends at the exit's corridor node. For a place destination, `paintPanel` adds these lines under the heading, in both panel kinds (`'info'`, and `'more'` when the route used a zone link, so a start on a building floor still gets the hand-off):
    - 「要去：<place name>」
    - 「從這個出口上去，再走約 N 公尺（直線）」
-   - a link 「Google 地圖走過去 ↗」 to `https://www.google.com/maps/dir/?api=1&origin=<exit lat>,<exit lon>&destination=<lat>,<lon>&travelmode=walking`. Offline it reads 「Google 地圖・沒網路」 and has no `href`, as the shop card's link does (`paintMapsLink`).
-   - For a saved place, two small buttons: 「改名」 (a `prompt()` with the current name; an empty answer keeps it) and 「刪掉這個地點」 (removes it from the store; the route stays).
+   - a link 「Google 地圖走過去 ↗」 to `https://www.google.com/maps/dir/?api=1&origin=<exit lat>,<exit lon>&destination=<lat>,<lon>&travelmode=walking`. Offline it reads 「Google 地圖・沒網路」 and has no `href`, as the shop card's link does (`paintMapsLink`). (Built: `paintOffLink` repaints it on the `online` and `offline` events, beside `paintMapsLink`.)
+   - For a saved place, two small buttons: 「改名」 (a `prompt()` with the current name; an empty answer keeps it) and 「刪掉這個地點」 (removes it from the store; the route stays). (Built: 刪掉 asks first with `confirm()`. 改名 also changes the destination's label, so the 要去哪 box, the walk bar, the panel and the last step line show the new name. Both buttons show in the `'info'` and `'more'` panels.)
    - Item 7's 最近的出口 / 走約 lines are skipped for `type === 'off'`; the exit is already the heading.
    - `paintPanel` does not append the `near()` line for `type === 'off'` in either panel kind (it stays in the step list only).
    - In the `'more'` panel the visitor stands at the end of the first drawn corridor stretch, not at the exit, so the lines are worded for that: 「目的地出口：出口X」, 「從 出口X 上去，再走約 N 公尺（直線）到 <place name>」, then the link. The `'info'` panel uses the three lines above.
+   - (Built: a start already on the exit's corridor node (route `'same'`) has no walk and so no arrival panel. The step list then says 「你已經在 出口X。從這裡上去，再走約 N 公尺（直線）到 <place name>。」 with the same Google Maps link.)
 4. **The band on the exit sign.** Same lifecycle as item 7: set in `arrive()` only when the panel is `'info'`, cleared in `leave()`. `arrive()` changes to `ui.exit = ui.panel === 'info' ? (ui.to.type === 'off' ? { exit: ui.to.exit, m: ui.to.off.m } : exitFor(ui.to)) : null`, the `{ exit, m }` shape `drawScene` already reads. `exitFor` is unchanged.
-5. **The home map.** The red 目的地 pin stays where routes end: at the exit (`placePoint` returns `at`, the exit's draw point), and `fitRoute` still fits the underground route only. The place gets a second, smaller pin at `drawAt(world.origin, lat, lon)` with its name, and a thin dashed line from the exit's draw point to it. The canvas clips both: when the place lies outside the view, only the dashed line shows, running to the edge in the place's direction. Only the current destination is drawn, never every saved place. With no `world.origin` the pin and line are skipped.
+5. **The home map.** The red 目的地 pin stays where routes end: at the exit (`placePoint` returns `at`, the exit's draw point), and `fitRoute` still fits the underground route only. The place gets a second, smaller pin at `drawAt(world.origin, lat, lon)` with its name, and a thin dashed line from the exit's draw point to it. The canvas clips both: when the place lies outside the view, only the dashed line shows, running to the edge in the place's direction. Only the current destination is drawn, never every saved place. With no `world.origin` the pin and line are skipped. (Built: the pin and the line are drawn at half strength when the map shows a floor other than floor 0, the exits' floor.)
 
 ### State
 
@@ -103,10 +105,10 @@ A place destination is a place object:
 ### Load-time self-check
 
 Pinned cases in the page's self-check (run by `tools/page_check.mjs`):
-- `placeFrom` on a table: a `/maps/place/<name>/@…/data=…!3d…!4d…` link (the pin, not the `@` centre), a `?api=1&query=lat,lon` link, an `@lat,lon` link, a bare pair with spaces, a full-width comma, a short link, a link with a pair out of range, and plain text (null).
-- `offExit` on a point next to a known exit names that exit; a point 3 km away is out of reach.
-- The store: a written place reads back, a 21st place drops the oldest, the same point twice keeps one, and a corrupt value reads as empty. The check uses its own made-up key, never `umeda.places.v1`.
-- The panel for a place destination shows 要去, the distance line and the link with the exact URL; offline the link has no `href`.
+- `placeFrom` on a table: a `/maps/place/<name>/@…/data=…!3d…!4d…` link (the pin, not the `@` centre), a `?api=1&query=lat,lon` link, an `@lat,lon` link, a bare pair with spaces, a full-width comma, a short link, a link with a pair out of range, and plain text (null). (Built: the table also has full-width digits, a `/maps/search/34.70,+135.49` path, a `/maps/dir/` link (the goal is read, not the start), a broken %-name, `34.7,135` with one whole number, and `B2, 3` and `2026, 12` as no place.)
+- `offExit` on a point next to a known exit names that exit; a point 3 km away is out of reach. (Built: an exit off the corridors or with no position is skipped.)
+- The store: a written place reads back, a 21st place drops the oldest, the same point twice keeps one, and a corrupt value reads as empty. The check uses its own made-up key, never `umeda.places.v1`. (Built: the check runs on an in-memory store object, under the real key but never in the phone's `localStorage`, and also pins a renamed name kept on re-pick, a dropped place, and a full store whose write fails.)
+- The panel for a place destination shows 要去, the distance line and the link with the exact URL; offline the link has no `href`. (Built: offline is not checked at load, because `navigator.onLine` cannot be set there; QA covers it. The panel check also covers the `'more'` wording, the missing near() and 最近的出口 lines, the band only in `'info'`, a start already at the exit, and a row whose exit line does not squeeze the name. Two more checks: every exit has a finite `lat` and `lon`, and a pasted place lists as its one row while a short link and a far place list as a note.)
 
 ## Open Questions
 
