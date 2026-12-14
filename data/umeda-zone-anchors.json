@@ -1,6 +1,6 @@
 {
  "licence": "ODbL: this file refers to OpenStreetMap node ids. © OpenStreetMap contributors",
- "note": "Hand-made on 2026-12-03 by comparing the OSM corridor network with the Osaka city barrier-free map. Not checked on site. 2026-12-06: daimaru-front-passage-b1 added the same way (map 05-3, photo 1: the single corridor from the round plaza of ディアモール north-west to the station; node at exit D-13). 2026-12-08: zone_points added: a map point (not a route node) for a zone that has no corridor node and no building outline, so the home map can draw its 你在這裡. Routing does not read it. 2026-12-14: shop_points added: a map point for a shop known only from its mall's own shop guide, read from that mall's official floor map (shop_point_maps says which map and how it was fitted). The page treats such a shop like an OpenStreetMap shop: a point, a nearest corridor node and a distance to the corridor. Routing between zones does not read it.",
+ "note": "Hand-made on 2026-12-03 by comparing the OSM corridor network with the Osaka city barrier-free map. Not checked on site. 2026-12-06: daimaru-front-passage-b1 added the same way (map 05-3, photo 1: the single corridor from the round plaza of ディアモール north-west to the station; node at exit D-13). 2026-12-08: zone_points added: a map point (not a route node) for a zone that has no corridor node and no building outline, so the home map can draw its 你在這裡. Routing does not read it. 2026-12-14: shop_points added: a map point for a shop known only from its mall's own shop guide, read from that mall's official floor map (shop_point_maps says which map and how it was fitted). Only the centre of each shop's shape is taken, as a fact; no shape, outline or other part of the map is copied. Only ディアモール大阪, whose site states no terms against this; not ホワイティうめだ, whose site policy asks for written permission before reuse. The page treats such a shop like an OpenStreetMap shop: a point, a nearest corridor node and a distance to the corridor. Routing between zones does not read it.",
  "zone_nodes": {
   "kitashinchi-b1": [
    "osm-9320740012",
@@ -98,14 +98,6 @@
    "control": 46,
    "median_m": 4.9,
    "max_m": 12.7
-  },
-  "whity-northmall2": {
-   "source": "https://whity.osaka-chikagai.jp/floor?area=6",
-   "read": "2026-12-14",
-   "method": "ホワイティうめだ's floor page for ノースモール2 draws each shop as a shape linked to its shop page, in its own frame for that area only. The centre of each shape was mapped onto the map's metres by a similarity fit (scale, turn, shift) to 6 shops of that area that OpenStreetMap also places. Leave-one-out error: median 3.9 m, max 5.2 m. The other eight areas have fewer than three shops that OpenStreetMap places, too few to fit, so their shops have no point.",
-   "control": 6,
-   "median_m": 3.9,
-   "max_m": 5.2
   }
  },
  "shop_points": {
@@ -405,51 +397,6 @@
    "nearest_node": "osm-9320747517",
    "off_path_m": 6,
    "map": "diamor"
-  },
-  "https://whity.osaka-chikagai.jp/shopguide/116": {
-   "draw": {
-    "x": 149,
-    "y": -75
-   },
-   "nearest_node": "osm-9320739978",
-   "off_path_m": 4,
-   "map": "whity-northmall2"
-  },
-  "https://whity.osaka-chikagai.jp/shopguide/117": {
-   "draw": {
-    "x": 144,
-    "y": -45
-   },
-   "nearest_node": "osm-9320747526",
-   "off_path_m": 12,
-   "map": "whity-northmall2"
-  },
-  "https://whity.osaka-chikagai.jp/shopguide/165": {
-   "draw": {
-    "x": 149,
-    "y": -55
-   },
-   "nearest_node": "osm-9320739978",
-   "off_path_m": 10,
-   "map": "whity-northmall2"
-  },
-  "https://whity.osaka-chikagai.jp/shopguide/243": {
-   "draw": {
-    "x": 141,
-    "y": -63
-   },
-   "nearest_node": "osm-9320739978",
-   "off_path_m": 3,
-   "map": "whity-northmall2"
-  },
-  "https://whity.osaka-chikagai.jp/shopguide/737": {
-   "draw": {
-    "x": 155,
-    "y": -63
-   },
-   "nearest_node": "osm-9320739978",
-   "off_path_m": 8,
-   "map": "whity-northmall2"
   }
  }
 }

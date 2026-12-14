@@ -3,7 +3,7 @@
 | File | Licence | Credit |
 |---|---|---|
 | `umeda-underground.json` | ODbL 1.0 | © OpenStreetMap contributors |
-| `umeda-zone-anchors.json` | ODbL 1.0 | © OpenStreetMap contributors (it points at OpenStreetMap nodes) |
+| `umeda-zone-anchors.json` | ODbL 1.0 | © OpenStreetMap contributors (it points at OpenStreetMap nodes). The points in `shop_points` are facts read from ディアモール大阪's official floor map (https://www.diamor.jp/about/floor-map/): only the centre of each shop's shape, fitted to OpenStreetMap; the map itself is not copied. `shop_point_maps` names the map and the date read. |
 | `umeda-buildings.json` | ODbL 1.0 | © OpenStreetMap contributors. Shops with a `url` field are not from OpenStreetMap: only facts (name, the guide's heading, floor) were taken from that store's official floor guide, named in the entry's `url` with the date read in `seen`. |
 | `umeda-outlines.json` | ODbL 1.0 | © OpenStreetMap contributors |
 | `umeda-shop-info.json` | ODbL 1.0 | © OpenStreetMap contributors (it points at OpenStreetMap nodes). Keywords and opening hours are facts only, taken from each shop's or mall's official page, named in `kw_url` or `url` with the date read in `kw_seen` or `seen`. |
