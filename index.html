@@ -825,16 +825,16 @@ const drawAt = (origin, lat, lon) => ({ x: (lon - origin.lon) * 111320 * Math.co
 // ---- A place off the drawn map (docs/designs/offmap-exit.md): pasted as a Google Maps link or a coordinate pair, reached by the exit nearest to it. ----
 const OFF_NAME = '地圖外的地點', OFF_MAX_M = 2000, PLACES_KEY = 'umeda.places.v1', PLACES_MAX = 20;
 const SHORT_HELP = '這是短網址，讀不出位置。請在 Google 地圖長按那個地點，複製座標貼上；或在瀏覽器打開連結，複製網址列的長網址。';
-// A number needs a decimal part, so "B2, 3" or a year is never read as a place; '+' after the comma is a URL's space (/maps/search/34.70,+135.49).
+// One of the two numbers needs a decimal part, so "B2, 3" or a year is never read as a place; '+' after the comma is a URL's space (/maps/search/34.70,+135.49).
 const OFF_PAIRS = ['!3d(N)!4d(N)', '[?&](?:q|query|destination|daddr|ll)=(N)(?:,|%2C)(?:\\s|\\+)*(N)', '@(N),(N)', '(N)\\s*[,，](?:\\s|\\+)*(N)']
-  .map((s, i, all) => new RegExp(s.replaceAll('N', '-?\\d{1,3}\\.\\d+'), i === all.length - 1 ? 'gi' : 'i'));  // in this order: the place's pin before the map view's centre (@), which can be far from it
+  .map((s, i, all) => new RegExp(s.replaceAll('N', '-?\\d{1,3}(?:\\.\\d+)?(?![\\d.])'), i === all.length - 1 ? 'gi' : 'i'));  // in this order: the place's pin before the map view's centre (@), which can be far from it
 // A bare pair is read from the last one: a /maps/dir/<start>/<goal> link lists the start first.
 // { lat, lon, name } for a pasted text that holds a place, { short: true } for a short link, else null. Never throws.
 function placeFrom(text) {
   const s = String(text ?? '').normalize('NFKC');  // a Japanese keyboard types full-width digits and points
   for (const re of OFF_PAIRS) {
     const m = re.global ? [...s.matchAll(re)].pop() : s.match(re), lat = m && +m[1], lon = m && +m[2];
-    if (!m || !(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) continue;
+    if (!m || !(m[1] + m[2]).includes('.') || !(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) continue;
     let name = '';
     try { name = decodeURIComponent((s.match(/\/maps\/place\/([^/@?#]+)/)?.[1] ?? '').replace(/\+/g, ' ')).trim().slice(0, 40); } catch { /* a broken %-sequence: no name */ }
     return { lat, lon, name: name || OFF_NAME };
@@ -1156,7 +1156,7 @@ function selfCheck() {
       ['https://www.google.com/maps/search/?api=1&query=34.7031%2C135.4977', 34.7031, 135.4977, OFF_NAME],
       ['https://www.google.com/maps/@34.7,135.5,16z', 34.7, 135.5, OFF_NAME], ['34.7024, 135.4959', 34.7024, 135.4959, OFF_NAME], ['34.7024，135.4959', 34.7024, 135.4959, OFF_NAME], ['３４．７０２４，１３５．４９５９', 34.7024, 135.4959, OFF_NAME],
       ['https://www.google.com/maps/search/34.70,+135.49', 34.7, 135.49, OFF_NAME], ['https://www.google.com/maps/place/%E0%A4%A/@34.7,135.5,17z', 34.7, 135.5, OFF_NAME],
-      ['https://www.google.com/maps/dir/34.7000,135.4900/34.7100,135.5000/', 34.71, 135.5, OFF_NAME]];
+      ['https://www.google.com/maps/dir/34.7000,135.4900/34.7100,135.5000/', 34.71, 135.5, OFF_NAME], ['34.7,135', 34.7, 135, OFF_NAME]];
     const badRead = reads.filter(([t, lat, lon, name]) => { const g = placeFrom(t); return !(g && g.lat === lat && g.lon === lon && g.name === name); }).map(r => r[0]);
     const none = ['@134.7,135.4', 'B2, 3', '2026, 12', 'ルクア', ''].every(t => placeFrom(t) === null) && placeFrom('https://maps.app.goo.gl/abc123')?.short === true;
     const ex = [{ nearest_node: 'b', lat: 34.7001, lon: 135.5 }, { nearest_node: 'a', lat: 34.7, lon: 135.5 }, { nearest_node: 'a', lat: null, lon: 135.5 }], N = { a: {} };
