@@ -311,6 +311,7 @@ Verification is deterministic: a fix counts when its `applied_text` is in the cu
 - Mall guides: no Umeda mall publishes Chinese shop names of its own. 阪急うめだ本店's Traditional list is machine-translated (ヘラ given as 刮刀, a floor label mistranslated); LUCUA, HEP FIVE, ディアモール and EST list shops in Latin or Japanese only. None is used.
 - Not reached in the time box: about 12 food brands and 15 Japan-only retail chains; most Japan-only chains have no Chinese name. Listed in TODOS.
 - Known gap: 种屋 (Simplified) does not find たねや, because 种 stands for two Traditional characters that both occur in the data; 種屋 does.
+- Added 2026-12-14 (second research pass, 17 brands checked): JINS 睛姿 (jins-cn.com, Simplified page; its four places, ジンズ matched by `match`) and ネスプレッソ 奈斯派索 (nespressochina.com; the Taiwan site writes only Nespresso and has 奈斯派索 only in the company name). No Chinese name on the brand's own page, or no official page that loaded: SUBWAY, The Alley, LUPICIA, MIKIMOTO, SKINFOOD, Bose, Taco Bell, リンガーハット, DIPTYQUE, マリアージュ フレール, Leonidas, デメル, ヴィタメール, ベルアメール, Afternoon Tea, Armani Exchange. サイゼリヤ's Taiwan site does not resolve and its Hong Kong site did not load, so it keeps the mainland 萨莉亚.
 
 ## Eng Review (/plan-eng-review, 2026-12-12)
 
