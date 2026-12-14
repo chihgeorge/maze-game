@@ -127,15 +127,6 @@
    "off_path_m": 5,
    "map": "diamor"
   },
-  "https://www.diamor.jp/shop/antico/": {
-   "draw": {
-    "x": -6,
-    "y": 311
-   },
-   "nearest_node": "osm-9320740015",
-   "off_path_m": 24,
-   "map": "diamor"
-  },
   "https://www.diamor.jp/shop/aoyama-fm/": {
    "draw": {
     "x": 53,
@@ -262,15 +253,6 @@
    "off_path_m": 5,
    "map": "diamor"
   },
-  "https://www.diamor.jp/shop/muji/": {
-   "draw": {
-    "x": -53,
-    "y": 285
-   },
-   "nearest_node": "osm-9320747517",
-   "off_path_m": 2,
-   "map": "diamor"
-  },
   "https://www.diamor.jp/shop/newera/": {
    "draw": {
     "x": -100,
@@ -325,15 +307,6 @@
    "off_path_m": 12,
    "map": "diamor"
   },
-  "https://www.diamor.jp/shop/ropepicnic/": {
-   "draw": {
-    "x": -45,
-    "y": 285
-   },
-   "nearest_node": "osm-9320747517",
-   "off_path_m": 2,
-   "map": "diamor"
-  },
   "https://www.diamor.jp/shop/salute/": {
    "draw": {
     "x": -44,
@@ -368,15 +341,6 @@
    },
    "nearest_node": "osm-9320739992",
    "off_path_m": 7,
-   "map": "diamor"
-  },
-  "https://www.diamor.jp/shop/subway/": {
-   "draw": {
-    "x": 16,
-    "y": 310
-   },
-   "nearest_node": "osm-9320740015",
-   "off_path_m": 10,
    "map": "diamor"
   },
   "https://www.diamor.jp/shop/techichi/": {
@@ -440,15 +404,6 @@
    },
    "nearest_node": "osm-9320747517",
    "off_path_m": 6,
-   "map": "diamor"
-  },
-  "https://www.diamor.jp/shop/zetteria/": {
-   "draw": {
-    "x": 51,
-    "y": 307
-   },
-   "nearest_node": "osm-9320740016",
-   "off_path_m": 20,
    "map": "diamor"
   },
   "https://whity.osaka-chikagai.jp/shopguide/116": {
