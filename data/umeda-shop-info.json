@@ -2385,6 +2385,34 @@
    "at": [
     "OpenStreetMap node 5370502688"
    ]
+  },
+  {
+   "name": "JINS",
+   "zh_name": [
+    "睛姿"
+   ],
+   "zh_name_url": "https://www.jins-cn.com/",
+   "zh_name_seen": "2026-12-14",
+   "at": [
+    "OpenStreetMap node 5684981482",
+    "OpenStreetMap node 14091701721",
+    "OpenStreetMap node 5291849558",
+    "https://www.diamor.jp/shop/jins/"
+   ],
+   "match": [
+    "ジンズ"
+   ]
+  },
+  {
+   "name": "ネスプレッソ",
+   "zh_name": [
+    "奈斯派索"
+   ],
+   "zh_name_url": "https://www.nespressochina.com/zh/",
+   "zh_name_seen": "2026-12-14",
+   "at": [
+    "阪急うめだ本店 公式フロアガイド B1 ネスプレッソ"
+   ]
   }
  ],
  "hours": {
@@ -3056,10 +3084,12 @@
     ]
    ],
    "dates": {
+    "2026-12-31": null,
     "2027-01-01": []
    },
    "url": "https://www.kushikatu-daruma.com/location/whityumeda",
-   "seen": "2026-12-11"
+   "seen": "2026-12-14",
+   "dates_url": "https://whity.osaka-chikagai.jp/service"
   },
   "https://whity.osaka-chikagai.jp/shopguide/245": {
    "week": [
@@ -3107,10 +3137,12 @@
     ]
    ],
    "dates": {
+    "2026-12-31": null,
     "2027-01-01": []
    },
    "url": "https://www.kushikatu-daruma.com/location/whityumeda",
-   "seen": "2026-12-11"
+   "seen": "2026-12-14",
+   "dates_url": "https://whity.osaka-chikagai.jp/service"
   },
   "OpenStreetMap node 4927025027": {
    "week": [
@@ -5232,8 +5264,12 @@
      ]
     ]
    ],
+   "dates": {
+    "2026-12-31": null
+   },
    "url": "https://www.sendaihenmi.com/shop.html",
-   "seen": "2026-12-11"
+   "seen": "2026-12-14",
+   "dates_url": "https://whity.osaka-chikagai.jp/service"
   },
   "https://whity.osaka-chikagai.jp/shopguide/266": {
    "week": [
@@ -5280,8 +5316,12 @@
      ]
     ]
    ],
+   "dates": {
+    "2026-12-31": null
+   },
    "url": "https://whity.osaka-chikagai.jp/shopguide/266",
-   "seen": "2026-12-11"
+   "seen": "2026-12-14",
+   "dates_url": "https://whity.osaka-chikagai.jp/service"
   },
   "OpenStreetMap node 13266859699": {
    "week": [
@@ -8008,8 +8048,12 @@
      ]
     ]
    ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
    "url": "https://www.diamor.jp/shop/famima/",
-   "seen": "2026-12-11"
+   "seen": "2026-12-14"
   },
   "https://www.diamor.jp/shop/famima2/": {
    "week": [
@@ -8056,8 +8100,12 @@
      ]
     ]
    ],
+   "dates": {
+    "2026-12-31": [],
+    "2027-01-01": []
+   },
    "url": "https://www.diamor.jp/shop/famima2/",
-   "seen": "2026-12-11"
+   "seen": "2026-12-14"
   },
   "OpenStreetMap node 14320699184": {
    "week": [
