@@ -2919,6 +2919,14 @@ function begin(data, zones, anchors, buildings, outlines, info) {
     [ui.text, ui.fromText, $('q').value, $('fromQ').value] = textWas; Object.assign(map, mapAt); Object.assign(ui, { from: fromWas, to: null }); plan(); $('planUi').scrollTop = 0;
     check(offered && found && exitsFirst && plain && far && other && rough && bare && kept && roamless, `我在哪: ${shopStarts.length} shops are starts and the rest cannot be left from; 從哪裡出發 finds ${zhOne?.label} by its Chinese name; the 你在 line says where a far or other-floor shop's route starts and that a building-floor shop's dot is rough (大概, on the map too); 我在這裡 on a card keeps the tapped point and is not in free walking (offered ${offered}, found ${found}, exits first ${exitsFirst}, plain ${plain}, far ${far}, other ${other}, rough ${rough}, bare ${bare}, kept ${kept}, roamless ${roamless})`);
   }
+  // Value: protects=the start list's shops-after rule stays out of 去哪裡 (a reachable shop can still lead a non-shop row there), and in 從哪裡出發 a keyword or Chinese-name hit still leads
+  //   (大丸梅田 lists 大丸 before the station rows it also matches); fails_when=matchRows drops its list === world.starts guard, or puts the shop rule before the keyword one;
+  //   why_new=the 我在哪 check only reads the start list's 出口 rows and whether a Chinese name is found at all; seam=none; no_claim=other queries, and which order a visitor finds best
+  {
+    const dest = matchRows(world.places, null, '出口').rows, destKept = dest.some((p, i) => p.shop && dest.slice(i + 1).some(q => !q.shop));
+    const from = matchRows(world.starts, null, '大丸梅田').rows, kwLeads = !!from[0]?.shop && from.some(q => !q.shop);
+    check(destKept && kwLeads, `the start list's shop rule leaves 去哪裡 alone and yields to a keyword or Chinese-name hit (去哪裡 出口: ${dest.map(p => p.shop ? 'shop' : p.type).join(' ')}; 從哪裡出發 大丸梅田: ${from.map(p => p.label).join(' ')})`);
+  }
   {
     const shop = world.data.shops.find(shopPlace), cardEl = $('card'), esc = () => cardEl.querySelector('h2').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     // Value: protects=Esc closes an open shop card and hands focus back to what opened it while that is still on screen, else to the map (#view); fails_when=the keydown listener drops its Escape branch,
