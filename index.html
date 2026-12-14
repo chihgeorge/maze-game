@@ -534,7 +534,7 @@ const norm = s => s.normalize('NFKC').toLowerCase();
 const nameKey = s => norm(s).replace(/\s/g, '');  // one shop written with or without spaces (GINZA Global Style / GINZA GlobalStyle)
 // Search treats the Japanese, Traditional and Simplified forms of a character as one (551蓬萊 finds 551蓬莱, 纪伊国屋 finds 紀伊國屋書店).
 // Pairs of (form, the form it counts as), written by tools/char_form.mjs from the OpenCC character tables (https://github.com/BYVoid/OpenCC, Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0; copies in tools/opencc/); do not edit by hand.
-const CHAR_FORM_PAIRS = '㭴樫㳽弥专専业業东東丝糸两両丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亚亜亞亜产産仅僅从従仓倉价価优優伞傘伦倫來来侧側侭尽俯頫俱倶價価儘尽儿児兒児內内兩両兰蘭关関兴興养養冈岡农農冰氷况況冻凍创創务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁压圧厕厠厨廚县県參参变変响響單単噹当园園围囲图図圆円圈圏國国圍囲圓円圖図圣聖场場塩䀋壓圧壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵宫宮宽寛實実寫写寬寛寶宝对対导導將将專専對対层層屬属岚嵐岛島嶽岳巢巣师師带帯帶帯并並广広庆慶库庫应応廁厠廣広廳庁开開异異张張彌弥录録彥彦彻徹從従德徳总総惊驚應応戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸托託护護报報拔抜损損换換捨舎捲巻揭掲搖揺携攜摇揺擔担擧挙收収教敎斋斎无無时時显顕晄晃晓暁晝昼暂暫曉暁曾曽會会机機杂雑权権构構查査标標栋棟树樹样様档檔桥橋條条梦夢检検榮栄樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢测測浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滬沪滿満潛潜澀渋澁渋澤沢濾沪瀧滝瀰弥灣湾烟煙烧焼烩燴热熱燈灯燒焼營営爐炉爭争爲為爷爺狀状狮獅猪豬玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矶磯硏研祿禄禦御禪禅禮礼离離积積稅税稱称稻稲竝並笼籠类類糖醣絕絶絲糸經経綠緑緣縁縣県總総繩縄繼継續続纔才红紅约約级級纪紀纳納纸紙纹紋纺紡线線练練组組细細终終绍紹经経绒絨结結络絡绝絶继継续続绳縄绿緑缐線缘縁缩縮网網罗羅联連聯連肴餚脑脳脸臉腦脳臺台與与舉挙舊旧舍舎舗舖艺芸芜蕪苹蘋茑蔦荘庄荞蕎荣栄药薬莊庄莲蓮菸煙萊莱营営萨薩萬万蔘参蔥葱蕓芸藏蔵藝芸藥薬蘆芦處処號号虾蝦衞衛裝装覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証讀読變変计計认認讬託议議记記设設证証诃訶诊診试試诗詩诘詰话話详詳语語误誤诱誘说説请請读読调調谈談谚諺谜謎谨謹豐豊豫予賣売贝貝贡貢财財货貨质質贩販购購贯貫贵貴贷貸费費贺賀贼賊輕軽轉転车車轩軒转転轮輪轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣酱醤醉酔醫医醬醤鋪舖錄録鐵鉄鑪炉钓釣铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋键鍵镜鏡长長閱閲關関门門闭閉闲閒间間闻聞阁閣阅閲阳陽阵陣阶階际際陆陸险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧韩韓顏顔顯顕页頁顺順顽頑顿頓颂頌领領颜顔额額颱台风風飒颯餠餅饨飩饭飯饮飲饰飾饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲜鮮鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹽䀋麥麦麪麺麵麺麸麩黑黒點点黨党齋斎齒歯齿歯龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉';
+const CHAR_FORM_PAIRS = '㭴樫㳽弥专専业業东東丝糸两両丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亚亜亞亜产産仅僅从従仓倉价価优優伞傘伦倫來来侧側侭尽俯頫俱倶價価儘尽儿児兒児內内兩両兰蘭关関兴興养養冈岡农農冰氷况況冻凍创創剧劇务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁压圧厕厠厦廈厨廚县県參参变変响響單単噹当园園围囲图図圆円圈圏國国圍囲圓円圖図圣聖场場塩䀋壓圧壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵宫宮宽寛實実寫写寬寛寶宝对対导導將将專専對対层層屬属岚嵐岛島嶽岳巢巣师師带帯帶帯并並广広庆慶库庫应応廁厠廣広廳庁开開异異张張彌弥录録彥彦彻徹從従德徳总総惊驚應応戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸托託护護报報拔抜损損换換捨舎捲巻揭掲搖揺携攜摇揺擔担擧挙收収教敎斋斎无無时時显顕晄晃晓暁晝昼暂暫曉暁曾曽會会机機杂雑权権构構查査标標栋棟树樹样様档檔桥橋條条梦夢检検榮栄樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢测測浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滬沪滿満潛潜澀渋澁渋澤沢濾沪瀧滝瀰弥灣湾烟煙烧焼烩燴热熱燈灯燒焼營営爐炉爭争爲為爷爺狀状狮獅猪豬玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矶磯硏研祿禄禦御禪禅禮礼离離积積稅税稱称稻稲竝並笼籠类類糖醣絕絶絲糸經経綠緑緣縁縣県總総繩縄繼継續続纔才红紅约約级級纪紀纳納纸紙纹紋纺紡线線练練组組细細终終绍紹经経绒絨结結络絡绝絶绢絹继継续続绳縄绿緑缐線缘縁缩縮网網罗羅联連聯連肴餚脑脳脸臉腦脳臺台與与舉挙舊旧舍舎舗舖艺芸芜蕪苹蘋茑蔦荘庄荞蕎荣栄药薬莊庄莲蓮菸煙萊莱营営萨薩萬万蓝藍蔘参蔥葱蕓芸藏蔵藝芸藥薬蘆芦處処號号虾蝦衞衛裝装覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証讀読變変计計认認讬託议議记記设設证証诃訶诊診试試诗詩诘詰话話详詳语語误誤诱誘说説请請读読调調谈談谚諺谜謎谨謹豐豊豫予賣売贝貝贡貢财財货貨质質贩販购購贯貫贵貴贷貸费費贺賀贼賊輕軽轉転车車轩軒转転轮輪轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣酱醤醉酔醫医醬醤鋪舖錄録鐵鉄鑪炉钓釣铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋键鍵镜鏡长長閱閲關関门門闭閉闲閒间間闻聞阁閣阅閲阳陽阵陣阶階际際陆陸险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧韩韓顏顔顯顕页頁顺順顽頑顿頓颂頌领領颜顔额額颱台风風飒颯餠餅饨飩饭飯饮飲饰飾饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲜鮮鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹽䀋麥麦麪麺麵麺麸麩黑黒點点黨党齋斎齒歯齿歯龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉';
 const CHAR_FORM = new Map(Array.from(CHAR_FORM_PAIRS).flatMap((c, i, a) => i % 2 ? [] : [[c, a[i + 1]]]));
 const charForm = s => Array.from(s, c => CHAR_FORM.get(c) ?? c).join('');
 // The form search compares: norm, then charForm. Search only: nameKey (which merges a guide shop into the OpenStreetMap one) stays on norm.
@@ -1330,7 +1330,7 @@ function render() {
   paintTools();
   if (mapOn() && world.data) {
     const at = ui.layout === 'plan' ? placePoint(ui.from) : null;  // the home screen: a dot where you start, with or without a route (a route may begin with a zone link, away from its first corridor)
-    const below = ui.from?.type === 'exit' ? world.N[ui.from.node] : null;  // a station exit's dot is on the street, but its routes start underground: show that floor
+    const below = ui.from?.type === 'exit' || ui.from?.type === 'landmark' ? world.N[ui.from.node] : null;  // a station exit's dot is on the street, but its routes start underground: show that floor
     const cam = at ? { ...at, h: below?.h ?? at.floor * FLOOR_H, ang: 0, i: 0, dot: true } : ui.layout === 'plan' ? null : still ?? (walk.pts.length > 1 ? pose(walk.t) : null);  // a start with no map point gets no 你在這裡, not the walk's pose at the far end of a zone link
     drawMap(ctx, W, viewSize()[1], cam, H);
     return paintHud(cam ?? (ui.layout !== 'plan' ? { h: zoneFloor(roam.zone) * FLOOR_H } : ui.from ? { h: (ui.from.floor ?? 0) * FLOOR_H } : null));  // no start: no floor badge
@@ -1713,7 +1713,7 @@ function paintPlan() {
   paintRows($('fromRows'), world.starts, null, ui.from ? '' : ui.fromText, pickFrom);
   $('fromNote').textContent = ui.from?.name === START_NAME ? '（估計位置）' : '';
   const hf = $('hereFloor');
-  const below = ui.from?.type === 'exit' ? world.N[ui.from.node] : null, hfFloor = below ? Math.round(below.h / FLOOR_H) : ui.from?.floor;  // an exit start shows the floor its routes start on, as the map does
+  const below = ui.from?.type === 'exit' || ui.from?.type === 'landmark' ? world.N[ui.from.node] : null, hfFloor = below ? Math.round(below.h / FLOOR_H) : ui.from?.floor;  // an exit start shows the floor its routes start on, as the map does
   hf.hidden = !ui.from; if (ui.from) { hf.className = `floor f${hfFloor}`; hf.textContent = floorName(hfFloor); }
   const unmapped = ui.from && !placePoint(ui.from) ? '（這裡還沒有地圖位置，地圖上不會標出）' : '';  // 10 connector-only zones (TODOS): say so rather than leave the map pointing elsewhere
   $('hereText').textContent = (!ui.from ? '你在哪？在地圖上點你的位置' : ui.from.name === START_NAME ? `你在 ${ui.from.name}？（猜的，點地圖可改）` : `你在 ${ui.from.name}`) + unmapped;
@@ -2287,14 +2287,19 @@ function buildPlaces(data) {
   // A zone is offered only when a route can reach it: it has corridor nodes or a connector that routing uses.
   const usable = new Set(world.zones ? [...Object.keys(world.anchors.zone_nodes), ...world.zones.connectors.filter(c => !c.conflict && !world.anchors.in_osm.includes(c.id)).flatMap(c => [c.from, c.to])] : []);
   const zones = setLabels((world.zones?.zones ?? []).filter(z => usable.has(z.id)).map(z => ({ type: 'zone', node: z.id, name: world.zoneName[z.id], base: world.zoneName[z.id], floor: floorNum(z.floor), first: false, aka: Object.hasOwn(ALIASES, z.facility) ? ALIASES[z.facility] : undefined })), false);
+  // Landmarks above ground (data/umeda-landmarks.json): a route goes to the station exit nearest to each; the walk above ground is not drawn.
+  const marks = setLabels((world.landmarks ?? []).map(l => ({ type: 'landmark', node: l.exit_node, name: l.name.ja, base: l.name.ja, cat: l.kind, floor: 0, first: true, landmark: l,
+    aka: l.name.aka.length ? l.name.aka : undefined, zh: l.name.zh.length ? l.name.zh : undefined, at: { ...l.draw, floor: 0 }, note: `最近的出口：${l.exit}，直線約 ${l.exit_m} 公尺`,
+    near: () => `從這裡往上走「${l.exit}」，出去是地面。「${l.name.ja}」直線約 ${l.exit_m} 公尺，地面的路沒有畫。` })), false);
   for (const p of shops) { const k = kwOf(p.shop); if (k?.kw) p.kw = [...k.kw.zh, ...k.kw.ja]; if (k?.zh_name) p.zh = k.zh_name; }  // after the loop above: kwOf reads world.alsoOf
-  world.starts = [...stations, ...exits, ...zones];
-  world.places = [...stations, ...exits, ...zones, ...shops];
+  world.starts = [...stations, ...exits, ...marks, ...zones];
+  world.places = [...stations, ...exits, ...marks, ...zones, ...shops];
   world.reach = new Set(shops.filter(p => p.reach).map(p => p.shop));
 }
 
-function begin(data, zones, anchors, buildings, outlines, info) {
+function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
   world.data = data;
+  world.landmarks = landmarks?.landmarks ?? [];  // without the file search has no landmarks, as before
   // Keywords and opening hours of the most-sought shops; without the file there are no chips and no badges, and search is as before.
   world.info = info && { ...info, kw: Object.fromEntries(info.shops.flatMap(s => s.at.map(k => [k, s]))) };
   // Building shapes for the flat map. An older saved file, or none: the map draws without them.
@@ -2410,7 +2415,7 @@ function begin(data, zones, anchors, buildings, outlines, info) {
   check(!world.zones || [...zoneRows].every(([f, zs]) => { const rows = matchRows(world.places, null, f).rows; return rows.some(q => zs.includes(q)) || rows.length === MAX_ROWS && rows.every(q => q.type === 'zone'); }),
     'typing a mall\'s or building\'s name finds its zone ahead of the shops inside it');
   // Value: protects=typing a name a visitor knows (大丸) finds the building that holds it; fails_when=a facility in ALIASES is renamed in the zones file or matchRows stops reading aka; skipped when the zone file did not load; seam=none
-  const akaList = world.starts.filter(p => p.aka);  // the aliased places alone: the 30-row cap must not fail these checks when a data refresh adds other matches
+  const akaList = world.starts.filter(p => p.aka && p.type === 'zone');  // the aliased zones alone (a landmark also has a kind word): the 30-row cap must not fail these checks when a data refresh adds other matches
   check(!world.zones || Object.values(ALIASES).every(names => akaList.some(p => p.aka === names)) && matchRows(akaList, null, '大丸').rows.some(p => p.name.startsWith('サウスゲートビルディング')), 'every alias names a building on the start list, and 大丸 finds サウスゲートビルディング');
   // Value: protects=the row for an alias hit shows the real name, the first alias and the floor, so the visitor sees why it matched; fails_when=paintRows drops the aka span, shows another alias or prints undefined;
   // why_new=no check reads a row's cat span; the row-tap check taps an exit row, which has neither cat nor aka; seam=none; no_claim=layout, wrapping or contrast of the span on a phone screen
@@ -2437,6 +2442,12 @@ function begin(data, zones, anchors, buildings, outlines, info) {
   const rowsOf = q => matchRows(world.places, null, q).rows, finds = (q, ok) => rowsOf(q).some(ok), named = n => p => p.name?.startsWith(n), sameRows = (a, b) => a.length === b.length && a.every((p, i) => p === b[i]);
   check(!world.zones || finds('551蓬萊', named('551蓬莱')) && finds('橫丁', named('阪急かっぱ横丁')) && finds('驛', p => p.type === 'station') && finds('纪伊国屋', named('紀伊國屋書店')) && finds('无印良品', named('無印良品'))
     && rowsOf('药妆').length && sameRows(rowsOf('药妆'), rowsOf('藥妝')) && !finds('面', named('丸亀製麺')), 'Traditional and Simplified forms find the shops of the Japanese form on the real data, and 面 does not find 丸亀製麺');
+  // Value: protects=every landmark routes to a corridor node, can be a start, and is found by its Japanese, Chinese and English names and its kind word; fails_when=an exit_node is not in the network,
+  //   buildPlaces drops the landmarks or their zh/aka/cat; why_new=the landmarks file is new; seam=none; no_claim=that the nearest exit is the best way up
+  const mark = p => p.type === 'landmark';
+  check(!world.landmarks.length || world.landmarks.every(l => world.nodeById[l.exit_node]) && world.places.filter(mark).length === world.landmarks.length && world.starts.filter(mark).length === world.landmarks.length
+    && finds('格蘭綠', named('グラングリーン大阪')) && finds('Hilton Osaka', named('ヒルトン大阪')) && finds('空中庭園', named('空中庭園展望台')) && rowsOf('飯店').some(mark),
+    'landmarks: one has an exit node the network does not have, is missing from search or the start list, or is not found by its other names or kind word');
   // Value: protects=every keyword set, hours record and mall shop list names a shop in the data, every keyword set is searchable, and hours are 7 weekdays of opening before closing; no keyword repeats a kind word
   //   or a chip label; fails_when=a source is mistyped, a keyword shop has no place, a day is missing or written the wrong way round; why_new=the shop-info file is new; seam=none; no_claim=that the hours are right on the day
   if (world.info) {
@@ -3091,10 +3102,10 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 const firstClass = document.body.className;  // the layout the HTML opens in, read before the data arrives and setLayout sets one
 const readData = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
 const optional = name => readData(name).catch(err => { console.error(err); return null; });  // without the zone graph the page still routes over the corridors
-Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('umeda-zone-anchors'), optional('umeda-buildings'), optional('umeda-outlines'), optional('umeda-shop-info')])
-  .then(([data, zones, anchors, buildings, outlines, info]) => {
+Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('umeda-zone-anchors'), optional('umeda-buildings'), optional('umeda-outlines'), optional('umeda-shop-info'), optional('umeda-landmarks')])
+  .then(([data, zones, anchors, buildings, outlines, info, landmarks]) => {
     allowTakeOver();
-    try { begin(data, zones, anchors, buildings, outlines, info); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
+    try { begin(data, zones, anchors, buildings, outlines, info, landmarks); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
     credit();
     // Value: protects=the home panel carries the OpenStreetMap attribution, while body.full hides #credit on that screen; fails_when=credit() stops writing #planCredit; why_new=no check read any credit line, and begin()'s checks run before credit(); seam=none; no_claim=the canvas © OpenStreetMap line, the zone attribution, the credit line shown after a failed load
     //   extended 2026-12-08: fails_when credit() drops the mall shop-guide credit (shops_attribution in the zones file); no_claim: an old saved zones file without it
