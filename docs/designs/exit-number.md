@@ -44,7 +44,7 @@ You stand at the shop, look at the panel, and it tells you the code to look for 
 
 ### The lookup
 
-`nearestExit(node, at)`: shortest walk from the destination's corridor node to each exit's `nearest_node` over the underground edges (`world.data.edges`, the same edges `routeFor` tries first; one-way edges kept one-way).
+`exitFor(to)` picks the start and the lead below, then calls `nearestExit(world.exitNext, world.N, exits, node, lead)`: shortest walk from the destination's corridor node to each exit's `nearest_node` over the underground edges (`world.exitNext = nextOf(world.data.edges)`, the same edges `routeFor` tries first; one-way edges kept one-way).
 
 The walk is measured from where the visitor stands when the panel opens:
 
@@ -57,7 +57,7 @@ Pick the exit with the smallest total. Ties: the first in data order (stable). R
 
 No exit reachable (a part of the graph with no exit, or exits cut off by the 4 one-way edges): `nearestExit` returns null; the panel shows no exit lines and nothing is highlighted.
 
-Cost: one shortest-path search over the underground graph (a few hundred nodes) when the panel opens. Computed on arrival only, not on every frame.
+Cost: one shortest-path search over the underground graph (186 nodes, 203 edges) when the panel opens. Computed on arrival only, not on every frame.
 
 No step-free handling: the exits are not tagged with stairs or lifts in the data, and the walk to the exit uses all underground edges, stairs included, so neither 避開樓梯 nor 完全無階梯 changes the pick and the panel makes no step-free claim. Stated in Open Questions.
 
@@ -70,7 +70,7 @@ The arrival panel (`paintPanel`), under the existing near-note and above 「關�
 
 The arrival panel opens in the walk layout, which draws the scene with `drawScene` (first person, or 俯視 from above), not the flat home map (`drawMap` runs only when `mapOn()`, outside the walk). So the highlight is drawn in `drawScene`, in both of its views:
 
-Exit signs are drawn in both views (`stand(x.draw, …, 'exit', x)` puts every exit in `things`; in 俯視 only those within `TOP_NEAR` = 45 m). The picked exit's yellow sign gets a thick dark outline in both views, so it stands out from the other exit signs. No second label: the sign already shows the code.
+Exit signs are drawn in both views (`stand(x.draw, …, 'exit', x)` puts every exit in `things`; in 俯視 only those within `TOP_NEAR` = 45 m). The picked exit's yellow sign gets a thick dark outline in both views, so it stands out from the other exit signs. No second label: the sign already shows the code. When the code is wider than the board, the picked exit's board widens to fit it, so the outline never runs under the text (other exit boards keep their fixed width; `TODOS.md`).
 
 The exit may be out of view (behind the walker, or past the drawing distance); then nothing extra is drawn and the panel text alone names it. The highlight goes away when the panel closes (`leave()`) or the destination changes.
 
@@ -80,7 +80,7 @@ The text uses the exit's Japanese code as written in the data (`x.name.ja`), bec
 
 ```
 arrive() -> ui.panel = 'info'
-            ui.exit = (underground corridor shop/toilet) ? nearestExit(to) : null
+            ui.exit = (underground corridor shop/toilet) ? exitFor(to) : null
          -> paintPanel(): panel lines (code, metres) from ui.exit
          -> drawScene: outline on ui.exit's sign
 leave() (also called by plan() on a destination change) -> ui.exit = null
