@@ -605,7 +605,8 @@ const KIND_ZH = {
 };
 // Other names visitors type for a building or station, keyed by its zone facility name. Search words only: the row shows the real name and the first of these.
 // Sources: osakastationcity.com/guide/ (大丸梅田店 in South Gate, ルクア in North Gate, the name JR大阪駅); post.japanpost.jp/enjoy/realestate/01.html (KITTE大阪 in JPタワー大阪);
-// hanshin.co.jp/company/press/pdf/20190527umeda.pdf (阪神梅田本店 in ツインタワーズ・サウス); hankyu.co.jp/files/upload/pdf/2019-07-30.pdf and hankyu-hanshin.co.jp/upload/irInfo/886.pdf (both 梅田 stations renamed 大阪梅田, 2019-10-01).
+// hanshin.co.jp/company/press/pdf/20190527umeda.pdf (阪神梅田本店 in ツインタワーズ・サウス); hankyu.co.jp/files/upload/pdf/2019-07-30.pdf and hankyu-hanshin.co.jp/upload/irInfo/886.pdf (both 梅田 stations renamed 大阪梅田, 2019-10-01);
+// osaka-info.jp/spot/yodobashi-umeda/ (LINKS UMEDA in ヨドバシ梅田タワー); osakastationcity.com/guide/ (バルチカ03 under INNOGATE OSAKA).
 const ALIASES = {
   'サウスゲートビルディング': ['大丸梅田店'],
   'ノースゲートビルディング': ['ルクア大阪', 'ルクア イーレ', 'LUCUA'],
@@ -614,6 +615,8 @@ const ALIASES = {
   '大阪梅田': ['阪急大阪梅田駅', '阪急梅田駅'],
   '阪神大阪梅田駅 東口': ['阪神梅田駅'],
   '大阪駅': ['JR大阪駅'],
+  'ヨドバシ梅田タワー': ['リンクス梅田', 'LINKS UMEDA'],
+  'イノゲート大阪': ['バルチカ03'],
 };
 const kindZh = shop => Object.hasOwn(KIND_ZH, shop.kind) ? KIND_ZH[shop.kind] : '';  // own keys only: a kind named 'constructor' must not return a function
 // Places a walker can reach to the door come first, then name order. At most MAX_ROWS rows.
@@ -2741,6 +2744,9 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
   // Value: protects=typing a name a visitor knows (大丸) finds the building that holds it; fails_when=a facility in ALIASES is renamed in the zones file or matchRows stops reading aka; skipped when the zone file did not load; seam=none
   const akaList = world.starts.filter(p => p.aka && p.type === 'zone');  // the aliased zones alone (a landmark also has a kind word): the 30-row cap must not fail these checks when a data refresh adds other matches
   check(!world.zones || Object.values(ALIASES).every(names => akaList.some(p => p.aka === names)) && matchRows(akaList, null, '大丸').rows.some(p => p.name.startsWith('サウスゲートビルディング')), 'every alias names a building on the start list, and 大丸 finds サウスゲートビルディング');
+  // Value: protects=names from the 2026-12-15 popular-places check find their building (LINKS UMEDA is ヨドバシ梅田タワー, 阪急メンズ大阪 is HEP NAVIO); fails_when=an alias or landmark aka is dropped or renamed; skipped when the zone file did not load; seam=none
+  check(!world.zones || ['リンクス梅田', 'LINKS UMEDA'].every(q => matchRows(world.places, null, q).rows[0]?.name.startsWith('ヨドバシ梅田タワー')) && matchRows(world.places, null, 'バルチカ03').rows.some(p => p.name.startsWith('イノゲート大阪'))
+    && matchRows(world.places, null, '阪急メンズ大阪').rows[0]?.name === 'HEP NAVIO', 'リンクス梅田 and LINKS UMEDA find ヨドバシ梅田タワー, バルチカ03 finds イノゲート大阪, 阪急メンズ大阪 finds HEP NAVIO');
   // Value: protects=the row for an alias hit shows the real name, the first alias and the floor, so the visitor sees why it matched; fails_when=paintRows drops the aka span, shows another alias or prints undefined;
   // why_new=no check reads a row's cat span; the row-tap check taps an exit row, which has neither cat nor aka; seam=none; no_claim=layout, wrapping or contrast of the span on a phone screen
   const akaBox = el('div');  // detached: the live lists are not touched. Painted only when LUCUA has a row, so paintRows cannot reach its 找不到 line, which speaks. LUCUA is the building's third alias: the row must show the first.
