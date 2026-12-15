@@ -64,6 +64,12 @@
   body.full #view { touch-action: none; }  /* the full-screen view takes every gesture: pan, pinch and the drag forward */
   #floors, #mapTools { position: absolute; top: 60px; display: flex; flex-direction: column; gap: 6px; }
   #floors { left: 8px; } #mapTools { right: 8px; align-items: flex-end; }
+  #follow { position: absolute; right: 8px; top: 60px; width: 56px; height: 56px; padding: 0; border-radius: 50%; font-size: 12px; line-height: 1.2; box-shadow: 0 3px 10px rgba(51,64,44,.22); }
+  #follow b { display: block; font-size: 18px; }
+  #followNote { position: absolute; right: 8px; top: 122px; max-width: 60%; margin: 0; background: var(--card); padding: 4px 10px; border-radius: 16px; font-size: 13px; font-weight: 600; pointer-events: none; box-shadow: 0 3px 10px rgba(51,64,44,.22); }
+  #result li.now { background: #dcefd6; border-radius: 8px; }
+  #result .imHere { margin-left: 8px; min-height: 36px; padding: 2px 10px; font-size: 14px; }
+  body.full #result .imHere { display: none; }  /* 我在這 belongs to the walk screen */
   #floors button, #mapTools button { min-width: 48px; box-shadow: 0 3px 10px rgba(51,64,44,.22); }
   #fps { position: absolute; left: 8px; top: 8px; background: var(--card); padding: 2px 8px; border-radius: 8px; font-size: 13px; }
   #start { width: 100%; min-height: 48px; font-size: 19px; margin-top: 4px; }
@@ -124,6 +130,8 @@
   <canvas id="view" tabindex="-1" role="img" aria-label="地圖和走廊畫面：路線另有文字說明"></canvas>  <!-- tabindex -1: closing the shop card can hand focus back to the map -->
   <div id="fps" hidden></div>
   <button type="button" id="viewMode">俯視</button>
+  <button type="button" id="follow" aria-pressed="false" hidden><b aria-hidden="true">◎</b>跟著我</button>
+  <p id="followNote" hidden></p>
   <div id="floors" role="group" aria-label="地圖顯示的樓層" hidden></div>
   <div id="mapTools" hidden>
     <button type="button" id="zoomIn" aria-label="放大地圖">＋</button>
@@ -477,7 +485,7 @@ function linkLine(step, zoneName, stepFree) {
 // One instruction per landmark: flat stretches are joined until a node the traveller can recognise.
 function describe(steps, nodeById) {
   const lines = [];
-  let metres = 0;
+  let metres = 0, from = 0;  // from: the first step of the line being built; each line keeps it as at (跟著我 puts 我在這 on it)
   steps.forEach((s, i) => {
     const written = (s.forward ? s.edge.instruction_forward : s.edge.instruction_back)?.ja;
     const node = nodeById[s.node], before = nodeById[s.from];
@@ -488,12 +496,13 @@ function describe(steps, nodeById) {
       if (!mark && i < steps.length - 1 && steps[i + 1].edge.type === 'flat') return;
       // Two junctions in a row can share the same nearest landmark: say it once.
       const last = lines.at(-1);
-      if (mark && last?.mark === mark) metres += lines.pop().metres;
-      lines.push({ text: `直走約 ${metres} 公尺，到${mark ? `「${mark}」` : '下一個路口'}${unsure}`, floor, hours: s.edge.hours, mark, metres });
-      metres = 0;
+      if (mark && last?.mark === mark) { metres += last.metres; from = lines.pop().at; }
+      lines.push({ text: `直走約 ${metres} 公尺，到${mark ? `「${mark}」` : '下一個路口'}${unsure}`, floor, hours: s.edge.hours, mark, metres, at: from });
+      metres = 0; from = i + 1;
     } else {
       const change = before.height_order === floor ? '' : `，從 ${floorName(before.height_order)} ${floor > before.height_order ? '往上' : '往下'}到 ${floorName(floor)}`;
-      lines.push({ text: (written || `${TYPE_TEXT[s.edge.type] ?? s.edge.type}${change}${mark ? `，到「${mark}」` : ''}`) + unsure, floor, hours: s.edge.hours });
+      lines.push({ text: (written || `${TYPE_TEXT[s.edge.type] ?? s.edge.type}${change}${mark ? `，到「${mark}」` : ''}`) + unsure, floor, hours: s.edge.hours, at: from });
+      from = i + 1;
     }
   });
   return lines;
@@ -886,6 +895,33 @@ function placeFromFix(at, acc, nodes, box) {
   const near = nodes.map(n => ({ id: n.id, m: Math.hypot(n.x - at.x, n.y - at.y) })).filter(n => n.m <= GPS_NEAR_M).sort((a, b) => a.m - b.m)[0];
   return near ? { type: 'moved', node: near.id, m: Math.round(near.m), acc: Math.round(acc) } : { type: 'none', acc: Math.round(acc) };
 }
+// 跟著我 (docs/designs/follow-position.md): where a fix falls on the walk. pts: walk.pts ({ x, y, d, node }); t: the walker's metres
+// along it. The fix has no floor, so a segment on the floor the walker is on wins over stacked corridors; then the nearest to the
+// fix. The first fix after 跟著我 is pressed may still pick the wrong floor when the walker is far behind; 我在這 puts it right.
+function routeFix(pts, at, acc, t) {
+  if (!(acc <= GPS_GOOD_M)) return { type: 'poor', acc: Math.round(acc) };
+  const floorOf = i => pts[i]?.node?.height_order;
+  let here = 0; while (here < pts.length - 2 && pts[here + 1].d <= t) here++;
+  let best = null, near = Infinity;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1], dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+    const f = len2 ? Math.max(0, Math.min(1, ((at.x - a.x) * dx + (at.y - a.y) * dy) / len2)) : 0;
+    const m = Math.hypot(a.x + f * dx - at.x, a.y + f * dy - at.y), d = a.d + f * (b.d - a.d), same = floorOf(i) === floorOf(here);
+    near = Math.min(near, m);
+    if (m <= GPS_NEAR_M && (!best || (same && !best.same) || (same === best.same && m < best.m))) best = { t: d, m, same };
+  }
+  return best ? { type: 'on', t: best.t, m: Math.round(best.m), acc: Math.round(acc) } : { type: 'far', m: Math.round(near), acc: Math.round(acc) };
+}
+// What a routeFix result does to the walker: t (metres to jump to) or null, and the status text. A fix never reaches the end
+// (no early 到了): it stops FOLLOW_END_M short. A move under FOLLOW_STEP_M is noise and is left out. more: the route goes on
+// past what the walk draws.
+const FOLLOW_END_M = 5, FOLLOW_STEP_M = 5;
+function followStep(r, t, total, more) {
+  if (r.type === 'poor') return { t: null, text: `定位不準（約 ${r.acc} 公尺），用下一段或點步驟` };
+  if (r.type === 'far') return { t: null, text: more ? '畫面只畫到第一段，後面請照步驟走' : `離路線 ${r.m} 公尺，沒有移動` };
+  const end = Math.max(0, total - FOLLOW_END_M), to = Math.min(r.t, end);
+  return { t: Math.abs(to - t) < FOLLOW_STEP_M ? null : to, text: r.t >= end ? '快到了，看到目的地就按 下一段' : `跟著定位（誤差 ${r.acc} 公尺）` };
+}
 // The compass heading in degrees clockwise from north, or null when the event has none. iOS gives webkitCompassHeading;
 // elsewhere alpha counts the other way and points north only when the event is absolute.
 const headingOf = e => typeof e.webkitCompassHeading === 'number' ? e.webkitCompassHeading : e.absolute && typeof e.alpha === 'number' ? (360 - e.alpha) % 360 : null;
@@ -979,6 +1015,24 @@ function mapChecks() {
   check(over?.length === 3 && over[1].edge.source === 'join' && findRoute(ride, 'up-c', 'b')?.length === 2 && findRoute(ride, 'up-c', 'a') === null, 'tap to walk crosses a join both ways and never rides an escalator backwards');
   const said = describe(over, { a: { height_order: -2, name: {}, landmark: {} }, b: { height_order: -1, name: {}, landmark: {} }, 'up-b': { height_order: 0, piece: 1, name: {}, landmark: {} }, 'up-c': { height_order: 0, piece: 1, name: {}, landmark: {} } });
   check(said.length === 2 && !said[0].text.includes('未確認') && said[1].text.endsWith('（館內通道・未確認）'), 'route steps: a stretch on a 1F or 2F corridor is marked as not confirmed, an underground one is not');
+  // Value: protects=each step line knows the route step it starts at, so 我在這 jumps to the right place; fails_when=describe drops at, keeps the old start after a merged landmark, or counts a joined flat run from its last step; why_new=the check above reads text only; seam=none; no_claim=walk.pts distances
+  const flatAt = (n, len, mark) => ({ from: `n${n - 1}`, node: `n${n}`, edge: { type: 'flat', length_m: len }, forward: true });
+  const lm = m => ({ height_order: -1, name: {}, landmark: { ja: m } }), ats = describe([flatAt(1, 10), flatAt(2, 20), flatAt(3, 5), flatAt(4, 5), over[0]].map((x, i) => i === 4 ? { ...x, from: 'n4', node: 'a' } : x),
+    { n0: lm(''), n1: lm(''), n2: lm('門'), n3: lm('柱'), n4: lm('柱'), a: { height_order: -2, name: {}, landmark: {} } });
+  check(ats.map(l => l.at).join() === '0,2,4' && ats[0].metres === 30 && ats[1].metres === 10, `route steps: each line starts at its first step, a merged landmark keeps the first start (${ats.map(l => l.at)})`);
+  // Value: protects=跟著我 moves the walker only for a good fix near the route, keeps it on the visitor's floor over stacked corridors, never reaches the end and ignores jitter; fails_when=routeFix stops checking accuracy or distance, picks the nearest segment instead of the one nearest t, or followStep lets a fix open 到了; why_new=placeFromFix snaps to nodes for the start, not to a walked route; seam=none; no_claim=a real fix, watchPosition
+  const fl = h => ({ height_order: h }), loop = [{ x: 0, y: 0, d: 0, node: fl(-1) }, { x: 100, y: 0, d: 100, node: fl(-1) }, { x: 100, y: 10, d: 110, node: fl(-2) }, { x: 0, y: 10, d: 210, node: fl(-2) }];
+  const fx = routeFix(loop, { x: 40, y: 3 }, 10, 0), fxBack = routeFix(loop, { x: 40, y: 3 }, 10, 200);
+  // Value: protects=a fix ahead of the walker on its own floor lands where it is, not on the nearest corner behind (QA ISSUE-001: the last node stopped 12 m short and 快到了 never showed); fails_when=routeFix picks by distance along the route over distance to the fix; why_new=the loop check only has the two floors; seam=none; no_claim=a real fix
+  const ahead = routeFix([{ x: 0, y: 0, d: 0, node: fl(-1) }, { x: 100, y: 0, d: 100, node: fl(-1) }, { x: 100, y: 12, d: 112, node: fl(-1) }], { x: 100, y: 12 }, 10, 20);
+  check(ahead.type === 'on' && near(ahead.t, 112, 0.01) && ahead.m === 0, `跟著我: a fix ahead on the same floor lands on the nearest point of the walk (${ahead.t})`);
+  check(routeFix(loop, { x: 40, y: 0 }, 26, 0).type === 'poor' && routeFix(loop, { x: 40, y: 50 }, 10, 0).type === 'far' && routeFix(loop, { x: 40, y: 50 }, 10, 0).m === 40 && routeFix([], { x: 0, y: 0 }, 5, 0).type === 'far'
+    && fx.type === 'on' && near(fx.t, 40, 0.01) && fx.m === 3 && near(fxBack.t, 170, 0.01), `跟著我: a fix lands on the stretch nearest the walker (${fx.t}, ${fxBack.t})`);
+  const fs = r => followStep(r, 40, 210, false);
+  check(fs({ type: 'on', t: 43, acc: 8 }).t === null && fs({ type: 'on', t: 60, acc: 8 }).t === 60 && fs({ type: 'on', t: 60, acc: 8 }).text === '跟著定位（誤差 8 公尺）'
+    && fs({ type: 'on', t: 210, acc: 8 }).t === 205 && fs({ type: 'on', t: 210, acc: 8 }).text.startsWith('快到了') && followStep({ type: 'on', t: 3, acc: 5 }, 0, 3, false).t === null
+    && fs({ type: 'poor', acc: 60 }).t === null && followStep({ type: 'far', m: 45 }, 0, 9, true).text.startsWith('畫面只畫到第一段') && fs({ type: 'far', m: 45 }).text === '離路線 45 公尺，沒有移動',
+    '跟著我: a small move is ignored, a fix near the end stops 5 m short and says 快到了, a poor or far fix moves nothing');
   const bx = (x, y) => ({ x, y, w: 50, h: 12 }), took = [];
   check(placeLabels([bx(0, 0), bx(40, 5), bx(100, 0), bx(200, 0)], 2, took).join() === '0,2' && placeLabels([bx(120, 8), bx(300, 0)], 9, took).join() === '1' && took.length === 3,
     'map names: a name that would cover another is skipped, the count is capped, and a later group gives way to an earlier one');
@@ -1848,6 +1902,7 @@ function paintWalk() {
   const quiet = calm();
   $('play').hidden = quiet; $('play').textContent = playLabel(walk.t, walk.total, walk.playing);
   $('next').classList.toggle('main', quiet);
+  paintNow();
 }
 
 function paintSteps() {
@@ -1862,16 +1917,25 @@ function paintSteps() {
   if (ui.route === 'same' && ui.to?.shop && !ui.to.at) { out.append(el('p', { textContent: `${ui.to.label}：${ui.to.note}。地圖上沒有它的確切位置。` })); return; }
   if (ui.route !== 'ok') return;
   const ol = el('ol');
-  const add = (text, floor) => ol.append(el('li', {}, el('span', { className: `floor f${floor}`, textContent: floorName(floor) }), ' ' + text));
+  const add = (text, floor, k = null) => {  // k: the walk point the step starts at, for a row of the stretch the walk draws
+    const li = el('li', {}, el('span', { className: `floor f${floor}`, textContent: floorName(floor) }), ' ' + text);
+    if (k !== null && walk.pts[k]) {
+      const t = walk.pts[k].d, here = el('button', { type: 'button', className: 'imHere', textContent: '我在這' });
+      here.addEventListener('click', () => { manualMove(); walk.playing = false; jumpTo(t); leave(); render(); paintWalk(); });  // never 到了: that is 下一段's
+      li.dataset.t = t; li.append(here);
+    }
+    ol.append(li);
+  };
   if (ui.from.lead) add(ui.from.lead, ui.from.floor);
   for (const part of ui.parts) {
     if (part.steps) {
       // A join is one place in two networks, not a walked step. Where its two nodes are on different floors, the list says so:
       // OpenStreetMap has one point there and does not say how to change floor.
-      let run = [];
-      const flush = () => { for (const line of describe(run, world.nodeById)) add(line.text + (line.hours ? `（這段 ${line.hours} 才通）` : ''), line.floor); run = []; };
-      for (const s of part.steps) {
-        if (s.edge.source !== 'join') { run.push(s); continue; }
+      let run = [], idx = [];  // idx: each run step's index in part.steps, which is its walk point when the walk draws this part
+      const walked = part.steps === walk.steps;
+      const flush = () => { for (const line of describe(run, world.nodeById)) add(line.text + (line.hours ? `（這段 ${line.hours} 才通）` : ''), line.floor, walked ? idx[line.at] : null); run = []; idx = []; };
+      for (const [i, s] of part.steps.entries()) {
+        if (s.edge.source !== 'join') { run.push(s); idx.push(i); continue; }
         const a = world.nodeById[s.from].height_order, b = world.nodeById[s.node].height_order;
         if (a !== b) { flush(); add(`在這裡${b > a ? '上' : '下'}到 ${floorName(b)}（上下方式未確認）`, b); }
       }
@@ -1925,12 +1989,14 @@ function setLayout(layout) {
   if (layout !== ui.layout) {
     ui.view = layout === 'walk' ? 'first' : 'top';  // each screen opens in its own view: the walk in first person (O120), the home screen and free walking on the map
     gpsPress++; if ($('planNote').textContent === GPS_WAIT) $('planNote').textContent = '';  // a 定位我 reading on its way is dropped, and its waiting note with it
+    if (ui.layout === 'walk') stopFollow();  // 跟著我 belongs to the walk screen: every way out stops the watch here
     closeCard();
   }
   if (layout === 'plan') $('here').before($('card')); else if (layout === 'roam') $('roamNow').before($('card'));  // the card sits at the top of the shown panel
   ui.layout = layout;
   document.body.classList.toggle('walk', layout !== 'plan'); document.body.classList.toggle('roam', layout === 'roam'); document.body.classList.toggle('full', layout !== 'walk');
   $('planUi').hidden = layout !== 'plan'; $('walkUi').hidden = layout !== 'walk'; $('roamUi').hidden = layout !== 'roam';
+  $('follow').hidden = layout !== 'walk'; $('followNote').hidden = layout !== 'walk' || !follow.note;
   $('result').hidden = layout === 'roam';  // the step list belongs to a route
   if (layout === 'plan') $('planCredit').before($('result')); else if (layout === 'walk') $('walkUi').after($('result'));  // on the home screen the steps scroll in the panel
   if (layout === 'plan') paintPlan(); else if (layout === 'roam') paintRoam(); else paintWalk();
@@ -2059,7 +2125,7 @@ function tick(now) {
   if (showFps && ms > 0) frames.push(ms);
   walk.t = Math.min(walk.target, walk.t + walk.speed * Math.min(ms / 1000, 0.1));
   markPassed();
-  render();
+  render(); paintNow();
   if (walk.playing && walk.t < walk.target) return requestAnimationFrame(tick);
   walk.playing = false;
   paintWalk(); paintFps();
@@ -2082,6 +2148,44 @@ const corner = step => {  // the next or previous route point from where the cam
   const ds = walk.pts.map(p => p.d);
   return step > 0 ? ds.find(d => d > walk.t + 0.5) ?? walk.total : ds.findLast(d => d < walk.t - 0.5) ?? 0;
 };
+// 跟著我 on the walk screen (docs/designs/follow-position.md): a watched position moves the walker along the walk while it is on.
+// Off by a manual move (manualMove), by 跟著我 again, by a denied permission, or by leaving the walk screen (setLayout).
+const follow = { on: false, id: null, gen: 0, note: '' };
+function followNote(text, speak = true) {
+  const kind = x => x.replace(/\d+/g, '#');  // a new reading changes only the number: said once per kind of status, not every second
+  if (text && speak && kind(text) !== kind(follow.note)) say(text);
+  follow.note = text; $('followNote').textContent = text; $('followNote').hidden = !text || ui.layout !== 'walk';
+}
+function stopFollow(note = '') {
+  if (follow.id !== null) navigator.geolocation?.clearWatch(follow.id);
+  follow.gen++; Object.assign(follow, { on: false, id: null }); $('follow').setAttribute('aria-pressed', 'false');
+  followNote(note);
+}
+function startFollow() {
+  if (!navigator.geolocation) { $('follow').disabled = true; return followNote('這台裝置不能定位'); }
+  walk.playing = false; walk.target = walk.t; paintWalk();  // an animation already running (開始走, 下一段) stops where it is: its last queued frame moves nothing and so cannot reach 到了
+  const mine = ++follow.gen, live = () => follow.on && mine === follow.gen && ui.layout === 'walk';
+  follow.on = true; $('follow').setAttribute('aria-pressed', 'true'); followNote('定位中…位置只在這台裝置上使用，不會送出。');
+  follow.id = navigator.geolocation.watchPosition(pos => {
+    if (!live()) return;
+    const r = routeFix(walk.pts, drawAt(world.origin, pos.coords.latitude, pos.coords.longitude), pos.coords.accuracy, walk.t);
+    const step = followStep(r, walk.t, walk.total, ui.parts.slice(ui.parts.findIndex(p => p.steps === walk.steps) + 1).some(p => p.steps || p.link));  // more: a part after the drawn one
+    if (step.t !== null) { const look = walk.look; jumpTo(step.t); walk.look = look; leave(); render(); paintWalk(); }  // the view the visitor turned to stays
+    followNote(step.text, step.t === null);  // a move is said by the top line's next-move prompt; the status only when nothing moved
+  }, err => {
+    if (!live()) return;
+    if (err.code === 1) stopFollow('沒有定位的權限');
+    else followNote(err.code === 3 ? '定位逾時，繼續等' : '現在定位不到');
+  }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+}
+// Play, 上一段 / 下一段, the slider and 我在這 are the visitor's own hand: following stops so a fix cannot pull the walker back.
+function manualMove() { if (follow.on) stopFollow('已改成手動'); }
+// The step row the walker is on gets the green background: the last row with a place on the walk that starts at or before t.
+function paintNow() {
+  const rows = [...$('result').querySelectorAll('li[data-t]')];
+  const now = ui.layout === 'walk' ? rows.findLast(li => +li.dataset.t <= walk.t + 0.01) : null;
+  for (const li of rows) { li.classList.toggle('now', li === now); if (li === now) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }
+}
 function lookBy(rad) {
   const max = ui.layout === 'roam' ? Math.PI : LOOK_MAX;  // standing still in free walking, the walker may look all the way round
   walk.look = Math.max(-max, Math.min(max, walk.look + rad)); if (!walk.playing) render();
@@ -2734,9 +2838,11 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
     const x = roam.exits.find(x => KEY[e.key](x.turn));
     if (x) { e.preventDefault(); roamGo(x); }
   });
-  $('next').addEventListener('click', () => walkTo(corner(1)));
-  $('prev').addEventListener('click', () => { if (walk.total <= 0) return; jumpTo(corner(-1)); leave(); render(); paintWalk(); });
+  $('next').addEventListener('click', () => { manualMove(); walkTo(corner(1)); });
+  $('prev').addEventListener('click', () => { manualMove(); if (walk.total <= 0) return; jumpTo(corner(-1)); leave(); render(); paintWalk(); });
+  $('follow').addEventListener('click', () => follow.on ? stopFollow('') : startFollow());
   $('play').addEventListener('click', () => {
+    manualMove();
     if (walk.playing) { walk.playing = false; return paintWalk(); }
     if (atEnd()) { leave(); jumpTo(0); }
     walkTo(walk.total);
@@ -2744,7 +2850,7 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
   $('viewMode').addEventListener('click', () => { ui.view = ui.view === 'top' ? 'first' : 'top'; if (ui.layout === 'plan' && ui.route === 'ok' && mapOn()) fitRoute(); render(); });  // back on the home map: the phone may have turned in first person
   $('lookL').addEventListener('click', () => lookBy(-Math.PI / 6));
   $('lookR').addEventListener('click', () => lookBy(Math.PI / 6));
-  $('pos').addEventListener('input', e => { if (walk.total <= 0) return; jumpTo(e.target.value / 1000 * walk.total); if (!atEnd()) leave(); render(); paintWalk(); });
+  $('pos').addEventListener('input', e => { manualMove(); if (walk.total <= 0) return; jumpTo(e.target.value / 1000 * walk.total); if (!atEnd()) leave(); render(); paintWalk(); });
   $('pos').addEventListener('change', arrive);  // the slider let go at the end
   const gestureMode = () => mapOn() ? 'map' : ui.layout === 'roam' ? 'first' : ui.layout;
   let drawn = 0;
@@ -3210,6 +3316,25 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
     check(kept && back, `a 定位我 reading that lands after 開始走, or after 開始走 then 改, leaves the start alone and says nothing (asked ${!!late}, note「${$('planNote').textContent}」)`);
     toPlan(); Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); $('planUi').scrollTop = 0;
     ['noStairs', 'stepFree'].forEach((id, i) => { $(id).checked = on[i]; });
+  }
+  // Value: protects=跟著我 moves the walker to a good fix on the walk and marks that step row, a manual 下一段 turns it off, and leaving the walk screen stops the watch so a late reading moves nothing; fails_when=the watch callback stops checking follow.on or the layout, setLayout stops calling stopFollow, manualMove is dropped from 下一段, or paintNow stops marking the row; why_new=the 定位我 checks use getCurrentPosition on the home screen, this is watchPosition on the walk screen; seam=none; no_claim=a real fix, accuracy on site, the pill's position over the canvas
+  if (fixAt && linked) {
+    const watched = [], cleared = []; let moved = false, row = false, manual = false, stopped = false, late = false, endKept = false;
+    geo.watchPosition = (ok, err) => { watched.push(ok); return watched.length; }; geo.clearWatch = id => cleared.push(id);
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: linked }); plan(); setLayout('walk');
+    try {
+      const k = walk.pts.findIndex(p => p.d >= 10 && p.d <= walk.total - 10);
+      $('follow').click();
+      if (k > 0) { watched.at(-1)?.(readingAt(walk.pts[k].node.id)); moved = $('follow').getAttribute('aria-pressed') === 'true' && Math.abs(walk.t - walk.pts[k].d) < 0.5 && !ui.panel; }
+      const now = $('result').querySelector('li.now'); row = k <= 0 || (!!now && now.getAttribute('aria-current') === 'step' && +now.dataset.t <= walk.t + 0.01);
+      $('next').click(); manual = !follow.on && $('followNote').textContent === '已改成手動';
+      jumpTo(walk.total - 0.3); walk.target = walk.total; walk.playing = true; $('follow').click(); tick(lastTick + 100);  // the frame queued before 跟著我 was pressed
+      endKept = !ui.panel && walk.t < walk.total - 0.05;
+      $('follow').click(); const t0 = walk.t; toPlan(); stopped = !follow.on && cleared.length === 2 && $('follow').hidden;
+      watched.at(-1)?.(readingAt(walk.pts.at(-2)?.node.id)); late = walk.t === 0 && ui.layout === 'plan' && t0 >= 0;
+    } finally { delete geo.watchPosition; delete geo.clearWatch; walk.playing = false; }
+    check((moved || walk.pts.length < 3) && row && manual && stopped && late && endKept, `跟著我: a fix moves the walker and marks its step, 下一段 turns it off, pressing it mid-animation never reaches 到了, leaving the walk stops the watch (moved ${moved}, row ${row}, manual ${manual}, end ${endKept}, stopped ${stopped}, late ${late})`);
+    toPlan(); Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); $('planUi').scrollTop = 0; followNote('', false);
   }
   // Value: protects=in free walking 定位我 asks for no reading mid-walk, and a reading that lands after the walker set off only draws the dot; fails_when=findMe drops either walking guard (the walker jumps off its route); why_new=the 定位我 check above covers the home screen only; seam=none; no_claim=a drag forward or a held walker, which share the guards
   if (fixAt) {
