@@ -1,0 +1,1954 @@
+{
+ "licence": "ODbL 1.0 (derived from OpenStreetMap). © OpenStreetMap contributors. https://www.openstreetmap.org/copyright",
+ "note": "Landmarks above ground, each with the nearest station exit (exit_m: straight-line metres). Chosen by tools/extract_landmarks.py.",
+ "source_date": "2026-12-14",
+ "landmarks": [
+  {
+   "name": {
+    "ja": "うめきたの森",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "公園",
+   "lat": 34.7051569,
+   "lon": 135.4926987,
+   "draw": {
+    "x": -502,
+    "y": -347
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 268,
+   "source": "OpenStreetMap way 385292810"
+  },
+  {
+   "name": {
+    "ja": "うめきた公園 サウスパーク",
+    "zh": [],
+    "aka": [
+     "うめきた公園サウスパーク"
+    ]
+   },
+   "kind": "公園",
+   "lat": 34.7037403,
+   "lon": 135.492604,
+   "draw": {
+    "x": -510,
+    "y": -189
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 127,
+   "source": "OpenStreetMap way 1147393995"
+  },
+  {
+   "name": {
+    "ja": "うめきた公園 ノースパーク",
+    "zh": [],
+    "aka": [
+     "うめきた公園ノースパーク"
+    ]
+   },
+   "kind": "公園",
+   "lat": 34.7053332,
+   "lon": 135.4928761,
+   "draw": {
+    "x": -486,
+    "y": -367
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 284,
+   "source": "OpenStreetMap way 1147393981"
+  },
+  {
+   "name": {
+    "ja": "中自然の森",
+    "zh": [],
+    "aka": [
+     "the Island Garden"
+    ]
+   },
+   "kind": "公園",
+   "lat": 34.7045099,
+   "lon": 135.4901169,
+   "draw": {
+    "x": -738,
+    "y": -275
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 357,
+   "source": "OpenStreetMap way 178958707"
+  },
+  {
+   "name": {
+    "ja": "西梅田公園",
+    "zh": [],
+    "aka": [
+     "Nishi-Umeda Park"
+    ]
+   },
+   "kind": "公園",
+   "lat": 34.6974611,
+   "lon": 135.4910218,
+   "draw": {
+    "x": -655,
+    "y": 510
+   },
+   "exit": "出口6-13",
+   "exit_node": "osm-6048835183",
+   "exit_m": 57,
+   "source": "OpenStreetMap way 484570654"
+  },
+  {
+   "name": {
+    "ja": "野崎公園",
+    "zh": [],
+    "aka": [
+     "Nozaki Park"
+    ]
+   },
+   "kind": "公園",
+   "lat": 34.7013345,
+   "lon": 135.5070233,
+   "draw": {
+    "x": 809,
+    "y": 78
+   },
+   "exit": "出口M-6",
+   "exit_node": "osm-9320747533",
+   "exit_m": 481,
+   "source": "OpenStreetMap way 154096307"
+  },
+  {
+   "name": {
+    "ja": "HEP Hall",
+    "zh": [],
+    "aka": [
+     "HEPHall"
+    ]
+   },
+   "kind": "劇場",
+   "lat": 34.7037977,
+   "lon": 135.4998511,
+   "draw": {
+    "x": 153,
+    "y": -196
+   },
+   "exit": "出口H-30",
+   "exit_node": "osm-9320747528",
+   "exit_m": 10,
+   "source": "OpenStreetMap node 5634080296"
+  },
+  {
+   "name": {
+    "ja": "SkyシアターMBS",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "劇場",
+   "lat": 34.7005342,
+   "lon": 135.4936525,
+   "draw": {
+    "x": -414,
+    "y": 168
+   },
+   "exit": "出口6-58",
+   "exit_node": "osm-13519702378",
+   "exit_m": 58,
+   "source": "OpenStreetMap node 12095159228"
+  },
+  {
+   "name": {
+    "ja": "ビルボードライブ大阪",
+    "zh": [],
+    "aka": [
+     "Billboard Live OSAKA"
+    ]
+   },
+   "kind": "劇場",
+   "lat": 34.6994735,
+   "lon": 135.4938912,
+   "draw": {
+    "x": -393,
+    "y": 286
+   },
+   "exit": "出口6-57",
+   "exit_node": "osm-13519702375",
+   "exit_m": 17,
+   "source": "OpenStreetMap node 6024811141"
+  },
+  {
+   "name": {
+    "ja": "大阪四季劇場",
+    "zh": [],
+    "aka": [
+     "Osaka Shiki Musical Theater"
+    ]
+   },
+   "kind": "劇場",
+   "lat": 34.699818,
+   "lon": 135.4947551,
+   "draw": {
+    "x": -314,
+    "y": 247
+   },
+   "exit": "出口6-71",
+   "exit_node": "osm-5887068978",
+   "exit_m": 40,
+   "source": "OpenStreetMap node 4843226321"
+  },
+  {
+   "name": {
+    "ja": "HANKYU BRICK MUSEUM",
+    "zh": [],
+    "aka": [
+     "HANKYUBRICKMUSEUM"
+    ]
+   },
+   "kind": "博物館",
+   "lat": 34.7061139,
+   "lon": 135.4978322,
+   "draw": {
+    "x": -32,
+    "y": -454
+   },
+   "exit": "出口H-1",
+   "exit_node": "osm-9320740002",
+   "exit_m": 124,
+   "source": "OpenStreetMap way 541582128"
+  },
+  {
+   "name": {
+    "ja": "絹谷幸二 天空美術館",
+    "zh": [],
+    "aka": [
+     "Koji Kinutani Tenku Art Museum",
+     "絹谷幸二天空美術館"
+    ]
+   },
+   "kind": "博物館",
+   "lat": 34.7052685,
+   "lon": 135.4896361,
+   "draw": {
+    "x": -782,
+    "y": -359
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 442,
+   "source": "OpenStreetMap node 12782416201"
+  },
+  {
+   "name": {
+    "ja": "E-MA",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "商場",
+   "lat": 34.7007013,
+   "lon": 135.4984704,
+   "draw": {
+    "x": 26,
+    "y": 149
+   },
+   "exit": "出口F-34",
+   "exit_node": "osm-4928945872",
+   "exit_m": 72,
+   "source": "OpenStreetMap way 162158020"
+  },
+  {
+   "name": {
+    "ja": "HEP NAVIO",
+    "zh": [],
+    "aka": [
+     "HEP Navio",
+     "HEPNAVIO"
+    ]
+   },
+   "kind": "商場",
+   "lat": 34.7030254,
+   "lon": 135.4998306,
+   "draw": {
+    "x": 151,
+    "y": -110
+   },
+   "exit": "出口J-3",
+   "exit_node": "osm-9320739978",
+   "exit_m": 23,
+   "source": "OpenStreetMap way 174789734"
+  },
+  {
+   "name": {
+    "ja": "NU茶屋町プラス",
+    "zh": [],
+    "aka": [
+     "NU Chayamachi Plus"
+    ]
+   },
+   "kind": "商場",
+   "lat": 34.7073828,
+   "lon": 135.4996015,
+   "draw": {
+    "x": 130,
+    "y": -595
+   },
+   "exit": "出口H-2",
+   "exit_node": "osm-9320740002",
+   "exit_m": 221,
+   "source": "OpenStreetMap way 162157502"
+  },
+  {
+   "name": {
+    "ja": "ハービスOSAKA",
+    "zh": [],
+    "aka": [
+     "Herbis OSAKA"
+    ]
+   },
+   "kind": "商場",
+   "lat": 34.6985942,
+   "lon": 135.4928488,
+   "draw": {
+    "x": -488,
+    "y": 383
+   },
+   "exit": "出口6-57",
+   "exit_node": "osm-13519702375",
+   "exit_m": 141,
+   "source": "OpenStreetMap way 162158418"
+  },
+  {
+   "name": {
+    "ja": "ハービスPLAZA",
+    "zh": [],
+    "aka": [
+     "HERBIS PLAZA"
+    ]
+   },
+   "kind": "商場",
+   "lat": 34.6989195,
+   "lon": 135.4933044,
+   "draw": {
+    "x": -446,
+    "y": 347
+   },
+   "exit": "出口6-57",
+   "exit_node": "osm-13519702375",
+   "exit_m": 88,
+   "source": "OpenStreetMap way 588689750"
+  },
+  {
+   "name": {
+    "ja": "ブリーゼブリーゼ",
+    "zh": [],
+    "aka": [
+     "breeze breeze"
+    ]
+   },
+   "kind": "商場",
+   "lat": 34.6985046,
+   "lon": 135.4939391,
+   "draw": {
+    "x": -388,
+    "y": 393
+   },
+   "exit": "出口C-49",
+   "exit_node": "osm-9320739993",
+   "exit_m": 119,
+   "source": "OpenStreetMap node 4584816489"
+  },
+  {
+   "name": {
+    "ja": "新梅田シティ",
+    "zh": [
+     "新梅田城"
+    ],
+    "aka": [
+     "Shin Umeda City"
+    ]
+   },
+   "kind": "商場",
+   "lat": 34.705084,
+   "lon": 135.4900058,
+   "draw": {
+    "x": -748,
+    "y": -339
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 402,
+   "source": "OpenStreetMap way 548027765"
+  },
+  {
+   "name": {
+    "ja": "茶屋町あるこ",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "商場",
+   "lat": 34.706823,
+   "lon": 135.498349,
+   "draw": {
+    "x": 15,
+    "y": -533
+   },
+   "exit": "出口H-1",
+   "exit_node": "osm-9320740002",
+   "exit_m": 164,
+   "source": "OpenStreetMap node 6423375457"
+  },
+  {
+   "name": {
+    "ja": "阪急三番街 北館",
+    "zh": [],
+    "aka": [
+     "Hankyu San Bangai North",
+     "阪急三番街北館"
+    ]
+   },
+   "kind": "商場",
+   "lat": 34.7059288,
+   "lon": 135.4982569,
+   "draw": {
+    "x": 7,
+    "y": -433
+   },
+   "exit": "出口H-1",
+   "exit_node": "osm-9320740002",
+   "exit_m": 81,
+   "source": "OpenStreetMap node 5017837519"
+  },
+  {
+   "name": {
+    "ja": "阪急三番街 南館",
+    "zh": [],
+    "aka": [
+     "Hankyu San Bangai South",
+     "阪急三番街南館"
+    ]
+   },
+   "kind": "商場",
+   "lat": 34.7048749,
+   "lon": 135.4984706,
+   "draw": {
+    "x": 26,
+    "y": -316
+   },
+   "exit": "出口H-1",
+   "exit_node": "osm-9320740002",
+   "exit_m": 73,
+   "source": "OpenStreetMap node 3668881125"
+  },
+  {
+   "name": {
+    "ja": "JRE梅田スクエアビル",
+    "zh": [],
+    "aka": [
+     "JRE Umeda Square Building"
+    ]
+   },
+   "kind": "大樓",
+   "lat": 34.7003935,
+   "lon": 135.4979239,
+   "draw": {
+    "x": -24,
+    "y": 183
+   },
+   "exit": "出口E-2",
+   "exit_node": "osm-9320739992",
+   "exit_m": 30,
+   "source": "OpenStreetMap way 178996305"
+  },
+  {
+   "name": {
+    "ja": "梅田センタービル",
+    "zh": [],
+    "aka": [
+     "Umeda Center Building"
+    ]
+   },
+   "kind": "大樓",
+   "lat": 34.7058163,
+   "lon": 135.5017629,
+   "draw": {
+    "x": 328,
+    "y": -420
+   },
+   "exit": "出口H-2",
+   "exit_node": "osm-9320740002",
+   "exit_m": 239,
+   "source": "OpenStreetMap way 958343155"
+  },
+  {
+   "name": {
+    "ja": "WILLERバスターミナル大阪梅田",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "巴士站",
+   "lat": 34.7054063,
+   "lon": 135.4906833,
+   "draw": {
+    "x": -686,
+    "y": -375
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 382,
+   "source": "OpenStreetMap node 5294759659"
+  },
+  {
+   "name": {
+    "ja": "大阪駅JR高速バスターミナル",
+    "zh": [],
+    "aka": [
+     "Osaka Sta. JR Expressway Bus Terminal"
+    ]
+   },
+   "kind": "巴士站",
+   "lat": 34.7029469,
+   "lon": 135.4949358,
+   "draw": {
+    "x": -297,
+    "y": -101
+   },
+   "exit": "出口D-1",
+   "exit_node": "osm-8836160773",
+   "exit_m": 137,
+   "source": "OpenStreetMap node 4198473387"
+  },
+  {
+   "name": {
+    "ja": "阪急三番街バスターミナル",
+    "zh": [],
+    "aka": [
+     "Hankyu Sanbangai Bus Terminal"
+    ]
+   },
+   "kind": "巴士站",
+   "lat": 34.705635,
+   "lon": 135.4985566,
+   "draw": {
+    "x": 34,
+    "y": -400
+   },
+   "exit": "出口H-1",
+   "exit_node": "osm-9320740002",
+   "exit_m": 39,
+   "source": "OpenStreetMap node 3059628059"
+  },
+  {
+   "name": {
+    "ja": "Hankyu Tourist Center, OSAKA-UMEDA",
+    "zh": [],
+    "aka": [
+     "HankyuTouristCenter,OSAKA-UMEDA"
+    ]
+   },
+   "kind": "旅客服務中心",
+   "lat": 34.7039307,
+   "lon": 135.4985623,
+   "draw": {
+    "x": 35,
+    "y": -211
+   },
+   "exit": "出口5-66",
+   "exit_node": "osm-9320747528",
+   "exit_m": 60,
+   "source": "OpenStreetMap node 5800420226"
+  },
+  {
+   "name": {
+    "ja": "鉄道・大阪観光案内所",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "旅客服務中心",
+   "lat": 34.7024947,
+   "lon": 135.4960375,
+   "draw": {
+    "x": -196,
+    "y": -51
+   },
+   "exit": "出口D-1",
+   "exit_node": "osm-8836160773",
+   "exit_m": 39,
+   "source": "OpenStreetMap node 6024811142"
+  },
+  {
+   "name": {
+    "ja": "HEP FIVE観覧車",
+    "zh": [
+     "HEP FIVE摩天轮"
+    ],
+    "aka": [
+     "HEP FIVE Ferris Wheel",
+     "HEPFIVE観覧車"
+    ]
+   },
+   "kind": "景點",
+   "lat": 34.7039939,
+   "lon": 135.5000348,
+   "draw": {
+    "x": 170,
+    "y": -218
+   },
+   "exit": "出口H-28",
+   "exit_node": "osm-9320747528",
+   "exit_m": 36,
+   "source": "OpenStreetMap way 332292139"
+  },
+  {
+   "name": {
+    "ja": "うめきた広場",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "景點",
+   "lat": 34.7034415,
+   "lon": 135.4945053,
+   "draw": {
+    "x": -336,
+    "y": -156
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 119,
+   "source": "OpenStreetMap way 549066320"
+  },
+  {
+   "name": {
+    "ja": "グラングリーン大阪",
+    "zh": [
+     "格蘭綠大阪",
+     "格兰绿大阪"
+    ],
+    "aka": [
+     "Grand Green Osaka"
+    ]
+   },
+   "kind": "景點",
+   "lat": 34.7052861,
+   "lon": 135.4925999,
+   "draw": {
+    "x": -511,
+    "y": -361
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 285,
+   "source": "OpenStreetMap way 179111592"
+  },
+  {
+   "name": {
+    "ja": "ゲートタワービル",
+    "zh": [
+     "門塔大廈",
+     "门塔大厦"
+    ],
+    "aka": [
+     "Gate Tower Building",
+     "ゲートタワービル"
+    ]
+   },
+   "kind": "景點",
+   "lat": 34.698048,
+   "lon": 135.4895336,
+   "draw": {
+    "x": -791,
+    "y": 444
+   },
+   "exit": "出口6-2",
+   "exit_node": "osm-9320739984",
+   "exit_m": 80,
+   "source": "OpenStreetMap way 136809309"
+  },
+  {
+   "name": {
+    "ja": "ロートハートスクエアうめきた",
+    "zh": [],
+    "aka": [
+     "ROHTO HEART SQUARE UMEKITA"
+    ]
+   },
+   "kind": "景點",
+   "lat": 34.703221,
+   "lon": 135.4929095,
+   "draw": {
+    "x": -482,
+    "y": -132
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 66,
+   "source": "OpenStreetMap node 12161386452"
+  },
+  {
+   "name": {
+    "ja": "北向地蔵尊",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "景點",
+   "lat": 34.704862,
+   "lon": 135.4979631,
+   "draw": {
+    "x": -20,
+    "y": -314
+   },
+   "exit": "出口3-4",
+   "exit_node": "osm-9320739997",
+   "exit_m": 101,
+   "source": "OpenStreetMap node 2666719768"
+  },
+  {
+   "name": {
+    "ja": "堂島薬師堂",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "景點",
+   "lat": 34.6970967,
+   "lon": 135.4969276,
+   "draw": {
+    "x": -115,
+    "y": 550
+   },
+   "exit": "出口11-21",
+   "exit_node": "osm-5024365383",
+   "exit_m": 121,
+   "source": "OpenStreetMap way 445480957"
+  },
+  {
+   "name": {
+    "ja": "天空の農園",
+    "zh": [],
+    "aka": [
+     "Tenku-no-noen Farm"
+    ]
+   },
+   "kind": "景點",
+   "lat": 34.7034681,
+   "lon": 135.4964427,
+   "draw": {
+    "x": -159,
+    "y": -159
+   },
+   "exit": "出口3-1",
+   "exit_node": "osm-11738095778",
+   "exit_m": 57,
+   "source": "OpenStreetMap node 6516105286"
+  },
+  {
+   "name": {
+    "ja": "太融寺",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "景點",
+   "lat": 34.7018303,
+   "lon": 135.5043956,
+   "draw": {
+    "x": 569,
+    "y": 23
+   },
+   "exit": "出口M-6",
+   "exit_node": "osm-9320747533",
+   "exit_m": 236,
+   "source": "OpenStreetMap way 611406810"
+  },
+  {
+   "name": {
+    "ja": "時空の広場",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "景點",
+   "lat": 34.7024406,
+   "lon": 135.4958009,
+   "draw": {
+    "x": -218,
+    "y": -45
+   },
+   "exit": "出口D-1",
+   "exit_node": "osm-8836160773",
+   "exit_m": 41,
+   "source": "OpenStreetMap way 1338274273"
+  },
+  {
+   "name": {
+    "ja": "水の時計",
+    "zh": [],
+    "aka": [
+     "Water Clock"
+    ]
+   },
+   "kind": "景點",
+   "lat": 34.7016851,
+   "lon": 135.4966139,
+   "draw": {
+    "x": -143,
+    "y": 39
+   },
+   "exit": "出口D-14",
+   "exit_node": "osm-9320747518",
+   "exit_m": 15,
+   "source": "OpenStreetMap node 4900389800"
+  },
+  {
+   "name": {
+    "ja": "空中庭園展望台",
+    "zh": [
+     "梅田藍天大廈"
+    ],
+    "aka": [
+     "Floating Garden Observatory",
+     "梅田スカイビル"
+    ]
+   },
+   "kind": "景點",
+   "lat": 34.7053004,
+   "lon": 135.4901397,
+   "draw": {
+    "x": -736,
+    "y": -363
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 409,
+   "source": "OpenStreetMap node 4325335299"
+  },
+  {
+   "name": {
+    "ja": "阪急BIGMAN",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "景點",
+   "lat": 34.7049058,
+   "lon": 135.4986984,
+   "draw": {
+    "x": 47,
+    "y": -319
+   },
+   "exit": "出口H-1",
+   "exit_node": "osm-9320740002",
+   "exit_m": 61,
+   "source": "OpenStreetMap node 9836021665"
+  },
+  {
+   "name": {
+    "ja": "露 天神社",
+    "zh": [],
+    "aka": [
+     "Tsuyuno Tenjin Shrine",
+     "お初天神",
+     "露天神社"
+    ]
+   },
+   "kind": "景點",
+   "lat": 34.6991762,
+   "lon": 135.5008382,
+   "draw": {
+    "x": 243,
+    "y": 319
+   },
+   "exit": "出口F-82",
+   "exit_node": "osm-12079442292",
+   "exit_m": 98,
+   "source": "OpenStreetMap way 482761129"
+  },
+  {
+   "name": {
+    "ja": "GRAND FRONT OSAKA Information",
+    "zh": [],
+    "aka": [
+     "GRANDFRONTOSAKAInformation"
+    ]
+   },
+   "kind": "服務台",
+   "lat": 34.7051689,
+   "lon": 135.4950902,
+   "draw": {
+    "x": -283,
+    "y": -348
+   },
+   "exit": "出口3-4",
+   "exit_node": "osm-9320739997",
+   "exit_m": 182,
+   "source": "OpenStreetMap node 13516918772"
+  },
+  {
+   "name": {
+    "ja": "大阪駅交番",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "派出所",
+   "lat": 34.703102,
+   "lon": 135.4949259,
+   "draw": {
+    "x": -298,
+    "y": -118
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 140,
+   "source": "OpenStreetMap node 2293214795"
+  },
+  {
+   "name": {
+    "ja": "阪急うめだ本店",
+    "zh": [],
+    "aka": [
+     "Hankyu Umeda Main Store"
+    ]
+   },
+   "kind": "百貨公司",
+   "lat": 34.7027128,
+   "lon": 135.4984322,
+   "draw": {
+    "x": 23,
+    "y": -75
+   },
+   "exit": "出口F-14",
+   "exit_node": "osm-9320747521",
+   "exit_m": 37,
+   "source": "OpenStreetMap node 9840655056"
+  },
+  {
+   "name": {
+    "ja": "曽根崎警察署",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "警察局",
+   "lat": 34.7016517,
+   "lon": 135.4998908,
+   "draw": {
+    "x": 156,
+    "y": 43
+   },
+   "exit": "出口H-58",
+   "exit_node": "osm-9320747525",
+   "exit_m": 28,
+   "source": "OpenStreetMap way 162157848"
+  },
+  {
+   "name": {
+    "ja": "大阪中央郵便局",
+    "zh": [],
+    "aka": [
+     "Osaka Chuo Post Office"
+    ]
+   },
+   "kind": "郵局",
+   "lat": 34.7003908,
+   "lon": 135.4940655,
+   "draw": {
+    "x": -377,
+    "y": 183
+   },
+   "exit": "出口6-58",
+   "exit_node": "osm-13519702378",
+   "exit_m": 32,
+   "source": "OpenStreetMap node 5197886446"
+  },
+  {
+   "name": {
+    "ja": "北野病院",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "醫院",
+   "lat": 34.70523,
+   "lon": 135.5068241,
+   "draw": {
+    "x": 791,
+    "y": -355
+   },
+   "exit": "出口M-2",
+   "exit_node": "osm-9320747533",
+   "exit_m": 522,
+   "source": "OpenStreetMap way 1067614204"
+  },
+  {
+   "name": {
+    "ja": "大阪中央病院",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "醫院",
+   "lat": 34.699126,
+   "lon": 135.4912044,
+   "draw": {
+    "x": -639,
+    "y": 324
+   },
+   "exit": "出口6-13",
+   "exit_node": "osm-6048835183",
+   "exit_m": 136,
+   "source": "OpenStreetMap way 162158341"
+  },
+  {
+   "name": {
+    "ja": "TOHOシネマズ梅田",
+    "zh": [],
+    "aka": [
+     "TOHO Cinemas Umeda"
+    ]
+   },
+   "kind": "電影院",
+   "lat": 34.7033204,
+   "lon": 135.5000341,
+   "draw": {
+    "x": 170,
+    "y": -143
+   },
+   "exit": "出口H-32",
+   "exit_node": "osm-9320747528",
+   "exit_m": 40,
+   "source": "OpenStreetMap node 4923028842"
+  },
+  {
+   "name": {
+    "ja": "T・ジョイ梅田",
+    "zh": [],
+    "aka": [
+     "T-Joy Umeda"
+    ]
+   },
+   "kind": "電影院",
+   "lat": 34.7005703,
+   "lon": 135.4986245,
+   "draw": {
+    "x": 41,
+    "y": 164
+   },
+   "exit": "出口9",
+   "exit_node": "osm-5024365378",
+   "exit_m": 64,
+   "source": "OpenStreetMap node 3394153401"
+  },
+  {
+   "name": {
+    "ja": "テアトル梅田",
+    "zh": [],
+    "aka": [
+     "Theatre Umeda"
+    ]
+   },
+   "kind": "電影院",
+   "lat": 34.7053446,
+   "lon": 135.4905707,
+   "draw": {
+    "x": -697,
+    "y": -368
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 384,
+   "source": "OpenStreetMap node 5294765210"
+  },
+  {
+   "name": {
+    "ja": "大阪ステーションシティシネマ",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "電影院",
+   "lat": 34.703372,
+   "lon": 135.4962387,
+   "draw": {
+    "x": -178,
+    "y": -148
+   },
+   "exit": "出口3-1",
+   "exit_node": "osm-11738095778",
+   "exit_m": 79,
+   "source": "OpenStreetMap node 5302035707"
+  },
+  {
+   "name": {
+    "ja": "APA Hotel",
+    "zh": [],
+    "aka": [
+     "APAHotel"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.6983112,
+   "lon": 135.48951,
+   "draw": {
+    "x": -794,
+    "y": 415
+   },
+   "exit": "出口6-2",
+   "exit_node": "osm-9320739984",
+   "exit_m": 95,
+   "source": "OpenStreetMap node 12196177043"
+  },
+  {
+   "name": {
+    "ja": "Canopy by Hilton Osaka Umeda",
+    "zh": [],
+    "aka": [
+     "CanopybyHiltonOsakaUmeda"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7058495,
+   "lon": 135.4931617,
+   "draw": {
+    "x": -459,
+    "y": -424
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 338,
+   "source": "OpenStreetMap node 12167117545"
+  },
+  {
+   "name": {
+    "ja": "DEL style大阪新梅田",
+    "zh": [],
+    "aka": [
+     "DELstyle大阪新梅田"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7006199,
+   "lon": 135.4890331,
+   "draw": {
+    "x": -837,
+    "y": 158
+   },
+   "exit": "出口6-2",
+   "exit_node": "osm-9320739984",
+   "exit_m": 332,
+   "source": "OpenStreetMap node 11630243786"
+  },
+  {
+   "name": {
+    "ja": "First Cabin",
+    "zh": [],
+    "aka": [
+     "FirstCabin"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.6970565,
+   "lon": 135.4894397,
+   "draw": {
+    "x": -800,
+    "y": 555
+   },
+   "exit": "出口6-1",
+   "exit_node": "osm-9320739984",
+   "exit_m": 95,
+   "source": "OpenStreetMap way 958843704"
+  },
+  {
+   "name": {
+    "ja": "TONES OSAKA",
+    "zh": [],
+    "aka": [
+     "TONESOSAKA"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.703577,
+   "lon": 135.502085,
+   "draw": {
+    "x": 357,
+    "y": -171
+   },
+   "exit": "出口M-2",
+   "exit_node": "osm-9320747533",
+   "exit_m": 96,
+   "source": "OpenStreetMap way 179076136"
+  },
+  {
+   "name": {
+    "ja": "The Rise Osaka Kitashinchi",
+    "zh": [],
+    "aka": [
+     "TheRiseOsakaKitashinchi"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.6960222,
+   "lon": 135.4999557,
+   "draw": {
+    "x": 162,
+    "y": 670
+   },
+   "exit": "出口F-92",
+   "exit_node": "osm-3499800998",
+   "exit_m": 232,
+   "source": "OpenStreetMap node 12718343341"
+  },
+  {
+   "name": {
+    "ja": "UMEDAHOLIC HOTEL",
+    "zh": [],
+    "aka": [
+     "UMEDAHOLICHOTEL"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7008393,
+   "lon": 135.5048764,
+   "draw": {
+    "x": 613,
+    "y": 134
+   },
+   "exit": "出口M-6",
+   "exit_node": "osm-9320747533",
+   "exit_m": 330,
+   "source": "OpenStreetMap node 14289223929"
+  },
+  {
+   "name": {
+    "ja": "アパホテル&リゾート 大阪梅田駅タワー",
+    "zh": [],
+    "aka": [
+     "APA Hotel & Resort Osaka Umeda Eki Tower",
+     "アパホテル&リゾート大阪梅田駅タワー"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7000261,
+   "lon": 135.5014762,
+   "draw": {
+    "x": 302,
+    "y": 224
+   },
+   "exit": "出口H-82",
+   "exit_node": "osm-2295889619",
+   "exit_m": 148,
+   "source": "OpenStreetMap way 968643529"
+  },
+  {
+   "name": {
+    "ja": "アンピールホテル大阪",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "飯店",
+   "lat": 34.7037084,
+   "lon": 135.5059391,
+   "draw": {
+    "x": 710,
+    "y": -186
+   },
+   "exit": "出口M-2",
+   "exit_node": "osm-9320747533",
+   "exit_m": 376,
+   "source": "OpenStreetMap node 8880158849"
+  },
+  {
+   "name": {
+    "ja": "イビスバジェット大阪梅田",
+    "zh": [],
+    "aka": [
+     "Ibis Budget Hotel"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7053269,
+   "lon": 135.503857,
+   "draw": {
+    "x": 519,
+    "y": -366
+   },
+   "exit": "出口M-2",
+   "exit_node": "osm-9320747533",
+   "exit_m": 336,
+   "source": "OpenStreetMap way 793802293"
+  },
+  {
+   "name": {
+    "ja": "インターコンチネンタルホテル大阪",
+    "zh": [
+     "大阪洲际酒店"
+    ],
+    "aka": [
+     "InterContinental Osaka"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7065249,
+   "lon": 135.494557,
+   "draw": {
+    "x": -332,
+    "y": -499
+   },
+   "exit": "出口3-4",
+   "exit_node": "osm-9320739997",
+   "exit_m": 310,
+   "source": "OpenStreetMap node 2492271827"
+  },
+  {
+   "name": {
+    "ja": "ウエスティンホテル大阪",
+    "zh": [],
+    "aka": [
+     "The Westin Osaka"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7048821,
+   "lon": 135.4895414,
+   "draw": {
+    "x": -791,
+    "y": -316
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 424,
+   "source": "OpenStreetMap node 12162726782"
+  },
+  {
+   "name": {
+    "ja": "ウォルドーフ・アストリア大阪",
+    "zh": [],
+    "aka": [
+     "Waldorf Astoria Osaka"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7027768,
+   "lon": 135.4914914,
+   "draw": {
+    "x": -612,
+    "y": -82
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 178,
+   "source": "OpenStreetMap node 12698900321"
+  },
+  {
+   "name": {
+    "ja": "ザ・リッツカールトン大阪",
+    "zh": [],
+    "aka": [
+     "The Ritz Carlton Osaka"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.6983885,
+   "lon": 135.4925555,
+   "draw": {
+    "x": -515,
+    "y": 406
+   },
+   "exit": "出口6-13",
+   "exit_node": "osm-6048835183",
+   "exit_m": 124,
+   "source": "OpenStreetMap node 6024811140"
+  },
+  {
+   "name": {
+    "ja": "セカンド・イン梅田",
+    "zh": [],
+    "aka": [
+     "Second Inn Umeda"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.6975791,
+   "lon": 135.4919126,
+   "draw": {
+    "x": -574,
+    "y": 496
+   },
+   "exit": "出口6-13",
+   "exit_node": "osm-6048835183",
+   "exit_m": 64,
+   "source": "OpenStreetMap node 1976143877"
+  },
+  {
+   "name": {
+    "ja": "ニュージャパン梅田店",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "飯店",
+   "lat": 34.7031802,
+   "lon": 135.5037417,
+   "draw": {
+    "x": 509,
+    "y": -127
+   },
+   "exit": "出口M-2",
+   "exit_node": "osm-9320747533",
+   "exit_m": 167,
+   "source": "OpenStreetMap way 180400842"
+  },
+  {
+   "name": {
+    "ja": "ハートンホテル西梅田",
+    "zh": [
+     "大阪西梅田哈顿酒店"
+    ],
+    "aka": [
+     "Hearton Hotel Nishiumeda"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7001713,
+   "lon": 135.4928381,
+   "draw": {
+    "x": -489,
+    "y": 208
+   },
+   "exit": "出口6-57",
+   "exit_node": "osm-13519702375",
+   "exit_m": 108,
+   "source": "OpenStreetMap way 162158415"
+  },
+  {
+   "name": {
+    "ja": "ヒルトン大阪",
+    "zh": [],
+    "aka": [
+     "Hilton Osaka"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.6999705,
+   "lon": 135.4959608,
+   "draw": {
+    "x": -203,
+    "y": 230
+   },
+   "exit": "出口C-30",
+   "exit_node": "osm-12215302937",
+   "exit_m": 14,
+   "source": "OpenStreetMap way 460927270"
+  },
+  {
+   "name": {
+    "ja": "フォーシーズンズホテル大阪",
+    "zh": [],
+    "aka": [
+     "Four Seasons Hotel Osaka"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.695969,
+   "lon": 135.4935098,
+   "draw": {
+    "x": -428,
+    "y": 676
+   },
+   "exit": "出口6-13",
+   "exit_node": "osm-6048835183",
+   "exit_m": 294,
+   "source": "OpenStreetMap way 702106187"
+  },
+  {
+   "name": {
+    "ja": "ホテル イビス 大阪 梅田",
+    "zh": [],
+    "aka": [
+     "ibis Osaka Umeda Hotel",
+     "ホテルイビス大阪梅田"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7022594,
+   "lon": 135.5010552,
+   "draw": {
+    "x": 263,
+    "y": -25
+   },
+   "exit": "出口M-5",
+   "exit_node": "osm-9320747533",
+   "exit_m": 66,
+   "source": "OpenStreetMap way 960078119"
+  },
+  {
+   "name": {
+    "ja": "ホテル エルシエント大阪",
+    "zh": [],
+    "aka": [
+     "Hotel Elcient Osaka Umeda",
+     "ホテルエルシエント大阪"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.6983511,
+   "lon": 135.5028552,
+   "draw": {
+    "x": 428,
+    "y": 411
+   },
+   "exit": "出口F-92",
+   "exit_node": "osm-3499800998",
+   "exit_m": 226,
+   "source": "OpenStreetMap node 9599755651"
+  },
+  {
+   "name": {
+    "ja": "ホテル グランヴィア 大阪",
+    "zh": [],
+    "aka": [
+     "Hotel Granvia Osaka",
+     "ホテルグランヴィア大阪"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7016138,
+   "lon": 135.4959249,
+   "draw": {
+    "x": -207,
+    "y": 47
+   },
+   "exit": "出口D-13",
+   "exit_node": "osm-9320747518",
+   "exit_m": 54,
+   "source": "OpenStreetMap node 683929708"
+  },
+  {
+   "name": {
+    "ja": "ホテル ドンルクール 大阪梅田",
+    "zh": [],
+    "aka": [
+     "ホテルドンルクール大阪梅田"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.701827,
+   "lon": 135.5011526,
+   "draw": {
+    "x": 272,
+    "y": 24
+   },
+   "exit": "出口M-5",
+   "exit_node": "osm-9320747533",
+   "exit_m": 96,
+   "source": "OpenStreetMap node 13772912089"
+  },
+  {
+   "name": {
+    "ja": "ホテル ファインガーデン",
+    "zh": [],
+    "aka": [
+     "Hotel Fine Garden",
+     "ホテルファインガーデン"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7035113,
+   "lon": 135.5035743,
+   "draw": {
+    "x": 494,
+    "y": -164
+   },
+   "exit": "出口M-2",
+   "exit_node": "osm-9320747533",
+   "exit_m": 169,
+   "source": "OpenStreetMap way 180240762"
+  },
+  {
+   "name": {
+    "ja": "ホテル ブイアール　オオサカ",
+    "zh": [],
+    "aka": [
+     "Hotel VR Osaka",
+     "ホテルブイアールオオサカ"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.6990698,
+   "lon": 135.5032734,
+   "draw": {
+    "x": 466,
+    "y": 331
+   },
+   "exit": "出口F-92",
+   "exit_node": "osm-3499800998",
+   "exit_m": 285,
+   "source": "OpenStreetMap way 164041055"
+  },
+  {
+   "name": {
+    "ja": "ホテル 近畿",
+    "zh": [],
+    "aka": [
+     "Hotel Kinki",
+     "ホテル近畿"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7040694,
+   "lon": 135.5023519,
+   "draw": {
+    "x": 382,
+    "y": -226
+   },
+   "exit": "出口M-2",
+   "exit_node": "osm-9320747533",
+   "exit_m": 154,
+   "source": "OpenStreetMap way 180240848"
+  },
+  {
+   "name": {
+    "ja": "ホテルエルセラーン大阪",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "飯店",
+   "lat": 34.696321,
+   "lon": 135.4958657,
+   "draw": {
+    "x": -212,
+    "y": 637
+   },
+   "exit": "出口C-60",
+   "exit_node": "osm-9320739993",
+   "exit_m": 207,
+   "source": "OpenStreetMap way 178996353"
+  },
+  {
+   "name": {
+    "ja": "ホテルマイステイズプレミア堂島",
+    "zh": [],
+    "aka": [
+     "Hotel Mystays Premiere Dojima"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.6974849,
+   "lon": 135.4941507,
+   "draw": {
+    "x": -369,
+    "y": 507
+   },
+   "exit": "出口C-60",
+   "exit_node": "osm-9320739993",
+   "exit_m": 158,
+   "source": "OpenStreetMap way 162185344"
+  },
+  {
+   "name": {
+    "ja": "ホテルモントレ ル・フレール大阪",
+    "zh": [],
+    "aka": [
+     "ホテルモントレル・フレール大阪"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.6978767,
+   "lon": 135.4996545,
+   "draw": {
+    "x": 135,
+    "y": 463
+   },
+   "exit": "出口11-43",
+   "exit_node": "osm-3499801000",
+   "exit_m": 35,
+   "source": "OpenStreetMap way 1512303899"
+  },
+  {
+   "name": {
+    "ja": "ホテルモントレ大阪",
+    "zh": [],
+    "aka": [
+     "Hotel Monterey Osaka"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.6994503,
+   "lon": 135.4917428,
+   "draw": {
+    "x": -589,
+    "y": 288
+   },
+   "exit": "出口6-13",
+   "exit_node": "osm-6048835183",
+   "exit_m": 176,
+   "source": "OpenStreetMap node 9060312952"
+  },
+  {
+   "name": {
+    "ja": "ホテルリブマックス梅田堂山",
+    "zh": [],
+    "aka": [
+     "Hotel Livemax Umeda Doyama"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7036467,
+   "lon": 135.5027615,
+   "draw": {
+    "x": 419,
+    "y": -179
+   },
+   "exit": "出口M-2",
+   "exit_node": "osm-9320747533",
+   "exit_m": 125,
+   "source": "OpenStreetMap way 716611435"
+  },
+  {
+   "name": {
+    "ja": "ホテルヴィスキオ大阪",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "飯店",
+   "lat": 34.7062508,
+   "lon": 135.4953077,
+   "draw": {
+    "x": -263,
+    "y": -469
+   },
+   "exit": "出口3-4",
+   "exit_node": "osm-9320739997",
+   "exit_m": 242,
+   "source": "OpenStreetMap relation 17062956"
+  },
+  {
+   "name": {
+    "ja": "ホテル法華クラブ大阪",
+    "zh": [],
+    "aka": [
+     "Hotel Hokke Club Osaka"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7008729,
+   "lon": 135.5028301,
+   "draw": {
+    "x": 425,
+    "y": 130
+   },
+   "exit": "出口M-6",
+   "exit_node": "osm-9320747533",
+   "exit_m": 211,
+   "source": "OpenStreetMap way 162185075"
+  },
+  {
+   "name": {
+    "ja": "ホテル関西",
+    "zh": [],
+    "aka": [
+     "Kansai Hotel"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7004215,
+   "lon": 135.5034347,
+   "draw": {
+    "x": 481,
+    "y": 180
+   },
+   "exit": "出口M-6",
+   "exit_node": "osm-9320747533",
+   "exit_m": 279,
+   "source": "OpenStreetMap way 181072245"
+  },
+  {
+   "name": {
+    "ja": "ホテル阪急 レスパイア大阪",
+    "zh": [],
+    "aka": [
+     "Hotel Hankyu RESPIRE OSAKA",
+     "ホテル阪急レスパイア大阪"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7045871,
+   "lon": 135.4960115,
+   "draw": {
+    "x": -199,
+    "y": -284
+   },
+   "exit": "出口3-4",
+   "exit_node": "osm-9320739997",
+   "exit_m": 84,
+   "source": "OpenStreetMap node 7375548910"
+  },
+  {
+   "name": {
+    "ja": "ホテル阪急グランレスパイア大阪",
+    "zh": [],
+    "aka": [
+     "Hotel Hankyu Gran Respire Osaka"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7016577,
+   "lon": 135.491778,
+   "draw": {
+    "x": -586,
+    "y": 42
+   },
+   "exit": "出口1(12-4)",
+   "exit_node": "osm-10748809594",
+   "exit_m": 200,
+   "source": "OpenStreetMap node 12535469441"
+  },
+  {
+   "name": {
+    "ja": "ヴィアイン梅田",
+    "zh": [],
+    "aka": [
+     "Via Inn Umeda"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7024703,
+   "lon": 135.5013724,
+   "draw": {
+    "x": 292,
+    "y": -48
+   },
+   "exit": "出口M-5",
+   "exit_node": "osm-9320747533",
+   "exit_m": 29,
+   "source": "OpenStreetMap way 178996358"
+  },
+  {
+   "name": {
+    "ja": "ヴィラフォンテーヌグランド大阪梅田",
+    "zh": [],
+    "aka": [
+     "Villa Fontaine Grand Osaka Umeda"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7012751,
+   "lon": 135.5013531,
+   "draw": {
+    "x": 290,
+    "y": 85
+   },
+   "exit": "出口M-5",
+   "exit_node": "osm-9320747533",
+   "exit_m": 148,
+   "source": "OpenStreetMap node 11394143747"
+  },
+  {
+   "name": {
+    "ja": "丸一ホテル",
+    "zh": [],
+    "aka": [
+     "Maruichi Hotel"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.701045,
+   "lon": 135.5028192,
+   "draw": {
+    "x": 424,
+    "y": 111
+   },
+   "exit": "出口M-6",
+   "exit_node": "osm-9320747533",
+   "exit_m": 193,
+   "source": "OpenStreetMap way 181048633"
+  },
+  {
+   "name": {
+    "ja": "大阪ゲストハウス桜",
+    "zh": [],
+    "aka": [
+     "Osaka Guesthouse SAKURA"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.6989727,
+   "lon": 135.5055003,
+   "draw": {
+    "x": 670,
+    "y": 341
+   },
+   "exit": "出口F-92",
+   "exit_node": "osm-3499800998",
+   "exit_m": 477,
+   "source": "OpenStreetMap node 4347075946"
+  },
+  {
+   "name": {
+    "ja": "大阪ステーションホテル",
+    "zh": [],
+    "aka": [
+     "THE OSAKA STATION HOTEL"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7003699,
+   "lon": 135.4937383,
+   "draw": {
+    "x": -407,
+    "y": 186
+   },
+   "exit": "出口6-58",
+   "exit_node": "osm-13519702378",
+   "exit_m": 39,
+   "source": "OpenStreetMap node 12095159229"
+  },
+  {
+   "name": {
+    "ja": "大阪東急REIホテル",
+    "zh": [],
+    "aka": [
+     "Osaka Tokyu Rei Hotel"
+    ]
+   },
+   "kind": "飯店",
+   "lat": 34.7025146,
+   "lon": 135.5037954,
+   "draw": {
+    "x": 514,
+    "y": -53
+   },
+   "exit": "出口M-6",
+   "exit_node": "osm-9320747533",
+   "exit_m": 164,
+   "source": "OpenStreetMap way 162184899"
+  },
+  {
+   "name": {
+    "ja": "新阪急ホテルアネックス",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "飯店",
+   "lat": 34.7068941,
+   "lon": 135.4972938,
+   "draw": {
+    "x": -81,
+    "y": -540
+   },
+   "exit": "出口H-1",
+   "exit_node": "osm-9320740002",
+   "exit_m": 220,
+   "source": "OpenStreetMap node 1734162679"
+  },
+  {
+   "name": {
+    "ja": "梅田ホリックホテル",
+    "zh": [],
+    "aka": []
+   },
+   "kind": "飯店",
+   "lat": 34.7009028,
+   "lon": 135.5048615,
+   "draw": {
+    "x": 611,
+    "y": 126
+   },
+   "exit": "出口M-6",
+   "exit_node": "osm-9320747533",
+   "exit_m": 325,
+   "source": "OpenStreetMap way 1459472425"
+  }
+ ]
+}
