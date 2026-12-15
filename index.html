@@ -2139,7 +2139,7 @@ function jumpTo(t) {
 
 let lastTick = 0;
 function tick(now) {
-  const ms = now - lastTick; lastTick = now;
+  const ms = Math.max(0, now - lastTick); lastTick = Math.max(lastTick, now);  // a frame stamped before the last one (a check ticks ahead of the clock) never walks backwards
   if (showFps && ms > 0) frames.push(ms);
   walk.t = Math.min(walk.target, walk.t + walk.speed * Math.min(ms / 1000, 0.1));
   markPassed();
@@ -3378,6 +3378,12 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
       $('follow').click(); const t0 = walk.t; toPlan(); stopped = !follow.on && cleared.length === 2 && $('follow').hidden;
       watched.at(-1)?.(readingAt(walk.pts.at(-2)?.node.id)); late = walk.t === 0 && ui.layout === 'plan' && t0 >= 0;
     } finally { delete geo.watchPosition; delete geo.clearWatch; walk.playing = false; }
+    {  // Regression: PR #36 CI — the tick above runs ahead of the clock, and the next real frame (earlier stamp) gave a negative step: the walker went to t = -16 and the first-person home threw in pose()
+      // Value: protects=a frame stamped before the last tick leaves the walker where it is; fails_when=tick takes now - lastTick without a floor at 0
+      const w = { t: walk.t, target: walk.target, speed: walk.speed }; Object.assign(walk, { t: 0, target: 0 }); const ahead = lastTick; tick(ahead - 2000);
+      const kept = walk.t === 0 && lastTick === ahead; Object.assign(walk, w);
+      check(kept, `a frame stamped before the last tick does not move the walker back (t ${walk.t}, kept ${kept})`);
+    }
     check((moved || walk.pts.length < 3) && row && manual && stopped && late && endKept, `跟著我: a fix moves the walker and marks its step, 下一段 turns it off, pressing it mid-animation never reaches 到了, leaving the walk stops the watch (moved ${moved}, row ${row}, manual ${manual}, end ${endKept}, stopped ${stopped}, late ${late})`);
     toPlan(); Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); $('planUi').scrollTop = 0; followNote('', false);
   }
