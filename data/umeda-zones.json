@@ -3128,12 +3128,12 @@
     },
     {
      "name": {
-      "ja": "トイレ（北側 3番出口寄り 改札外）",
+      "ja": "トイレ（北側 3番出口寄り）",
       "zh-Hant": ""
      },
      "kind": "toilets",
      "category": "トイレ",
-     "area": "改札外，不用車票",
+     "area": "官方沒寫在改札內還是外",
      "accessible": false,
      "source": "https://subway.osakametro.co.jp/station_guide/station/Y11_%E8%A5%BF%E6%A2%85%E7%94%B0_%E6%A7%8B%E5%86%85%E5%9B%B3.png#toilet-6",
      "source_date": "2026-12-15"
@@ -3428,21 +3428,7 @@
   {
    "id": "osaka-st-b1",
    "facility": "大阪駅",
-   "floor": "B1",
-   "shops": [
-    {
-     "name": {
-      "ja": "多機能トイレ（うめきた地下口）",
-      "zh-Hant": ""
-     },
-     "kind": "toilets",
-     "category": "トイレ",
-     "area": "官方沒寫在改札內還是外",
-     "accessible": true,
-     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-17",
-     "source_date": "2026-12-15"
-    }
-   ]
+   "floor": "B1"
   },
   {
    "id": "osaka-st-1f",
@@ -3471,18 +3457,6 @@
      "area": "改札外，不用車票",
      "accessible": true,
      "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-14",
-     "source_date": "2026-12-15"
-    },
-    {
-     "name": {
-      "ja": "多機能トイレ（うめきた西口）",
-      "zh-Hant": ""
-     },
-     "kind": "toilets",
-     "category": "トイレ",
-     "area": "官方沒寫在改札內還是外",
-     "accessible": true,
-     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-16",
      "source_date": "2026-12-15"
     }
    ]

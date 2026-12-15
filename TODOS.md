@@ -293,3 +293,5 @@ All P1. Research stops on 2026-12-10.
 - 阪神大阪梅田駅 西口・百貨店口内 (B1) and the plain toilet at the east exit B1: no zone on that floor, or the floor was unclear on the map.
 - 阪急大阪梅田駅 1F toilet by the 三番街 bus terminal: the map does not name the floor.
 - A zone toilet has no point, so the route ends at the zone; the guide's words (e.g. 「サニーテラス H-28号階段横」) are in its name.
+- JR 大阪駅 うめきた西口 (1F) and うめきた地下口 (B1) accessible toilets: the city map lists them, but the 大阪駅 zones are the main station, about 300 m away; they wait for an うめきた zone.
+- 西梅田駅 north toilet (near exit 3): Osaka Metro's map draws it in the same colour as the free concourse but has no legend, so the data does not claim it is outside the gates.
