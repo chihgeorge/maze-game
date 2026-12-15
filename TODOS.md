@@ -4,6 +4,7 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 
 ## Deferred
 
+- Two home versions are on trial (docs/designs/home-versions.md): after the owner picks one on the trip (2026-12-19), remove the other in its own PR: the switch row 首頁：地圖版｜第一人稱版, `umeda.home.v1`, and either 看附近店家 or the first-person opening. Seen in QA 2026-12-15: at the default start (梅田駅 南改札付近) the first-person view faces a corridor with few signs in view.
 - E6 Public host and offline copy. Needed before the on-site walks; publishing is the owner's call, and a service worker needs HTTPS.
 - E7 Share a route by link, and restore the route after a reload. Underground signal loss loses the route on reload; both use the route in the address.
 - E8 "走回去" return route at arrival. Not needed for the tests in this plan.
