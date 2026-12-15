@@ -36,6 +36,11 @@ try {
   await page.goto(url);
   await page.waitForFunction(() => typeof screenChecksRan !== 'undefined' && screenChecksRan, null, { timeout: 90000 });
   result = await page.evaluate(() => ({ checkFailed, tally: tally(), lost: keywordsLost(), formsLost: formsLost() }));
+  // The first-person home (docs/designs/home-versions.md): with it stored, the same load still runs every screen check, then opens free walking in first person.
+  await page.evaluate(() => localStorage.setItem('umeda.home.v1', 'first'));
+  await page.reload();
+  await page.waitForFunction(() => typeof screenChecksRan !== 'undefined' && screenChecksRan, null, { timeout: 90000 });
+  result.firstHome = await page.evaluate(() => ({ checkFailed, layout: ui.layout, view: ui.view, at: roam.at }));
 } catch (e) {  // e.g. the page died before its deferred checks: show what it logged, not only the timeout
   console.error(`page check failed: ${e.message.split('\n')[0]}`);
   for (const line of errors.concat(missing)) console.error('  ' + line);
@@ -50,6 +55,8 @@ console.log(result.tally);
 const tallyErrors = Number(/error (\d+)/.exec(result.tally)?.[1] ?? NaN);
 if (result.lost.length) real.push(`keywords that miss a place of their shop in the rows shown: ${result.lost.join(', ')}`);
 if (result.formsLost.length) real.push(`searches that lose rows to character forms: ${result.formsLost.slice(0, 20).join(', ')}`);
+const fh = result.firstHome;
+if (fh.checkFailed || fh.layout !== 'roam' || fh.view !== (fh.at ? 'first' : 'top')) real.push(`the first-person home did not open: ${JSON.stringify(fh)}`);
 if (result.checkFailed || tallyErrors !== 0 || real.length) {
   console.error(`page check failed: checkFailed=${result.checkFailed}, tally errors=${tallyErrors}`);
   for (const e of real) console.error('  ' + e);
