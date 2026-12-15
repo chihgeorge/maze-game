@@ -45,6 +45,9 @@
   #card .x { position: absolute; top: 4px; right: 4px; width: 44px; padding: 0; }
   #card .acts { display: flex; gap: 8px; margin: 10px -42px 0 0; }
   #card .acts > * { flex: 1; }
+  #card .acts > button { flex: none; white-space: nowrap; padding-inline: 12px; }  /* 帶我去 and 我在這裡 on one line each at 375 px */
+  #card .acts > button.main { flex: 1 0 auto; }  /* 帶我去 still takes a share of any room left (free walking has no 我在這裡) */
+  #card .acts > a { flex: 1 1 auto; min-width: 0; white-space: normal; }  /* the map link takes what is left and wraps if it must (Google 地圖・沒網路 offline) */
   #card a { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1.5px solid var(--line); border-radius: 24px; padding: 6px 14px; font-weight: 700; color: inherit; text-decoration: none; white-space: nowrap; }
   #card a[aria-disabled="true"] { opacity: .5; }
   #card .kws { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 0 50px; }
@@ -142,7 +145,7 @@
   <div id="chips"></div>
   <div id="rows" class="rows"></div>
   <label class="ask" for="fromQ">從哪裡出發？ <small id="fromNote"></small></label>
-  <input type="search" id="fromQ" autocomplete="off" disabled>
+  <input type="search" id="fromQ" placeholder="店名、車站或出口（例：551蓬萊）" autocomplete="off" disabled>
   <div id="fromRows" class="rows"></div>
   <div class="toggles">
     <label><input type="checkbox" id="noStairs" disabled> 避開樓梯（拖行李箱：電扶梯可以走）</label>
@@ -554,7 +557,7 @@ const norm = s => s.normalize('NFKC').toLowerCase();
 const nameKey = s => norm(s).replace(/\s/g, '');  // one shop written with or without spaces (GINZA Global Style / GINZA GlobalStyle)
 // Search treats the Japanese, Traditional and Simplified forms of a character as one (551蓬萊 finds 551蓬莱, 纪伊国屋 finds 紀伊國屋書店).
 // Pairs of (form, the form it counts as), written by tools/char_form.mjs from the OpenCC character tables (https://github.com/BYVoid/OpenCC, Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0; copies in tools/opencc/); do not edit by hand.
-const CHAR_FORM_PAIRS = '㭴樫㳽弥专専业業东東丝糸两両丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亚亜亞亜产産仅僅从従仓倉价価优優伞傘伦倫來来侧側侭尽俯頫俱倶價価儘尽儿児兒児內内兩両兰蘭关関兴興养養冈岡农農冰氷况況冻凍创創删刪剧劇务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁压圧厕厠厦廈厨廚县県參参变変响響單単噹当园園围囲图図圆円圈圏國国圍囲圓円圖図圣聖场場塩䀋壓圧壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵宫宮宽寛實実寫写寬寛寶宝对対导導將将專専對対层層屬属岚嵐岛島嶽岳巢巣师師带帯帶帯并並广広庆慶库庫应応廁厠廣広廳庁开開异異张張彌弥录録彥彦彻徹從従德徳总総惊驚應応戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸托託护護报報拔抜损損换換捨舎捲巻揭掲搖揺携攜摇揺擔担擧挙收収教敎斋斎无無时時显顕晄晃晓暁晝昼暂暫曉暁曾曽會会机機杂雑权権构構查査标標栋棟树樹样様档檔桥橋條条梦夢检検榮栄槟檳樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢测測浏瀏浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滬沪滿満潛潜澀渋澁渋澤沢濾沪瀧滝瀰弥灣湾烟煙烧焼烩燴热熱燈灯燒焼營営爐炉爭争爲為爷爺狀状狮獅猪豬玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矶磯硏研祿禄禦御禪禅禮礼离離积積稅税稱称稻稲竝並笼籠类類糖醣絕絶絲糸經経綠緑緣縁縣県總総繩縄繼継續続纔才红紅约約级級纪紀纯純纳納纸紙纹紋纺紡线線练練组組细細终終绍紹经経绒絨结結络絡绝絶绢絹继継续続绳縄维維绿緑缐線缘縁缩縮网網罗羅联連聯連肴餚脑脳脸臉腦脳臺台與与舉挙舊旧舍舎舗舖艺芸芜蕪苹蘋茑蔦荘庄荞蕎荣栄药薬莊庄莲蓮菸煙萊莱营営萨薩萬万蓝藍蔘参蔥葱蕓芸藏蔵藝芸藥薬蘆芦處処號号虾蝦衞衛袜襪裝装裤褲覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証讀読變変计計认認讬託议議记記设設证証诃訶诊診试試诗詩诘詰话話详詳语語误誤诱誘说説请請读読调調谈談谚諺谜謎谨謹豐豊豫予賣売贝貝贡貢财財货貨质質贩販购購贯貫贴貼贵貴贷貸费費贺賀贼賊輕軽轉転车車轩軒转転轮輪轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣酱醤醉酔醫医醬醤鋪舖錄録鐵鉄鑪炉钓釣铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋键鍵镜鏡长長閱閲關関门門闭閉闲閒间間闻聞阁閣阅閲阳陽阵陣阶階际際陆陸险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧韩韓顏顔顯顕页頁顺順顽頑顿頓颂頌领領颜顔额額颱台风風飒颯餠餅饨飩饭飯饮飲饰飾饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲜鮮鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹽䀋麥麦麪麺麵麺麸麩黑黒點点黨党齋斎齒歯齿歯龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉';
+const CHAR_FORM_PAIRS = '㭴樫㳽弥专専业業东東丝糸两両丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亚亜亞亜产産仅僅从従仓倉价価优優伞傘伦倫來来侧側侭尽俯頫俱倶價価儘尽儿児兒児內内兩両兰蘭关関兴興养養冈岡农農冰氷况況冻凍创創删刪剧劇务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁压圧厕厠厦廈厨廚县県參参变変响響單単噹当园園围囲图図圆円圈圏國国圍囲圓円圖図圣聖场場塩䀋壓圧壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵宫宮宽寛實実寫写寬寛寶宝对対导導將将專専對対层層屬属岚嵐岛島嶽岳巢巣师師带帯帶帯并並广広庆慶库庫应応廁厠廣広廳庁开開异異张張彌弥录録彥彦彻徹從従德徳总総惊驚應応戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸托託护護报報拔抜损損换換捨舎捲巻揭掲搖揺携攜摇揺擔担擧挙收収教敎斋斎无無时時显顕晄晃晓暁晝昼暂暫曉暁曾曽會会机機杂雑权権构構查査标標栋棟树樹样様档檔桥橋條条梦夢检検榮栄槟檳槪概樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢测測浏瀏浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滬沪滿満潛潜澀渋澁渋澤沢濾沪瀧滝瀰弥灣湾烟煙烧焼烩燴热熱燈灯燒焼營営爐炉爭争爲為爷爺狀状狮獅猪豬玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矶磯硏研祿禄禦御禪禅禮礼离離积積稅税稱称稻稲竝並笼籠类類糖醣絕絶絲糸經経綠緑緣縁縣県總総繩縄繼継續続纔才红紅约約级級纪紀纯純纳納纸紙纹紋纺紡线線练練组組细細终終绍紹经経绒絨结結络絡绝絶绢絹继継续続绳縄维維绿緑缐線缘縁缩縮网網罗羅联連聯連肴餚脑脳脸臉腦脳臺台與与舉挙舊旧舍舎舗舖艺芸芜蕪苹蘋茑蔦荘庄荞蕎荣栄药薬莊庄莲蓮菸煙萊莱营営萨薩萬万蓝藍蔘参蔥葱蕓芸藏蔵藝芸藥薬蘆芦處処號号虾蝦衞衛袜襪裝装裤褲覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証讀読變変计計认認讬託议議记記设設证証诃訶诊診试試诗詩诘詰话話详詳语語误誤诱誘说説请請读読调調谈談谚諺谜謎谨謹豐豊豫予賣売贝貝贡貢财財货貨质質贩販购購贯貫贴貼贵貴贷貸费費贺賀贼賊輕軽轉転车車轩軒转転轮輪轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣酱醤醉酔醫医醬醤鋪舖錄録鐵鉄鑪炉钓釣铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋键鍵镜鏡长長閱閲關関门門闭閉闲閒间間闻聞阁閣阅閲阳陽阵陣阶階际際陆陸险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧韩韓顏顔顯顕页頁顺順顽頑顿頓颂頌领領颜顔额額颱台风風飒颯餠餅饨飩饭飯饮飲饰飾饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲜鮮鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹽䀋麥麦麪麺麵麺麸麩黑黒點点黨党齋斎齒歯齿歯龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉';
 const CHAR_FORM = new Map(Array.from(CHAR_FORM_PAIRS).flatMap((c, i, a) => i % 2 ? [] : [[c, a[i + 1]]]));
 const charForm = s => Array.from(s, c => CHAR_FORM.get(c) ?? c).join('');
 // The form search compares: norm, then charForm. Search only: nameKey (which merges a guide shop into the OpenStreetMap one) stays on norm.
@@ -604,8 +607,8 @@ const kindZh = shop => Object.hasOwn(KIND_ZH, shop.kind) ? KIND_ZH[shop.kind] : 
 function matchRows(list, chip, text) {
   const t = charForm(norm(text.trim())), ts = t.replace(/\s+/g, ''), asChip = CHIPS.find(c => form(c.label) === t);  // ts: an alias matches without its spaces (ルクアイーレ finds ルクア イーレ)
   const hit = list.filter(p => (!chip || chip.test(p)) && (!t || form(p.label).includes(t) || (p.cat && form(p.cat).includes(t)) || p.aka?.some(a => form(a).replace(/\s+/g, '').includes(ts)) || asChip?.test(p) || !!kwHit(p, t) || !!zhHit(p, t)))
-    .sort((a, b) => (!!(kwHit(b, t) || zhHit(b, t)) - !!(kwHit(a, t) || zhHit(a, t))) || (b.first - a.first) || ((b.type === 'zone') - (a.type === 'zone')) || (!!(a.shop?.guide || a.shop?.url) - !!(b.shop?.guide || b.shop?.url)) || byName(a, b));  // shop rows of a zone carry its name in their label: the zone first, so typing a mall or building still shows it; guide rows after OSM rows
-  return { rows: hit.slice(0, MAX_ROWS), more: Math.max(0, hit.length - MAX_ROWS) };
+    .sort((a, b) => (!!(kwHit(b, t) || zhHit(b, t)) - !!(kwHit(a, t) || zhHit(a, t))) || (list === world.starts && (!!a.shop - !!b.shop)) || (b.first - a.first) || ((b.type === 'zone') - (a.type === 'zone')) || (!!(a.shop?.guide || a.shop?.url) - !!(b.shop?.guide || b.shop?.url)) || byName(a, b));  // shop rows of a zone carry its name in their label: the zone first, so typing a mall or building still shows it; guide rows after OSM rows
+  return { rows: hit.slice(0, MAX_ROWS), more: Math.max(0, hit.length - MAX_ROWS) };  // in the start list a shop row comes after stations, exits and floors unless its keyword or Chinese name matched: 出口 lists exits, not shops whose label holds 出口
 }
 
 // The first of a place's keywords that contains the text t (already through form()), or undefined. Latin accents and spaces do not count (pokemon finds Pokémon Center, shakeshack finds Shake Shack); kana marks do.
@@ -1691,7 +1694,7 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
   const held = picked && { x: picked.x - SHOP_D / 2, y: picked.y - SHOP_D / 2, w: SHOP_D, h: SHOP_D }; if (held) taken.push(held);  // the tapped shop keeps its icon: the names make room for it
   // On the home screen the start and the destination carry words, and the names round them make room.
   const tag = (p, text, color, dy) => { ctx.font = `700 13px ${FONT}`; const w = ctx.measureText(text).width; later.push(() => label(ctx, text, p.x, p.y + dy, 13, color)); taken.push({ x: p.x - w / 2 - 3, y: p.y + dy - 13, w: w + 6, h: 18 }); };
-  if (home && me) tag(me, (ui.from?.name === START_NAME ? '你在這裡？（估計）' : '你在這裡') + (camFloor !== null && camFloor !== map.floor ? `（${floorName(camFloor)}）` : ''), '#2e7d32', 26);
+  if (home && me) tag(me, (ui.from?.name === START_NAME ? '你在這裡？（估計）' : roughStart(ui.from) ? '你在這裡？（大概）' : '你在這裡') + (camFloor !== null && camFloor !== map.floor ? `（${floorName(camFloor)}）` : ''), '#2e7d32', 26);
   if (goal) {
     const p = toScreen(map, W, H, goal); taken.push({ x: p.x - pinTop / 2, y: p.y - pinTop, w: pinTop, h: pinTop }); tag(p, goal.floor === map.floor ? '目的地' : `目的地（${floorName(goal.floor)}）`, '#c0392b', -pinTop - 4);
     if (ui.to.shop && kindZh(ui.to.shop)) {  // what it sells, in Chinese, at any zoom: under the pin, or over the 目的地 tag when the start's tag is in the way
@@ -1818,7 +1821,7 @@ function paintPlan() {
   const below = ui.from?.type === 'exit' || ui.from?.type === 'landmark' ? world.N[ui.from.node] : null, hfFloor = below ? Math.round(below.h / FLOOR_H) : ui.from?.floor;  // an exit start shows the floor its routes start on, as the map does
   hf.hidden = !ui.from; if (ui.from) { hf.className = `floor f${hfFloor}`; hf.textContent = floorName(hfFloor); }
   const unmapped = ui.from && !placePoint(ui.from) ? '（這裡還沒有地圖位置，地圖上不會標出）' : '';  // 10 connector-only zones (TODOS): say so rather than leave the map pointing elsewhere
-  $('hereText').textContent = (!ui.from ? '你在哪？在地圖上點你的位置' : ui.from.name === START_NAME ? `你在 ${ui.from.name}？（猜的，點地圖可改）` : `你在 ${ui.from.name}`) + unmapped;
+  $('hereText').textContent = (!ui.from ? '你在哪？打你看到的店名，或點地圖上你的位置' : ui.from.name === START_NAME ? `你在 ${ui.from.name}？（猜的，打店名或點地圖可改）` : `你在 ${ui.from.name}`) + shopStartNote(ui.from) + unmapped;
   const corridor = ui.parts.flatMap(p => p.steps ?? []), links = ui.parts.filter(p => p.link);
   const total = corridor.reduce((m, s) => m + s.edge.length_m, 0), stairs = [...corridor, ...links.map(p => p.link)].some(s => s.edge.type === 'stairs');
   // Zone-level lengths are estimates, so only the corridor metres are shown.
@@ -1961,6 +1964,16 @@ function refitPanel() { const f = map.fit; if (!f || ui.card || ui.layout !== 'p
 function pickTo(p) { if (p.type === 'off') { p.off.saved = !!STORE && savePlace(STORE, { lat: p.off.lat, lon: p.off.lon, name: p.base }); paintMine(); } ui.to = p; ui.chip = null; ui.text = $('q').value = p.label; plan(); }
 let fromPicks = 0;  // counts starts picked from the list: picking the same start again keeps ui.from the same object, so findMe cannot tell by identity alone
 function pickFrom(p) { fromPicks++; ui.from = p; ui.fromText = $('fromQ').value = p.label; plan(); }
+// A shop start known only by its building floor: its dot is the building's, not where the visitor stands.
+const roughStart = p => !!p?.shop && !world.N[p.node] && !p.at;
+// What the 你在 line adds for a shop start: where its route really starts (a shop off the drawn corridors or on another floor than them), or that its dot is only roughly placed.
+function shopStartNote(p) {
+  if (!p?.shop) return '';
+  if (roughStart(p)) return placePoint(p) ? `（只知道在 ${world.zoneName[p.node]} 內，地圖上的點是大概位置）` : '';  // no point: the 還沒有地圖位置 note says it alone
+  if (!world.N[p.node]) return '';
+  const nf = world.nodeById[p.node].height_order, far = p.shop.off_path_m > NEAR_M, other = p.shop.floor !== nf;
+  return far || other ? `（${other ? `店在 ${floorName(p.shop.floor)}，` : ''}${far ? `離收錄的通道約 ${p.shop.off_path_m} 公尺，` : ''}路線從${other ? ` ${floorName(nf)} 的` : ''}通道開始）` : '';
+}
 function toPlan(focus) { walk.playing = false; jumpTo(0); leave(); setLayout('plan'); if (ui.route === 'ok') { fitRoute(); render(); }  // the phone may have turned during the walk
   if (focus) $('q').focus(); }
 // For the console: plans a route from the start place to every place, both switches off, and counts the outcomes.
@@ -2089,7 +2102,7 @@ function exitText(x) {
   return `${arrow} ${word}${how}・約 ${x.metres} 公尺${mark ? `・到「${mark}」` : deadEnd ? '・到盡頭' : ''}`;
 }
 function hereAsStart(at = roam.at, zone = roam.zone) {
-  if (!at) return world.starts.find(p => p.node === zone);
+  if (!at) return world.starts.find(p => p.type === 'zone' && p.node === zone);
   const n = world.nodeById[at], here = { type: 'station', node: at, name: '你現在的位置', label: '你現在的位置', floor: n.height_order };
   if (n.piece === undefined) return here;
   const near = nearestZoned(world.next, at, world.upZone);  // a route starts from a zone: the nearest one along the corridor
@@ -2137,6 +2150,11 @@ function paintCard() {
     ...[kind, zone && world.zoneName[zone]].filter(Boolean).map(t => el('span', { textContent: t })));
   const acts = el('div', { className: 'acts' }), maps = el('a', { id: 'cardMaps', target: '_blank', rel: 'noopener', role: 'link' });
   if (place) { const go = el('button', { type: 'button', className: 'main', textContent: '帶我去' }); go.addEventListener('click', () => goShop(s)); acts.append(go); }
+  // 我在這裡 (home map only: free walking starts where the walker stands). A shop that routes from its building floor keeps the tapped point for the dot, as a map tap does.
+  if (place && ui.layout === 'plan' && world.starts.includes(place)) {
+    const from = place.at ? place : { ...place, at: { ...s.draw, floor: s.floor } }, here = el('button', { type: 'button', id: 'cardHere', textContent: '我在這裡' });
+    here.addEventListener('click', () => pickFrom(from)); acts.append(here);
+  }
   acts.append(maps);
   box.append(x, el('div', { className: 'head' }, shopToken(s), el('div', {}, el('h2', { tabIndex: -1, textContent: s.name.ja }), sub)),
     ...(kw?.kw ? [el('p', { className: 'kws' }, ...[...kw.kw.zh.slice(0, 3), ...kw.kw.ja.slice(0, 2)].map(w => el('span', { textContent: w })))] : []),
@@ -2454,7 +2472,8 @@ function buildPlaces(data) {
     aka: l.name.aka.length ? l.name.aka : undefined, zh: l.name.zh.length ? l.name.zh : undefined, at: { ...l.draw, floor: 0 }, note: `最近的出口：${l.exit}，直線約 ${l.exit_m} 公尺`,
     near: () => `從這裡往上走「${l.exit}」，出去是地面。「${l.name.ja}」直線約 ${l.exit_m} 公尺，地面的路沒有畫。` })), false);
   for (const p of shops) { const k = kwOf(p.shop); if (k?.kw) p.kw = [...k.kw.zh, ...k.kw.ja]; if (k?.zh_name) p.zh = k.zh_name; }  // after the loop above: kwOf reads world.alsoOf
-  world.starts = [...stations, ...exits, ...marks, ...zones];
+  // 我在哪: a shop the visitor can see is a start too, when a route can leave from it (its corridor node, or a building floor offered above).
+  world.starts = [...stations, ...exits, ...marks, ...zones, ...shops.filter(p => world.N[p.node] || usable.has(p.node))];
   world.places = [...stations, ...exits, ...marks, ...zones, ...shops];
   world.reach = new Set(shops.filter(p => p.reach).map(p => p.shop));
 }
@@ -2843,7 +2862,7 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
     const zp = world.anchors?.zone_points, known = Object.entries(zp ?? {}).filter(([z, pt]) => world.N[pt.node] && world.zones?.zones.some(q => q.id === z));
     // not a failed check: the data files are out of step (a newer anchors file with an older saved corridor or zone file); the entry is left out until the newer file arrives. tools/zone_reach.js fails on a mistyped id, where the files are in step
     if (known.length < Object.keys(zp ?? {}).length) console.error('a zone_points entry names a zone or a corridor node that is not in the data (the data files are out of step); it is left out');
-    const wrong = known.filter(([z, pt]) => { const n = world.N[pt.node], s = world.starts.find(q => q.node === z), p = placePoint(s); return !(p && p.x === n.x && p.y === n.y && p.floor === s.floor && pt.source && pt.date); }).map(([z]) => z);
+    const wrong = known.filter(([z, pt]) => { const n = world.N[pt.node], s = world.starts.find(q => q.type === 'zone' && q.node === z), p = placePoint(s); return !(p && p.x === n.x && p.y === n.y && p.floor === s.floor && pt.source && pt.date); }).map(([z]) => z);
     let older = true;
     if (zp) { delete world.anchors.zone_points; try { Object.keys(zp).forEach(z => placePoint({ node: z })); } catch { older = false; } finally { world.anchors.zone_points = zp; } }
     check(!wrong.length && older, `each zone_points entry puts its start on the corridor node it names, on the zone's floor, with a source and a date, and a file without zone_points still answers (${Object.keys(zp ?? {}).length} entries, wrong: ${wrong.join(' ') || 'none'}, older file ${older})`);
@@ -3045,6 +3064,46 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
       check(opened && online && offline && closed && moved && went, `a shop tapped on the home map (${shop.name.ja}) opens its card with 帶我去 and a Google Maps link (none offline), ✕ closes it, a corridor tap moves the start, and 帶我去 makes it the destination (opened ${opened}, online ${online}, offline ${offline}, closed ${closed}, moved ${moved}, went ${went})`);
     }
   }
+  // Value: protects=我在哪: a shop is a start, found in 從哪裡出發 by its Chinese name; a corridor shop starts plain, a far or other-floor one says where its route starts, a building-floor one
+  //   says its dot is rough (大概, on the 你在 line and on the map) unless it has no dot, and the card's 我在這裡 sets the start on the home map, keeps the tapped point for a shop that
+  //   routes from its building floor and is not offered in free walking; fails_when=world.starts drops shops or offers one no route leaves from, shopStartNote reads reach (false for
+  //   every toilet) or drops a case, drawMap drops the 大概 tag, or paintCard offers 我在這裡 in free walking or drops the tapped point; why_new=no start was a shop before; seam=none;
+  //   no_claim=real touches, which shop a visitor can see, the 166 shop starts with no route to a station
+  {
+    const fromWas = ui.from, textWas = [ui.text, ui.fromText, $('q').value, $('fromQ').value], cardEl = $('card'), shopStarts = world.starts.filter(p => p.shop);
+    const tail = p => { pickFrom(p); return $('hereText').textContent.slice(`你在 ${p.name}`.length); };
+    const offered = shopStarts.length > 0 && shopStarts.every(p => world.N[p.node] || world.starts.some(z => z.type === 'zone' && z.node === p.node))
+      && world.places.filter(p => p.shop && !shopStarts.includes(p)).every(p => !world.N[p.node] && !world.starts.some(z => z.type === 'zone' && z.node === p.node));
+    const zhOne = shopStarts.find(p => p.zh?.length), found = !zhOne || matchRows(world.starts, null, zhOne.zh[0]).rows.includes(zhOne);
+    const exitsFirst = matchRows(world.starts, null, '出口').rows.filter(p => !p.shop).length === Math.min(MAX_ROWS, world.starts.filter(p => !p.shop && p.label.includes('出口')).length);  // the 30-row cap: shops whose label holds 出口 do not push exits out
+    const nf = p => world.nodeById[p.node].height_order, corr = shopStarts.filter(p => world.N[p.node]);
+    const plainOne = corr.find(p => p.type === 'toilet' && p.shop.off_path_m <= NEAR_M && p.shop.floor === nf(p)) ?? corr.find(p => p.shop.off_path_m <= NEAR_M && p.shop.floor === nf(p));
+    const farOne = corr.find(p => p.shop.off_path_m > NEAR_M && p.shop.floor === nf(p)), otherOne = corr.find(p => p.shop.off_path_m <= NEAR_M && p.shop.floor !== nf(p));
+    const roughOne = shopStarts.find(p => roughStart(p) && placePoint(p)), bareOne = shopStarts.find(p => roughStart(p) && !placePoint(p));
+    const plain = !plainOne || tail(plainOne) === '', far = !farOne || tail(farOne) === `（離收錄的通道約 ${farOne.shop.off_path_m} 公尺，路線從通道開始）`;
+    const other = !otherOne || tail(otherOne) === `（店在 ${floorName(otherOne.shop.floor)}，路線從 ${floorName(nf(otherOne))} 的通道開始）`;
+    let rough = !roughOne;
+    if (roughOne) { const t = tail(roughOne); rough = t === `（只知道在 ${world.zoneName[roughOne.node]} 內，地圖上的點是大概位置）` && words().some(w => w.startsWith('你在這裡？（大概）')); }
+    const bare = !bareOne || tail(bareOne) === '（這裡還沒有地圖位置，地圖上不會標出）';
+    // The card: a map shop whose place routes from its building floor, tapped open on the home map.
+    const shop = world.data.shops.find(s => { const p = shopPlace(s); return p && !p.at && world.starts.includes(p); });
+    let kept = !shop, roamless = !shop;
+    if (shop) {
+      Object.assign(ui, { from: fromWas, to: null }); plan(); openCard(shop); $('cardHere')?.click();
+      kept = ui.from?.shop === shop && ui.from.at?.x === shop.draw.x && ui.from.at?.y === shop.draw.y && !world.N[ui.from.node] && !ui.card && cardEl.hidden && !$('hereText').textContent.includes('大概');
+      const layoutWas = ui.layout; ui.layout = 'roam'; openCard(shop); roamless = !$('cardHere'); ui.layout = layoutWas; closeCard();
+    }
+    [ui.text, ui.fromText, $('q').value, $('fromQ').value] = textWas; Object.assign(map, mapAt); Object.assign(ui, { from: fromWas, to: null }); plan(); $('planUi').scrollTop = 0;
+    check(offered && found && exitsFirst && plain && far && other && rough && bare && kept && roamless, `我在哪: ${shopStarts.length} shops are starts and the rest cannot be left from; 從哪裡出發 finds ${zhOne?.label} by its Chinese name; the 你在 line says where a far or other-floor shop's route starts and that a building-floor shop's dot is rough (大概, on the map too); 我在這裡 on a card keeps the tapped point and is not in free walking (offered ${offered}, found ${found}, exits first ${exitsFirst}, plain ${plain}, far ${far}, other ${other}, rough ${rough}, bare ${bare}, kept ${kept}, roamless ${roamless})`);
+  }
+  // Value: protects=the start list's shops-after rule stays out of 去哪裡 (a reachable shop can still lead a non-shop row there), and in 從哪裡出發 a keyword or Chinese-name hit still leads
+  //   (大丸梅田 lists 大丸 before the station rows it also matches); fails_when=matchRows drops its list === world.starts guard, or puts the shop rule before the keyword one;
+  //   why_new=the 我在哪 check only reads the start list's 出口 rows and whether a Chinese name is found at all; seam=none; no_claim=other queries, and which order a visitor finds best
+  {
+    const dest = matchRows(world.places, null, '出口').rows, destKept = dest.some((p, i) => p.shop && dest.slice(i + 1).some(q => !q.shop));
+    const from = matchRows(world.starts, null, '大丸梅田').rows, kwLeads = !!from[0]?.shop && from.some(q => !q.shop);
+    check(destKept && kwLeads, `the start list's shop rule leaves 去哪裡 alone and yields to a keyword or Chinese-name hit (去哪裡 出口: ${dest.map(p => p.shop ? 'shop' : p.type).join(' ')}; 從哪裡出發 大丸梅田: ${from.map(p => p.label).join(' ')})`);
+  }
   {
     const shop = world.data.shops.find(shopPlace), cardEl = $('card'), esc = () => cardEl.querySelector('h2').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     // Value: protects=Esc closes an open shop card and hands focus back to what opened it while that is still on screen, else to the map (#view); fails_when=the keydown listener drops its Escape branch,
@@ -3210,7 +3269,7 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
     Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan();
     const box = $('fromQ'), was = box.value; box.value = was + 'x'; box.dispatchEvent(new Event('input'));
     const drawn = ui.from === null ? words() : ['(start kept)'];
-    const asks = $('hereText').textContent === '你在哪？在地圖上點你的位置' && $('hereFloor').hidden && $('hudFloor').hidden;  // extended: the panel's first line; extended: no floor badge on the top line either
+    const asks = $('hereText').textContent === '你在哪？打你看到的店名，或點地圖上你的位置' && $('hereFloor').hidden && $('hudFloor').hidden;  // extended: the panel's first line; extended: no floor badge on the top line either
     check(ui.from === null && !drawn.some(t => t.startsWith('你在這裡')) && $('hudText').textContent === '先選出發地' && $('roam').disabled && asks, `typing over the start box lets the start go: no 你在這裡, the top line asks for a start, 自由逛 is off, the 你在 line asks (top line ${$('hudText').textContent}, 你在 line ${$('hereText').textContent})`);
     box.value = was; Object.assign(ui, { from: keepFrom, fromText: was }); plan();
   }
