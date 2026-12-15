@@ -55,8 +55,9 @@ where they really are by hand. Item 9 of the finish round asks for guidance that
   - `acc > GPS_GOOD_M` → `{ type: 'poor', acc }`.
   - Project `at` onto every segment of `pts`. No segment within `GPS_NEAR_M` → `{ type: 'far', m, acc }`.
   - Otherwise `{ type: 'on', t: <distance along the route>, m, acc }`. The fix has no floor, so among the segments within
-    `GPS_NEAR_M` it takes the one whose distance along the route is nearest to the walker's `t`. This keeps a fix over
-    stacked corridors (B1 under a 1F street) on the floor the visitor is already on.
+    `GPS_NEAR_M` it prefers a segment on the floor of the walker's current segment, then the one nearest to the fix. This
+    keeps a fix over stacked corridors (B1 under a 1F street) on the floor the visitor is already on. (QA changed this from
+    "nearest the walker's `t`", which left the walker up to 30 m behind a fix ahead on the same floor.)
 - `on`: `jumpTo(t)`, `render()`, `paintWalk()`. `jumpTo` already sets `walk.marked` to the last point passed, so no
   other call is needed. A move of less than 5 m along the route is ignored, so GPS noise does not jiggle the walker.
 - **A fix never opens the arrival panel.** `routeFix` clamps to the route, so a fix 20–30 m past or beside the end would
