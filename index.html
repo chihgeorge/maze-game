@@ -326,6 +326,24 @@ function nextOf(edges, ban = []) {
   return next;
 }
 
+// The exit with the shortest walk from a corridor node (docs/designs/exit-number.md): the corridor metres, plus lead (the straight line from where the visitor stands
+// to that node), plus the straight line from the exit's node to the exit. next: nextOf(); N: node points. Returns { exit, m } with m rounded to 10 m (at least 10), or null.
+function nearestExit(next, N, exits, from, lead = 0) {
+  const best = { [from]: 0 }, todo = new Set([from]), done = new Set();
+  while (todo.size) {
+    const u = [...todo].reduce((a, b) => best[a] <= best[b] ? a : b);
+    todo.delete(u); done.add(u);
+    for (const { node, edge } of next[u] ?? []) if (!done.has(node) && best[u] + edge.length_m < (best[node] ?? Infinity)) { best[node] = best[u] + edge.length_m; todo.add(node); }
+  }
+  let pick = null;
+  for (const x of exits) {
+    if (best[x.nearest_node] === undefined) continue;
+    const n = N[x.nearest_node], m = lead + best[x.nearest_node] + Math.hypot(x.draw.x - n.x, x.draw.y - n.y);
+    if (!pick || m < pick.m) pick = { exit: x, m };
+  }
+  return pick && { exit: pick.exit, m: Math.max(10, Math.round(pick.m / 10) * 10) };
+}
+
 // ---- Free walking: the walker stands on a corridor node and picks one of the ways out. ----
 // One walk from a node along a first step, straight through nodes that have a single way on, until the walker has a choice:
 // a junction, a dead end, a change of edge type (stairs begin or end), or a node where stop() says so.
@@ -1289,8 +1307,8 @@ function tokenImage([color, icon]) {
 // ---- State. The page is painted from these objects; no decision reads a value back from the page. ----
 const FLOOR_H = 4, HALF = 3, NEAR = 0.4, SEE = 90, TOP_NEAR = 45, SPEED = 7, SIGN_M = 3, LOOK_MAX = Math.PI / 3;
 const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, steps: [], marked: 0, speed: 7 };
-const ui = { layout: 'plan', view: 'top', chip: null, text: '', fromText: '', from: null, to: null, route: 'none', panel: null, lastSpoken: '', parts: [], card: null, now: null };  // card: the shop tapped on either flat map, shown on the shop card; now: a fixed Date for the open-now badges (checks and QA), else the clock
-const world = { info: null, alsoOf: {}, street: [], edges: [], roamEdges: [], marks: [], outlines: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), fronts: { of: new Map(), on: new Map() } };
+const ui = { layout: 'plan', view: 'top', chip: null, text: '', fromText: '', from: null, to: null, route: 'none', panel: null, lastSpoken: '', parts: [], card: null, now: null, exit: null };  // exit: the nearest exit named on the arrival panel and outlined in the walk view; card: the shop tapped on either flat map, shown on the shop card; now: a fixed Date for the open-now badges (checks and QA), else the clock
+const world = { info: null, alsoOf: {}, street: [], edges: [], roamEdges: [], marks: [], outlines: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, exitNext: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), fronts: { of: new Map(), on: new Map() } };
 const roam = { at: null, zone: null, ang: 0, note: '', exits: [], put: null, arrows: [], scrub: null, held: false };  // arrows: where the floor arrows were last drawn; scrub: a drag forward in progress; held: stopped between two nodes, the route kept  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
 // The flat map of free walking. pin: the player chose the floor, so it no longer follows the walker. follow: the centre follows the walker.
 const map = { cx: 0, cy: 0, span: HOME_SPAN, floor: -1, follow: true, pin: false, fix: null, heading: null };  // fix: the last position { x, y, acc }; heading: compass degrees
@@ -1476,8 +1494,13 @@ function drawScene(ctx, W, H, cam, top) {
     if (kind === 'exit') {
       const { w, h, y } = exitBox(thing);
       ctx.fillStyle = '#b9b3a0'; ctx.fillRect(x - size * 0.02, y, size * 0.04, size * 1.05);
-      ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y, w, h, h / 2) : ctx.rect(x - w / 2, y, w, h); ctx.fill();
-      if (h > 11) { ctx.font = `800 ${Math.min(20, h * 0.58)}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#3b2f00'; ctx.fillText(`${item.name.ja} ↑`, x, y + h * 0.72); }
+      const pill = (px, py, pw, ph) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(px, py, pw, ph, ph / 2) : ctx.rect(px, py, pw, ph); ctx.fill(); };
+      const text = `${item.name.ja} ↑`, ring = item === ui.exit?.exit ? Math.max(3, h * 0.18) : 0;  // ring: the nearest exit named on the arrival panel gets a dark band round its board
+      ctx.font = `800 ${Math.min(20, h * 0.58)}px ${FONT}`;
+      const bw = ring && h > 11 ? Math.max(w, ctx.measureText(text).width + h * 0.6) : w;  // the code can be wider than the board; the band must not run under it
+      if (ring) { ctx.fillStyle = '#3b2f00'; pill(x - bw / 2 - ring, y - ring, bw + ring * 2, h + ring * 2); }
+      ctx.fillStyle = '#ffd23f'; pill(x - bw / 2, y, bw, h);
+      if (h > 11) { ctx.textAlign = 'center'; ctx.fillStyle = '#3b2f00'; ctx.fillText(text, x, y + h * 0.72); }
     } else {
       const chosen = item === ui.to?.shop, style = styleOf(item), { cy, d } = discOf(thing), n = named.get(thing);
       if (!thing.front) { ctx.fillStyle = style[0]; ctx.fillRect(x - size * 0.02, cy, size * 0.04, size * 0.62); }
@@ -1782,6 +1805,7 @@ function paintPanel() {
     box.append(pic);
   }
   if (to.near) box.append(el('p', { textContent: to.near(world.nodeById[to.node].height_order) }));
+  if (ui.exit) box.append(el('p', { textContent: `最近的出口：${ui.exit.exit.name.ja}` }), el('p', { textContent: `走約 ${ui.exit.m} 公尺` }));
   box.append(close);
   return head;
 }
@@ -1897,9 +1921,19 @@ function arrive() {
   if (ui.layout === 'roam') return roamArrive();
   if (ui.panel || !atEnd()) return;
   ui.panel = ui.parts.some(p => p.link) ? 'more' : 'info';
+  ui.exit = ui.panel === 'info' ? exitFor(ui.to) : null;
   paintPanel().focus();
+  if (ui.exit) render();  // the outline on the exit's sign
 }
-function leave() { if (ui.panel) { ui.panel = null; paintPanel(); } }
+function leave() { if (ui.panel) { ui.panel = null; paintPanel(); if (ui.exit) { ui.exit = null; render(); } } }
+// The nearest exit for a shop or toilet on an underground corridor node, or null: not for an exit, a station, a building floor or a shop that routes to one (docs/designs/exit-number.md).
+// The walk starts at the place when it is on its node's floor within NEAR_M of it (the same test for toilets, which isReachable leaves out), else at the node, where the route ends.
+function exitFor(p) {
+  const n = (p?.type === 'shop' || p?.type === 'toilet') && world.N[p.node] ? world.nodeById[p.node] : null;
+  if (!n || n.height_order >= 0) return null;
+  const s = p.shop, lead = s.floor === n.height_order && s.off_path_m <= NEAR_M ? Math.hypot(s.draw.x - n.draw.x, s.draw.y - n.draw.y) : 0;
+  return nearestExit(world.exitNext, world.N, world.data.exits, p.node, lead);
+}
 
 // The last route point passed (walk.marked): free walking stands on it at the end of a walk, and goes back to it from a stop.
 function passedPt(pts, marked, t) { while (marked < pts.length - 1 && pts[marked + 1].d <= t + 0.01) marked++; return marked; }
@@ -2350,6 +2384,7 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
   world.N = Object.fromEntries(nodes.map(n => [n.id, { x: n.draw.x, y: n.draw.y, h: n.height_order * FLOOR_H }]));
   for (const e of world.edges) for (const id of [e.from, e.to]) world.degree[id] = (world.degree[id] ?? 0) + 1;
   world.next = nextOf(world.edges);
+  world.exitNext = nextOf(world.data.edges);  // the walk to the nearest exit: the underground corridors only, as routes try first
   world.joins = joinMap(upper.joins, world.nodeById);
   world.roamEdges = [...world.edges, ...joinEdges(upper.joins.filter(([a]) => world.joins[a]))];
   // Success criterion 4 of the map design: the walk from the start to the 1F join of ノースゲートビルディング (one-way escalator, then the join).
@@ -3124,6 +3159,24 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
     check(seen.every(v => v.last), `first person: the destination's name board is written after every other sign (${seen.map(v => `${v.q}: text ${v.at + 1} of ${v.of}`).join('; ')})`);
     // Value: protects=the walk seen from above (俯視) writes no shop's name board, only the destination's own label; fails_when=drawScene builds name signs in the view from above too; why_new=no check read what a walk frame writes in either view; seam=none; no_claim=that shop fronts and hung signs are left out of that view (they are not text)
     check(seen.every(v => !v.boards.length), `the walk seen from above writes no shop's name but the destination's (${seen.map(v => `${v.q}: ${v.boards.join('/') || 'none'}`).join('; ')})`);
+  }
+  // Value: protects=arriving underground names the exit with the shortest walk and its metres, measured from the shop when it is within 40 m of its corridor on the same floor (toilets too) and from the corridor node otherwise, and 關閉 clears it;
+  //   no exit line for an exit, a station or a building-floor shop, and none when no exit can be reached; fails_when=nearestExit picks by straight line, drops the exit's own leg, rounds otherwise, ignores one-way edges, exitFor uses isReachable
+  //   (toilets lose their walk to the corridor), measures a far shop from the shop, names an exit for a place that is not an underground corridor shop or toilet, or arrive/leave stop setting and clearing ui.exit;
+  //   why_new=no check read the arrival panel's lines below the heading; seam=none; no_claim=the outline drawn on the exit's sign (canvas), that the metres match a walk on site (field check 2026-12-19)
+  {
+    const leg = (next, from, exits) => nearestExit(next, { a: { x: 0, y: 0 }, b: { x: 24, y: 0 } }, exits, from);
+    const tiny = { a: [{ node: 'b', edge: { length_m: 24 } }] }, atB = [{ nearest_node: 'b', draw: { x: 24, y: 3 } }], atA = [{ nearest_node: 'a', draw: { x: 0, y: 0 } }];
+    const pure = leg(tiny, 'a', atB)?.m === 30 && leg(tiny, 'b', atB)?.m === 10 && leg(tiny, 'b', atA) === null && nearestExit({}, world.N, world.data.exits.slice(0, 1), Object.keys(world.N).find(id => !world.data.exits.some(x => x.nearest_node === id))) === null;
+    const named = name => world.places.find(p => p.shop?.name.ja === name), near = named('鶴橋風月'), far = named('饂飩四国'), at = p => exitFor(p) && `${exitFor(p).exit.name.ja} ${exitFor(p).m}`;
+    const loo = world.places.find(p => p.type === 'toilet' && world.N[p.node] && exitFor(p) && exitFor(p).m > nearestExit(world.exitNext, world.N, world.data.exits, p.node).m);
+    const none = [world.places.find(p => p.type === 'exit'), world.places.find(p => p.type === 'station'), world.places.find(p => p.shop && !world.N[p.node])].every(p => p && exitFor(p) === null);
+    const keepWalk = { t: walk.t, total: walk.total }, keepParts = ui.parts, keepTo = ui.to, open = p => { Object.assign(ui, { to: p, parts: [], panel: null }); arrive(); const t = $('panel').textContent, e = ui.exit; leave(); return { t, e, gone: ui.exit === null && $('panel').hidden }; };
+    Object.assign(walk, { t: 1, total: 1 }); const shown = open(near), bare = open(world.places.find(p => p.type === 'exit'));
+    Object.assign(walk, keepWalk); Object.assign(ui, { to: keepTo, parts: keepParts });
+    const panel = shown.t.includes('最近的出口：出口H-58') && shown.t.includes('走約 130 公尺') && shown.e?.exit.name.ja === '出口H-58' && shown.gone && !bare.t.includes('最近的出口') && bare.e === null;
+    check(pure && at(near) === '出口H-58 130' && at(far) === '出口6-13 20' && !!loo && none && panel,
+      `the arrival panel names the exit with the shortest walk (鶴橋風月 ${at(near)}, far 饂飩四国 ${at(far)} from its corridor node, a toilet's walk from its own spot ${loo ? at(loo) : 'none found'}; pure ${pure}, none for an exit, station or building-floor shop ${none}, panel ${panel})`);
   }
   } finally {
     if (ui.layout !== 'plan') setLayout('plan');
