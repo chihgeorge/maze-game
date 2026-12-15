@@ -1847,6 +1847,8 @@ function paintSteps() {
     out.append(el('p', { textContent: `你已經在 ${ui.to.name}。從這裡上去，再走約 ${ui.to.off.m} 公尺（直線）到 ${ui.to.label}。` }), el('p', {}, el('a', { id: 'panelMaps', target: '_blank', rel: 'noopener', role: 'link' })));
     paintOffLink(); return;
   }
+  // A place known only by its building floor (a mall's guide entry, a toilet) in the zone the start is in: say what the guide says, e.g. 改札內 or not.
+  if (ui.route === 'same' && ui.to?.shop && !ui.to.at) { out.append(el('p', { textContent: `${ui.to.label}：${ui.to.note}。地圖上沒有它的確切位置。` })); return; }
   if (ui.route !== 'ok') return;
   const ol = el('ol');
   const add = (text, floor) => ol.append(el('li', {}, el('span', { className: `floor f${floor}`, textContent: floorName(floor) }), ' ' + text));
@@ -3329,6 +3331,11 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
       && more.t.includes(`目的地出口：${p.name}`) && more.t.includes(`從 ${p.name} 上去，再走約 ${m} 公尺（直線）到 テスト`) && !more.t.includes('要去：') && more.band === null
       && same.includes(`你已經在 ${p.name}。從這裡上去，再走約 ${m} 公尺（直線）到 テスト`) && (!navigator.onLine || sameHref === url) && nameFits;
     check(placed && words, `a place off the map hands off at its exit (exits placed ${placed}; panel ${words}: ${info?.t.slice(0, 80)} / ${more?.t.slice(0, 80)})`);
+    // Value: protects=a toilet known only by its building floor, picked from the zone the start is in, says what its guide says (改札內 or not) instead of an empty list; fails_when=paintSteps drops the zone 'same' line
+    //   or a zone toilet loses its note; why_new=new branch in paintSteps (toilets, 2026-12-15); seam=none; no_claim=the wording of the note itself
+    const zt = world.places.find(q => q.type === 'toilet' && !q.at && q.shop.area?.includes('改札'));
+    Object.assign(ui, { to: zt, route: 'same' }); paintSteps(); const zoneSame = $('result').textContent; Object.assign(ui, { to: keepTo, route: keepRoute }); paintSteps();
+    check(!zt || zoneSame.includes(zt.label) && zoneSame.includes(zt.shop.area), `a zone toilet in the start's own zone says where it is (${zoneSame.slice(0, 80)})`);
     // Value: protects=a text pasted into the destination box lists the one place it holds with its exit line, a short link says how to get a long one, and a place too far away is told and cannot be picked; fails_when=paintPlan stops
     //   sending a pasted text to paintPasted (the place searched as a name finds nothing), matchRows drops the place's own row, a far place is listed as a row, or a short link shows nothing; why_new=no check painted
     //   the pasted list (audit 2026-12-14); seam=none; no_claim=picking the row (it would write this phone's saved places on every load), 我的地點

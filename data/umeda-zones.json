@@ -1,7 +1,7 @@
 {
  "attribution": "大阪市 梅田地区バリアフリーマップ、CC BY 4.0、加工あり",
  "shops_attribution": "商場店家取自各商場官方的店舖指南，只記店名、類別和分區，每間店附來源網頁",
- "note": "Facts only: which zones connect and by what. No OSM node ids here (see docs/designs/umeda-connectivity-graph.md). verified 'desk' = two independent sources state it; 'none' = one source; 'guess' = no source states this connector; it is inferred and waits for a player to confirm or deny it on site. step_free 'yes' on a lift = a written source says it is step-free, or the official floor maps of both floors draw a lift of the same name; the second case is one source, so it stays verified 'none' until a player rides it. shops on a zone: a mall's own shop guide, one entry per shop page (source = that page, source_date = the day it was read). Only the name, the guide's category word (category) and the guide's section of the mall (area) are kept; kind is our match of the category to a kind of the page. The shop has no point: it is in the zone, on the zone's floor. An entry may repeat a shop that OpenStreetMap also holds with a point (data/umeda-underground.json); the data keeps both, and the page shows only the OSM row when OSM has one of the same name on the same floor of the zone (one OSM shop for one entry).",
+ "note": "Facts only: which zones connect and by what. No OSM node ids here (see docs/designs/umeda-connectivity-graph.md). verified 'desk' = two independent sources state it; 'none' = one source; 'guess' = no source states this connector; it is inferred and waits for a player to confirm or deny it on site. step_free 'yes' on a lift = a written source says it is step-free, or the official floor maps of both floors draw a lift of the same name; the second case is one source, so it stays verified 'none' until a player rides it. shops on a zone: a mall's own shop guide, one entry per shop page (source = that page, source_date = the day it was read). Only the name, the guide's category word (category) and the guide's section of the mall (area) are kept; kind is our match of the category to a kind of the page. The shop has no point: it is in the zone, on the zone's floor. An entry may repeat a shop that OpenStreetMap also holds with a point (data/umeda-underground.json); the data keeps both, and the page shows only the OSM row when OSM has one of the same name on the same floor of the zone (one OSM shop for one entry). Toilets on a zone (kind toilets, 2026-12-15): from the facility's official floor map or Osaka City's バリアフリートイレマップ (umeda03, 2026-06, CC BY 4.0); source is that page with #toilet-N so each entry has its own key; area says, in Chinese, whether a station toilet is inside the fare gates and whether it has an accessible room; accessible = the source marks an accessible (多機能/多目的) room.",
  "sources": {
   "osaka-bf-transfer-2": "大阪市 交通バリアフリーマップ 梅田 各鉄道駅間の乗り換え経路 2 (umeda04-2, 2026-06)",
   "osaka-bf-transfer-3": "大阪市 交通バリアフリーマップ 梅田 各鉄道駅間の乗り換え経路 3 (umeda04-3, 2026-06)",
@@ -1932,6 +1932,116 @@
      "area": "NOMOKA",
      "source": "https://whity.osaka-chikagai.jp/shopguide/231",
      "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "トイレ（サニーテラス）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://whity.osaka-chikagai.jp/floor#toilet-19",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（ノースモール2）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://whity.osaka-chikagai.jp/floor#toilet-20",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（イーストモール）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://whity.osaka-chikagai.jp/floor#toilet-21",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（サウスモール）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://whity.osaka-chikagai.jp/floor#toilet-22",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（泉の広場）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://whity.osaka-chikagai.jp/floor#toilet-23",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "女性専用トイレ（プチシャン）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://whity.osaka-chikagai.jp/floor#toilet-24",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "多目的トイレ（サニーテラス H-28号階段横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": true,
+     "source": "https://whity.osaka-chikagai.jp/service#toilet-25",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "多目的トイレ（ノースモール2 J-4号階段横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": true,
+     "source": "https://whity.osaka-chikagai.jp/service#toilet-26",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "多目的トイレ（サウスモール F-40号階段横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": true,
+     "source": "https://whity.osaka-chikagai.jp/service#toilet-27",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "多目的トイレ（イーストモール 7-66号階段付近）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": true,
+     "source": "https://whity.osaka-chikagai.jp/service#toilet-28",
+     "source_date": "2026-12-15"
     }
    ]
   },
@@ -2885,6 +2995,42 @@
      "area": "ファッショナブルストリート",
      "source": "https://www.diamor.jp/shop/watanabe/",
      "source_date": "2026-12-08"
+    },
+    {
+     "name": {
+      "ja": "トイレ（円形広場の西側）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "有多機能廁所",
+     "accessible": true,
+     "source": "https://www.diamor.jp/about/floor-map/?selected=map_toilet#toilet-29",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（西端 管理センター横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "有多機能廁所",
+     "accessible": true,
+     "source": "https://www.diamor.jp/about/floor-map/?selected=map_toilet#toilet-30",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（東端 ファミリーマートの東）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "有多機能廁所",
+     "accessible": true,
+     "source": "https://www.diamor.jp/about/floor-map/?selected=map_toilet#toilet-31",
+     "source_date": "2026-12-15"
     }
    ]
   },
@@ -2892,17 +3038,71 @@
    "id": "kitashinchi-b1",
    "facility": "JR北新地駅",
    "floor": "B1",
-   "part": "改札外コンコース"
+   "part": "改札外コンコース",
+   "shops": [
+    {
+     "name": {
+      "ja": "多機能トイレ（西改札口・東改札口内）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札內，要有車票才能用",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-18",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "midosuji-south-b1",
    "facility": "御堂筋線梅田駅 南改札付近の通路",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（中南改札内）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札內，要有車票才能用，有多機能廁所",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-2",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（南改札内）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札內，要有車票才能用，有多機能廁所",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-3",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "tanimachi-gates-b1",
    "facility": "谷町線東梅田駅 各改札への通路",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（南改札内）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札內，要有車票才能用，有多機能廁所",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-4",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "hanshin-east-passage-b1",
@@ -2912,7 +3112,33 @@
   {
    "id": "nishi-umeda-b1",
    "facility": "四つ橋線西梅田駅 南改札前",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（南改札外）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札外，不用車票，有多機能廁所",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-5",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（北側 3番出口寄り 改札外）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札外，不用車票",
+     "accessible": false,
+     "source": "https://subway.osakametro.co.jp/station_guide/station/Y11_%E8%A5%BF%E6%A2%85%E7%94%B0_%E6%A7%8B%E5%86%85%E5%9B%B3.png#toilet-6",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "hankyu-dept-passage-b1",
@@ -2928,7 +3154,21 @@
   {
    "id": "hanshin-east-b2",
    "facility": "阪神大阪梅田駅 東口",
-   "floor": "B2"
+   "floor": "B2",
+   "shops": [
+    {
+     "name": {
+      "ja": "多機能トイレ（東口外）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札外，不用車票",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-7",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "daimaru-front-passage-b1",
@@ -2948,42 +3188,304 @@
   {
    "id": "ekimae2-b1",
    "facility": "大阪駅前第2ビル",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "男子トイレ（西側 8-4号の東隣）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae2.jp/flg-b1/#toilet-32",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "女子トイレ（西側 23号の北東角）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae2.jp/flg-b1/#toilet-33",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "女子トイレ（東側 21号の南西角）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae2.jp/flg-b1/#toilet-34",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "男子トイレ（東側 36-1号の西隣）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae2.jp/flg-b1/#toilet-35",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "ekimae2-b2",
    "facility": "大阪駅前第2ビル",
-   "floor": "B2"
+   "floor": "B2",
+   "shops": [
+    {
+     "name": {
+      "ja": "男子トイレ（西側 14号の南東）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae2.jp/flg-b2/#toilet-36",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "女子トイレ（西側 32-1号の北）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae2.jp/flg-b2/#toilet-37",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "女子トイレ（東側 25号の南）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae2.jp/flg-b2/#toilet-38",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "男子トイレ（東側 50-1号の西隣）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae2.jp/flg-b2/#toilet-39",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "ekimae3-b1",
    "facility": "大阪駅前第3ビル",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（北西 22〜25号の東 エスカレーター横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae3.jp/b1f.html#toilet-40",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（南東 57号の西 エスカレーター横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae3.jp/b1f.html#toilet-41",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "ekimae3-b2",
    "facility": "大阪駅前第3ビル",
-   "floor": "B2"
+   "floor": "B2",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（北西 30号・33号の東）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae3.jp/b2f.html#toilet-42",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（南東 64-1号の西）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae3.jp/b2f.html#toilet-43",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "ekimae4-b1",
    "facility": "大阪駅前第4ビル",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（西 29号・30号の北）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae4.jp/b1.html#toilet-44",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（東 35号の西隣）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae4.jp/b1.html#toilet-45",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（南東角 71号の南 階段横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae4.jp/b1.html#toilet-46",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "ekimae4-b2",
    "facility": "大阪駅前第4ビル",
-   "floor": "B2"
+   "floor": "B2",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（西 33号・34号の北）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae4.jp/b2.html#toilet-47",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（東 41-1号の西隣）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae4.jp/b2.html#toilet-48",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（南東角 75〜77号の南 階段横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://ekimae4.jp/b2.html#toilet-49",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "osaka-st-b1",
    "facility": "大阪駅",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "多機能トイレ（うめきた地下口）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "官方沒寫在改札內還是外",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-17",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "osaka-st-1f",
    "facility": "大阪駅",
-   "floor": "1F"
+   "floor": "1F",
+   "shops": [
+    {
+     "name": {
+      "ja": "多機能トイレ（御堂筋口内）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札內，要有車票才能用",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-13",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "多機能トイレ（1階改札外）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札外，不用車票",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-14",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "多機能トイレ（うめきた西口）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "官方沒寫在改札內還是外",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-16",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "osaka-st-2f",
@@ -2993,7 +3495,21 @@
   {
    "id": "osaka-st-3f",
    "facility": "大阪駅",
-   "floor": "3F"
+   "floor": "3F",
+   "shops": [
+    {
+     "name": {
+      "ja": "多機能トイレ（連絡橋口内）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札內，要有車票才能用",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-15",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "jptower-1f",
@@ -3038,7 +3554,20 @@
   {
    "id": "hep5-b1",
    "facility": "HEP FIVE",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "多機能トイレ（位置は未確認）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda(202509).docx#toilet-62",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "gfo-north-2f",
@@ -3048,12 +3577,63 @@
   {
    "id": "gfo-south-b1",
    "facility": "グランフロント大阪 南館",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（うめきた広場B1 UMEKITA SHIP横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "有多機能廁所",
+     "accessible": true,
+     "source": "https://www.gfo-sc.jp/themes/default/img/floormap/6aa78911c66f8.jpg#toilet-50",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（南館東端 ATM横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "有多機能廁所",
+     "accessible": true,
+     "source": "https://www.gfo-sc.jp/themes/default/img/floormap/6aa78911c66f8.jpg#toilet-51",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "northgate-b1",
    "facility": "ノースゲートビルディング",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（LUCUA B1 南側 ATM横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://www.lucua.jp/floormap/lucua_b1.html#toilet-58",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（LUCUA 1100 B1 西端 ジーユー西側）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "有多機能廁所",
+     "accessible": true,
+     "source": "https://www.lucua.jp/floormap/lucua1100_b1.html#toilet-59",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "northgate-1f",
@@ -3073,7 +3653,21 @@
   {
    "id": "midosuji-north-b1",
    "facility": "御堂筋線梅田駅 北改札前",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（北改札内）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札內，要有車票才能用，有多機能廁所",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-1",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "hankyu-st-b1",
@@ -3083,17 +3677,57 @@
   {
    "id": "hankyu-st-3f",
    "facility": "大阪梅田",
-   "floor": "3F"
+   "floor": "3F",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（3階改札口外 西ごあんないカウンター付近）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札外，不用車票，有多機能廁所",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-8",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "yodobashi-b1",
    "facility": "ヨドバシ梅田タワー",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "多機能トイレ（位置は未確認）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda(202509).docx#toilet-63",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "gfo-south-1f",
    "facility": "グランフロント大阪 南館",
-   "floor": "1F"
+   "floor": "1F",
+   "shops": [
+    {
+     "name": {
+      "ja": "多機能トイレ（南館中央 南2エレベーター横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": true,
+     "source": "https://www.gfo-sc.jp/themes/default/img/floormap/6b1606bde7fb0.jpg#toilet-52",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "gfo-south-3f",
@@ -3123,12 +3757,40 @@
   {
    "id": "gfo-north-b1",
    "facility": "グランフロント大阪 北館",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（北館 北1エレベーター横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "有多機能廁所",
+     "accessible": true,
+     "source": "https://www.gfo-sc.jp/themes/default/img/floormap/6a0f9ba1077b9.jpg#toilet-53",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "gfo-north-1f",
    "facility": "グランフロント大阪 北館",
-   "floor": "1F"
+   "floor": "1F",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（ナレッジプラザ東 インターコンチネンタル西側）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "有多機能廁所",
+     "accessible": true,
+     "source": "https://www.gfo-sc.jp/themes/default/img/floormap/6ab469d172171.jpg#toilet-54",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "gfo-north-3f",
@@ -3228,7 +3890,43 @@
   {
    "id": "northgate-b2",
    "facility": "ノースゲートビルディング",
-   "floor": "B2"
+   "floor": "B2",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（LUCUA FOOD HALL西端 うめきた側エレベーター横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://www.lucua.jp/floormap/b2.html#toilet-55",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（バルチカ北側 喫煙所隣）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": false,
+     "source": "https://www.lucua.jp/floormap/b2.html#toilet-56",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（バルチカ東端 御堂筋側エレベーター下）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "有多機能廁所",
+     "accessible": true,
+     "source": "https://www.lucua.jp/floormap/b2.html#toilet-57",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "northgate-5f",
@@ -3263,7 +3961,57 @@
   {
    "id": "hankyu-st-2f",
    "facility": "大阪梅田",
-   "floor": "2F"
+   "floor": "2F",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（2階中央改札口内 3番エレベーター付近）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札內，要有車票才能用，有多機能廁所",
+     "accessible": true,
+     "source": "https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000369/369380/umeda03(202606).pdf#toilet-9",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（2階中央改札口内 Y階段付近）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札內，要有車票才能用",
+     "accessible": false,
+     "source": "https://www.hankyu.co.jp/station/pdf/map/umeda.pdf#toilet-10",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（茶屋町口改札内）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札內，要有車票才能用",
+     "accessible": false,
+     "source": "https://www.hankyu.co.jp/station/pdf/map/umeda.pdf#toilet-11",
+     "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "トイレ（2階中央改札外 2番エレベーター付近）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "改札外，不用車票",
+     "accessible": false,
+     "source": "https://www.hankyu.co.jp/station/pdf/map/umeda.pdf#toilet-12",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "yodobashi-2f",
@@ -3278,12 +4026,39 @@
   {
    "id": "twin-south-b1",
    "facility": "大阪梅田ツインタワーズ・サウス",
-   "floor": "B1"
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "トイレ（ディアモール側 サービスカウンター横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "有多機能廁所",
+     "accessible": true,
+     "source": "https://www.hanshin-dept.jp/hshonten/floor/floorb1.html#toilet-60",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "twin-south-1f",
    "facility": "大阪梅田ツインタワーズ・サウス",
-   "floor": "1F"
+   "floor": "1F",
+   "shops": [
+    {
+     "name": {
+      "ja": "多機能トイレ（西側 出入口⑪横）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "accessible": true,
+     "source": "https://www.hanshin-dept.jp/hshonten/floor/floor1f.html#toilet-61",
+     "source_date": "2026-12-15"
+    }
+   ]
   },
   {
    "id": "twin-south-2f",
