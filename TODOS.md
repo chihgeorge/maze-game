@@ -282,3 +282,16 @@ All P1. Research stops on 2026-12-10.
 - Found in the review of 2026-12-07, older than this change: section C of `docs/coverage.md` walks only `data/umeda-zone-anchors.json` and the hand-written connectors (`tools/coverage.py:46`), so a floor that is written by hand as a zone is listed as cut off although the page routes it over the corridor nodes of the building outline. The 13 floors added on 2026-12-07 moved the 「還沒找到」 count from 46 to 59. Use the same rule as `buildingZones()` in `index.html`, or take the routed list from `node tools/zone_reach.js --json`. Fixed 2026-12-08 on `fix/coverage-section-c`: sections C and D now take the routed list from `zone_reach.js --json`; D also looks up the `bld:` zone the page makes for a floor with no hand-written zone. Section C went from 17 zones to 1, 「還沒找到」 from 59 to 43, and section D from 511 shops to 323. The one left, `hanshin-east-passage-b1`, is not cut off: both of its connectors are drawn in the OSM corridors (`in_osm`), but it has no corridor node, so the page cannot pick it as a destination.
 - The route comparison before a zone data change must use many starts and all three switch settings, not only the default start: the comparison of 2026-12-07 from the default start alone (459 same) missed both problems above.
 - Record the numbers in `PLAN.md` at the cutoff, with a before figure for sourced-only coverage.
+
+## Toilets on building floors (2026-12-15)
+
+63 toilets were added to `data/umeda-zones.json` as zone entries (kind `toilets`) from official floor maps and Osaka City's バリアフリートイレマップ (umeda03, 2026-06). Station toilets say in `area` whether they are inside the fare gates. Left out:
+
+- Upper floors (2F and above) of グランフロント大阪, LUCUA / LUCUA 1100, 大丸梅田店 and 阪神梅田本店: the official maps show them, but with ~60 more rows a search for 廁所 would push the underground ones past the 30-row limit. Add them when the list can rank by distance from the start.
+- JR 大阪駅 and 北新地駅 ordinary toilets: jr-odekake.net refused automated reads (403); only the accessible ones from the city map are in.
+- 大阪駅前第1ビル (no official site found), 阪急三番街, HEP FIVE, ヨドバシ梅田, KITTE大阪 (official sites unreachable on 2026-12-14). HEP FIVE B1 and ヨドバシ B1 have one accessible toilet each from the city's text list, with no position.
+- 阪神大阪梅田駅 西口・百貨店口内 (B1) and the plain toilet at the east exit B1: no zone on that floor, or the floor was unclear on the map.
+- 阪急大阪梅田駅 1F toilet by the 三番街 bus terminal: the map does not name the floor.
+- A zone toilet has no point, so the route ends at the zone; the guide's words (e.g. 「サニーテラス H-28号階段横」) are in its name.
+- JR 大阪駅 うめきた西口 (1F) and うめきた地下口 (B1) accessible toilets: the city map lists them, but the 大阪駅 zones are the main station, about 300 m away; they wait for an うめきた zone.
+- 西梅田駅 north toilet (near exit 3): Osaka Metro's map draws it in the same colour as the free concourse but has no legend, so the data does not claim it is outside the gates.

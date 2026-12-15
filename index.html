@@ -608,7 +608,18 @@ function matchRows(list, chip, text) {
   const t = charForm(norm(text.trim())), ts = t.replace(/\s+/g, ''), asChip = CHIPS.find(c => form(c.label) === t);  // ts: an alias matches without its spaces (ルクアイーレ finds ルクア イーレ)
   const hit = list.filter(p => (!chip || chip.test(p)) && (!t || form(p.label).includes(t) || (p.cat && form(p.cat).includes(t)) || p.aka?.some(a => form(a).replace(/\s+/g, '').includes(ts)) || asChip?.test(p) || !!kwHit(p, t) || !!zhHit(p, t)))
     .sort((a, b) => (!!(kwHit(b, t) || zhHit(b, t)) - !!(kwHit(a, t) || zhHit(a, t))) || (list === world.starts && (!!a.shop - !!b.shop)) || (b.first - a.first) || ((b.type === 'zone') - (a.type === 'zone')) || (!!(a.shop?.guide || a.shop?.url) - !!(b.shop?.guide || b.shop?.url)) || byName(a, b));  // shop rows of a zone carry its name in their label: the zone first, so typing a mall or building still shows it; guide rows after OSM rows
+  if (hit.length && hit.every(p => p.type === 'toilet')) nearFirst(hit);  // 70-odd toilets and 30 rows: the ones near the start must not fall past the cut
   return { rows: hit.slice(0, MAX_ROWS), more: Math.max(0, hit.length - MAX_ROWS) };  // in the start list a shop row comes after stations, exits and floors unless its keyword or Chinese name matched: 出口 lists exits, not shops whose label holds 出口
+}
+
+// Sorts places in place by straight-line distance from the start, a floor counting as 30 m; places with no known point go last. No start: unchanged.
+// shortcut: straight line, not walked distance; a toilet across a wall can rank first. Upgrade to route length if a visitor reports it.
+function nearFirst(list) {
+  const s = typeof ui !== 'undefined' && placePoint(ui.from);
+  if (!s) return list;
+  const d = p => { const q = placePoint(p); return q ? Math.hypot(q.x - s.x, q.y - s.y) + 30 * Math.abs(q.floor - s.floor) : Infinity; };
+  const by = new Map(list.map(p => [p, d(p)]));
+  return list.sort((a, b) => by.get(a) - by.get(b));
 }
 
 // The first of a place's keywords that contains the text t (already through form()), or undefined. Latin accents and spaces do not count (pokemon finds Pokémon Center, shakeshack finds Shake Shack); kana marks do.
@@ -1847,6 +1858,8 @@ function paintSteps() {
     out.append(el('p', { textContent: `你已經在 ${ui.to.name}。從這裡上去，再走約 ${ui.to.off.m} 公尺（直線）到 ${ui.to.label}。` }), el('p', {}, el('a', { id: 'panelMaps', target: '_blank', rel: 'noopener', role: 'link' })));
     paintOffLink(); return;
   }
+  // A place known only by its building floor (a mall's guide entry, a toilet) in the zone the start is in: say what the guide says, e.g. 改札內 or not.
+  if (ui.route === 'same' && ui.to?.shop && !ui.to.at) { out.append(el('p', { textContent: `${ui.to.label}：${ui.to.note}。地圖上沒有它的確切位置。` })); return; }
   if (ui.route !== 'ok') return;
   const ol = el('ol');
   const add = (text, floor) => ol.append(el('li', {}, el('span', { className: `floor f${floor}`, textContent: floorName(floor) }), ' ' + text));
@@ -3329,6 +3342,18 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
       && more.t.includes(`目的地出口：${p.name}`) && more.t.includes(`從 ${p.name} 上去，再走約 ${m} 公尺（直線）到 テスト`) && !more.t.includes('要去：') && more.band === null
       && same.includes(`你已經在 ${p.name}。從這裡上去，再走約 ${m} 公尺（直線）到 テスト`) && (!navigator.onLine || sameHref === url) && nameFits;
     check(placed && words, `a place off the map hands off at its exit (exits placed ${placed}; panel ${words}: ${info?.t.slice(0, 80)} / ${more?.t.slice(0, 80)})`);
+    // Value: protects=a toilet known only by its building floor, picked from the zone the start is in, says what its guide says (改札內 or not) instead of an empty list; fails_when=paintSteps drops the zone 'same' line
+    //   or a zone toilet loses its note; why_new=new branch in paintSteps (toilets, 2026-12-15); seam=none; no_claim=the wording of the note itself
+    const zt = world.places.find(q => q.type === 'toilet' && !q.at && q.shop.area?.includes('改札'));
+    Object.assign(ui, { to: zt, route: 'same' }); paintSteps(); const zoneSame = $('result').textContent; Object.assign(ui, { to: keepTo, route: keepRoute }); paintSteps();
+    check(!zt || zoneSame.includes(zt.label) && zoneSame.includes(zt.shop.area), `a zone toilet in the start's own zone says where it is (${zoneSame.slice(0, 80)})`);
+    // Value: protects=a search for 廁所 lists the toilets nearest the start first, so the 30-row cut drops far ones, not near ones; fails_when=matchRows stops calling nearFirst or nearFirst sorts the wrong way;
+    //   why_new=70-odd toilets against 30 rows (Codex, 2026-12-15); seam=none; no_claim=walked distance (the sort is straight-line)
+    const keepFrom = ui.from, from = world.starts.find(q => q.name === '東梅田駅'), s = placePoint(from); ui.from = from;
+    const loos = world.places.filter(q => q.type === 'toilet'), got = matchRows(world.places, null, '廁所').rows; ui.from = keepFrom;
+    const dist = q => { const a = placePoint(q); return a ? Math.hypot(a.x - s.x, a.y - s.y) + 30 * Math.abs(a.floor - s.floor) : Infinity; };
+    const nearest = Math.min(...loos.map(dist));
+    check(!!s && loos.length > 1 && dist(got[0]) === nearest && got.every((q, i) => !i || dist(got[i - 1]) <= dist(q)), `a search for 廁所 from 東梅田駅 lists the nearest toilets first (${got[0]?.label})`);
     // Value: protects=a text pasted into the destination box lists the one place it holds with its exit line, a short link says how to get a long one, and a place too far away is told and cannot be picked; fails_when=paintPlan stops
     //   sending a pasted text to paintPasted (the place searched as a name finds nothing), matchRows drops the place's own row, a far place is listed as a row, or a short link shows nothing; why_new=no check painted
     //   the pasted list (audit 2026-12-14); seam=none; no_claim=picking the row (it would write this phone's saved places on every load), 我的地點
