@@ -3006,13 +3006,15 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
     check(world.zones.zones.some(q => q.id === z) && p.x === n.x && p.y === n.y && ui.from.at.node === up && homeOnly && roamed && mapped && back && lbl === '地圖上的綠點', `a start put on the 1F/2F node ${up} keeps its dot there, routes from its zone, leaves free walking alone, 自由逛 starts on the node, on the map, and 從這裡找路 from there keeps the dot on it (home only ${homeOnly}, roam at ${roam.at}, map ${mapped}, back ${back})`);
   }
   Object.assign(roam, { at: null, zone: null }); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
-  {  // Value: protects=version A's 看附近店家 shows over the map home, above its panel, and opens free walking in first person at the start; the switch row marks the version; fails_when=paintTools hides or misplaces it, goNear leaves the top view on a corridor node, or paintHome marks the wrong button
+  {  // Value: protects=version A's 看附近店家 shows over the map home, above its panel, and opens free walking in first person at the start; the switch row marks the version; fails_when=paintTools hides or misplaces it (over the panel or the 你在這裡 dot), goNear leaves the top view on a corridor node, or paintHome marks the wrong button
     const was = homePick; homePick = 'map'; paintHome(); plan(); ui.view = 'top'; render();
     const b = $('nearShops'), shown = !b.hidden, above = b.getBoundingClientRect().bottom <= $('planUi').getBoundingClientRect().top, marked = $('planUi').querySelector('.homeRow [aria-pressed="true"]')?.dataset.home === 'map';
+    const [W, H] = viewSize(), v = $('view').getBoundingClientRect(), me = toScreen(map, W, H, placePoint(ui.from)), r = b.getBoundingClientRect();
+    const clear = !map.follow || v.top + me.y + 14 <= r.top || v.top + me.y - 14 >= r.bottom || v.left + me.x + 14 <= r.left || v.left + me.x - 14 >= r.right;  // the 你在這裡 dot of a map centred on the start stays uncovered
     b.click(); const opened = ui.layout === 'roam' && (roam.at ? ui.view === 'first' : ui.view === 'top' && roam.note !== ''), gone = b.hidden;
     plan(); ui.card = world.data.shops[0]; paintCard(); const carded = b.hidden; ui.card = null; paintCard(); const back = !b.hidden;
     homePick = was; paintHome(); Object.assign(roam, { at: null, zone: null, note: '' });
-    check(shown && above && marked && opened && gone && carded && back && ui.layout === 'plan', `看附近店家 shows above the home panel and opens first person at the start (shown ${shown}, above ${above}, marked ${marked}, opened ${opened}, hidden in free walking ${gone}, hidden under a card ${carded}, back after it ${back})`);
+    check(shown && above && clear && marked && opened && gone && carded && back && ui.layout === 'plan', `看附近店家 shows above the home panel and opens first person at the start (shown ${shown}, above ${above}, off the dot ${clear}, marked ${marked}, opened ${opened}, hidden in free walking ${gone}, hidden under a card ${carded}, back after it ${back})`);
   }
   // Regression: ISSUE-002 — a start in a mall zone with no building outline (ホワイティうめだ B1) had no map point, so the home map showed nothing for it
   // Found by /qa on 2026-12-08. Report: .gstack/qa-reports/run-20261208T053951Z/

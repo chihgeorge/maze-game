@@ -55,7 +55,7 @@ console.log(result.tally);
 const tallyErrors = Number(/error (\d+)/.exec(result.tally)?.[1] ?? NaN);
 if (result.lost.length) real.push(`keywords that miss a place of their shop in the rows shown: ${result.lost.join(', ')}`);
 if (result.formsLost.length) real.push(`searches that lose rows to character forms: ${result.formsLost.slice(0, 20).join(', ')}`);
-const fh = result.firstHome;
+const fh = result.firstHome ?? { error: "the reload with the first-person home stored did not finish" };
 if (fh.checkFailed || fh.layout !== 'roam' || fh.view !== (fh.at ? 'first' : 'top')) real.push(`the first-person home did not open: ${JSON.stringify(fh)}`);
 if (result.checkFailed || tallyErrors !== 0 || real.length) {
   console.error(`page check failed: checkFailed=${result.checkFailed}, tally errors=${tallyErrors}`);

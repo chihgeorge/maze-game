@@ -82,7 +82,7 @@ The app already has a first-person walk among drawn shop fronts and name signs (
 3. With 第一人稱版 chosen, a reload opens in first person at the start, offline too.
 4. In version B, 地圖 shows the top view and 「從這裡找路」 reaches the home search.
 5. The switch row shows on both panels, marks the current version, switches at once and is remembered across reloads.
-6. The floating button never covers the home panel, the shop card, the floor buttons or the map tools at 375×812.
+6. The floating button never covers the home panel, the shop card, the 你在這裡 dot (map centred on the start), the floor buttons or the map tools at 375×812.
 7. Storage blocked (`STORE` null): the app opens as version A and the switch still works for the session.
 8. No console errors; the 6 CI commands in `.github/workflows/checks.yml` pass (`node tools/zone_routes.js`, `node tools/zone_reach.js`, `node tools/page_check.mjs`, and `node --test` on `tools/sw_check.test.mjs`, `tools/page_check.test.mjs`, `tools/sw_browser.test.mjs`).
 
