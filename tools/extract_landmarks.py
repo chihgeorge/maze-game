@@ -35,7 +35,8 @@ PICK = {  # OSM id: Chinese kind word shown in search (it is also searchable)
 DENY = {"way 180400833", "way 181048584", "way 181048639", "way 181037065", "way 181072278", "way 164041058",
         "way 180581972", "node 13298987201"}
 # Popular names OSM does not carry, from the place's own signs and site.
-EXTRA = {"way 482761129": ["お初天神"], "node 4325335299": ["梅田スカイビル"], "way 136809309": ["ゲートタワービル"]}
+EXTRA = {"way 482761129": ["お初天神"], "node 4325335299": ["梅田スカイビル"], "way 136809309": ["ゲートタワービル"],
+         "way 174789734": ["阪急メンズ大阪"]}  # osaka-info.jp/en/spot/hankyu-mens-hep-navio/ (Hankyu Men's Osaka, HEP Navio)
 MAX_EXIT_M = 600  # further than this from every exit: left out, the page could not say which way to go
 
 
