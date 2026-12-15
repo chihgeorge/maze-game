@@ -9,6 +9,8 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 - E8 "走回去" return route at arrival. Not needed for the tests in this plan.
 - ~~E9 Name the nearest exit at arrival.~~ Done on branch claude/exit-number (docs/designs/exit-number.md): the arrival panel names the exit with the shortest walk and its metres, and the walk view bands its sign. Not step-free aware (the data has no lift or slope per exit).
 - Exit signs in the walk view: at some sizes the code (出口11-21 ↑) is wider than the fixed yellow board and spills past both ends. Only the exit picked at arrival gets a board sized to its text. Found in QA 2026-12-14.
+- The walk view's last frame on a route that ends by climbing stairs to an exit shows an empty scene: no exit sign, so the band for the exit picked at arrival is never seen there. Seen on 出口D-1 (found by /qa 2026-12-14; the same with the exit itself as the destination, so it predates the off-map destination).
+- A route to a place off the map fits the home map to the route only; the place's small pin and name can sit under the floor buttons (30 m past the exit). Cosmetic (found by /qa 2026-12-14).
 - E10 A path for 「不在」 answers back to OpenStreetMap. Needs the backend decision. (The 「不在」 answer: removed 2026-12-10 at the owner's request.)
 - E12 Map missing corridors upstream in OpenStreetMap, on the owner's visit. Coverage is the real gap: 243 of 367 shops have no mapped path near them.
 - F9 A feedback link. A stranger who finds a wrong turn has no way to say so; a public issue link needs the public repository (E6).

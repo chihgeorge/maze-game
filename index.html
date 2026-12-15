@@ -29,6 +29,7 @@
   .rows canvas { width: 32px; height: 32px; flex: none; }
   .cat { font-size: 13px; font-weight: 400; color: var(--small); white-space: nowrap; }
   .rows .why { font-size: 13px; font-weight: 400; color: var(--small); margin-left: auto; }
+  .rows button:has(.cat.wide) { flex-wrap: wrap; } .rows button:has(.cat.wide) > canvas + span { flex: 1 1 200px; } .rows .cat.wide { white-space: normal; }  /* a place off the map: its exit line goes under the name */
   .rows button:has(.state) { flex-wrap: wrap; } .rows button:has(.state) > canvas + span { flex: 1 1 200px; } .rows .state { font-size: 12px; }  /* a row with an open-now badge wraps so the name keeps its width on a phone */
   .toggles label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
   .toggles input { width: 22px; height: 22px; flex: none; }
@@ -76,6 +77,7 @@
   #panel canvas { width: 96px; height: 96px; display: block; }
   #result .tags { font-size: 13px; color: var(--small); }
   #panel p { margin: 6px 0; }
+  #panel .acts { display: flex; gap: 8px; } #panel .acts button { flex: 1; }
   #roam { width: 100%; min-height: 48px; margin-top: 8px; }
   #roamWhere { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; flex: 1; }
   #roamTop { display: flex; align-items: center; gap: 8px; }
@@ -555,7 +557,7 @@ const norm = s => s.normalize('NFKC').toLowerCase();
 const nameKey = s => norm(s).replace(/\s/g, '');  // one shop written with or without spaces (GINZA Global Style / GINZA GlobalStyle)
 // Search treats the Japanese, Traditional and Simplified forms of a character as one (551蓬萊 finds 551蓬莱, 纪伊国屋 finds 紀伊國屋書店).
 // Pairs of (form, the form it counts as), written by tools/char_form.mjs from the OpenCC character tables (https://github.com/BYVoid/OpenCC, Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0; copies in tools/opencc/); do not edit by hand.
-const CHAR_FORM_PAIRS = '㭴樫㳽弥专専业業东東丝糸两両丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亚亜亞亜产産仅僅从従仓倉价価优優伞傘伦倫來来侧側侭尽俯頫俱倶價価儘尽儿児兒児內内兩両兰蘭关関兴興养養冈岡农農冰氷况況冻凍创創剧劇务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁压圧厕厠厦廈厨廚县県參参变変响響單単噹当园園围囲图図圆円圈圏國国圍囲圓円圖図圣聖场場塩䀋壓圧壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵宫宮宽寛實実寫写寬寛寶宝对対导導將将專専對対层層屬属岚嵐岛島嶽岳巢巣师師带帯帶帯并並广広庆慶库庫应応廁厠廣広廳庁开開异異张張彌弥录録彥彦彻徹從従德徳总総惊驚應応戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸托託护護报報拔抜损損换換捨舎捲巻揭掲搖揺携攜摇揺擔担擧挙收収教敎斋斎无無时時显顕晄晃晓暁晝昼暂暫曉暁曾曽會会机機杂雑权権构構查査标標栋棟树樹样様档檔桥橋條条梦夢检検榮栄槟檳槪概樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢测測浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滬沪滿満潛潜澀渋澁渋澤沢濾沪瀧滝瀰弥灣湾烟煙烧焼烩燴热熱燈灯燒焼營営爐炉爭争爲為爷爺狀状狮獅猪豬玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矶磯硏研祿禄禦御禪禅禮礼离離积積稅税稱称稻稲竝並笼籠类類糖醣絕絶絲糸經経綠緑緣縁縣県總総繩縄繼継續続纔才红紅约約级級纪紀纯純纳納纸紙纹紋纺紡线線练練组組细細终終绍紹经経绒絨结結络絡绝絶绢絹继継续続绳縄维維绿緑缐線缘縁缩縮网網罗羅联連聯連肴餚脑脳脸臉腦脳臺台與与舉挙舊旧舍舎舗舖艺芸芜蕪苹蘋茑蔦荘庄荞蕎荣栄药薬莊庄莲蓮菸煙萊莱营営萨薩萬万蓝藍蔘参蔥葱蕓芸藏蔵藝芸藥薬蘆芦處処號号虾蝦衞衛袜襪裝装裤褲覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証讀読變変计計认認讬託议議记記设設证証诃訶诊診试試诗詩诘詰话話详詳语語误誤诱誘说説请請读読调調谈談谚諺谜謎谨謹豐豊豫予賣売贝貝贡貢财財货貨质質贩販购購贯貫贵貴贷貸费費贺賀贼賊輕軽轉転车車轩軒转転轮輪轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣酱醤醉酔醫医醬醤鋪舖錄録鐵鉄鑪炉钓釣铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋键鍵镜鏡长長閱閲關関门門闭閉闲閒间間闻聞阁閣阅閲阳陽阵陣阶階际際陆陸险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧韩韓顏顔顯顕页頁顺順顽頑顿頓颂頌领領颜顔额額颱台风風飒颯餠餅饨飩饭飯饮飲饰飾饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲜鮮鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹽䀋麥麦麪麺麵麺麸麩黑黒點点黨党齋斎齒歯齿歯龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉';
+const CHAR_FORM_PAIRS = '㭴樫㳽弥专専业業东東丝糸两両丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亚亜亞亜产産仅僅从従仓倉价価优優伞傘伦倫來来侧側侭尽俯頫俱倶價価儘尽儿児兒児內内兩両兰蘭关関兴興养養冈岡农農冰氷况況冻凍创創删刪剧劇务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁压圧厕厠厦廈厨廚县県參参变変响響單単噹当园園围囲图図圆円圈圏國国圍囲圓円圖図圣聖场場塩䀋壓圧壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵宫宮宽寛實実寫写寬寛寶宝对対导導將将專専對対层層屬属岚嵐岛島嶽岳巢巣师師带帯帶帯并並广広庆慶库庫应応廁厠廣広廳庁开開异異张張彌弥录録彥彦彻徹從従德徳总総惊驚應応戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸托託护護报報拔抜损損换換捨舎捲巻揭掲搖揺携攜摇揺擔担擧挙收収教敎斋斎无無时時显顕晄晃晓暁晝昼暂暫曉暁曾曽會会机機杂雑权権构構查査标標栋棟树樹样様档檔桥橋條条梦夢检検榮栄槟檳槪概樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢测測浏瀏浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滬沪滿満潛潜澀渋澁渋澤沢濾沪瀧滝瀰弥灣湾烟煙烧焼烩燴热熱燈灯燒焼營営爐炉爭争爲為爷爺狀状狮獅猪豬玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矶磯硏研祿禄禦御禪禅禮礼离離积積稅税稱称稻稲竝並笼籠类類糖醣絕絶絲糸經経綠緑緣縁縣県總総繩縄繼継續続纔才红紅约約级級纪紀纯純纳納纸紙纹紋纺紡线線练練组組细細终終绍紹经経绒絨结結络絡绝絶绢絹继継续続绳縄维維绿緑缐線缘縁缩縮网網罗羅联連聯連肴餚脑脳脸臉腦脳臺台與与舉挙舊旧舍舎舗舖艺芸芜蕪苹蘋茑蔦荘庄荞蕎荣栄药薬莊庄莲蓮菸煙萊莱营営萨薩萬万蓝藍蔘参蔥葱蕓芸藏蔵藝芸藥薬蘆芦處処號号虾蝦衞衛袜襪裝装裤褲覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証讀読變変计計认認讬託议議记記设設证証诃訶诊診试試诗詩诘詰话話详詳语語误誤诱誘说説请請读読调調谈談谚諺谜謎谨謹豐豊豫予賣売贝貝贡貢财財货貨质質贩販购購贯貫贴貼贵貴贷貸费費贺賀贼賊輕軽轉転车車轩軒转転轮輪轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣酱醤醉酔醫医醬醤鋪舖錄録鐵鉄鑪炉钓釣铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋键鍵镜鏡长長閱閲關関门門闭閉闲閒间間闻聞阁閣阅閲阳陽阵陣阶階际際陆陸险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧韩韓顏顔顯顕页頁顺順顽頑顿頓颂頌领領颜顔额額颱台风風飒颯餠餅饨飩饭飯饮飲饰飾饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲜鮮鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹽䀋麥麦麪麺麵麺麸麩黑黒點点黨党齋斎齒歯齿歯龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉';
 const CHAR_FORM = new Map(Array.from(CHAR_FORM_PAIRS).flatMap((c, i, a) => i % 2 ? [] : [[c, a[i + 1]]]));
 const charForm = s => Array.from(s, c => CHAR_FORM.get(c) ?? c).join('');
 // The form search compares: norm, then charForm. Search only: nameKey (which merges a guide shop into the OpenStreetMap one) stays on norm.
@@ -822,6 +824,50 @@ function placeLabels(boxes, max, taken = []) {
 const GPS_GOOD_M = 25, GPS_NEAR_M = 30;  // shortcut: first values, nobody has read a real fix at the exits yet; set them again after the first day on site
 // Metres east (x) and south (y) of the origin node: the formula of draw_at() in tools/extract_corridor.py.
 const drawAt = (origin, lat, lon) => ({ x: (lon - origin.lon) * 111320 * Math.cos(origin.lat * Math.PI / 180), y: (origin.lat - lat) * 111320 });
+
+// ---- A place off the drawn map (docs/designs/offmap-exit.md): pasted as a Google Maps link or a coordinate pair, reached by the exit nearest to it. ----
+const OFF_NAME = '地圖外的地點', OFF_MAX_M = 2000, PLACES_KEY = 'umeda.places.v1', PLACES_MAX = 20;
+const SHORT_HELP = '這是短網址，讀不出位置。請在 Google 地圖長按那個地點，複製座標貼上；或在瀏覽器打開連結，複製網址列的長網址。';
+// One of the two numbers needs a decimal part, so "B2, 3" or a year is never read as a place; '+' after the comma is a URL's space (/maps/search/34.70,+135.49).
+const OFF_PAIRS = ['!3d(N)!4d(N)', '[?&](?:q|query|destination|daddr|ll)=(N)(?:,|%2C)(?:\\s|\\+)*(N)', '@(N),(N)', '(N)\\s*[,，](?:\\s|\\+)*(N)']
+  .map((s, i, all) => new RegExp(s.replaceAll('N', '-?\\d{1,3}(?:\\.\\d+)?(?![\\d.])'), i === all.length - 1 ? 'gi' : 'i'));  // in this order: the place's pin before the map view's centre (@), which can be far from it
+// A bare pair is read from the last one: a /maps/dir/<start>/<goal> link lists the start first.
+// { lat, lon, name } for a pasted text that holds a place, { short: true } for a short link, else null. Never throws.
+function placeFrom(text) {
+  const s = String(text ?? '').normalize('NFKC');  // a Japanese keyboard types full-width digits and points
+  for (const re of OFF_PAIRS) {
+    const m = re.global ? [...s.matchAll(re)].pop() : s.match(re), lat = m && +m[1], lon = m && +m[2];
+    if (!m || !(m[1] + m[2]).includes('.') || !(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) continue;
+    let name = '';
+    try { name = decodeURIComponent((s.match(/\/maps\/place\/([^/@?#]+)/)?.[1] ?? '').replace(/\+/g, ' ')).trim().slice(0, 40); } catch { /* a broken %-sequence: no name */ }
+    return { lat, lon, name: name || OFF_NAME };
+  }
+  return /maps\.app\.goo\.gl|goo\.gl\/maps/i.test(s) ? { short: true } : null;
+}
+// The exit nearest to a point in a straight line, among those on a corridor node: { exit, m, far, km }, or null. m: rounded to 10 m, at least 10 (as nearestExit); far: beyond OFF_MAX_M.
+function offExit(exits, N, lat, lon) {
+  let best = null, d = Infinity;
+  for (const x of exits) {
+    if (!N[x.nearest_node] || !Number.isFinite(x.lat) || !Number.isFinite(x.lon)) continue;
+    const e = Math.hypot((lon - x.lon) * 111320 * Math.cos(lat * Math.PI / 180), (lat - x.lat) * 111320);
+    if (e < d) { d = e; best = x; }
+  }
+  return best && { exit: best, m: Math.max(10, Math.round(d / 10) * 10), far: d > OFF_MAX_M, km: (d / 1000).toFixed(1) };
+}
+// The places saved on this phone. store: localStorage, or null where the page may not use it; a missing, unreadable or wrongly shaped value reads as none.
+const STORE = (() => { try { return localStorage; } catch { return null; } })();
+function readPlaces(store) {
+  try { const v = JSON.parse(store.getItem(PLACES_KEY)); return Array.isArray(v) ? v.filter(p => typeof p?.name === 'string' && Number.isFinite(p.lat) && Number.isFinite(p.lon)).slice(0, PLACES_MAX) : []; } catch { return []; }
+}
+const writePlaces = (store, list) => { try { store.setItem(PLACES_KEY, JSON.stringify(list.slice(0, PLACES_MAX))); return true; } catch { return false; } };  // false: private mode or full storage, so the place is just not kept
+const samePoint = (a, b) => a.lat.toFixed(5) === b.lat.toFixed(5) && a.lon.toFixed(5) === b.lon.toFixed(5);
+// Picking a place puts it first. A point already saved keeps its saved name: it may have been renamed.
+function savePlace(store, { lat, lon, name }) {
+  const list = readPlaces(store), had = list.find(p => samePoint(p, { lat, lon }));
+  return writePlaces(store, [{ name: had?.name ?? name, lat: +lat.toFixed(5), lon: +lon.toFixed(5) }, ...list.filter(p => p !== had)]);
+}
+const renamePlace = (store, at, name) => writePlaces(store, readPlaces(store).map(p => samePoint(p, at) ? { ...p, name } : p));
+const dropPlace = (store, at) => writePlaces(store, readPlaces(store).filter(p => !samePoint(p, at)));
 // What a fix does. at: the fix in draw units; acc: its accuracy in metres; nodes: [{ id, x, y }] of the shown floor (a fix has no floor).
 function placeFromFix(at, acc, nodes, box) {
   if (at.x < box.x0 || at.x > box.x1 || at.y < box.y0 || at.y > box.y1) return { type: 'outside' };
@@ -1102,6 +1148,31 @@ function selfCheck() {
   const m = matchRows(list, null, '');
   check(m.rows.findIndex(p => p.label === '遠い店') === 3, 'reachable rows come before far rows');
   check(matchRows(list, null, '６').rows[0]?.type === 'exit', 'a full-width digit matches a half-width one');
+
+  // Value: protects=a pasted Google Maps link or coordinate pair reads as a place (the pin before the map view's centre), a short link is told apart, other text searches as before; the nearest exit by straight line,
+  //   and the saved places (20 at most, newest first, one per point, a renamed name kept); fails_when=placeFrom reads @ before !3d, takes whole numbers or an out-of-range pair, throws on a broken %-name, or offExit takes an exit
+  //   off the corridors or with no position, or the store keeps two of one point, drops the newest, or fails on a corrupt value or a full storage; why_new=new parser and store (docs/designs/offmap-exit.md); seam=none;
+  //   no_claim=what the Google Maps iPhone app copies today (field check 2026-12-19)
+  {
+    const reads = [
+      ['https://www.google.com/maps/place/%E3%83%9B%E3%83%86%E3%83%AB+A/@34.71,135.51,17z/data=!3m1!4b1!4m6!3m5!8m2!3d34.7024!4d135.4959', 34.7024, 135.4959, 'ホテル A'],
+      ['https://www.google.com/maps/search/?api=1&query=34.7031%2C135.4977', 34.7031, 135.4977, OFF_NAME],
+      ['https://www.google.com/maps/@34.7,135.5,16z', 34.7, 135.5, OFF_NAME], ['34.7024, 135.4959', 34.7024, 135.4959, OFF_NAME], ['34.7024，135.4959', 34.7024, 135.4959, OFF_NAME], ['３４．７０２４，１３５．４９５９', 34.7024, 135.4959, OFF_NAME],
+      ['https://www.google.com/maps/search/34.70,+135.49', 34.7, 135.49, OFF_NAME], ['https://www.google.com/maps/place/%E0%A4%A/@34.7,135.5,17z', 34.7, 135.5, OFF_NAME],
+      ['https://www.google.com/maps/dir/34.7000,135.4900/34.7100,135.5000/', 34.71, 135.5, OFF_NAME], ['34.7,135', 34.7, 135, OFF_NAME]];
+    const badRead = reads.filter(([t, lat, lon, name]) => { const g = placeFrom(t); return !(g && g.lat === lat && g.lon === lon && g.name === name); }).map(r => r[0]);
+    const none = ['@134.7,135.4', 'B2, 3', '2026, 12', 'ルクア', ''].every(t => placeFrom(t) === null) && placeFrom('https://maps.app.goo.gl/abc123')?.short === true;
+    const ex = [{ nearest_node: 'b', lat: 34.7001, lon: 135.5 }, { nearest_node: 'a', lat: 34.7, lon: 135.5 }, { nearest_node: 'a', lat: null, lon: 135.5 }], N = { a: {} };
+    const near = offExit(ex, N, 34.7009, 135.5), far = offExit(ex, N, 34.73, 135.5);
+    const exits = near?.exit === ex[1] && near.m === 100 && !near.far && far?.far && far.km === '3.3' && offExit(ex.slice(2), N, 34.7, 135.5) === null;
+    const mem = { v: {}, getItem(k) { return this.v[k] ?? null; }, setItem(k, x) { this.v[k] = x; } }, full = { getItem: () => '{oops', setItem() { throw new Error('full'); } };
+    for (let i = 0; i < 21; i++) savePlace(mem, { lat: 34.7 + i / 1000, lon: 135.5, name: `p${i}` });
+    const kept = readPlaces(mem); renamePlace(mem, kept[15], 'new'); savePlace(mem, { lat: 34.705, lon: 135.5, name: 'again' });
+    const moved = readPlaces(mem); dropPlace(mem, moved[0]);
+    const store = kept.length === 20 && kept[0].name === 'p20' && kept.at(-1).name === 'p1' && moved.length === 20 && moved[0].name === 'new' && readPlaces(mem).length === 19
+      && readPlaces(full).length === 0 && savePlace(full, { lat: 34.7, lon: 135.5, name: 'x' }) === false;
+    check(!badRead.length && none && exits && store, `a pasted place is read and kept (misread ${badRead.join(' | ') || 'none'}; short link and plain text ${none}; nearest exit ${exits}; store ${store})`);
+  }
   check(matchRows(list, null, 'abc').rows[0]?.label === 'ABC Mart', 'a lower-case query matches an upper-case name');
   check(matchRows(list, CHIPS[0], '').rows.length === 1, 'the exit chip lists exits only');
   // Value: protects=a shop from an official guide (a mall's shop guide or a building's floor guide; neither has a point) is listed after an OpenStreetMap shop of the same reach; fails_when=matchRows sorts on guide alone and the 304 floor-guide rows push OpenStreetMap rows past the 30-row cap;
@@ -1286,7 +1357,7 @@ const OWN_ICON = {
 const EXIT_STYLE = ['#b8860b', 'exit'], STATION_STYLE = ['#2e7d32', 'station'];
 const kindStyle = shop => (KIND.find(([re]) => re.test(shop.kind)) ?? [null, '#8a7fbd', 'bag']).slice(-2);  // a shop front and its name sign use this colour, never one of OWN_ICON
 const styleOf = shop => OWN_ICON[shop.name.ja] ?? kindStyle(shop);
-const placeStyle = p => p.shop ? styleOf(p.shop) : p.type === 'exit' ? EXIT_STYLE : STATION_STYLE;  // a zone uses the station look
+const placeStyle = p => p.shop ? styleOf(p.shop) : p.type === 'exit' || p.type === 'off' ? EXIT_STYLE : STATION_STYLE;  // a place off the map is reached by its exit  // a zone uses the station look
 
 // Each token is painted once into a small off-screen canvas; a frame then costs one drawImage per shop.
 const tokenCache = new Map();
@@ -1667,6 +1738,13 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
   for (const m of scene.marks) { dot(m, 8, '#fff', '#33402c'); dot(m, 3, '#33402c'); }
   if (picked) dot(picked, SHOP_D / 2 + 3, 'rgba(0,0,0,0)', '#33402c');
   if (!home && roam.put && world.nodeById[roam.put].height_order === map.floor) dot(at(roam.put), 12, 'rgba(0,0,0,0)', '#c0392b');
+  if (goal && ui.to.type === 'off' && world.origin) {  // a place off the map: a dashed line from its exit to a small pin; the canvas clips both, so a place out of view still shows its direction
+    const a = toScreen(map, W, H, goal), b = toScreen(map, W, H, drawAt(world.origin, ui.to.off.lat, ui.to.off.lon));
+    ctx.globalAlpha = map.floor === 0 ? 1 : 0.5; ctx.setLineDash([6, 5]); ctx.lineWidth = 2; ctx.strokeStyle = '#c0392b';
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]);
+    dot(b, 6, '#c0392b', '#fff'); ctx.globalAlpha = 1;
+    later.push(() => label(ctx, ui.to.label, b.x, b.y - 12, 12, '#c0392b'));
+  }
   if (goal) {  // the destination: a red pin, faint when it is on another floor; a shop's pin has the icon of what it sells as its head
     const p = toScreen(map, W, H, goal);
     ctx.globalAlpha = goal.floor === map.floor ? 1 : 0.5;
@@ -1723,7 +1801,7 @@ function paintRows(box, list, chip, text, onPick) {
     pic.getContext('2d').drawImage(tokenImage(placeStyle(p)), 0, 0, 64, 64);
     const row = el('button', { type: 'button' }, pic, el('span', { textContent: p.label })), open = p.type === 'shop' && badgeAt(p.shop), zh = zhHit(p, t), kw = !zh && kwHit(p, t);
     if (open) row.append(badgeEl(open, p.shop));  // picking a row plans the route at once, so the row says open or closed first
-    if (p.cat || p.aka?.[0]) row.append(el('span', { className: 'cat', textContent: p.cat || p.aka[0] }));
+    if (p.cat || p.aka?.[0]) row.append(el('span', { className: p.type === 'off' ? 'cat wide' : 'cat', textContent: p.cat || p.aka[0] }));
     if (p.type !== 'shop' && p.type !== 'toilet') row.append(el('span', { className: `floor f${p.floor}`, textContent: floorName(p.floor) }));
     if (zh || kw || p.note) row.append(el('span', { className: 'why', textContent: [zh && `中文名：${zh}`, kw && `關鍵字：${kw}`, p.note].filter(Boolean).join('・') }));
     row.addEventListener('click', () => onPick(p));
@@ -1735,7 +1813,8 @@ function paintRows(box, list, chip, text, onPick) {
 
 function paintPlan() {
   for (const b of $('chips').children) b.setAttribute('aria-pressed', String(b.chip === ui.chip));
-  paintRows($('rows'), world.places, ui.chip, ui.to ? '' : ui.text, pickTo);  // with a destination chosen the box shows its label, which must not filter the chip's list
+  const pasted = !ui.to && placeFrom(ui.text);
+  if (pasted) paintPasted($('rows'), pasted); else paintRows($('rows'), [...savedPlaces(), ...world.places], ui.chip, ui.to ? '' : ui.text, pickTo);  // with a destination chosen the box shows its label, which must not filter the chip's list
   paintRows($('fromRows'), world.starts, null, ui.from ? '' : ui.fromText, pickFrom);
   $('fromNote').textContent = ui.from?.name === START_NAME ? '（估計位置）' : '';
   const hf = $('hereFloor');
@@ -1764,6 +1843,10 @@ function paintSteps() {
   const out = $('result');
   out.textContent = '';
   if (ui.route === 'none') { out.append(el('p', { className: 'none', textContent: '沒有符合條件的路線。' })); return; }
+  if (ui.route === 'same' && ui.to?.type === 'off') {  // the start is already at the place's exit: no walk, so no arrival panel, and the hand-off is here
+    out.append(el('p', { textContent: `你已經在 ${ui.to.name}。從這裡上去，再走約 ${ui.to.off.m} 公尺（直線）到 ${ui.to.label}。` }), el('p', {}, el('a', { id: 'panelMaps', target: '_blank', rel: 'noopener', role: 'link' })));
+    paintOffLink(); return;
+  }
   if (ui.route !== 'ok') return;
   const ol = el('ol');
   const add = (text, floor) => ol.append(el('li', {}, el('span', { className: `floor f${floor}`, textContent: floorName(floor) }), ' ' + text));
@@ -1804,9 +1887,23 @@ function paintPanel() {
     drawToken(pic.getContext('2d'), styleOf(to.shop), 96, 96, 150);
     box.append(pic);
   }
-  if (to.near) box.append(el('p', { textContent: to.near(world.nodeById[to.node].height_order) }));
-  if (ui.exit) box.append(el('p', { textContent: `最近的出口：${ui.exit.exit.name.ja}` }), el('p', { textContent: `走約 ${ui.exit.m} 公尺` }));
+  const off = to?.type === 'off' ? to : null;  // a place off the map: its own lines and link stand for near() and item 7's exit lines
+  if (to.near && !off) box.append(el('p', { textContent: to.near(world.nodeById[to.node].height_order) }));
+  if (ui.exit && !off) box.append(el('p', { textContent: `最近的出口：${ui.exit.exit.name.ja}` }), el('p', { textContent: `走約 ${ui.exit.m} 公尺` }));
+  if (off) {
+    const o = off.off, lines = ui.panel === 'info' ? [`要去：${off.label}`, `從這個出口上去，再走約 ${o.m} 公尺（直線）`]  // 'more': the walk stopped before the exit
+      : [`目的地出口：${off.name}`, `從 ${off.name} 上去，再走約 ${o.m} 公尺（直線）到 ${off.label}`];
+    box.append(...lines.map(t => el('p', { textContent: t })), el('p', {}, el('a', { id: 'panelMaps', target: '_blank', rel: 'noopener', role: 'link' })));
+    if (o.saved) {
+      const after = () => { paintMine(); paintSteps(); paintPanel().focus(); paintWalk(); };  // the step list's last line names the place too
+      const ren = el('button', { type: 'button', textContent: '改名' }), drop = el('button', { type: 'button', textContent: '刪掉這個地點' });
+      ren.addEventListener('click', () => { const n = prompt('這個地點要叫什麼？', off.base)?.trim().slice(0, 40); if (!n || !renamePlace(STORE, o, n)) return; off.base = off.label = ui.text = $('q').value = n; after(); });
+      drop.addEventListener('click', () => { if (!confirm(`從「我的地點」刪掉「${off.label}」？路線不會變。`) || !dropPlace(STORE, o)) return; o.saved = false; after(); });
+      box.append(el('p', { className: 'acts' }, ren, drop));
+    }
+  }
   box.append(close);
+  paintOffLink();
   return head;
 }
 
@@ -1864,7 +1961,7 @@ function fitRoute([W, H] = viewSize()) {
 }
 // The home panel changed height (late text under the route) while the map still shows the fit: fit again, so no end of the route sits under the panel. A map the player moved stays put. An open shop card stays put too: the player is looking at the shop.
 function refitPanel() { const f = map.fit; if (!f || ui.card || ui.layout !== 'plan' || ui.route !== 'ok' || !mapOn() || map.follow || map.cx !== f.cx || map.cy !== f.cy || map.span !== f.span) return false; fitRoute(); render(); return true; }
-function pickTo(p) { ui.to = p; ui.chip = null; ui.text = $('q').value = p.label; plan(); }
+function pickTo(p) { if (p.type === 'off') { p.off.saved = !!STORE && savePlace(STORE, { lat: p.off.lat, lon: p.off.lon, name: p.base }); paintMine(); } ui.to = p; ui.chip = null; ui.text = $('q').value = p.label; plan(); }
 let fromPicks = 0;  // counts starts picked from the list: picking the same start again keeps ui.from the same object, so findMe cannot tell by identity alone
 function pickFrom(p) { fromPicks++; ui.from = p; ui.fromText = $('fromQ').value = p.label; plan(); }
 // A shop start known only by its building floor: its dot is the building's, not where the visitor stands.
@@ -1921,7 +2018,7 @@ function arrive() {
   if (ui.layout === 'roam') return roamArrive();
   if (ui.panel || !atEnd()) return;
   ui.panel = ui.parts.some(p => p.link) ? 'more' : 'info';
-  ui.exit = ui.panel === 'info' ? exitFor(ui.to) : null;
+  ui.exit = ui.panel === 'info' ? (ui.to.type === 'off' ? { exit: ui.to.exit, m: ui.to.off.m } : exitFor(ui.to)) : null;
   paintPanel().focus();
   if (ui.exit) render();  // the outline on the exit's sign
 }
@@ -2070,6 +2167,37 @@ function paintMapsLink() {
   if (!a || !ui.card) return;
   a.textContent = on ? 'Google 地圖 ↗' : 'Google 地圖・沒網路';
   if (on) { a.href = mapsLink(ui.card); a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+}
+// A place destination: routes end at its exit, as for the exit itself (docs/designs/offmap-exit.md, State). saved: the place is in the store.
+function offPlace(at, saved) {
+  const o = offExit(world.data.exits, world.N, at.lat, at.lon);
+  if (!o) return null;
+  const ja = o.exit.name.ja, p = { type: 'off', node: o.exit.nearest_node, base: at.name, label: at.name, name: ja, exit: o.exit, off: { lat: at.lat, lon: at.lon, m: o.m, far: o.far, km: o.km, saved },
+    floor: 0, first: true, at: { ...o.exit.draw, floor: 0 }, cat: o.far ? `離梅田地下太遠（約 ${o.km} 公里）` : `從 ${ja} 上去，再走約 ${o.m} 公尺` };
+  p.near = () => `從這裡往上走，就是「${ja}」。出去後再走約 ${o.m} 公尺（直線）到 ${p.label}，可以用 Google 地圖走過去。`;
+  return p;
+}
+// Read again at each paint and never part of world.places: the load checks and tally() see only the map's own places.
+const savedPlaces = () => world.data ? setLabels(readPlaces(STORE).map(s => offPlace(s, true)).filter(p => p && !p.off.far), false) : [];
+const offLink = p => `https://www.google.com/maps/dir/?api=1&origin=${p.exit.lat},${p.exit.lon}&destination=${p.off.lat},${p.off.lon}&travelmode=walking`;
+// The arrival panel's walking link, kept in step with the network as the card's is.
+function paintOffLink() {
+  const a = $('panelMaps'), on = navigator.onLine;
+  if (!a || ui.to?.type !== 'off') return;
+  a.textContent = on ? 'Google 地圖走過去 ↗' : 'Google 地圖・沒網路';
+  if (on) { a.href = offLink(ui.to); a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+}
+// A pasted text: the one row it gives, and nothing else in the list.
+function paintPasted(box, got) {
+  const p = got.short ? null : offPlace(got, false), text = got.short ? SHORT_HELP : !p ? '地圖裡沒有出口，算不出要從哪裡上去。' : p.off.far ? `${p.label}：${p.cat}` : null;
+  if (!text) { paintRows(box, [p], null, p.label, pickTo); say(`${p.label}：${p.cat}`); return; }
+  box.textContent = ''; box.append(el('p', { className: 'none', textContent: text })); say(text);
+}
+// 我的地點 shows only while a place is saved; a chip left pressed on an empty list lets go.
+function paintMine() {
+  const b = $('mineChip'), none = !readPlaces(STORE).length;
+  if (!b) return;
+  b.hidden = none; if (none && ui.chip === b.chip) ui.chip = null;
 }
 // The card made the panel taller: if the shop's ring is now under the panel (or the top line), the map moves so it shows above it.
 function keepCardInView() {
@@ -2548,6 +2676,9 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
     b.addEventListener('click', () => { ui.chip = ui.chip === chip ? null : chip; paintPlan(); });
     $('chips').append(b);
   }
+  { const mine = el('button', { type: 'button', textContent: '我的地點', id: 'mineChip', chip: { label: '我的地點', test: p => p.type === 'off' } });
+    mine.addEventListener('click', () => { ui.chip = ui.chip === mine.chip ? null : mine.chip; paintPlan(); });
+    $('chips').append(mine); paintMine(); }
   const typed = (input, set) => {
     const run = () => { set(input.value); paintPlan(); };
     input.addEventListener('input', e => { if (!e.isComposing) run(); });  // an input method is left alone until it has finished
@@ -2558,7 +2689,7 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
   typed($('q'), v => { ui.text = v; if (ui.to && v !== ui.to.label) { ui.to = null; plan(); } });
   typed($('fromQ'), v => { ui.fromText = v; if (ui.from && v !== ui.from.label) { ui.from = null; plan(); } });
   for (const id of ['noStairs', 'stepFree']) $(id).addEventListener('change', () => plan());  // not plan itself: its event would read as tally's count
-  for (const ev of ['online', 'offline']) addEventListener(ev, paintMapsLink);  // the card's Google Maps link follows the network
+  for (const ev of ['online', 'offline']) { addEventListener(ev, paintMapsLink); addEventListener(ev, paintOffLink); }  // the card's and the arrival panel's Google Maps links follow the network
   $('start').addEventListener('click', () => { setLayout('walk'); if (!calm()) walkTo(walk.total); });
   $('change').addEventListener('click', () => toPlan(true));
   $('roam').addEventListener('click', () => roamStart(ui.from.at?.node ?? ui.from.node));
@@ -3177,6 +3308,35 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
     const panel = shown.t.includes('最近的出口：出口H-58') && shown.t.includes('走約 130 公尺') && shown.e?.exit.name.ja === '出口H-58' && shown.gone && !bare.t.includes('最近的出口') && bare.e === null;
     check(pure && at(near) === '出口H-58 130' && at(far) === '出口6-13 20' && !!loo && none && panel,
       `the arrival panel names the exit with the shortest walk (鶴橋風月 ${at(near)}, far 饂飩四国 ${at(far)} from its corridor node, a toilet's walk from its own spot ${loo ? at(loo) : 'none found'}; pure ${pure}, none for an exit, station or building-floor shop ${none}, panel ${panel})`);
+  }
+  // Value: protects=a place pasted off the map routes to its nearest exit and the arrival panel hands off with the walk and a Google Maps link from that exit, worded for where the visitor stands ('info' at the exit,
+  //   'more' before it), with no near() line and no item 7 exit lines, and the exit's sign banded only in 'info'; every exit has a position; fails_when=paintPanel shows near() or 最近的出口 for a place, the link
+  //   leaves from the place instead of the exit, 'more' says 要去 as if at the exit, arrive() stops banding the place's exit, a start already at the exit gets no link, or the row's exit line squeezes the name (QA ISSUE-001); why_new=new panel lines (docs/designs/offmap-exit.md); seam=none;
+  //   no_claim=the link greyed offline (navigator.onLine cannot be set here: QA), the walk on the street (Google Maps)
+  {
+    const e = world.data.exits.find(x => world.N[x.nearest_node] && Number.isFinite(x.lat)), o = e && offExit(world.data.exits, world.N, e.lat, e.lon);
+    const placed = world.data.exits.every(x => Number.isFinite(x.lat) && Number.isFinite(x.lon)) && o?.exit === e && o.m === 10 && offExit(world.data.exits, world.N, e.lat + 0.03, e.lon)?.far === true;
+    const p = e && offPlace({ lat: e.lat + 0.0009, lon: e.lon, name: 'テスト' }, true), keepWalk = { t: walk.t, total: walk.total }, keepParts = ui.parts, keepTo = ui.to;
+    const open = parts => { Object.assign(ui, { to: p, parts, panel: null }); arrive(); const t = $('panel').textContent, href = $('panelMaps')?.getAttribute('href'), band = ui.exit; leave(); return { t, href, band }; };
+    Object.assign(walk, { t: 1, total: 1 }); const info = p && open([]), more = p && open([{ link: {} }]);
+    const keepRoute = ui.route; Object.assign(ui, { to: p, route: 'same' }); paintSteps(); const same = $('result').textContent, sameHref = $('panelMaps')?.getAttribute('href');  // a start already on the exit's node
+    Object.assign(walk, keepWalk); Object.assign(ui, { to: keepTo, parts: keepParts, route: keepRoute }); paintSteps();
+    const rowBox = el('div', { className: 'rows' }); $('rows').after(rowBox); if (p) paintRows(rowBox, [p], null, p.label, () => {});  // a 375 px panel: the long exit line must not squeeze the name to one character a line
+    const name = rowBox.querySelector('button > span')?.getBoundingClientRect(), nameFits = !!name && name.height > 0 && name.width >= name.height; rowBox.remove();
+    const m = p?.off.m, url = p && `https://www.google.com/maps/dir/?api=1&origin=${p.exit.lat},${p.exit.lon}&destination=${p.off.lat},${p.off.lon}&travelmode=walking`;
+    const words = !!p && info.t.includes(`到了：${p.name}`) && info.t.includes('要去：テスト') && info.t.includes(`從這個出口上去，再走約 ${m} 公尺（直線）`) && !info.t.includes('從這裡往上走') && !info.t.includes('最近的出口')
+      && info.t.includes('改名') && (!navigator.onLine || info.href === url) && info.band?.exit === p.exit
+      && more.t.includes(`目的地出口：${p.name}`) && more.t.includes(`從 ${p.name} 上去，再走約 ${m} 公尺（直線）到 テスト`) && !more.t.includes('要去：') && more.band === null
+      && same.includes(`你已經在 ${p.name}。從這裡上去，再走約 ${m} 公尺（直線）到 テスト`) && (!navigator.onLine || sameHref === url) && nameFits;
+    check(placed && words, `a place off the map hands off at its exit (exits placed ${placed}; panel ${words}: ${info?.t.slice(0, 80)} / ${more?.t.slice(0, 80)})`);
+    // Value: protects=a text pasted into the destination box lists the one place it holds with its exit line, a short link says how to get a long one, and a place too far away is told and cannot be picked; fails_when=paintPlan stops
+    //   sending a pasted text to paintPasted (the place searched as a name finds nothing), matchRows drops the place's own row, a far place is listed as a row, or a short link shows nothing; why_new=no check painted
+    //   the pasted list (audit 2026-12-14); seam=none; no_claim=picking the row (it would write this phone's saved places on every load), 我的地點
+    const pasteText = ui.text, pasteTo = ui.to, pasted = t => { Object.assign(ui, { to: null, text: t }); paintPlan(); const b = $('rows'); return { rows: b.querySelectorAll('button').length, cat: b.querySelector('.cat.wide')?.textContent, none: b.querySelector('.none')?.textContent }; };
+    const nearP = e && pasted(`${p.off.lat.toFixed(6)}, ${p.off.lon.toFixed(6)}`), shortP = pasted('https://maps.app.goo.gl/abc123'), farP = e && pasted(`${(e.lat + 0.03).toFixed(6)},${e.lon.toFixed(6)}`);
+    Object.assign(ui, { to: pasteTo, text: pasteText }); paintPlan();
+    const pasteOk = !!p && nearP.rows === 1 && nearP.cat === p.cat && shortP.rows === 0 && shortP.none === SHORT_HELP && farP.rows === 0 && !!farP.none?.includes('離梅田地下太遠');
+    check(pasteOk, `a pasted place lists as its one row, a short link and a far place as a note (near ${JSON.stringify(nearP)}, short ${shortP.rows}, far ${JSON.stringify(farP)})`);
   }
   } finally {
     if (ui.layout !== 'plan') setLayout('plan');
