@@ -2135,7 +2135,8 @@ const corner = step => {  // the next or previous route point from where the cam
 // Off by a manual move (manualMove), by 跟著我 again, by a denied permission, or by leaving the walk screen (setLayout).
 const follow = { on: false, id: null, gen: 0, note: '' };
 function followNote(text, speak = true) {
-  if (text !== follow.note && text && speak) say(text);
+  const kind = x => x.replace(/\d+/g, '#');  // a new reading changes only the number: said once per kind of status, not every second
+  if (text && speak && kind(text) !== kind(follow.note)) say(text);
   follow.note = text; $('followNote').textContent = text; $('followNote').hidden = !text || ui.layout !== 'walk';
 }
 function stopFollow(note = '') {
@@ -2145,13 +2146,13 @@ function stopFollow(note = '') {
 }
 function startFollow() {
   if (!navigator.geolocation) { $('follow').disabled = true; return followNote('這台裝置不能定位'); }
-  walk.playing = false; paintWalk();  // an animation already running (開始走, 下一段) stops: a fix must not fight it
+  walk.playing = false; walk.target = walk.t; paintWalk();  // an animation already running (開始走, 下一段) stops where it is: its last queued frame moves nothing and so cannot reach 到了
   const mine = ++follow.gen, live = () => follow.on && mine === follow.gen && ui.layout === 'walk';
   follow.on = true; $('follow').setAttribute('aria-pressed', 'true'); followNote('定位中…位置只在這台裝置上使用，不會送出。');
   follow.id = navigator.geolocation.watchPosition(pos => {
     if (!live()) return;
     const r = routeFix(walk.pts, drawAt(world.origin, pos.coords.latitude, pos.coords.longitude), pos.coords.accuracy, walk.t);
-    const step = followStep(r, walk.t, walk.total, ui.parts.filter(p => p.steps || p.link).length > 1);
+    const step = followStep(r, walk.t, walk.total, ui.parts.slice(ui.parts.findIndex(p => p.steps === walk.steps) + 1).some(p => p.steps || p.link));  // more: a part after the drawn one
     if (step.t !== null) { const look = walk.look; jumpTo(step.t); walk.look = look; leave(); render(); paintWalk(); }  // the view the visitor turned to stays
     followNote(step.text, step.t === null);  // a move is said by the top line's next-move prompt; the status only when nothing moved
   }, err => {
@@ -3301,7 +3302,7 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
   }
   // Value: protects=跟著我 moves the walker to a good fix on the walk and marks that step row, a manual 下一段 turns it off, and leaving the walk screen stops the watch so a late reading moves nothing; fails_when=the watch callback stops checking follow.on or the layout, setLayout stops calling stopFollow, manualMove is dropped from 下一段, or paintNow stops marking the row; why_new=the 定位我 checks use getCurrentPosition on the home screen, this is watchPosition on the walk screen; seam=none; no_claim=a real fix, accuracy on site, the pill's position over the canvas
   if (fixAt && linked) {
-    const watched = [], cleared = []; let moved = false, row = false, manual = false, stopped = false, late = false;
+    const watched = [], cleared = []; let moved = false, row = false, manual = false, stopped = false, late = false, endKept = false;
     geo.watchPosition = (ok, err) => { watched.push(ok); return watched.length; }; geo.clearWatch = id => cleared.push(id);
     Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: linked }); plan(); setLayout('walk');
     try {
@@ -3310,10 +3311,12 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
       if (k > 0) { watched.at(-1)?.(readingAt(walk.pts[k].node.id)); moved = $('follow').getAttribute('aria-pressed') === 'true' && Math.abs(walk.t - walk.pts[k].d) < 0.5 && !ui.panel; }
       const now = $('result').querySelector('li.now'); row = k <= 0 || (!!now && now.getAttribute('aria-current') === 'step' && +now.dataset.t <= walk.t + 0.01);
       $('next').click(); manual = !follow.on && $('followNote').textContent === '已改成手動';
+      jumpTo(walk.total - 0.3); walk.target = walk.total; walk.playing = true; $('follow').click(); tick(lastTick + 100);  // the frame queued before 跟著我 was pressed
+      endKept = !ui.panel && walk.t < walk.total - 0.05;
       $('follow').click(); const t0 = walk.t; toPlan(); stopped = !follow.on && cleared.length === 2 && $('follow').hidden;
       watched.at(-1)?.(readingAt(walk.pts.at(-2)?.node.id)); late = walk.t === 0 && ui.layout === 'plan' && t0 >= 0;
     } finally { delete geo.watchPosition; delete geo.clearWatch; walk.playing = false; }
-    check((moved || walk.pts.length < 3) && row && manual && stopped && late, `跟著我: a fix moves the walker and marks its step, 下一段 turns it off, leaving the walk stops the watch (moved ${moved}, row ${row}, manual ${manual}, stopped ${stopped}, late ${late})`);
+    check((moved || walk.pts.length < 3) && row && manual && stopped && late && endKept, `跟著我: a fix moves the walker and marks its step, 下一段 turns it off, pressing it mid-animation never reaches 到了, leaving the walk stops the watch (moved ${moved}, row ${row}, manual ${manual}, end ${endKept}, stopped ${stopped}, late ${late})`);
     toPlan(); Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); $('planUi').scrollTop = 0; followNote('', false);
   }
   // Value: protects=in free walking 定位我 asks for no reading mid-walk, and a reading that lands after the walker set off only draws the dot; fails_when=findMe drops either walking guard (the walker jumps off its route); why_new=the 定位我 check above covers the home screen only; seam=none; no_claim=a drag forward or a held walker, which share the guards
