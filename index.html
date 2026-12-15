@@ -64,6 +64,9 @@
   body.full #view { touch-action: none; }  /* the full-screen view takes every gesture: pan, pinch and the drag forward */
   #floors, #mapTools { position: absolute; top: 60px; display: flex; flex-direction: column; gap: 6px; }
   #floors { left: 8px; } #mapTools { right: 8px; align-items: flex-end; }
+  #nearShops { position: fixed; z-index: 3; left: 50%; transform: translateX(-50%); min-height: 48px; padding: 8px 24px; font-size: 17px; box-shadow: 0 3px 10px rgba(51,64,44,.3); white-space: nowrap; }  /* bottom: set over the home panel's top edge (paintTools) */
+  .homeRow { display: flex; gap: 6px; align-items: center; margin: 12px 0 0; font-size: 14px; }
+  .homeRow button { flex: 1; font-size: 14px; }
   #follow { position: absolute; right: 8px; top: 60px; width: 56px; height: 56px; padding: 0; border-radius: 50%; font-size: 12px; line-height: 1.2; box-shadow: 0 3px 10px rgba(51,64,44,.22); }
   #follow b { display: block; font-size: 18px; }
   #followNote { position: absolute; right: 8px; top: 122px; max-width: 60%; margin: 0; background: var(--card); padding: 4px 10px; border-radius: 16px; font-size: 13px; font-weight: 600; pointer-events: none; box-shadow: 0 3px 10px rgba(51,64,44,.22); }
@@ -132,6 +135,7 @@
   <button type="button" id="viewMode">俯視</button>
   <button type="button" id="follow" aria-pressed="false" hidden><b aria-hidden="true">◎</b>跟著我</button>
   <p id="followNote" hidden></p>
+  <button type="button" id="nearShops" class="main" hidden>看附近店家</button>
   <div id="floors" role="group" aria-label="地圖顯示的樓層" hidden></div>
   <div id="mapTools" hidden>
     <button type="button" id="zoomIn" aria-label="放大地圖">＋</button>
@@ -164,6 +168,7 @@
   <button type="button" id="start" class="main" disabled>開始走</button>
   <button type="button" id="roam" disabled>自由逛（從出發地開始）</button>
   <p id="planCredit" class="note"></p>
+  <p class="homeRow" role="group" aria-label="首頁版本">首頁：<button type="button" data-home="map">地圖版</button><button type="button" data-home="first">第一人稱版</button></p>
 </section>
 
 <section id="walkUi" hidden>
@@ -205,6 +210,7 @@
     <button type="button" id="roamQuit">回到找路畫面</button>
     <p id="roamCredit" class="note"></p>
   </div>
+  <p class="homeRow" role="group" aria-label="首頁版本">首頁：<button type="button" data-home="map">地圖版</button><button type="button" data-home="first">第一人稱版</button></p>
 </section>
 
 <div id="result"></div>
@@ -888,6 +894,12 @@ function savePlace(store, { lat, lon, name }) {
 }
 const renamePlace = (store, at, name) => writePlaces(store, readPlaces(store).map(p => samePoint(p, at) ? { ...p, name } : p));
 const dropPlace = (store, at) => writePlaces(store, readPlaces(store).filter(p => !samePoint(p, at)));
+// Which home the phone opens on while the owner tries both (docs/designs/home-versions.md): 'map' (the map home) or 'first' (free walking in first person).
+// Anything else, a blocked store or a failed read is 'map', today's home.
+const HOME_KEY = 'umeda.home.v1';
+const homeOf = store => { try { return store?.getItem(HOME_KEY) === 'first' ? 'first' : 'map'; } catch { return 'map'; } };
+let homePick = homeOf(STORE);  // this visit's choice: a blocked store still switches for the visit
+const setHome = (store, v) => { try { store.setItem(HOME_KEY, v); return true; } catch { return false; } };  // false: private mode, full or no storage; the choice then lasts this visit only
 // What a fix does. at: the fix in draw units; acc: its accuracy in metres; nodes: [{ id, x, y }] of the shown floor (a fix has no floor).
 function placeFromFix(at, acc, nodes, box) {
   if (at.x < box.x0 || at.x > box.x1 || at.y < box.y0 || at.y > box.y1) return { type: 'outside' };
@@ -1236,6 +1248,10 @@ function selfCheck() {
     const moved = readPlaces(mem); dropPlace(mem, moved[0]);
     const store = kept.length === 20 && kept[0].name === 'p20' && kept.at(-1).name === 'p1' && moved.length === 20 && moved[0].name === 'new' && readPlaces(mem).length === 19
       && readPlaces(full).length === 0 && savePlace(full, { lat: 34.7, lon: 135.5, name: 'x' }) === false;
+    const m2 = { v: {}, getItem(k) { return this.v[k] ?? null; }, setItem(k, x) { this.v[k] = x; } };
+    // Value: protects=the opening home falls back to the map home when nothing usable is stored; fails_when=homeOf trusts junk, a blocked store or a throwing read, or setHome throws on a full store
+    const home = homeOf(m2) === 'map' && setHome(m2, 'first') && homeOf(m2) === 'first' && (m2.v[HOME_KEY] = 'x', homeOf(m2)) === 'map' && homeOf(null) === 'map' && homeOf(full) === 'map' && setHome(full, 'first') === false && setHome(null, 'first') === false;
+    check(home, 'the home choice reads as the map home unless first person is stored');
     check(!badRead.length && none && exits && store, `a pasted place is read and kept (misread ${badRead.join(' | ') || 'none'}; short link and plain text ${none}; nearest exit ${exits}; store ${store})`);
   }
   check(matchRows(list, null, 'abc').rows[0]?.label === 'ABC Mart', 'a lower-case query matches an upper-case name');
@@ -1672,6 +1688,8 @@ function drawScene(ctx, W, H, cam, top) {
 function paintTools() {
   const on = mapOn() && !!world.data;
   $('floors').hidden = $('mapTools').hidden = !on;
+  const near = $('nearShops'); near.hidden = !(on && ui.layout === 'plan' && homePick === 'map' && ui.from && !ui.card);  // version A's way into first person (docs/designs/home-versions.md)
+  if (!near.hidden) near.style.bottom = `${$('planUi').offsetHeight + 28}px`;  // over the home panel's top edge (which moves with its content), clear of the map's © OpenStreetMap line
   $('viewMode').hidden = ui.layout === 'plan' && walk.pts.length < 2 && ui.view === 'top';  // first person needs a route to stand on; shown in first person so the way back is there
   $('viewMode').textContent = ui.view === 'top' ? '第一人稱' : ui.layout === 'walk' ? '俯視' : '地圖';  // the home screen and free walking open the flat map
   for (const b of $('floors').children) b.setAttribute('aria-pressed', String(+b.dataset.floor === map.floor));
@@ -2121,7 +2139,7 @@ function jumpTo(t) {
 
 let lastTick = 0;
 function tick(now) {
-  const ms = now - lastTick; lastTick = now;
+  const ms = Math.max(0, now - lastTick); lastTick = Math.max(lastTick, now);  // a frame stamped before the last one (a check ticks ahead of the clock) never walks backwards
   if (showFps && ms > 0) frames.push(ms);
   walk.t = Math.min(walk.target, walk.t + walk.speed * Math.min(ms / 1000, 0.1));
   markPassed();
@@ -2259,7 +2277,8 @@ function closeCard(back) {
 }
 function paintCard() {
   const box = $('card'), s = ui.card;
-  box.hidden = !s; box.replaceChildren(); if (!s) return;
+  box.hidden = !s; box.replaceChildren(); paintTools();  // 看附近店家 hides while a card is open
+  if (!s) return;
   const place = shopPlace(s), kind = kindZh(s), zone = shopZone(s);
   const x = el('button', { type: 'button', className: 'x', textContent: '✕', ariaLabel: '關閉店家卡' }); x.addEventListener('click', () => { closeCard(true); render(); });
   const open = badgeAt(s), kw = kwOf(s);
@@ -2390,6 +2409,12 @@ function roamStart(id) {  // id: a corridor node, or a zone
   faceWay();
   setLayout('roam');
 }
+// 看附近店家, and the first-person home: free walking at the start, in first person where a corridor gives it somewhere to stand.
+function goNear() {
+  roamStart(ui.from.at?.node ?? ui.from.node);
+  if (roam.at) { ui.view = 'first'; render(); } else { roam.note = '這裡沒有通道資料，先在地圖上看附近的店。'; paintRoam(); }  // after roamStart, which clears the note
+}
+function paintHome() { for (const b of document.querySelectorAll('.homeRow button')) b.setAttribute('aria-pressed', String(b.dataset.home === homePick)); }
 function roamGo(x) {
   if (roam.scrub) return;  // a finger is dragging the walker forward: the buttons and keys wait
   Object.assign(roam, { ang: x.ang, note: '', put: null }); closeCard();
@@ -2810,6 +2835,16 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
   $('start').addEventListener('click', () => { setLayout('walk'); if (!calm()) walkTo(walk.total); });
   $('change').addEventListener('click', () => toPlan(true));
   $('roam').addEventListener('click', () => roamStart(ui.from.at?.node ?? ui.from.node));
+  $('nearShops').addEventListener('click', goNear);
+  for (const b of document.querySelectorAll('.homeRow button')) b.addEventListener('click', () => {
+    if (b.dataset.home === homePick) return;
+    homePick = b.dataset.home; setHome(STORE, homePick); paintHome();
+    if (homePick === 'map' && ui.layout === 'roam') plan();  // show the map home now, as 回到找路畫面 does
+    else if (homePick === 'first' && ui.layout === 'plan' && ui.from) goNear();
+    else if (homePick === 'first' && ui.layout === 'roam' && roam.at) ui.view = 'first';
+    render();
+  });
+  paintHome();
   $('roamHere').addEventListener('click', () => { if (walk.pts.length > 1) roamStart(walk.pts[pose(walk.t).i].node.id); });
   $('roamStop').addEventListener('click', roamHold);
   $('roamL').addEventListener('click', () => lookBy(-Math.PI / 6));
@@ -2971,6 +3006,16 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
     check(world.zones.zones.some(q => q.id === z) && p.x === n.x && p.y === n.y && ui.from.at.node === up && homeOnly && roamed && mapped && back && lbl === '地圖上的綠點', `a start put on the 1F/2F node ${up} keeps its dot there, routes from its zone, leaves free walking alone, 自由逛 starts on the node, on the map, and 從這裡找路 from there keeps the dot on it (home only ${homeOnly}, roam at ${roam.at}, map ${mapped}, back ${back})`);
   }
   Object.assign(roam, { at: null, zone: null }); ui.from = keepFrom; ui.fromText = $('fromQ').value = ui.from.label;
+  {  // Value: protects=version A's 看附近店家 shows over the map home, above its panel, and opens free walking in first person at the start; the switch row marks the version; fails_when=paintTools hides or misplaces it (over the panel or the 你在這裡 dot), goNear leaves the top view on a corridor node, or paintHome marks the wrong button
+    const was = homePick; homePick = 'map'; paintHome(); plan(); ui.view = 'top'; render();
+    const b = $('nearShops'), shown = !b.hidden, above = b.getBoundingClientRect().bottom <= $('planUi').getBoundingClientRect().top, marked = $('planUi').querySelector('.homeRow [aria-pressed="true"]')?.dataset.home === 'map';
+    const [W, H] = viewSize(), v = $('view').getBoundingClientRect(), me = toScreen(map, W, H, placePoint(ui.from)), r = b.getBoundingClientRect();
+    const clear = !map.follow || v.top + me.y + 14 <= r.top || v.top + me.y - 14 >= r.bottom || v.left + me.x + 14 <= r.left || v.left + me.x - 14 >= r.right;  // the 你在這裡 dot of a map centred on the start stays uncovered
+    b.click(); const opened = ui.layout === 'roam' && (roam.at ? ui.view === 'first' : ui.view === 'top' && roam.note !== ''), gone = b.hidden;
+    plan(); ui.card = world.data.shops[0]; paintCard(); const carded = b.hidden; ui.card = null; paintCard(); const back = !b.hidden;
+    homePick = was; paintHome(); Object.assign(roam, { at: null, zone: null, note: '' });
+    check(shown && above && clear && marked && opened && gone && carded && back && ui.layout === 'plan', `看附近店家 shows above the home panel and opens first person at the start (shown ${shown}, above ${above}, off the dot ${clear}, marked ${marked}, opened ${opened}, hidden in free walking ${gone}, hidden under a card ${carded}, back after it ${back})`);
+  }
   // Regression: ISSUE-002 — a start in a mall zone with no building outline (ホワイティうめだ B1) had no map point, so the home map showed nothing for it
   // Found by /qa on 2026-12-08. Report: .gstack/qa-reports/run-20261208T053951Z/
   // Value: protects=every start zone that free walking can enter gets a dot on the home map; fails_when=placePoint loses its anchor fallback; seam=none
@@ -3333,6 +3378,12 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
       $('follow').click(); const t0 = walk.t; toPlan(); stopped = !follow.on && cleared.length === 2 && $('follow').hidden;
       watched.at(-1)?.(readingAt(walk.pts.at(-2)?.node.id)); late = walk.t === 0 && ui.layout === 'plan' && t0 >= 0;
     } finally { delete geo.watchPosition; delete geo.clearWatch; walk.playing = false; }
+    {  // Regression: PR #36 CI — the tick above runs ahead of the clock, and the next real frame (earlier stamp) gave a negative step: the walker went to t = -16 and the first-person home threw in pose()
+      // Value: protects=a frame stamped before the last tick leaves the walker where it is; fails_when=tick takes now - lastTick without a floor at 0
+      const w = { t: walk.t, target: walk.target, speed: walk.speed }; Object.assign(walk, { t: 0, target: 0 }); const ahead = lastTick; tick(ahead - 2000);
+      const kept = walk.t === 0 && lastTick === ahead; Object.assign(walk, w);
+      check(kept, `a frame stamped before the last tick does not move the walker back (t ${walk.t}, kept ${kept})`);
+    }
     check((moved || walk.pts.length < 3) && row && manual && stopped && late && endKept, `跟著我: a fix moves the walker and marks its step, 下一段 turns it off, pressing it mid-animation never reaches 到了, leaving the walk stops the watch (moved ${moved}, row ${row}, manual ${manual}, end ${endKept}, stopped ${stopped}, late ${late})`);
     toPlan(); Object.assign(ui, { from: keepFrom, to: null }); Object.assign(map, mapAt); $('planUi').scrollTop = 0; followNote('', false);
   }
@@ -3507,9 +3558,11 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
   check(screenFree(ui, walk, gpsPress, false) && !screenFree(ui, walk, gpsPress, true) && !screenFree({ ...ui, layout: 'roam' }, walk, gpsPress, false) && !screenFree({ ...ui, layout: 'walk' }, walk, gpsPress, false) && !screenFree({ ...ui, from: null }, walk, gpsPress, false) && !screenFree(ui, { playing: true }, gpsPress, false) && !screenFree(ui, walk, gpsPress + 1, false),
     'the deferred screen checks run only while the player has done nothing since load, on the home screen with a start');
   const runScreenChecks = () => {
-    if (!screenFree(ui, walk, gpsPress, playerActed)) console.warn('the screen checks were skipped this load: the player acted before they ran');
+    const free = screenFree(ui, walk, gpsPress, playerActed);  // read before the checks: their own focus moves count as acting
+    if (!free) console.warn('the screen checks were skipped this load: the player acted before they ran');
     else try { screenChecks(); } catch (err) { checkFailed = true; console.error(err); }
     screenChecksRan = true; credit();  // credit() again: a failure here still shows 自我檢查沒過
+    if (homePick === 'first' && free && ui.layout === 'plan' && ui.from) goNear();  // the first-person home opens after the checks hand the screen back, and never pulls away a player who already acted
   };
   (window.requestIdleCallback ?? (f => setTimeout(f, 1)))(runScreenChecks, { timeout: 1500 });
 }
