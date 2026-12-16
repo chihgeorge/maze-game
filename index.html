@@ -1514,13 +1514,13 @@ function render() {
     const below = ui.from?.type === 'exit' || ui.from?.type === 'landmark' ? world.N[ui.from.node] : null;  // a station exit's dot is on the street, but its routes start underground: show that floor
     const cam = at ? { ...at, h: below?.h ?? at.floor * FLOOR_H, ang: 0, i: 0, dot: true } : ui.layout === 'plan' ? null : still ?? (walk.pts.length > 1 ? pose(walk.t) : null);  // a start with no map point gets no 你在這裡, not the walk's pose at the far end of a zone link
     drawMap(ctx, W, viewSize()[1], cam, H);
-    return paintHud(cam ?? (ui.layout !== 'plan' ? { h: zoneFloor(roam.zone) * FLOOR_H } : ui.from ? { h: (ui.from.floor ?? 0) * FLOOR_H } : null));  // no start: no floor badge
+    return paintHud(cam ?? (ui.layout !== 'plan' ? hAt(zoneFloor(roam.zone)) : ui.from ? hAt(ui.from.floor === undefined ? 0 : ui.from.floor) : null));  // no start: no floor badge
   }
   if (!still && walk.pts.length < 2) {
     ctx.fillStyle = '#f8f6ef'; ctx.fillRect(0, 0, W, H);
     if (!roaming) return paintHud(null);
     label(ctx, world.zoneName[roam.zone], W / 2, H * 0.36, 20); label(ctx, '這一區的通道還沒有收錄', W / 2, H * 0.36 + 28, 14, '#5f6857');
-    return paintHud({ h: zoneFloor(roam.zone) * FLOOR_H });
+    return paintHud(hAt(zoneFloor(roam.zone)));
   }
   const cam = still ?? pose(walk.t);
   drawScene(ctx, W, H, cam, ui.view === 'top');
@@ -1864,10 +1864,12 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
   ctx.font = `11px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = '#5f6857'; ctx.fillText(`© OpenStreetMap${map.heading === null || home ? '' : '・指南針的方向僅供參考'}`, 8, H - 8);
 }
 
+// A floor with no level number (Shinsaibashi: WEST TOWN, 北改札外) gives h: null, and the badge says 樓層未確認, not 地面.
+const hAt = f => ({ h: f === null ? null : f * FLOOR_H });
 function paintHud(cam) {
-  const floor = $('hudFloor'), here = cam ? Math.round(cam.h / FLOOR_H) : null;
-  floor.hidden = here === null;
-  if (here !== null) { floor.className = `floor f${here}`; floor.textContent = floorName(here); }
+  const floor = $('hudFloor'), here = !cam ? undefined : cam.h === null ? null : Math.round(cam.h / FLOOR_H);
+  floor.hidden = here === undefined;
+  if (here !== undefined) { floor.className = `floor f${here}`; floor.textContent = floorName(here); }
   let arrow = '', text;
   if (!world.data) text = '載入地圖中…';
   else if (ui.layout === 'roam') text = walk.playing ? '走路中…' : roam.held ? '停在通道中間' : roamWhere(true);
@@ -3073,9 +3075,10 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
       ...towns.map(z => [z.shops[0].name.ja, q => q.type === 'shop' && q.node === z.id && q.name === z.shops[0].name.ja])].filter(([t, want]) => !finds(t, want)).map(([t]) => t);
     const rows = towns.map(z => world.places.find(q => q.type === 'shop' && q.node === z.id)), umeda = world.places.find(q => !inShinsaibashi(q));
     const box = el('div'); paintRows(box, sbPlaces, null, 'クリスタ長堀', () => {});  // a Crysta row's long grey name goes under the place name, so the floor badge stays on a 375 px phone (QA)
-    check(!found.length && towns.length === 4 && box.querySelector('.cat')?.classList.contains('wide') && rows.every(q => q?.note.startsWith(`在 ${world.zoneName[q.node]} 內`))
+    paintHud(hAt(null)); const hud = $('hudFloor').textContent; paintHud(hAt(0)); const hud0 = $('hudFloor').textContent;  // the bar's floor badge for a start with no level number (Shinsaibashi review)
+    check(!found.length && towns.length === 4 && box.querySelector('.cat')?.classList.contains('wide') && hud === '樓層未確認' && hud0 === '地面' && rows.every(q => q?.note.startsWith(`在 ${world.zoneName[q.node]} 內`))
       && noRouteText(umeda, rows[0]).startsWith('起點在梅田') && noRouteText(rows[0], umeda).startsWith('起點在心齋橋') && noRouteText(umeda, umeda) === '沒有符合條件的路線。',
-      `Shinsaibashi: search finds its zones and shops, a shop row names its zone, a Crysta row puts its grey name on a second line, and a start in the other area gets the metro note (not found: ${found.join(' / ') || 'none'})`);
+      `Shinsaibashi: search finds its zones and shops, a shop row names its zone, a Crysta row puts its grey name on a second line, the bar says 樓層未確認 for a floor with no level number, and a start in the other area gets the metro note (not found: ${found.join(' / ') || 'none'})`);
   }
   // Value: protects=a route from a zone start (ホワイティうめだ B1, QA C8) begins at the start's own dot, and a route of zone links only still runs from the start to the destination; fails_when=routeRuns drops the start when it lies away from the first corridor, or gives no runs for a links-only route (nothing drawn, fitRoute fits nothing); why_new=the zone-link check starts on a corridor node, where the start is never added; seam=none; no_claim=the dashed look of the lead-in
   const zs = bare[0], home = world.starts.find(p => p.name === START_NAME);
