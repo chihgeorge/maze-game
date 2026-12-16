@@ -297,3 +297,12 @@ All P1. Research stops on 2026-12-10.
 - A zone toilet has no point, so the route ends at the zone; the guide's words (e.g. 「サニーテラス H-28号階段横」) are in its name.
 - JR 大阪駅 うめきた西口 (1F) and うめきた地下口 (B1) accessible toilets: the city map lists them, but the 大阪駅 zones are the main station, about 300 m away; they wait for an うめきた zone.
 - 西梅田駅 north toilet (near exit 3): Osaka Metro's map draws it in the same colour as the free concourse but has no legend, so the data does not claim it is outside the gates.
+
+## Left open by the Shinsaibashi zones (2026-12-16, docs/designs/shinsaibashi.md)
+
+- 現在地 in Shinsaibashi answers 「你不在梅田的地圖範圍內。」: the map covers Umeda only. Accepted for the 2026-12-19 trip.
+- Shinsaibashi zones have no map dot or line; the step list carries the route. OSM has positions for the subway exits and for クリスタ長堀, 大丸 and PARCO that could become `zone_points`-like map points.
+- 6 shops that the research listed (DoCLASSE, PUAL CE CIN, ＱＢハウス, WithGreen, スキヤキフジオ, ドトールコーヒーショップ) have no page on the クリスタ長堀 shop list of 2026-12-16, so they are left out.
+- 心斎橋PARCO: the official site was down all of 2026-12-16 (HTTP 503/504); its own access text, the floor that meets the station and its shops are missing. Its two connectors rest on 大丸 and OSAKA-INFO pages.
+- No source found for: 大丸心斎橋店 南館 underground, 北改札 to 南改札 outside the gates, level numbers of the station floors (labels like 北改札外 stand in for them).
+- 心斎橋 exit 6 escalator is out of service 2027-01-08 to 2027-03-19 (planned); 四ツ橋 exit 6 closes from 2027-01-13. Recorded in `unplaced`; revisit after the trip.
