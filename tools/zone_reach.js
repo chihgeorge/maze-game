@@ -25,8 +25,10 @@ function count(sourcedOnly, ban) {
     zones.connectors.push(...made.connectors);
     for (const [z, ids] of Object.entries(made.nodes)) anchors.zone_nodes[z] = [...new Set([...(anchors.zone_nodes[z] ?? []), ...ids])];
   }
-  const routed = zones.zones.map(z => z.id).filter(z => z !== 'ground' && findRoute([...corridors, ...zoneEdges(zones, anchors, start, z)], start, z, ban));
-  const shops = z => made.shops[z]?.length ?? 0, all = zones.zones.filter(z => z.id !== 'ground');
+  // Shinsaibashi zones (sb-) are reached from their own stations, never from this Umeda start, so they are not counted.
+  const counted = z => z !== 'ground' && !z.startsWith('sb-');
+  const routed = zones.zones.map(z => z.id).filter(z => counted(z) && findRoute([...corridors, ...zoneEdges(zones, anchors, start, z)], start, z, ban));
+  const shops = z => made.shops[z]?.length ?? 0, all = zones.zones.filter(z => counted(z.id));
   return { zones: routed.length, of_zones: all.length, shops: routed.reduce((n, z) => n + shops(z), 0), of_shops: all.reduce((n, z) => n + shops(z.id), 0), routed, shopsOn: shops };
 }
 // self-check: the data files the page reads, the files the service worker saves and the files deploy.sh copies are the same list

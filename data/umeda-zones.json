@@ -1,5 +1,5 @@
 {
- "attribution": "大阪市 梅田地区バリアフリーマップ、CC BY 4.0、加工あり",
+ "attribution": "大阪市 梅田地区バリアフリーマップ、CC BY 4.0、加工あり；心斎橋：クリスタ長堀、Osaka Metro、大丸心斎橋店、OSAKA-INFO 的官方頁面（只記事實）",
  "shops_attribution": "商場店家取自各商場官方的店舖指南，只記店名、類別和分區，每間店附來源網頁",
  "note": "Facts only: which zones connect and by what. No OSM node ids here (see docs/designs/umeda-connectivity-graph.md). verified 'desk' = two independent sources state it; 'none' = one source; 'guess' = no source states this connector; it is inferred and waits for a player to confirm or deny it on site. step_free 'yes' on a lift = a written source says it is step-free, or the official floor maps of both floors draw a lift of the same name; the second case is one source, so it stays verified 'none' until a player rides it. shops on a zone: a mall's own shop guide, one entry per shop page (source = that page, source_date = the day it was read). Only the name, the guide's category word (category) and the guide's section of the mall (area) are kept; kind is our match of the category to a kind of the page. The shop has no point: it is in the zone, on the zone's floor. An entry may repeat a shop that OpenStreetMap also holds with a point (data/umeda-underground.json); the data keeps both, and the page shows only the OSM row when OSM has one of the same name on the same floor of the zone (one OSM shop for one entry). Toilets on a zone (kind toilets, 2026-12-15): from the facility's official floor map or Osaka City's バリアフリートイレマップ (umeda03, 2026-06, CC BY 4.0); source is that page with #toilet-N so each entry has its own key; area says, in Chinese, whether a station toilet is inside the fare gates and whether it has an accessible room; accessible = the source marks an accessible (多機能/多目的) room.",
  "sources": {
@@ -55,7 +55,25 @@
   "avwatch-yodobashi-2017": "AV Watch 記事 (2017-06-14, av.watch.impress.co.jp/docs/news/1065155.html)。事業者発表の報道。2026-12-07 閲覧。事実のみ記録",
   "osaka-city-bf-umeda05-3": "大阪市 梅田地区バリアフリーマップ 地下ルート及び歩道橋の詳細情報③ (city.osaka.lg.jp、2026年7月更新、CC BY 4.0)。2026-12-07 閲覧。デッキの描かれ方とエレベーターの番号のみ記録",
   "osakametro-m16-map": "Osaka Metro 御堂筋線梅田駅 駅構内図 PDF (subway.osakametro.co.jp/station_guide/station/、M16 梅田 構内図 1)。2026-12-07 閲覧。北改札コンコースの出口番号と行き先の表示のみ記録",
-  "osaka-city-bf-text-2025": "大阪市 梅田地区バリアフリーマップ テキスト版 (city.osaka.lg.jp、2025-09-03 調査)。2026-12-07 閲覧。経路の手段のみ自分の言葉で記録"
+  "osaka-city-bf-text-2025": "大阪市 梅田地区バリアフリーマップ テキスト版 (city.osaka.lg.jp、2025-09-03 調査)。2026-12-07 閲覧。経路の手段のみ自分の言葉で記録",
+  "sb-crysta-shop": "クリスタ長堀 ショップ一覧（タウンで探す）, https://www.crystaweb.jp/shop/?key=town&subkey=all, seen 2026-12-16",
+  "sb-crysta-flguide": "クリスタ長堀 フロアガイド（館内マップ画像のラベル: タウン名・出口番号・駅名・設備アイコン）, https://www.crystaweb.jp/flguide/ (image /assets/img/flguide/floorguide-pc.png), seen 2026-12-16",
+  "sb-crysta-access": "クリスタ長堀 営業時間・アクセス, https://www.crystaweb.jp/access/, seen 2026-12-16 (same text also on https://www.crystaweb.jp/faq/)",
+  "sb-crysta-about": "クリスタ長堀 施設のご案内, https://www.crystaweb.jp/about/, seen 2026-12-16",
+  "sb-metro-m19": "Osaka Metro 心斎橋（M19 御堂筋線）駅TOP・バリアフリー出入口ルート, https://subway.osakametro.co.jp/station_guide/M/M19/, seen 2026-12-16",
+  "sb-metro-n15": "Osaka Metro 心斎橋（N15 長堀鶴見緑地線）駅TOP・バリアフリー出入口ルート, https://subway.osakametro.co.jp/station_guide/N/N15/, seen 2026-12-16",
+  "sb-metro-y14": "Osaka Metro 四ツ橋（Y14）駅TOP, https://subway.osakametro.co.jp/station_guide/Y/Y14/, seen 2026-12-16",
+  "sb-metro-n16": "Osaka Metro 長堀橋（N16）駅TOP・バリアフリー出入口ルート, https://subway.osakametro.co.jp/station_guide/N/N16/, seen 2026-12-16",
+  "sb-metro-m19-exits": "Osaka Metro 心斎橋 出入口・周辺地図, https://subway.osakametro.co.jp/station_guide/M/M19/map.php, seen 2026-12-16",
+  "sb-metro-y14-exits": "Osaka Metro 四ツ橋 出入口・周辺地図, https://subway.osakametro.co.jp/station_guide/Y/Y14/map.php, seen 2026-12-16",
+  "sb-metro-n16-exits": "Osaka Metro 長堀橋 出入口・周辺地図 (N16; K16 page identical for Crysta exits), https://subway.osakametro.co.jp/station_guide/N/N16/map.php, seen 2026-12-16",
+  "sb-metro-m19-pdf": "Osaka Metro 駅構内図 心斎橋 M19/Y14/N15 (PDF, labels only), https://subway.osakametro.co.jp/station_guide/station/M19_%E5%BF%83%E6%96%8E%E6%A9%8B_%E6%A7%8B%E5%86%85%E5%9B%B3.pdf, seen 2026-12-16",
+  "sb-metro-n16-pdf": "Osaka Metro 駅構内図 長堀橋 K16/N16 (PDF, labels and barrier-free route text), https://subway.osakametro.co.jp/station_guide/station/N16_%E9%95%B7%E5%A0%80%E6%A9%8B_%E6%A7%8B%E5%86%85%E5%9B%B3.pdf, seen 2026-12-16",
+  "sb-daimaru-access": "大丸心斎橋店 交通・アクセス, https://www.daimaru.co.jp/shinsaibashi/access.html, seen 2026-12-16",
+  "sb-daimaru-b1f": "大丸心斎橋店 フロアガイド 本館B1F（サービス欄）, https://www.daimaru.co.jp/shinsaibashi/floor/b1f.html, seen 2026-12-16",
+  "sb-daimaru-floor": "大丸心斎橋店 フロアガイド（本館・南館・心斎橋パルコのフロア構成）, https://www.daimaru.co.jp/shinsaibashi/floor/, seen 2026-12-16",
+  "sb-osakainfo-parco": "OSAKA-INFO（公益財団法人大阪観光局）ユニバーサルツーリズム 心斎橋PARCO, https://osaka-info.jp/special/universal/tourism/shinsaibashiparco/, seen 2026-12-16 (page notes it may be machine-translated; no page date)",
+  "sb-osm": "OpenStreetMap via Overpass API (railway=subway_entrance nodes with ref, bbox around 長堀通 34.670-34.679N 135.493-135.512E), https://www.openstreetmap.org/, seen 2026-12-16"
  },
  "zones": [
   {
@@ -4068,6 +4086,1261 @@
    "id": "twin-south-9f",
    "facility": "大阪梅田ツインタワーズ・サウス",
    "floor": "9F"
+  },
+  {
+   "id": "sb-crysta-b1-west",
+   "facility": "クリスタ長堀",
+   "floor": "WEST TOWN",
+   "shops": [
+    {
+     "name": {
+      "ja": "あい鍼灸院・接骨院 心斎橋院",
+      "zh-Hant": ""
+     },
+     "kind": "massage",
+     "category": "サービス › ヘルス＆ビューティー",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/ai_shinsaibashi.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "アツギ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション雑貨 › インナーウエア",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/atsugi.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "アトリエはるか",
+      "zh-Hant": ""
+     },
+     "kind": "beauty",
+     "category": "サービス › ヘルス＆ビューティー",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/atelier_haruka.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "アンブラ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション雑貨 › インナーウエア",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/annebra.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "auショップ",
+      "zh-Hant": ""
+     },
+     "kind": "mobile_phone",
+     "category": "サービス › モバイル",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/au.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "コクミン 心斎橋店",
+      "zh-Hant": ""
+     },
+     "kind": "chemist",
+     "category": "ライフスタイル › コスメ・ドラッグストア",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/kokumin_shinsaibashi.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "シンディベンディ",
+      "zh-Hant": ""
+     },
+     "kind": "fashion_accessories",
+     "category": "ファッション雑貨 › アクセサリー・小物",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/cindi_bendi.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "スターバックス ウエスト店",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "グルメ › カフェ",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/starbucks_west.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "スマートクール",
+      "zh-Hant": ""
+     },
+     "kind": "hobby",
+     "category": "ライフスタイル › ホビー",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/smart_cool.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "セブン‐イレブン ウエストタウン店",
+      "zh-Hant": ""
+     },
+     "kind": "convenience",
+     "category": "ライフスタイル › コンビニ",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/seven_eleven_westtown.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "セリア",
+      "zh-Hant": ""
+     },
+     "kind": "interior_decoration",
+     "category": "ライフスタイル › インテリア",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/seria.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ソフトバンク／ワイモバイル",
+      "zh-Hant": ""
+     },
+     "kind": "mobile_phone",
+     "category": "サービス › モバイル",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/softbank.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "タヴェルナ イル・メルカート・アンジェロ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 洋食",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/il_mercato_angelo.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ディープ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション › レディス",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/deep.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "プロムナード カフェ",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "グルメ › カフェ",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/promenade_cafe.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ほけんの窓口",
+      "zh-Hant": ""
+     },
+     "kind": "insurance",
+     "category": "サービス › その他サービス",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/hoken_no_madoguchi.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "街の洋食屋さん ポムズ・ファーム",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 洋食",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/poms_farm.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "楽天モバイル",
+      "zh-Hant": ""
+     },
+     "kind": "mobile_phone",
+     "category": "サービス › モバイル",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/rakuten_mobile.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ラーメン横綱",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 中華・エスニック",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/yokozuna.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ヴィクトワール",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "グルメ › カフェ",
+     "area": "WEST TOWN",
+     "source": "https://www.crystaweb.jp/shop/victoire.html",
+     "source_date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "sb-crysta-b1-fashion",
+   "facility": "クリスタ長堀",
+   "floor": "FASHION TOWN",
+   "shops": [
+    {
+     "name": {
+      "ja": "aiicosme（アイコスメ）",
+      "zh-Hant": ""
+     },
+     "kind": "chemist",
+     "category": "ライフスタイル › コスメ・ドラッグストア",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/aiicosme.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ADDRESS（アドレス）",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション › レディス",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/address.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ARIA CHIARA（アリアキアラ）",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション › レディス",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/ariachiara.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "オクムス",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション › レディス",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/ocms.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "クリア",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション › レディス",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/clear.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "クーラ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション › レディス",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/coola.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "coca",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション › レディス",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/coca.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "サルート by ワコール",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション雑貨 › インナーウエア",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/salute_by_wacoal.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "シノン",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション › レディス",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/chinon_.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ジュディー",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション › レディス",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/jeudi.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "スターバックス",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "グルメ › カフェ",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/starbucks.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "スリーコインズ",
+      "zh-Hant": ""
+     },
+     "kind": "interior_decoration",
+     "category": "ライフスタイル › インテリア",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/3coins.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "スーツセレクト",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション › メンズ・レディス",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/suit_select.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "チュチュアンナ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション雑貨 › インナーウエア",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/tutuanna.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ディーン＆デルーカ カフェ",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "グルメ › カフェ",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/deandeluca.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "デザート ローズ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション › レディス",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/desert_rose.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ドゥドゥ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション › レディス",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/doudou.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ブエナ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション › レディス",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/buena.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ミスタードーナツ",
+      "zh-Hant": ""
+     },
+     "kind": "pastry",
+     "category": "グルメ › スイーツ",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/misterdonut.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "MUJI com",
+      "zh-Hant": ""
+     },
+     "kind": "interior_decoration",
+     "category": "ライフスタイル › インテリア",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/muji_com.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "メガネの田中",
+      "zh-Hant": ""
+     },
+     "kind": "fashion_accessories",
+     "category": "ファッション雑貨 › アクセサリー・小物",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/megane_no_tanaka.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "リンツ ショコラ ブティック",
+      "zh-Hant": ""
+     },
+     "kind": "fine_food",
+     "category": "グルメ › 食品",
+     "area": "FASHION TOWN",
+     "source": "https://www.crystaweb.jp/shop/lindt.html",
+     "source_date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "sb-crysta-b1-varie",
+   "facility": "クリスタ長堀",
+   "floor": "VARIE TOWN",
+   "shops": [
+    {
+     "name": {
+      "ja": "あい鍼灸院・接骨院 長堀橋院",
+      "zh-Hant": ""
+     },
+     "kind": "massage",
+     "category": "サービス › ヘルス＆ビューティー",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/ai.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ヴィクトワール クラペロ店",
+      "zh-Hant": ""
+     },
+     "kind": "fine_food",
+     "category": "グルメ › 食品",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/victoire_kurapero.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ウォッチ・クリニック",
+      "zh-Hant": ""
+     },
+     "kind": "repair",
+     "category": "サービス › リペア",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/watch_clinic.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "英国式リフレクソロジーサロン リフレ",
+      "zh-Hant": ""
+     },
+     "kind": "massage",
+     "category": "サービス › ヘルス＆ビューティー",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/refle.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "オンリー",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ファッション › メンズ・レディス",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/only.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "開運館E＆E",
+      "zh-Hant": ""
+     },
+     "kind": "psychic",
+     "category": "サービス › その他サービス",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/kaiunkan_ee.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "カギショウテン",
+      "zh-Hant": ""
+     },
+     "kind": "repair",
+     "category": "サービス › リペア",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/de_la_soul_kagi.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "カフェ ブレーク",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "グルメ › カフェ",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/cafe_break.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "元祖油堂",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 中華・エスニック",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/gansoaburado.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "クツクリーニング",
+      "zh-Hant": ""
+     },
+     "kind": "repair",
+     "category": "サービス › リペア",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/de_la_soul_cleaning.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "クツショウテン",
+      "zh-Hant": ""
+     },
+     "kind": "repair",
+     "category": "サービス › リペア",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/de_la_soul_kutsu.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "コクミン 長堀橋店",
+      "zh-Hant": ""
+     },
+     "kind": "chemist",
+     "category": "ライフスタイル › コスメ・ドラッグストア",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/kokumin_nagahoribashi.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "コメヒョウ 買取センター",
+      "zh-Hant": ""
+     },
+     "kind": "gold_buyer",
+     "category": "サービス › その他サービス",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/komehyo.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ごちそう焼むすび おにまる",
+      "zh-Hant": ""
+     },
+     "kind": "fast_food",
+     "category": "グルメ › KURAPERO",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/onimaru.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "さち福や",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 和食",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/sachifukuya.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ジュピター",
+      "zh-Hant": ""
+     },
+     "kind": "fine_food",
+     "category": "グルメ › 食品",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/jupiter.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "チキン＆エッグ カッシーワ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 和食",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/cassiwa.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "天ぷら 天寅",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 和食",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/tentora.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ドクターストレッチ",
+      "zh-Hant": ""
+     },
+     "kind": "massage",
+     "category": "サービス › ヘルス＆ビューティー",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/dr_stretch.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ドコモショップ",
+      "zh-Hant": ""
+     },
+     "kind": "mobile_phone",
+     "category": "サービス › モバイル",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/docomo.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ナチュラルガーデン",
+      "zh-Hant": ""
+     },
+     "kind": "beauty",
+     "category": "サービス › ヘルス＆ビューティー",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/natural_garden.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ヌイショウテン",
+      "zh-Hant": ""
+     },
+     "kind": "repair",
+     "category": "サービス › リペア",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/de_la_soul_nui.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "一口いなり むろや",
+      "zh-Hant": ""
+     },
+     "kind": "fine_food",
+     "category": "グルメ › 食品",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/muroya.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ビフテキ 牛ノ福",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 和食",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/ushinofuku.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "フォルムアイ",
+      "zh-Hant": ""
+     },
+     "kind": "repair",
+     "category": "サービス › リペア",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/form_i.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ブックファースト",
+      "zh-Hant": ""
+     },
+     "kind": "hobby",
+     "category": "ライフスタイル › ホビー",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/book1st.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "保険クリニック",
+      "zh-Hant": ""
+     },
+     "kind": "insurance",
+     "category": "サービス › その他サービス",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/hokenclinic.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ホリディ",
+      "zh-Hant": ""
+     },
+     "kind": "fashion_accessories",
+     "category": "ファッション雑貨 › アクセサリー・小物",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/holiday.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ボーンズ",
+      "zh-Hant": ""
+     },
+     "kind": "hobby",
+     "category": "ライフスタイル › ホビー",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/bones.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ミスギヤプラス",
+      "zh-Hant": ""
+     },
+     "kind": "fine_food",
+     "category": "グルメ › 食品",
+     "area": "VARIE TOWN",
+     "source": "https://www.crystaweb.jp/shop/misugiyaplus.html",
+     "source_date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "sb-crysta-b1-gourmet",
+   "facility": "クリスタ長堀",
+   "floor": "GOURMET TOWN",
+   "shops": [
+    {
+     "name": {
+      "ja": "インデアンカレー",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 洋食",
+     "area": "GOURMET TOWN",
+     "source": "https://www.crystaweb.jp/shop/indian_curry.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "鎌倉パスタ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 洋食",
+     "area": "GOURMET TOWN",
+     "source": "https://www.crystaweb.jp/shop/kamakura_pasta.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "旬鮮味 ほっとけや",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 和食",
+     "area": "GOURMET TOWN",
+     "source": "https://www.crystaweb.jp/shop/hottokeya.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "靖一郎豆乳",
+      "zh-Hant": ""
+     },
+     "kind": "fine_food",
+     "category": "グルメ › 食品",
+     "area": "GOURMET TOWN",
+     "source": "https://www.crystaweb.jp/shop/sei16102.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "セブン‐イレブン クリスタ長堀店",
+      "zh-Hant": ""
+     },
+     "kind": "convenience",
+     "category": "ライフスタイル › コンビニ",
+     "area": "GOURMET TOWN",
+     "source": "https://www.crystaweb.jp/shop/seven_eleven_crysta.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "チケット キャビン",
+      "zh-Hant": ""
+     },
+     "kind": "ticket",
+     "category": "サービス › その他サービス",
+     "area": "GOURMET TOWN",
+     "source": "https://www.crystaweb.jp/shop/ticket_cabin.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "中華そば カドヤ食堂",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 中華・エスニック",
+     "area": "GOURMET TOWN",
+     "source": "https://www.crystaweb.jp/shop/kadoyashokudo.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "中国酒家 朝陽閣",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 中華・エスニック",
+     "area": "GOURMET TOWN",
+     "source": "https://www.crystaweb.jp/shop/choyokaku.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "鶴橋 風月",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 和食",
+     "area": "GOURMET TOWN",
+     "source": "https://www.crystaweb.jp/shop/tsuruhashi_fugetsu.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "とんかつ和幸",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 和食",
+     "area": "GOURMET TOWN",
+     "source": "https://www.crystaweb.jp/shop/tonkatsu_wako.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "鳴門鯛焼本舗",
+      "zh-Hant": ""
+     },
+     "kind": "fine_food",
+     "category": "グルメ › 食品",
+     "area": "GOURMET TOWN",
+     "source": "https://www.crystaweb.jp/shop/naruto_taiyaki_honpo.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "八丁味處 串の坊",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 和食",
+     "area": "GOURMET TOWN",
+     "source": "https://www.crystaweb.jp/shop/kushinobou.html",
+     "source_date": "2026-12-16"
+    },
+    {
+     "name": {
+      "ja": "ラケル",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "グルメ › 洋食",
+     "area": "GOURMET TOWN",
+     "source": "https://www.crystaweb.jp/shop/rakeru.html",
+     "source_date": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "sb-shinsaibashi-north-gate-out",
+   "facility": "心斎橋駅",
+   "floor": "北改札外",
+   "root": true
+  },
+  {
+   "id": "sb-shinsaibashi-north-gate-in",
+   "facility": "心斎橋駅",
+   "floor": "北改札内"
+  },
+  {
+   "id": "sb-shinsaibashi-midosuji-platform",
+   "facility": "心斎橋駅",
+   "floor": "御堂筋線ホーム"
+  },
+  {
+   "id": "sb-shinsaibashi-nagahori-platform",
+   "facility": "心斎橋駅",
+   "floor": "長堀鶴見緑地線ホーム"
+  },
+  {
+   "id": "sb-shinsaibashi-south-gate-in",
+   "facility": "心斎橋駅",
+   "floor": "南改札内"
+  },
+  {
+   "id": "sb-shinsaibashi-south-gate-out",
+   "facility": "心斎橋駅",
+   "floor": "南改札外",
+   "root": true
+  },
+  {
+   "id": "sb-yotsubashi-north-concourse",
+   "facility": "四ツ橋駅",
+   "floor": "北改札内"
+  },
+  {
+   "id": "sb-yotsubashi-platform",
+   "facility": "四ツ橋駅",
+   "floor": "ホーム"
+  },
+  {
+   "id": "sb-yotsubashi-north-gate-out",
+   "facility": "四ツ橋駅",
+   "floor": "北改札外"
+  },
+  {
+   "id": "sb-nagahoribashi-north-concourse",
+   "facility": "長堀橋駅",
+   "floor": "北改札"
+  },
+  {
+   "id": "sb-nagahoribashi-nagahori-platform",
+   "facility": "長堀橋駅",
+   "floor": "長堀鶴見緑地線ホーム"
+  },
+  {
+   "id": "sb-nagahoribashi-sakaisuji-platform",
+   "facility": "長堀橋駅",
+   "floor": "堺筋線ホーム"
+  },
+  {
+   "id": "sb-nagahoribashi-middle-gate",
+   "facility": "長堀橋駅",
+   "floor": "中改札"
+  },
+  {
+   "id": "sb-daimaru-honkan-b1",
+   "facility": "大丸心斎橋店 本館",
+   "floor": "B1"
+  },
+  {
+   "id": "sb-parco-station-level",
+   "facility": "心斎橋PARCO",
+   "floor": "地下鉄連絡口"
+  },
+  {
+   "id": "sb-parco-1f",
+   "facility": "心斎橋PARCO",
+   "floor": "1F"
+  },
+  {
+   "id": "sb-exit-shinsaibashi-1",
+   "facility": "心斎橋駅",
+   "floor": "1番出口"
+  },
+  {
+   "id": "sb-exit-shinsaibashi-3",
+   "facility": "心斎橋駅",
+   "floor": "3番出口"
+  },
+  {
+   "id": "sb-exit-shinsaibashi-4-a",
+   "facility": "心斎橋駅",
+   "floor": "4-A番出口"
+  },
+  {
+   "id": "sb-exit-shinsaibashi-4-b",
+   "facility": "心斎橋駅",
+   "floor": "4-B番出口"
+  },
+  {
+   "id": "sb-exit-shinsaibashi-5",
+   "facility": "心斎橋駅",
+   "floor": "5番出口"
+  },
+  {
+   "id": "sb-exit-shinsaibashi-6",
+   "facility": "心斎橋駅",
+   "floor": "6番出口"
+  },
+  {
+   "id": "sb-exit-shinsaibashi-8",
+   "facility": "心斎橋駅",
+   "floor": "8番出口"
+  },
+  {
+   "id": "sb-exit-yotsubashi-1-a",
+   "facility": "四ツ橋駅",
+   "floor": "1-A番出口"
+  },
+  {
+   "id": "sb-exit-yotsubashi-2",
+   "facility": "四ツ橋駅",
+   "floor": "2番出口"
+  },
+  {
+   "id": "sb-exit-crysta-n13",
+   "facility": "クリスタ長堀",
+   "floor": "北13 出口"
+  },
+  {
+   "id": "sb-exit-crysta-n12",
+   "facility": "クリスタ長堀",
+   "floor": "北12 出口"
+  },
+  {
+   "id": "sb-exit-crysta-c12",
+   "facility": "クリスタ長堀",
+   "floor": "中12 出口"
+  },
+  {
+   "id": "sb-exit-crysta-n11",
+   "facility": "クリスタ長堀",
+   "floor": "北11 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s17",
+   "facility": "クリスタ長堀",
+   "floor": "南17 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s16",
+   "facility": "クリスタ長堀",
+   "floor": "南16 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s15",
+   "facility": "クリスタ長堀",
+   "floor": "南15 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s14",
+   "facility": "クリスタ長堀",
+   "floor": "南14 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s13",
+   "facility": "クリスタ長堀",
+   "floor": "南13 出口"
+  },
+  {
+   "id": "sb-exit-crysta-n10",
+   "facility": "クリスタ長堀",
+   "floor": "北10 出口"
+  },
+  {
+   "id": "sb-exit-crysta-n9",
+   "facility": "クリスタ長堀",
+   "floor": "北9 出口"
+  },
+  {
+   "id": "sb-exit-crysta-n8",
+   "facility": "クリスタ長堀",
+   "floor": "北8 出口"
+  },
+  {
+   "id": "sb-exit-crysta-c9",
+   "facility": "クリスタ長堀",
+   "floor": "中9 出口"
+  },
+  {
+   "id": "sb-exit-crysta-c8",
+   "facility": "クリスタ長堀",
+   "floor": "中8 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s12",
+   "facility": "クリスタ長堀",
+   "floor": "南12 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s10",
+   "facility": "クリスタ長堀",
+   "floor": "南10 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s9",
+   "facility": "クリスタ長堀",
+   "floor": "南9 出口"
+  },
+  {
+   "id": "sb-exit-crysta-n7",
+   "facility": "クリスタ長堀",
+   "floor": "北7 出口"
+  },
+  {
+   "id": "sb-exit-crysta-n6",
+   "facility": "クリスタ長堀",
+   "floor": "北6 出口"
+  },
+  {
+   "id": "sb-exit-crysta-n5",
+   "facility": "クリスタ長堀",
+   "floor": "北5 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s8",
+   "facility": "クリスタ長堀",
+   "floor": "南8 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s7",
+   "facility": "クリスタ長堀",
+   "floor": "南7 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s6",
+   "facility": "クリスタ長堀",
+   "floor": "南6 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s5",
+   "facility": "クリスタ長堀",
+   "floor": "南5 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s4",
+   "facility": "クリスタ長堀",
+   "floor": "南4 出口"
+  },
+  {
+   "id": "sb-exit-crysta-n4",
+   "facility": "クリスタ長堀",
+   "floor": "北4 出口"
+  },
+  {
+   "id": "sb-exit-crysta-n3",
+   "facility": "クリスタ長堀",
+   "floor": "北3 出口"
+  },
+  {
+   "id": "sb-exit-crysta-n2",
+   "facility": "クリスタ長堀",
+   "floor": "北2 出口"
+  },
+  {
+   "id": "sb-exit-crysta-n1",
+   "facility": "クリスタ長堀",
+   "floor": "北1 出口"
+  },
+  {
+   "id": "sb-exit-crysta-c1",
+   "facility": "クリスタ長堀",
+   "floor": "中1 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s3",
+   "facility": "クリスタ長堀",
+   "floor": "南3 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s1",
+   "facility": "クリスタ長堀",
+   "floor": "南1 出口"
+  },
+  {
+   "id": "sb-exit-crysta-s11",
+   "facility": "クリスタ長堀",
+   "floor": "南11 出口"
   }
  ],
  "connectors": [
@@ -6688,6 +7961,1797 @@
      "claim": "車いす優先エレベーターの東側C号機は地下1階から9階の各階と11・12階に、中央7号機は地下2階から9階の各階に止まると書かれている。運転時間は書かれていない"
     }
    ]
+  },
+  {
+   "id": "sb01",
+   "from": "sb-crysta-b1-west",
+   "to": "sb-crysta-b1-fashion",
+   "type": "通道",
+   "name": "WEST TOWN ↔ FASHION TOWN（御堂筋の下、心斎橋駅メトロ広場付近）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Map labels the towns in order WEST, FASHION, VARIE, GOURMET along one east-west mall."
+    },
+    {
+     "source": "sb-crysta-about",
+     "date": "2026-12-16",
+     "claim": "The mall links 長堀橋駅–心斎橋駅–四ツ橋駅 east-west (約730m); the underground corridors have no steps or stairs (barrier-free)."
+    }
+   ]
+  },
+  {
+   "id": "sb02",
+   "from": "sb-crysta-b1-fashion",
+   "to": "sb-crysta-b1-varie",
+   "type": "通道",
+   "name": "FASHION TOWN ↔ VARIE TOWN（井池筋付近）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Map labels the towns in order WEST, FASHION, VARIE, GOURMET along one east-west mall."
+    },
+    {
+     "source": "sb-crysta-about",
+     "date": "2026-12-16",
+     "claim": "The mall links 長堀橋駅–心斎橋駅–四ツ橋駅 east-west (約730m); the underground corridors have no steps or stairs (barrier-free)."
+    }
+   ]
+  },
+  {
+   "id": "sb03",
+   "from": "sb-crysta-b1-varie",
+   "to": "sb-crysta-b1-gourmet",
+   "type": "通道",
+   "name": "VARIE TOWN ↔ GOURMET TOWN",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Map labels the towns in order WEST, FASHION, VARIE, GOURMET along one east-west mall."
+    },
+    {
+     "source": "sb-crysta-about",
+     "date": "2026-12-16",
+     "claim": "The mall links 長堀橋駅–心斎橋駅–四ツ橋駅 east-west (約730m); the underground corridors have no steps or stairs (barrier-free)."
+    }
+   ]
+  },
+  {
+   "id": "sb04",
+   "from": "sb-shinsaibashi-north-gate-out",
+   "to": "sb-crysta-b1-fashion",
+   "type": "通道",
+   "name": "心斎橋駅 2号出口 → クリスタ長堀（メトロ広場）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-access",
+     "date": "2026-12-16",
+     "claim": "Crysta is directly connected to 御堂筋線 心斎橋駅 2号出口 and to 長堀鶴見緑地線 心斎橋駅."
+    },
+    {
+     "source": "sb-metro-m19-exits",
+     "date": "2026-12-16",
+     "claim": "Exit 2 is listed as 'クリスタ長堀'."
+    },
+    {
+     "source": "sb-metro-m19",
+     "date": "2026-12-16",
+     "claim": "Barrier-free exit route: 北改札口 → クリスタ長堀（エレベーター）→ 地上."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Exit 2 label sits by 北改札 with labels 'メトロ広場' and 'クリスタ長堀'."
+    },
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "'Osaka Metro 心斎橋駅' box and メトロ広場 are at the west end of FASHION TOWN."
+    }
+   ]
+  },
+  {
+   "id": "sb05",
+   "from": "sb-yotsubashi-north-gate-out",
+   "to": "sb-crysta-b1-west",
+   "type": "通道",
+   "name": "四ツ橋駅 1-B号出口（クリスタ長堀連絡通路）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-access",
+     "date": "2026-12-16",
+     "claim": "Crysta is directly connected to 四つ橋線 四ツ橋駅 1-B号出口."
+    },
+    {
+     "source": "sb-metro-y14-exits",
+     "date": "2026-12-16",
+     "claim": "Exit 1-B is listed as 'クリスタ長堀連絡通路'; 1-B open 初電–23:50."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Exit 1-B label sits by 四ツ橋駅 北改札."
+    },
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "'Osaka Metro 四ツ橋駅' box is at the west end of WEST TOWN."
+    }
+   ]
+  },
+  {
+   "id": "sb06",
+   "from": "sb-nagahoribashi-north-concourse",
+   "to": "sb-crysta-b1-gourmet",
+   "type": "通道",
+   "name": "長堀橋駅 北改札口 → 2-A → クリスタ長堀（水時計広場）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-access",
+     "date": "2026-12-16",
+     "claim": "Crysta is directly connected to 堺筋線 長堀橋駅 2-A号出口 and to 長堀鶴見緑地線 長堀橋駅."
+    },
+    {
+     "source": "sb-metro-n16-exits",
+     "date": "2026-12-16",
+     "claim": "Exit 2-A is listed as 'クリスタ長堀'."
+    },
+    {
+     "source": "sb-metro-n16",
+     "date": "2026-12-16",
+     "claim": "Barrier-free route: 長堀鶴見緑地線ホーム → エレベーター → 北コンコース階 → 北改札口 → クリスタ長堀（エレベーター）→ 地上."
+    },
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "'Osaka Metro 長堀橋駅' box is at the east end of GOURMET TOWN by 水時計広場."
+    }
+   ]
+  },
+  {
+   "id": "sb07",
+   "from": "sb-nagahoribashi-middle-gate",
+   "to": "sb-crysta-b1-gourmet",
+   "type": "坡道",
+   "name": "長堀橋駅 中改札口 → スロープ → クリスタ長堀",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-n16-pdf",
+     "date": "2026-12-16",
+     "claim": "Barrier-free route: 堺筋線ホーム → エレベーター → 中改札口 → スロープ → クリスタ長堀（エレベーター）→ 地上."
+    },
+    {
+     "source": "sb-metro-n16-exits",
+     "date": "2026-12-16",
+     "claim": "Exit 5-B is listed as 'クリスタ長堀 / 長堀駐車場' (same publisher; which gate 5-B leaves from is read from the PDF labels)."
+    }
+   ]
+  },
+  {
+   "id": "sb08",
+   "from": "sb-shinsaibashi-north-gate-in",
+   "to": "sb-shinsaibashi-north-gate-out",
+   "type": "通道",
+   "name": "心斎橋駅 北改札口",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-m19",
+     "date": "2026-12-16",
+     "claim": "Barrier-free route passes 北改札口 on the way to クリスタ長堀."
+    }
+   ]
+  },
+  {
+   "id": "sb09",
+   "from": "sb-shinsaibashi-midosuji-platform",
+   "to": "sb-shinsaibashi-north-gate-in",
+   "type": "電梯",
+   "name": "B階段（EV）→ エレベーター → K階段（EV）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-m19",
+     "date": "2026-12-16",
+     "claim": "Barrier-free route 1: 御堂筋線1･2番線ホーム → B階段（エレベーター）→ エレベーター → K階段（エレベーター）→ 北改札口."
+    }
+   ]
+  },
+  {
+   "id": "sb10",
+   "from": "sb-shinsaibashi-nagahori-platform",
+   "to": "sb-shinsaibashi-north-gate-in",
+   "type": "電梯",
+   "name": "エレベーター → K階段（EV）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-n15",
+     "date": "2026-12-16",
+     "claim": "Barrier-free route 1: 長堀鶴見緑地線1･2番線ホーム → エレベーター → K階段（エレベーター）→ 北改札口 → クリスタ長堀（エレベーター）→ 地上."
+    }
+   ]
+  },
+  {
+   "id": "sb11",
+   "from": "sb-shinsaibashi-nagahori-platform",
+   "to": "sb-shinsaibashi-midosuji-platform",
+   "type": "電梯",
+   "name": "乗換え: エレベーター → エレベーター → B階段（EV）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-n15",
+     "date": "2026-12-16",
+     "claim": "Barrier-free transfer: 長堀鶴見緑地線ホーム → エレベーター → エレベーター → B階段（エレベーター）→ 御堂筋線ホーム."
+    }
+   ]
+  },
+  {
+   "id": "sb12",
+   "from": "sb-shinsaibashi-midosuji-platform",
+   "to": "sb-shinsaibashi-south-gate-in",
+   "type": "電梯",
+   "name": "D階段（EV）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-m19",
+     "date": "2026-12-16",
+     "claim": "Barrier-free route 2: 御堂筋線ホーム → D階段（エレベーター）→ 南改札口 → 心斎橋パルコ内エレベーター → 地上."
+    }
+   ]
+  },
+  {
+   "id": "sb13",
+   "from": "sb-shinsaibashi-south-gate-in",
+   "to": "sb-shinsaibashi-south-gate-out",
+   "type": "通道",
+   "name": "心斎橋駅 南改札口",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-m19",
+     "date": "2026-12-16",
+     "claim": "Barrier-free route 2 passes 南改札口."
+    }
+   ]
+  },
+  {
+   "id": "sb14",
+   "from": "sb-shinsaibashi-nagahori-platform",
+   "to": "sb-yotsubashi-north-concourse",
+   "type": "電梯",
+   "name": "F階段（EV）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-n15",
+     "date": "2026-12-16",
+     "claim": "Barrier-free route 3: 長堀鶴見緑地線ホーム → F階段（エレベーター）→ 北コンコース階 → A階段（エレベーター）→ 四つ橋線ホーム."
+    }
+   ]
+  },
+  {
+   "id": "sb15",
+   "from": "sb-yotsubashi-platform",
+   "to": "sb-yotsubashi-north-concourse",
+   "type": "電梯",
+   "name": "A階段（EV）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-y14",
+     "date": "2026-12-16",
+     "claim": "Barrier-free transfer: 四つ橋線1･2番線ホーム → A階段（エレベーター）→ 北コンコース階."
+    }
+   ]
+  },
+  {
+   "id": "sb16",
+   "from": "sb-yotsubashi-north-concourse",
+   "to": "sb-yotsubashi-north-gate-out",
+   "type": "通道",
+   "name": "四ツ橋駅 北改札",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Labels '北改札' and stair 'A' are together at the north end of 四ツ橋駅 by exits 1-A/1-B/2."
+    }
+   ]
+  },
+  {
+   "id": "sb17",
+   "from": "sb-nagahoribashi-nagahori-platform",
+   "to": "sb-nagahoribashi-north-concourse",
+   "type": "電梯",
+   "name": "エレベーター",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-n16",
+     "date": "2026-12-16",
+     "claim": "Barrier-free route 1: 長堀鶴見緑地線ホーム → エレベーター → 北コンコース階 → 北改札口."
+    }
+   ]
+  },
+  {
+   "id": "sb18",
+   "from": "sb-nagahoribashi-sakaisuji-platform",
+   "to": "sb-nagahoribashi-north-concourse",
+   "type": "電梯",
+   "name": "乗換え: エレベーター",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-n16-pdf",
+     "date": "2026-12-16",
+     "claim": "Barrier-free transfer: 堺筋線ホーム ↔ エレベーター ↔ 北コンコース階 ↔ エレベーター ↔ 長堀鶴見緑地線ホーム."
+    }
+   ]
+  },
+  {
+   "id": "sb19",
+   "from": "sb-nagahoribashi-sakaisuji-platform",
+   "to": "sb-nagahoribashi-middle-gate",
+   "type": "電梯",
+   "name": "エレベーター → 中改札口",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-n16-pdf",
+     "date": "2026-12-16",
+     "claim": "Barrier-free route: 堺筋線ホーム → エレベーター → 中改札口."
+    }
+   ]
+  },
+  {
+   "id": "sb20",
+   "from": "sb-shinsaibashi-south-gate-out",
+   "to": "sb-daimaru-honkan-b1",
+   "type": "通道",
+   "name": "大丸心斎橋店 本館 B1F 地下鉄心斎橋駅連絡口",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-daimaru-access",
+     "date": "2026-12-16",
+     "claim": "Reached from Osaka Metro 御堂筋線 心斎橋駅（南改札）by a directly connected underground passage（地下道直結）."
+    },
+    {
+     "source": "sb-daimaru-b1f",
+     "date": "2026-12-16",
+     "claim": "本館 B1F service list includes '地下鉄心斎橋駅連絡口'."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Label '大丸百貨店' is next to the 南改札 concourse."
+    }
+   ]
+  },
+  {
+   "id": "sb21",
+   "from": "sb-shinsaibashi-south-gate-out",
+   "to": "sb-parco-station-level",
+   "type": "通道",
+   "name": "心斎橋駅 南改札前 → 心斎橋PARCO",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Label '心斎橋パルコ' sits by exits 4-A/4-B next to 南改札, and an elevator is labelled '心斎橋パルコ'."
+    },
+    {
+     "source": "sb-osakainfo-parco",
+     "date": "2026-12-16",
+     "claim": "PARCO is right in front of 地下鉄心斎橋駅「南改札」; from the platforms head for exits ④–⑧ to reach 南改札; directly connected to exit 4; route has no steps."
+    }
+   ]
+  },
+  {
+   "id": "sb22",
+   "from": "sb-parco-station-level",
+   "to": "sb-parco-1f",
+   "type": "電梯",
+   "name": "心斎橋パルコ内エレベーター",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-metro-m19",
+     "date": "2026-12-16",
+     "claim": "Barrier-free exit route 2: 南改札口 → 心斎橋パルコ内エレベーター → 地上."
+    },
+    {
+     "source": "sb-osakainfo-parco",
+     "date": "2026-12-16",
+     "claim": "An elevator is on the right after entering; every floor is reachable by elevator."
+    }
+   ]
+  },
+  {
+   "id": "sb23",
+   "from": "sb-shinsaibashi-north-gate-out",
+   "to": "sb-exit-shinsaibashi-1",
+   "type": "通道",
+   "name": "クオーツ心斎橋 / 御堂筋東側 / 長堀通北側",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-m19-exits",
+     "date": "2026-12-16",
+     "claim": "Exit 1: クオーツ心斎橋 / 御堂筋東側 / 長堀通北側."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Exit 1 label is drawn on the 北改札 side of the station."
+    }
+   ]
+  },
+  {
+   "id": "sb24",
+   "from": "sb-shinsaibashi-north-gate-out",
+   "to": "sb-exit-shinsaibashi-3",
+   "type": "通道",
+   "name": "御堂筋西側 / 長堀通北側 / 心斎橋東急ビル連絡通路",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-m19-exits",
+     "date": "2026-12-16",
+     "claim": "Exit 3: 御堂筋西側 / 長堀通北側 / 心斎橋東急ビル連絡通路."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Exit 3 label is drawn on the 北改札 side of the station."
+    }
+   ]
+  },
+  {
+   "id": "sb25",
+   "from": "sb-shinsaibashi-south-gate-out",
+   "to": "sb-exit-shinsaibashi-4-a",
+   "type": "通道",
+   "name": "御堂筋東側 / 周防町筋",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-m19-exits",
+     "date": "2026-12-16",
+     "claim": "Exit 4-A: 御堂筋東側 / 周防町筋."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Exit 4-A label is drawn on the 南改札 side of the station."
+    }
+   ]
+  },
+  {
+   "id": "sb26",
+   "from": "sb-shinsaibashi-south-gate-out",
+   "to": "sb-exit-shinsaibashi-4-b",
+   "type": "通道",
+   "name": "御堂筋東側 / 周防町筋 / シティバスのりば",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-m19-exits",
+     "date": "2026-12-16",
+     "claim": "Exit 4-B: 御堂筋東側 / 周防町筋 / シティバスのりば."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Exit 4-B label is drawn on the 南改札 side of the station."
+    }
+   ]
+  },
+  {
+   "id": "sb27",
+   "from": "sb-shinsaibashi-south-gate-out",
+   "to": "sb-exit-shinsaibashi-5",
+   "type": "通道",
+   "name": "心斎橋筋 / 東心斎橋1丁目",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-m19-exits",
+     "date": "2026-12-16",
+     "claim": "Exit 5: 心斎橋筋 / 東心斎橋1丁目."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Exit 5 label is drawn on the 南改札 side of the station."
+    }
+   ]
+  },
+  {
+   "id": "sb28",
+   "from": "sb-shinsaibashi-south-gate-out",
+   "to": "sb-exit-shinsaibashi-6",
+   "type": "通道",
+   "name": "心斎橋筋 / 周防町筋 (escalator out of service 2027-01-08〜2027-03-19 planned)",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-m19-exits",
+     "date": "2026-12-16",
+     "claim": "Exit 6: 心斎橋筋 / 周防町筋."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Exit 6 label is drawn on the 南改札 side of the station."
+    }
+   ]
+  },
+  {
+   "id": "sb29",
+   "from": "sb-shinsaibashi-south-gate-out",
+   "to": "sb-exit-shinsaibashi-8",
+   "type": "通道",
+   "name": "御堂筋西側 / ホテル日航ビル連絡通路",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-m19-exits",
+     "date": "2026-12-16",
+     "claim": "Exit 8: 御堂筋西側 / ホテル日航ビル連絡通路."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Exit 8 label is drawn on the 南改札 side of the station."
+    }
+   ]
+  },
+  {
+   "id": "sb30",
+   "from": "sb-yotsubashi-north-gate-out",
+   "to": "sb-exit-yotsubashi-1-a",
+   "type": "通道",
+   "name": "ホワイトドームプラザ連絡通路 / 四つ橋交差点北東 (初電–24:15)",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-y14-exits",
+     "date": "2026-12-16",
+     "claim": "Exit 1-A: ホワイトドームプラザ連絡通路 / 四つ橋交差点北東."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Exit 1-A label is drawn on the 北改札 side of the station."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "Node with ref=1-A tagged wheelchair=no."
+    }
+   ]
+  },
+  {
+   "id": "sb31",
+   "from": "sb-yotsubashi-north-gate-out",
+   "to": "sb-exit-yotsubashi-2",
+   "type": "通道",
+   "name": "四つ橋交差点北西 / 四ツ橋ビル連絡通路",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-metro-y14-exits",
+     "date": "2026-12-16",
+     "claim": "Exit 2: 四つ橋交差点北西 / 四ツ橋ビル連絡通路."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Exit 2 label is drawn on the 北改札 side of the station."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "Node with ref=2 tagged wheelchair=no."
+    }
+   ]
+  },
+  {
+   "id": "sb32",
+   "from": "sb-crysta-b1-west",
+   "to": "sb-exit-crysta-n13",
+   "type": "通道",
+   "name": "クリスタ長堀 北13",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '北13' is drawn in the WEST TOWN section."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '北13' also appears on the station map."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=北13."
+    }
+   ]
+  },
+  {
+   "id": "sb33",
+   "from": "sb-crysta-b1-west",
+   "to": "sb-exit-crysta-n12",
+   "type": "通道",
+   "name": "クリスタ長堀 北12（横堀筋）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '北12' is drawn in the WEST TOWN section, under street label '横堀筋'."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '北12' also appears on the station map."
+    }
+   ]
+  },
+  {
+   "id": "sb34",
+   "from": "sb-crysta-b1-west",
+   "to": "sb-exit-crysta-c12",
+   "type": "通道",
+   "name": "クリスタ長堀 中12",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '中12' is drawn in the WEST TOWN section."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '中12' also appears on the station map."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=中12."
+    }
+   ]
+  },
+  {
+   "id": "sb35",
+   "from": "sb-crysta-b1-west",
+   "to": "sb-exit-crysta-n11",
+   "type": "通道",
+   "name": "クリスタ長堀 北11（佐野屋橋筋）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '北11' is drawn in the WEST TOWN section, under street label '佐野屋橋筋'."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=北11."
+    }
+   ]
+  },
+  {
+   "id": "sb36",
+   "from": "sb-crysta-b1-west",
+   "to": "sb-exit-crysta-s17",
+   "type": "通道",
+   "name": "クリスタ長堀 南17",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南17' is drawn in the WEST TOWN section."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南17."
+    }
+   ]
+  },
+  {
+   "id": "sb37",
+   "from": "sb-crysta-b1-west",
+   "to": "sb-exit-crysta-s16",
+   "type": "通道",
+   "name": "クリスタ長堀 南16（横堀筋）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南16' is drawn in the WEST TOWN section, under street label '横堀筋'."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南16."
+    }
+   ]
+  },
+  {
+   "id": "sb38",
+   "from": "sb-crysta-b1-west",
+   "to": "sb-exit-crysta-s15",
+   "type": "通道",
+   "name": "クリスタ長堀 南15",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南15' is drawn in the WEST TOWN section."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南15."
+    }
+   ]
+  },
+  {
+   "id": "sb39",
+   "from": "sb-crysta-b1-west",
+   "to": "sb-exit-crysta-s14",
+   "type": "通道",
+   "name": "クリスタ長堀 南14（佐野屋橋筋）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南14' is drawn in the WEST TOWN section, under street label '佐野屋橋筋'."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南14."
+    }
+   ]
+  },
+  {
+   "id": "sb40",
+   "from": "sb-crysta-b1-west",
+   "to": "sb-exit-crysta-s13",
+   "type": "通道",
+   "name": "クリスタ長堀 南13",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南13' is drawn in the WEST TOWN section."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南13."
+    }
+   ]
+  },
+  {
+   "id": "sb41",
+   "from": "sb-crysta-b1-fashion",
+   "to": "sb-exit-crysta-n10",
+   "type": "通道",
+   "name": "クリスタ長堀 北10",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '北10' is drawn in the FASHION TOWN section."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '北10' also appears on the station map."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=北10."
+    }
+   ]
+  },
+  {
+   "id": "sb42",
+   "from": "sb-crysta-b1-fashion",
+   "to": "sb-exit-crysta-n9",
+   "type": "通道",
+   "name": "クリスタ長堀 北9",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '北9' is drawn in the FASHION TOWN section."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '北9' also appears on the station map."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=北9."
+    }
+   ]
+  },
+  {
+   "id": "sb43",
+   "from": "sb-crysta-b1-fashion",
+   "to": "sb-exit-crysta-n8",
+   "type": "通道",
+   "name": "クリスタ長堀 北8（心斎橋筋）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '北8' is drawn in the FASHION TOWN section, under street label '心斎橋筋'."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '北8' also appears on the station map."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=北8 tagged wheelchair=no."
+    }
+   ]
+  },
+  {
+   "id": "sb44",
+   "from": "sb-crysta-b1-fashion",
+   "to": "sb-exit-crysta-c9",
+   "type": "通道",
+   "name": "クリスタ長堀 中9",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '中9' is drawn in the FASHION TOWN section."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '中9' also appears on the station map."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=中9."
+    }
+   ]
+  },
+  {
+   "id": "sb45",
+   "from": "sb-crysta-b1-fashion",
+   "to": "sb-exit-crysta-c8",
+   "type": "通道",
+   "name": "クリスタ長堀 中8",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '中8' is drawn in the FASHION TOWN section."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '中8' also appears on the station map."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=中8."
+    }
+   ]
+  },
+  {
+   "id": "sb46",
+   "from": "sb-crysta-b1-fashion",
+   "to": "sb-exit-crysta-s12",
+   "type": "通道",
+   "name": "クリスタ長堀 南12",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南12' is drawn in the FASHION TOWN section."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南12."
+    }
+   ]
+  },
+  {
+   "id": "sb47",
+   "from": "sb-crysta-b1-fashion",
+   "to": "sb-exit-crysta-s10",
+   "type": "通道",
+   "name": "クリスタ長堀 南10",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南10' is drawn in the FASHION TOWN section."
+    },
+    {
+     "source": "sb-metro-m19-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '南10' also appears on the station map."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南10."
+    }
+   ]
+  },
+  {
+   "id": "sb48",
+   "from": "sb-crysta-b1-fashion",
+   "to": "sb-exit-crysta-s9",
+   "type": "通道",
+   "name": "クリスタ長堀 南9",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南9' is drawn in the FASHION TOWN section."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南9."
+    }
+   ]
+  },
+  {
+   "id": "sb49",
+   "from": "sb-crysta-b1-varie",
+   "to": "sb-exit-crysta-n7",
+   "type": "通道",
+   "name": "クリスタ長堀 北7（井池筋）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '北7' is drawn in the VARIE TOWN section, under street label '井池筋'."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=北7."
+    }
+   ]
+  },
+  {
+   "id": "sb50",
+   "from": "sb-crysta-b1-varie",
+   "to": "sb-exit-crysta-n6",
+   "type": "通道",
+   "name": "クリスタ長堀 北6",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '北6' is drawn in the VARIE TOWN section."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=北6."
+    }
+   ]
+  },
+  {
+   "id": "sb51",
+   "from": "sb-crysta-b1-varie",
+   "to": "sb-exit-crysta-n5",
+   "type": "通道",
+   "name": "クリスタ長堀 北5",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '北5' is drawn in the VARIE TOWN section."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=北5."
+    }
+   ]
+  },
+  {
+   "id": "sb52",
+   "from": "sb-crysta-b1-varie",
+   "to": "sb-exit-crysta-s8",
+   "type": "通道",
+   "name": "クリスタ長堀 南8（井池筋）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南8' is drawn in the VARIE TOWN section, under street label '井池筋'."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南8."
+    }
+   ]
+  },
+  {
+   "id": "sb53",
+   "from": "sb-crysta-b1-varie",
+   "to": "sb-exit-crysta-s7",
+   "type": "通道",
+   "name": "クリスタ長堀 南7",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南7' is drawn in the VARIE TOWN section."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南7."
+    }
+   ]
+  },
+  {
+   "id": "sb54",
+   "from": "sb-crysta-b1-varie",
+   "to": "sb-exit-crysta-s6",
+   "type": "通道",
+   "name": "クリスタ長堀 南6",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南6' is drawn in the VARIE TOWN section."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南6."
+    }
+   ]
+  },
+  {
+   "id": "sb55",
+   "from": "sb-crysta-b1-varie",
+   "to": "sb-exit-crysta-s5",
+   "type": "通道",
+   "name": "クリスタ長堀 南5",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南5' is drawn in the VARIE TOWN section."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南5."
+    }
+   ]
+  },
+  {
+   "id": "sb56",
+   "from": "sb-crysta-b1-varie",
+   "to": "sb-exit-crysta-s4",
+   "type": "通道",
+   "name": "クリスタ長堀 南4",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南4' is drawn in the VARIE TOWN section."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南4."
+    }
+   ]
+  },
+  {
+   "id": "sb57",
+   "from": "sb-crysta-b1-gourmet",
+   "to": "sb-exit-crysta-n4",
+   "type": "通道",
+   "name": "クリスタ長堀 北4（藤中橋筋）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '北4' is drawn in the GOURMET TOWN section, under street label '藤中橋筋'."
+    },
+    {
+     "source": "sb-metro-n16-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '北4' also appears on the station map."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=北4."
+    }
+   ]
+  },
+  {
+   "id": "sb58",
+   "from": "sb-crysta-b1-gourmet",
+   "to": "sb-exit-crysta-n3",
+   "type": "通道",
+   "name": "クリスタ長堀 北3",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '北3' is drawn in the GOURMET TOWN section."
+    },
+    {
+     "source": "sb-metro-n16-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '北3' also appears on the station map."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=北3."
+    }
+   ]
+  },
+  {
+   "id": "sb59",
+   "from": "sb-crysta-b1-gourmet",
+   "to": "sb-exit-crysta-n2",
+   "type": "通道",
+   "name": "クリスタ長堀 北2",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '北2' is drawn in the GOURMET TOWN section."
+    },
+    {
+     "source": "sb-metro-n16-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '北2' also appears on the station map."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=北2."
+    }
+   ]
+  },
+  {
+   "id": "sb60",
+   "from": "sb-crysta-b1-gourmet",
+   "to": "sb-exit-crysta-n1",
+   "type": "通道",
+   "name": "クリスタ長堀 北1（堺筋）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '北1' is drawn in the GOURMET TOWN section, under street label '堺筋'."
+    },
+    {
+     "source": "sb-metro-n16-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '北1' also appears on the station map."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=北1."
+    }
+   ]
+  },
+  {
+   "id": "sb61",
+   "from": "sb-crysta-b1-gourmet",
+   "to": "sb-exit-crysta-c1",
+   "type": "通道",
+   "name": "クリスタ長堀 中1",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '中1' is drawn in the GOURMET TOWN section."
+    }
+   ]
+  },
+  {
+   "id": "sb62",
+   "from": "sb-crysta-b1-gourmet",
+   "to": "sb-exit-crysta-s3",
+   "type": "通道",
+   "name": "クリスタ長堀 南3（藤中橋筋）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南3' is drawn in the GOURMET TOWN section, under street label '藤中橋筋'."
+    },
+    {
+     "source": "sb-metro-n16-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '南3' also appears on the station map."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南3."
+    }
+   ]
+  },
+  {
+   "id": "sb63",
+   "from": "sb-crysta-b1-gourmet",
+   "to": "sb-exit-crysta-s1",
+   "type": "通道",
+   "name": "クリスタ長堀 南1（堺筋）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "Exit label '南1' is drawn in the GOURMET TOWN section, under street label '堺筋'."
+    },
+    {
+     "source": "sb-metro-n16-pdf",
+     "date": "2026-12-16",
+     "claim": "Crysta exit label '南1' also appears on the station map."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "railway=subway_entrance node with ref=南1."
+    }
+   ]
+  },
+  {
+   "id": "sb64",
+   "from": "sb-crysta-b1-west",
+   "to": "sb-exit-crysta-n12",
+   "type": "電梯",
+   "name": "クリスタ長堀 北12 付近エレベーター",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "An elevator icon is drawn next to exit label '北12'."
+    }
+   ]
+  },
+  {
+   "id": "sb65",
+   "from": "sb-crysta-b1-west",
+   "to": "sb-exit-crysta-s17",
+   "type": "電梯",
+   "name": "クリスタ長堀 南17 付近エレベーター",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "An elevator icon is drawn next to exit label '南17'."
+    }
+   ]
+  },
+  {
+   "id": "sb66",
+   "from": "sb-crysta-b1-fashion",
+   "to": "sb-exit-crysta-n9",
+   "type": "電梯",
+   "name": "クリスタ長堀 北9 付近エレベーター",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "An elevator icon is drawn next to exit label '北9'."
+    }
+   ]
+  },
+  {
+   "id": "sb67",
+   "from": "sb-crysta-b1-fashion",
+   "to": "sb-exit-crysta-s11",
+   "type": "電梯",
+   "name": "クリスタ長堀 南11 付近エレベーター",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "An elevator icon is drawn at an unnumbered exit on the south side at 心斎橋筋, between 南12 and 南10."
+    },
+    {
+     "source": "sb-osm",
+     "date": "2026-12-16",
+     "claim": "Node with ref=南11 tagged railway=subway_entrance + highway=elevator."
+    }
+   ]
+  },
+  {
+   "id": "sb68",
+   "from": "sb-crysta-b1-varie",
+   "to": "sb-exit-crysta-n7",
+   "type": "電梯",
+   "name": "クリスタ長堀 北7 付近エレベーター",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "An elevator icon is drawn next to exit label '北7'."
+    }
+   ]
+  },
+  {
+   "id": "sb69",
+   "from": "sb-crysta-b1-varie",
+   "to": "sb-exit-crysta-s8",
+   "type": "電梯",
+   "name": "クリスタ長堀 南8 付近エレベーター",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "An elevator icon is drawn next to exit label '南8'."
+    }
+   ]
+  },
+  {
+   "id": "sb70",
+   "from": "sb-crysta-b1-varie",
+   "to": "sb-exit-crysta-s5",
+   "type": "電梯",
+   "name": "クリスタ長堀 南5 付近エレベーター",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "An elevator icon is drawn next to exit label '南5'."
+    }
+   ]
+  },
+  {
+   "id": "sb71",
+   "from": "sb-crysta-b1-gourmet",
+   "to": "sb-exit-crysta-n4",
+   "type": "電梯",
+   "name": "クリスタ長堀 北4 付近エレベーター（5:00〜23:40）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "An elevator icon is drawn next to exit label '北4'."
+    },
+    {
+     "source": "sb-metro-n16-pdf",
+     "date": "2026-12-16",
+     "claim": "Label 'エレベータ（5:00〜23:40）' is next to Crysta exit '北4'."
+    }
+   ]
+  },
+  {
+   "id": "sb72",
+   "from": "sb-crysta-b1-gourmet",
+   "to": "sb-exit-crysta-s3",
+   "type": "電梯",
+   "name": "クリスタ長堀 南3 付近エレベーター（5:00〜23:40）",
+   "direction": "both",
+   "step_free": "yes",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "An elevator icon is drawn next to exit label '南3'."
+    },
+    {
+     "source": "sb-metro-n16-pdf",
+     "date": "2026-12-16",
+     "claim": "Label 'エレベータ（5:00〜23:40）' is next to Crysta exit '南3'."
+    }
+   ]
+  },
+  {
+   "id": "sb73",
+   "from": "sb-crysta-b1-west",
+   "to": "sb-exit-crysta-n11",
+   "type": "電扶梯",
+   "name": "クリスタ長堀 北11 付近エスカレーター（佐野屋橋筋）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "An escalator icon is drawn next to exit label '北11' under street label '佐野屋橋筋'."
+    }
+   ]
+  },
+  {
+   "id": "sb74",
+   "from": "sb-crysta-b1-west",
+   "to": "sb-exit-crysta-s14",
+   "type": "電扶梯",
+   "name": "クリスタ長堀 南14 付近エスカレーター（佐野屋橋筋）",
+   "direction": "both",
+   "step_free": "no",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "sb-crysta-flguide",
+     "date": "2026-12-16",
+     "claim": "An escalator icon is drawn next to exit label '南14' under street label '佐野屋橋筋'."
+    }
+   ]
   }
  ],
  "unplaced": [
@@ -6860,6 +9924,96 @@
    "claim": "市の接続ビル一覧（55棟）にもホワイティの接続施設（19）にも載っていない。「つながっていない」と書いた資料はない",
    "source": "osaka-city-taisaku",
    "date": "2026-12-04"
+  },
+  {
+   "between": [
+    "crysta-b1-fashion",
+    "street"
+   ],
+   "claim": "Escalator icons at two unnumbered exits at 心斎橋筋 (north side between 北9 and 北8; south side by the 南11 elevator). No exit number given.",
+   "source": "sb-crysta-flguide",
+   "date": "2026-12-16"
+  },
+  {
+   "between": [
+    "crysta-b1-varie",
+    "street"
+   ],
+   "claim": "Escalator icons at unnumbered exits at 三休橋筋 (north side west of 北5; south side between 南7 and 南6).",
+   "source": "sb-crysta-flguide",
+   "date": "2026-12-16"
+  },
+  {
+   "between": [
+    "crysta-b1-gourmet",
+    "street"
+   ],
+   "claim": "Exit '中1' is on the Crysta map only (not in OSM pull, not on station maps) — kept as connector with verified none.",
+   "source": "sb-crysta-flguide",
+   "date": "2026-12-16"
+  },
+  {
+   "between": [
+    "shinsaibashi (Midosuji)",
+    "ホテル日航ビル"
+   ],
+   "claim": "Exit 7 (ホテル日航ビル connection) closed from 2026-09-12 for rebuilding of the connected building; exit 8 lists ホテル日航ビル連絡通路.",
+   "source": "sb-metro-m19-pdf",
+   "date": "2026-12-16"
+  },
+  {
+   "between": [
+    "shinsaibashi-north-gate-out",
+    "心斎橋東急ビル"
+   ],
+   "claim": "Exit 3 lists '心斎橋東急ビル連絡通路'; map label '東急ビル' by exit 3.",
+   "source": "sb-metro-m19-exits",
+   "date": "2026-12-16"
+  },
+  {
+   "between": [
+    "yotsubashi (Y14)",
+    "ホワイトドームプラザ / 四ツ橋ビル / 四つ橋MT長谷ビル"
+   ],
+   "claim": "Exit 1-A: ホワイトドームプラザ連絡通路; exit 2: 四ツ橋ビル連絡通路; exit 3: 四つ橋MT長谷ビル連絡通路; exit 4 label '長堀バス駐車場連絡通路'; exit 6 closes from 2027-01-13.",
+   "source": "sb-metro-y14-exits",
+   "date": "2026-12-16"
+  },
+  {
+   "between": [
+    "nagahoribashi (N16/K16)",
+    "長堀プラザビル / 長堀駐車場"
+   ],
+   "claim": "Exit 2-B: 長堀プラザビル連絡通路; exit 5-B: クリスタ長堀 / 長堀駐車場; label '東長堀駐車場' near an elevator 'エレベータ（駐車場〜B2フロアー）(5:00〜23:40)'.",
+   "source": "sb-metro-n16-exits",
+   "date": "2026-12-16"
+  },
+  {
+   "between": [
+    "parco-station-level",
+    "daimaru-honkan"
+   ],
+   "claim": "心斎橋PARCO connects to 大丸心斎橋店 本館 by a 1階コンコース that also links to the subway, and by passages on floors 2F–10F (above ground; floors not modelled).",
+   "source": "sb-osakainfo-parco",
+   "date": "2026-12-16"
+  },
+  {
+   "between": [
+    "crysta (all)",
+    "長堀通地下駐車場 B2–B4"
+   ],
+   "claim": "Crysta's car park 長堀通地下駐車場 is on B2–B4 (1,012 spaces); no stated link point.",
+   "source": "sb-crysta-access",
+   "date": "2026-12-16"
+  },
+  {
+   "between": [
+    "shinsaibashi-south-gate-out",
+    "street (exit 6)"
+   ],
+   "claim": "Escalator renewal: out of service 2027-01-08 to 2027-03-19 (planned) — the map circles an escalator by exit 6 / 南改札 area; after the 2026-12-19 trip.",
+   "source": "sb-metro-m19-pdf",
+   "date": "2026-12-16"
   }
  ]
 }

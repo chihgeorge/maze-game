@@ -8,7 +8,7 @@
 | `umeda-outlines.json` | ODbL 1.0 | © OpenStreetMap contributors |
 | `umeda-shop-info.json` | ODbL 1.0 | © OpenStreetMap contributors (it points at OpenStreetMap nodes). Keywords and opening hours are facts only, taken from each shop's or mall's official page, named in `kw_url` or `url` with the date read in `kw_seen` or `seen`. |
 | `umeda-landmarks.json` | ODbL 1.0 | © OpenStreetMap contributors. Hotels, sights, terminals and malls above ground with the nearest station exit, made by `tools/extract_landmarks.py`. |
-| `umeda-zones.json` | CC BY 4.0 | maze-game contributors. Based on 大阪市 梅田地区バリアフリーマップ (CC BY 4.0), changed. Other sources are listed in the file's `sources` field, and each mall shop-guide entry in a zone's `shops` list names its own guide page in `source`; only facts were taken from them. |
+| `umeda-zones.json` | CC BY 4.0 | maze-game contributors. Based on 大阪市 梅田地区バリアフリーマップ (CC BY 4.0), changed. Other sources are listed in the file's `sources` field, and each mall shop-guide entry in a zone's `shops` list names its own guide page in `source`; only facts were taken from them. Shinsaibashi entries (ids starting `sb-`) record facts only from official pages of クリスタ長堀, Osaka Metro, 大丸心斎橋店 and OSAKA-INFO (大阪観光局), each named in the `sources` field; one exit name (南11) is from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0). |
 
 `CHAR_FORM_PAIRS` in `index.html` (which characters search treats as one form) is derived from the OpenCC character tables (https://github.com/BYVoid/OpenCC), Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0); the source files and their licence are in `tools/opencc/`.
 

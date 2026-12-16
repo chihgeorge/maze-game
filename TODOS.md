@@ -30,7 +30,7 @@ Deferred from the plan approved on 2026-12-04. The reasons come from the review 
 - The other name is shown on every floor of the building, also on floors the page adds from the building outline: サウスゲートビルディング 13F, 14F and 16F show 大丸梅田店. The sources place the store in the building; none states which floors of サウスゲートビルディング it holds, so the other name shows on every floor until a source does. The owner chose on 2026-12-09 to keep showing it on every floor. Found by the ship review on 2026-12-08 (low).
 - A row shows the first other name, not the one that was typed: LUCUA shows ルクア大阪, 阪神百貨店 shows 阪神梅田本店. Found by the ship review on 2026-12-08 (low).
 - Names that still find nothing: text longer than the stored name (LUCUA 1100, ルクア1100), romaji and hiragana (Daimaru, Hankyu), Chinese station words (大阪站, 大阪車站). Another name finds the building's floors, not the shops inside it. Each new name needs an official source. Found by the ship review on 2026-12-08 (low).
-- The check that every other name has a building fails, and the credit line shows 自我檢查沒過, if a visitor gets a zone file without one of the building names in ALIASES (9 since 2026-12-15; イノゲート大阪 comes from the buildings file, not the zones file, so a failed buildings file alone also trips it) (an older saved copy beside a new page). Read from the code, not reproduced. The owner chose on 2026-12-09 to ship it as a disclosed note. Found by the ship review on 2026-12-08 (low).
+- The check that every other name has a building fails, and the credit line shows 自我檢查沒過, if a visitor gets a zone file without one of the building names in ALIASES (11 since 2026-12-16; イノゲート大阪 comes from the buildings file, not the zones file, so a failed buildings file alone also trips it) (an older saved copy beside a new page). Read from the code, not reproduced. The owner chose on 2026-12-09 to ship it as a disclosed note. Found by the ship review on 2026-12-08 (low).
 - The two row checks for other names paint 11 hidden rows inside `begin()` on every load (12 since the shop-row check of 2026-12-09 joined them), before the start and the search boxes are set up. No input was found that makes them fail. The owner chose on 2026-12-09 to keep them there for now. Found by the ship review on 2026-12-08 (low).
 - `tools/coverage.py` reads only `data/*.json`, so section E of `docs/coverage.md` still lists 阪神梅田本店, 大丸梅田店, ルクア イーレ and ルクア大阪 as not found, though search now finds the building for each. Found by the ship review on 2026-12-08 (low).
 - At 375 px, after a destination pick the fitted route can put the green start dot under the left edge of the 回到我 button (start 梅田駅 南改札付近, destination サウスゲートビルディング 1F). Older than the search aliases. Found by /qa on 2026-12-08 (low).
@@ -297,3 +297,12 @@ All P1. Research stops on 2026-12-10.
 - A zone toilet has no point, so the route ends at the zone; the guide's words (e.g. 「サニーテラス H-28号階段横」) are in its name.
 - JR 大阪駅 うめきた西口 (1F) and うめきた地下口 (B1) accessible toilets: the city map lists them, but the 大阪駅 zones are the main station, about 300 m away; they wait for an うめきた zone.
 - 西梅田駅 north toilet (near exit 3): Osaka Metro's map draws it in the same colour as the free concourse but has no legend, so the data does not claim it is outside the gates.
+
+## Left open by the Shinsaibashi zones (2026-12-16, docs/designs/shinsaibashi.md)
+
+- 現在地 in Shinsaibashi answers 「你不在梅田的地圖範圍內。」: the map covers Umeda only. Accepted for the 2026-12-19 trip.
+- Shinsaibashi zones have no map dot or line; the step list carries the route. OSM has positions for the subway exits and for クリスタ長堀, 大丸 and PARCO that could become `zone_points`-like map points.
+- 6 shops that the research listed (DoCLASSE, PUAL CE CIN, ＱＢハウス, WithGreen, スキヤキフジオ, ドトールコーヒーショップ) have no page on the クリスタ長堀 shop list of 2026-12-16, so they are left out.
+- 心斎橋PARCO: the official site was down all of 2026-12-16 (HTTP 503/504); its own access text, the floor that meets the station and its shops are missing. Its two connectors rest on 大丸 and OSAKA-INFO pages.
+- No source found for: 大丸心斎橋店 南館 underground, 北改札 to 南改札 outside the gates, level numbers of the station floors (labels like 北改札外 stand in for them).
+- 心斎橋 exit 6 escalator is out of service 2027-01-08 to 2027-03-19 (planned); 四ツ橋 exit 6 closes from 2027-01-13. Recorded in `unplaced`; revisit after the trip.
