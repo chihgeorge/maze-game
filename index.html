@@ -237,7 +237,7 @@ const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const TYPE_TEXT = { stairs: '走樓梯', escalator: '搭電扶梯', elevator: '搭電梯', ramp: '走坡道' };
 const FLOOR_NAME = { 0: '地面', '-1': 'B1', '-2': 'B2' };
-const floorName = f => FLOOR_NAME[f] ?? (f < 0 ? `B${-f}` : `${f + 1}F`);
+const floorName = f => f === null ? '樓層未確認' : FLOOR_NAME[f] ?? (f < 0 ? `B${-f}` : `${f + 1}F`);
 const FONT = "ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif";
 const START_NAME = '梅田駅 南改札付近';
 const NEAR_M = 40, MAX_ROWS = 30;
@@ -435,7 +435,8 @@ const nearby = (shops, at, radius) => shops.map(s => ({ shop: s, m: Math.round(M
   .filter(r => r.m <= radius).sort((a, b) => a.m - b.m);
 
 // A floor label of the zone graph as a height order: B2 is -2, 1F is 0, 3F is 2. And back.
-const floorNum = label => { const b = /^B(\d+)$/.exec(label ?? ''), f = /^(\d+)F$/.exec(label ?? ''); return b ? -b[1] : f ? f[1] - 1 : 0; };
+// A label with no level number (Shinsaibashi: WEST TOWN, 北改札外) gives null, shown as 樓層未確認; no label gives 0 as before.
+const floorNum = label => { const b = /^B(\d+)$/.exec(label ?? ''), f = /^(\d+)F$/.exec(label ?? ''); return b ? -b[1] : f ? f[1] - 1 : label ? null : 0; };
 const floorLabel = level => level < 0 ? `B${-level}` : `${level + 1}F`;
 const LINK_VERB = { 通道: '走通道', 樓梯: '走樓梯', 電扶梯: '搭電扶梯', 電梯: '搭電梯', 坡道: '走坡道', 館內上下: '在館內上下樓' };
 
@@ -1134,7 +1135,7 @@ function selfCheck() {
   check(JSON.stringify(nearestZoned(upNext, 'p', { r: 'R', s: 'S' })) === '{"zone":"R","m":12}' && nearestZoned(upNext, 'r', { r: 'R' }).m === 0 && nearestZoned(upNext, 'p', {}) === null,
     'route start from a 1F or 2F node: the zone nearest along the corridor, or none');
   check([...linkedZones(zs, an)].sort().join() === 'A,B,C,G', 'linked zones: connectors lead on from the corridors, but not through the ground and not by a conflicting connector');
-  check(['B2', 'B1', '1F', '3F', '?'].map(floorNum).join() === '-2,-1,0,2,0' && [-2, 0, 2].map(floorLabel).join() === 'B2,1F,3F', 'floor labels and height orders');
+  check(['B2', 'B1', '1F', '3F', undefined].map(floorNum).join() === '-2,-1,0,2,0' && floorNum('WEST TOWN') === null && floorName(null) === '樓層未確認' && [-2, 0, 2].map(floorLabel).join() === 'B2,1F,3F', 'floor labels and height orders (a label with no level number has no floor)');
   const bz = buildingZones({ zones: [{ id: 'e1', facility: 'X', floor: 'B1', shops: [{ source: 'g1' }] }, { id: 'e3', facility: 'X', floor: '3F' }, { id: 'm1', facility: 'M', floor: 'B2', shops: [{ source: 'g2' }] }], connectors: [{ from: 'e1', to: 'bld:X:-2' }] },
     [{ name: 'X', floors: { 1: [{ source: 'n3' }], '-2': [{ source: 'n1' }], '-1': [{ source: 'n2' }] }, corridor_nodes: { '-1': ['n9'] } }]);
   check(bz.nodes.e1.join() === 'n9' && bz.zones.map(z => z.id).join() === 'bld:X:-2,bld:X:1' && bz.connectors.map(c => c.from + '>' + c.to).join() === 'e1>bld:X:1,bld:X:1>e3' && bz.shops.e1[0].floor === -1 && bz.shops.e3.length === 0
