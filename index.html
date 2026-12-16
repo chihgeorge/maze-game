@@ -1892,7 +1892,7 @@ function paintRows(box, list, chip, text, onPick) {
     pic.getContext('2d').drawImage(tokenImage(placeStyle(p)), 0, 0, 64, 64);
     const row = el('button', { type: 'button' }, pic, el('span', { textContent: p.label })), open = p.type === 'shop' && badgeAt(p.shop), zh = zhHit(p, t), kw = !zh && kwHit(p, t);
     if (open) row.append(badgeEl(open, p.shop));  // picking a row plans the route at once, so the row says open or closed first
-    if (p.cat || p.aka?.[0]) row.append(el('span', { className: p.type === 'off' ? 'cat wide' : 'cat', textContent: p.cat || p.aka[0] }));
+    if (p.cat || p.aka?.[0]) row.append(el('span', { className: p.type === 'off' || inShinsaibashi(p) ? 'cat wide' : 'cat', textContent: p.cat || p.aka[0] }));
     if (p.type !== 'shop' && p.type !== 'toilet') row.append(el('span', { className: `floor f${p.floor}`, textContent: floorName(p.floor) }));
     if (zh || kw || p.note) row.append(el('span', { className: 'why', textContent: [zh && `中文名：${zh}`, kw && `關鍵字：${kw}`, p.note].filter(Boolean).join('・') }));
     row.addEventListener('click', () => onPick(p));
@@ -3060,9 +3060,10 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
       ['大丸心斎橋', q => q.type === 'zone' && q.node === 'sb-daimaru-honkan-b1'], ['心斎橋', q => q.type === 'zone' && q.node === root],
       ...towns.map(z => [z.shops[0].name.ja, q => q.type === 'shop' && q.node === z.id && q.name === z.shops[0].name.ja])].filter(([t, want]) => !finds(t, want)).map(([t]) => t);
     const rows = towns.map(z => world.places.find(q => q.type === 'shop' && q.node === z.id)), umeda = world.places.find(q => !inShinsaibashi(q));
-    check(!found.length && towns.length === 4 && rows.every(q => q?.note.startsWith(`在 ${world.zoneName[q.node]} 內`))
+    const box = el('div'); paintRows(box, sbPlaces, null, 'クリスタ長堀', () => {});  // a Crysta row's long grey name goes under the place name, so the floor badge stays on a 375 px phone (QA)
+    check(!found.length && towns.length === 4 && box.querySelector('.cat')?.classList.contains('wide') && rows.every(q => q?.note.startsWith(`在 ${world.zoneName[q.node]} 內`))
       && noRouteText(umeda, rows[0]).startsWith('起點在梅田') && noRouteText(rows[0], umeda).startsWith('起點在心齋橋') && noRouteText(umeda, umeda) === '沒有符合條件的路線。',
-      `Shinsaibashi: search finds its zones and shops, a shop row names its zone, and a start in the other area gets the metro note (not found: ${found.join(' / ') || 'none'})`);
+      `Shinsaibashi: search finds its zones and shops, a shop row names its zone, a Crysta row puts its grey name on a second line, and a start in the other area gets the metro note (not found: ${found.join(' / ') || 'none'})`);
   }
   // Value: protects=a route from a zone start (ホワイティうめだ B1, QA C8) begins at the start's own dot, and a route of zone links only still runs from the start to the destination; fails_when=routeRuns drops the start when it lies away from the first corridor, or gives no runs for a links-only route (nothing drawn, fitRoute fits nothing); why_new=the zone-link check starts on a corridor node, where the start is never added; seam=none; no_claim=the dashed look of the lead-in
   const zs = bare[0], home = world.starts.find(p => p.name === START_NAME);
