@@ -11,6 +11,10 @@ ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "data"
 load = lambda n: json.loads((D / n).read_text(encoding="utf-8"))
 B, Z, A, U = (load(f"umeda-{n}.json") for n in ("buildings", "zones", "zone-anchors", "underground"))
+# This report covers Umeda: the Shinsaibashi zones (ids sb-, docs/designs/shinsaibashi.md) are reached from their own stations, not the Umeda start.
+sb = lambda x: str(x).startswith("sb-")
+Z = {**Z, "zones": [z for z in Z["zones"] if not sb(z["id"])], "connectors": [c for c in Z["connectors"] if not (sb(c["from"]) or sb(c["to"]))],
+     "unplaced": [u for u in Z["unplaced"] if not sb(u.get("source"))]}
 VER = {"guess": "推測", "none": "未核對", "desk": "桌面核對"}
 
 
