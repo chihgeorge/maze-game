@@ -2253,7 +2253,12 @@ function exitText(x) {
 function hereAsStart(at = roam.at, zone = roam.zone) {
   if (!at) return world.starts.find(p => p.type === 'zone' && p.node === zone);
   const n = world.nodeById[at], here = { type: 'station', node: at, name: '你現在的位置', label: '你現在的位置', floor: n.height_order };
-  if (n.piece === undefined) return here;
+  if (n.piece === undefined) {
+    if (world.next[at]?.length) return here;
+    // no way out (the foot of a one-way escalator whose onward corridor OpenStreetMap does not draw, うめきたグリーンプレイス B1): start from the zone round it
+    const z = Object.keys(world.anchors?.zone_nodes ?? {}).find(id => world.anchors.zone_nodes[id].includes(at));
+    return z ? { ...here, type: 'zone', node: z } : here;
+  }
   const near = nearestZoned(world.next, at, world.upZone);  // a route starts from a zone: the nearest one along the corridor
   return near && { ...here, type: 'zone', node: near.zone, lead: near.m ? `先沿通道走約 ${near.m} 公尺到 ${world.zoneName[near.zone]}` : '' };
 }
@@ -3014,6 +3019,13 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
     walk.playing = false; Object.assign(roam, { at: null, zone: null }); plan(); Object.assign(map, mapWas);
   }
   // Value: protects=a start set on the map (a tap or 定位我) keeps its dot on the corridor node it was put on, and a 1F or 2F node routes from the zone round it; fails_when=startAt drops ui.from.at (the dot jumps to the building's label point, fixed in 2846aab), placePoint stops reading .at first, or the start keeps a 1F/2F node the route search cannot use; why_new=no check called startAt; extended: fails_when the 自由逛 button reads ui.from.node again (it starts in the zone, not on the node), or startAt writes roam again; extended: fails_when setLayout leaves the view alone for free walking (自由逛 pressed in first person opens in first person, not on the map); extended: fails_when roamFrom (從這裡找路, a shop tap) drops .at for a 1F/2F node (the dot jumps to the building's label point); seam=none; no_claim=which corridor a tap or a reading picks (planTap, findMe), and the note for a node outside every building (none in today's data)
+  // Value: protects=a dot put on an underground node with no way out (the foot of a one-way escalator in うめきたグリーンプレイス B1) still gets a route, from the zone round it; fails_when=hereAsStart returns the bare node again; why_new=the checks here start on nodes that lead on; seam=none; skipped when today's data has no such node; no_claim=which way out of the zone the walker really takes
+  if (world.zones) {
+    const homeNode = world.starts.find(p => p.name === START_NAME)?.node;
+    const stuck = Object.keys(world.N).filter(id => world.nodeById[id].piece === undefined && !world.next[id]?.length && Object.values(world.anchors.zone_nodes).some(ns => ns.includes(id)));
+    const lost = stuck.filter(id => { const h = hereAsStart(id, null); return h?.type !== 'zone' || !routeFor(world, h.node, homeNode); });
+    if (stuck.length) check(!lost.length, `an underground start with no way out routes from its zone (${stuck.length} such nodes, no route: ${lost.join(' ') || 'none'})`);
+  }
   const zoneOf = id => nearestZoned(world.next, id, world.upZone)?.zone;  // not the zone's first anchor: 自由逛 from the zone would land there too
   const keepFrom = ui.from, up = Object.keys(world.N).find(id => world.nodeById[id].piece !== undefined && zoneOf(id) && world.roamAnchors?.zone_nodes[zoneOf(id)]?.[0] !== id);
   if (up && world.zones) {
