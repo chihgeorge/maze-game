@@ -300,7 +300,7 @@ All P1. Research stops on 2026-12-10.
 
 ## Left open by the Shinsaibashi zones (2026-12-16, docs/designs/shinsaibashi.md)
 
-- 現在地 in Shinsaibashi answers 「你不在梅田的地圖範圍內。」: the map covers Umeda only. Accepted for the 2026-12-19 trip.
+- Dotonbori streets (2026-12-17, docs/designs/dotonbori.md) leave open: 道頓堀橋/相合橋/日本橋 are car roads in OSM so not searchable; ひっかけ橋 has no source; 心斎橋 exit 6 and 4-a/4-b are not joined; the floor buttons and 去道頓堀 during a walk can draw the streets faint; no load check for the sky look; the 心斎橋筋 arcade roof is drawn as sky.
 - Shinsaibashi zones have no map dot or line; the step list carries the route. OSM has positions for the subway exits and for クリスタ長堀, 大丸 and PARCO that could become `zone_points`-like map points.
 - 6 shops that the research listed (DoCLASSE, PUAL CE CIN, ＱＢハウス, WithGreen, スキヤキフジオ, ドトールコーヒーショップ) have no page on the クリスタ長堀 shop list of 2026-12-16, so they are left out.
 - 心斎橋PARCO: the official site was down all of 2026-12-16 (HTTP 503/504); its own access text, the floor that meets the station and its shops are missing. Its two connectors rest on 大丸 and OSAKA-INFO pages.
