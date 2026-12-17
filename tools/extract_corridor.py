@@ -123,10 +123,10 @@ def main(src, dst):
                     length += dist(pos[cur], pos[step[0]])
                     prev_n, cur = cur, step[0]
                     walked.append(cur)
-                key = (min(start, cur), max(start, cur), w["id"], round(length))
-                if key in seen or start == cur:
+                seen_id = (min(start, cur), max(start, cur), w["id"], round(length))
+                if seen_id in seen or start == cur:
                     continue
-                seen.add(key)
+                seen.add(seen_id)
                 pieces += [(pos[u], pos[v], start, cur) for u, v in zip(walked, walked[1:])]
                 tags, kind = w["tags"], edge_type(w["tags"])
                 a, b = start, cur
@@ -416,10 +416,10 @@ def streets(src, dst, umeda_path, zones_path):
                 length += dist(pos[cur], pos[step[0]])
                 prev_n, cur = cur, step[0]
                 walked.append(cur)
-            key = (min(start, cur), max(start, cur), w["id"], round(length))
-            if key in seen or start == cur:
+            seen_id = (min(start, cur), max(start, cur), w["id"], round(length))
+            if seen_id in seen or start == cur:
                 continue
-            seen.add(key)
+            seen.add(seen_id)
             segs += [(pos[u], pos[v], start, cur) for u, v in zip(walked, walked[1:])]
             kind = edge_type(w["tags"])
             assert kind != "escalator", f"an escalator on the street (way {w['id']}): give it a direction as main() does"
