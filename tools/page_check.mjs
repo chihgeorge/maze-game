@@ -39,6 +39,7 @@ try {
   // --routes <file>: write one line per route (start, switch, destination, the nodes and links it walks), sorted, for a before/after diff of a change to routing or data.
   const routesAt = process.argv.indexOf('--routes');
   if (routesAt > 0) {
+    if (!process.argv[routesAt + 1]) throw new Error('--routes needs a file name');
     const t0 = Date.now();
     const lines = await page.evaluate(() => {
       const key = p => `${p.type}|${p.node}|${p.base ?? p.name}`;

@@ -1686,7 +1686,7 @@ function drawScene(ctx, W, H, cam, top) {
       const { w, h, y } = exitBox(thing);
       ctx.fillStyle = '#b9b3a0'; ctx.fillRect(x - size * 0.02, y, size * 0.04, size * 1.05);
       const pill = (px, py, pw, ph) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(px, py, pw, ph, ph / 2) : ctx.rect(px, py, pw, ph); ctx.fill(); };
-      const text = `${item.name.ja} ↑`, ring = item === ui.exit?.exit ? Math.max(3, h * 0.18) : 0;  // ring: the nearest exit named on the arrival panel gets a dark band round its board
+      const text = `${item.name.ja} ${onStreet(item.nearest_node) ? '↓' : '↑'}`, ring = item === ui.exit?.exit ? Math.max(3, h * 0.18) : 0;  // ring: the nearest exit named on the arrival panel gets a dark band round its board
       ctx.font = `800 ${Math.min(20, h * 0.58)}px ${FONT}`;
       const bw = ring && h > 11 ? Math.max(w, ctx.measureText(text).width + h * 0.6) : w;  // the code can be wider than the board; the band must not run under it
       if (ring) { ctx.fillStyle = '#3b2f00'; pill(x - bw / 2 - ring, y - ring, bw + ring * 2, h + ring * 2); }
@@ -2364,9 +2364,9 @@ function paintMapsLink() {
 function offPlace(at, saved) {
   const o = offExit(world.data.exits, world.N, at.lat, at.lon);
   if (!o) return null;
-  const ja = o.exit.name.ja, p = { type: 'off', node: o.exit.nearest_node, base: at.name, label: at.name, name: ja, exit: o.exit, off: { lat: at.lat, lon: at.lon, m: o.m, far: o.far, km: o.km, saved },
-    floor: 0, first: true, at: { ...o.exit.draw, floor: 0 }, cat: o.far ? `離梅田地下太遠（約 ${o.km} 公里）` : `從 ${ja} 上去，再走約 ${o.m} 公尺` };
-  p.near = () => `從這裡往上走，就是「${ja}」。出去後再走約 ${o.m} 公尺（直線）到 ${p.label}，可以用 Google 地圖走過去。`;
+  const ja = o.exit.name.ja, up = onStreet(o.exit.nearest_node) ? '' : '上去', p = { type: 'off', node: o.exit.nearest_node, base: at.name, label: at.name, name: ja, exit: o.exit, off: { lat: at.lat, lon: at.lon, m: o.m, far: o.far, km: o.km, saved },
+    floor: 0, first: true, at: { ...o.exit.draw, floor: 0 }, cat: o.far ? `離${up ? "梅田地下" : "道頓堀"}太遠（約 ${o.km} 公里）` : `從 ${ja}${up}，再走約 ${o.m} 公尺` };
+  p.near = () => `${up ? `從這裡往上走，就是「${ja}」。出去後` : `這裡是「${ja}」，`}再走約 ${o.m} 公尺（直線）到 ${p.label}，可以用 Google 地圖走過去。`;
   return p;
 }
 // Read again at each paint and never part of world.places: the load checks and tally() see only the map's own places.
@@ -2519,15 +2519,15 @@ function findMe() {
     const at = drawAt(world.origin, pos.coords.latitude, pos.coords.longitude), acc = pos.coords.accuracy;
     const box = world.boxes.find(b => boxGap(b, at.x, at.y) === 0) ?? world.boxes[0], f = box.area === 'dotonbori' ? STREET_FLOOR : map.floor;  // a fix on the streets is at street level, whatever floor the map shows
     const nodes = Object.keys(world.N).filter(id => world.nodeById[id].height_order === f).map(id => ({ id, ...world.N[id] }));
-    const r = placeFromFix(at, acc, nodes, box);
+    const r = placeFromFix(at, acc, nodes, box), floorNote = box.area === 'dotonbori' ? '道頓堀只有地面一層。' : null;
     map.fix = r.type === 'outside' ? null : { ...at, acc };
     if (byHand()) return render();  // only the dot is drawn, the map and the note stay
     if (r.type === 'outside') return gpsSay(outsideText());
     if (layout === 'plan' && r.type === 'moved') {
-      map.floor = f; return startAt(r.node, `出發地已改到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以地圖上選的為準。`); }
+      map.floor = f; return startAt(r.node, `出發地已改到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。${floorNote ?? '樓層以地圖上選的為準。'}`); }
     if (layout === 'roam' && (walk.playing || roam.scrub || roam.held)) return render();  // the walker set off, or stands held on its route, while the reading was on its way: only the dot is drawn
-    if (r.type === 'moved') { Object.assign(map, { follow: true, floor: f }); return roamPut(r.node, null, `已移到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以你選的為準。`); }
-    Object.assign(map, { cx: at.x, cy: at.y, follow: false, floor: f });
+    if (r.type === 'moved') { Object.assign(map, { follow: true, floor: f }); return roamPut(r.node, null, `已移到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。${floorNote ?? '樓層以你選的為準。'}`); }
+    Object.assign(map, { cx: at.x, cy: at.y, follow: false, floor: f }, floorNote && { pin: true });  // pinned, or the start or walker would pull the street map back to its own floor
     gpsSay(r.type === 'poor' ? `定位不準（約 ${r.acc} 公尺），請在地圖上點你的位置。` : `附近 ${GPS_NEAR_M} 公尺內沒有收錄的通道（定位誤差約 ${r.acc} 公尺）。`);
     render();
   }, err => live() && !byHand() && gpsSay(err.code === 1 ? '沒有定位的權限。其他功能照常可用。' : err.code === 3 ? '定位逾時，請再按一次。' : '現在定位不到。'),
@@ -2642,7 +2642,7 @@ function buildPlaces(data) {
   const stations = setLabels(data.nodes.filter(n => n.name.ja).map(n => ({ type: 'station', node: n.id, name: n.name.ja, base: n.name.ja, floor: n.height_order, first: true,
     ...onStreet(n.id) && { cat: /橋$/.test(n.name.ja) ? '橋' : '街道', aka: Object.hasOwn(ALIASES, n.name.ja) ? ALIASES[n.name.ja] : undefined } })), false);  // a Dotonbori street or bridge: its row says which
   const exits = setLabels(data.exits.map(x => ({ type: 'exit', node: x.nearest_node, name: x.name.ja, base: x.name.ja, floor: 0, exit: x, first: true,
-    at: { ...x.draw, floor: 0 }, near: () => `從這裡往上走，就是「${x.name.ja}」，出去是地面。` })), false);
+    at: { ...x.draw, floor: 0 }, near: () => onStreet(x.nearest_node) ? `「${x.name.ja}」就在這裡，樓梯往下是車站。` : `從這裡往上走，就是「${x.name.ja}」，出去是地面。` })), false);
   // A shop inside a building floor that routes can reach is a place in that zone, not at the corridor node nearest to it.
   const linked = world.zones ? linkedZones(world.zones, world.anchors) : new Set(), zoneOf = {};
   for (const [z, list] of Object.entries(world.zoneShops)) for (const s of list) zoneOf[s.source] = z;
@@ -3146,10 +3146,11 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
     const shown = world.places.filter(p => joinAt[p.node]), off = shown.filter(p => { const q = placePoint(p); return !q || !joinAt[p.node].some(n => n.x === q.x && n.y === q.y); }).map(p => p.label);
     const taken = new Set(Object.values(streets.joins ?? {}).flat().map(j => j.source)), twice = streets.exits.filter(x => taken.has(`OpenStreetMap node ${x.entrance}`)).length;
     const up = routeFor(world, 'sb-shinsaibashi-north-gate-out', bridgeId) ?? [];
+    const wide = Object.values(streets.joins ?? {}).flat().filter(j => j.gap_m > 15).length, ground = world.places.find(p => p.type === 'exit' && onStreet(p.node));  // a far join is another station's entrance (review); a street exit is already on the ground
     const umeda = world.places.find(q => !inShinsaibashi(q) && !onStreet(q.node)), dt = world.places.find(q => q.node === bridgeId), sbq = world.places.find(inShinsaibashi);
-    check(!lost.length && !mixed && shown.length && !off.length && !twice && up.some(s => onStreet(s.node)) && up.at(-1)?.node === bridgeId
+    check(!lost.length && !mixed && shown.length && !off.length && !twice && !wide && ground && !ground.near().includes('往上走') && up.some(s => onStreet(s.node)) && up.at(-1)?.node === bridgeId
       && noRouteText(umeda, dt).startsWith('起點在梅田，目的地在心齋橋或道頓堀') && noRouteText(dt, umeda).startsWith('起點在心齋橋或道頓堀') && noRouteText(sbq, dt) === '沒有符合條件的路線。' && world.boxes.length === 2,
-      `Dotonbori: exits and bridges reached from 心斎橋駅 exit 5 (unreached: ${lost.join(' ') || 'none'}), ${mixed} edges join the streets to Umeda, joined exits drawn on their street node (off: ${off.join(' / ') || 'none'}), ${twice} street exits are joined entrances, 心斎橋駅 to 戎橋 ${up.length} steps, and the metro note only between Umeda and the south`);
+      `Dotonbori: exits and bridges reached from 心斎橋駅 exit 5 (unreached: ${lost.join(' ') || 'none'}), ${mixed} edges join the streets to Umeda, joined exits drawn on their street node (off: ${off.join(' / ') || 'none'}), ${twice} street exits are joined entrances, ${wide} joins over 15 m, a street exit's arrival text says no 往上走, 心斎橋駅 to 戎橋 ${up.length} steps, and the metro note only between Umeda and the south`);
   }
   // Value: protects=the area button moves the map to the other area and back, on its main floor; fails_when=the button stops reading world.box or sets no floor; why_new=the button is new; seam=none
   if ($('area')) {
