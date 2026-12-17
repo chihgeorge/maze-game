@@ -629,6 +629,7 @@ const KIND_ZH = {
 // hanshin.co.jp/company/press/pdf/20190527umeda.pdf (阪神梅田本店 in ツインタワーズ・サウス); hankyu.co.jp/files/upload/pdf/2019-07-30.pdf and hankyu-hanshin.co.jp/upload/irInfo/886.pdf (both 梅田 stations renamed 大阪梅田, 2019-10-01);
 // osaka-info.jp/spot/yodobashi-umeda/ (LINKS UMEDA in ヨドバシ梅田タワー); osakastationcity.com/guide/ (バルチカ03 under INNOGATE OSAKA).
 // crystaweb.jp (CRYSTA NAGAHORI on the mall's own site); daimaru.co.jp/shinsaibashi/ (the store's name 大丸心斎橋店).
+// The Dotonbori bridges and streets: name:en and name:ja-Latn of the same OpenStreetMap ways (data/dotonbori-streets.json); the nickname ひっかけ橋 waits for a source.
 const ALIASES = {
   'サウスゲートビルディング': ['大丸梅田店'],
   'ノースゲートビルディング': ['ルクア大阪', 'ルクア イーレ', 'LUCUA'],
@@ -641,6 +642,10 @@ const ALIASES = {
   'イノゲート大阪': ['バルチカ03'],
   'クリスタ長堀': ['CRYSTA NAGAHORI'],
   '大丸心斎橋店 本館': ['大丸心斎橋店', '大丸心斎橋'],
+  '戎橋': ['Ebisubashi', 'Ebisu Bridge'],
+  '太左衛門橋': ['Tazaemonbashi', 'Tazaemon Bridge'],
+  '心斎橋筋商店街': ['Shinsaibashi-suji', 'Shinsaibashisuji Shopping Street'],
+  '戎橋筋商店街': ['Ebisubashi-suji', 'Ebisubashi-suji Shopping Street'],
 };
 const kindZh = shop => Object.hasOwn(KIND_ZH, shop.kind) ? KIND_ZH[shop.kind] : '';  // own keys only: a kind named 'constructor' must not return a function
 // Places a walker can reach to the door come first, then name order. At most MAX_ROWS rows.
@@ -1462,10 +1467,10 @@ const OWN_ICON = {
   'オーエスドラッグ': ['#e67e22', 'bottle'], 'ココカラファイン': ['#e0457b', 'lipstick'], 'Tools': ['#d9a514', 'pencil'],
   '青山フラワーマーケット': ['#ef5d8f', 'flower'], 'ハーブス': ['#d9534f', 'cake'], 'ダイソー': ['#e2553d', 'basket'], 'ヨドバシカメラ': ['#1f6fc2', 'camera'],
 };
-const EXIT_STYLE = ['#b8860b', 'exit'], STATION_STYLE = ['#2e7d32', 'station'];
+const EXIT_STYLE = ['#b8860b', 'exit'], STATION_STYLE = ['#2e7d32', 'station'], STREET_STYLE = ['#2e7d32', 'street'];
 const kindStyle = shop => (KIND.find(([re]) => re.test(shop.kind)) ?? [null, '#8a7fbd', 'bag']).slice(-2);  // a shop front and its name sign use this colour, never one of OWN_ICON
 const styleOf = shop => OWN_ICON[shop.name.ja] ?? kindStyle(shop);
-const placeStyle = p => p.shop ? styleOf(p.shop) : p.type === 'exit' || p.type === 'off' ? EXIT_STYLE : STATION_STYLE;  // a place off the map is reached by its exit  // a zone uses the station look
+const placeStyle = p => p.shop ? styleOf(p.shop) : p.type === 'exit' || p.type === 'off' ? EXIT_STYLE : onStreet(p.node) && p.type === 'station' ? STREET_STYLE : STATION_STYLE;  // a named street or bridge is no station  // a place off the map is reached by its exit  // a zone uses the station look
 
 // Each token is painted once into a small off-screen canvas; a frame then costs one drawImage per shop.
 const tokenCache = new Map();
@@ -1478,7 +1483,7 @@ function tokenImage([color, icon]) {
   g.strokeStyle = color; g.lineWidth = 4; g.stroke();
   g.fillStyle = g.strokeStyle = color;
   if (ICON[icon]) { g.translate(24, 24); g.scale(0.6, 0.6); g.translate(-24, -24); ICON[icon](g); }
-  else { g.font = `700 ${icon === 'exit' ? 15 : 17}px ${FONT}`; g.textAlign = 'center'; g.fillText(icon === 'exit' ? '出口' : '駅', 24, 30); }
+  else { g.font = `700 ${icon === 'exit' ? 15 : 17}px ${FONT}`; g.textAlign = 'center'; g.fillText(icon === 'exit' ? '出口' : icon === 'street' ? '街' : '駅', 24, 30); }
   tokenCache.set(key, c);
   return c;
 }
@@ -1765,7 +1770,8 @@ function routeRuns() {
 // The flat map: north up, the shown floor in full and the other floors faint. cam is the walker (null in a zone with no corridors).
 function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free; full: the whole canvas
   const camFloor = cam ? Math.round(cam.h / FLOOR_H) : null;
-  if (cam && (walk.playing || !map.pin)) map.floor = world.floors.reduce((a, f) => Math.abs(f - camFloor) < Math.abs(a - camFloor) ? f : a);  // a start on 3F and up: the nearest floor with corridors and a button
+  if (cam && (walk.playing || !map.pin)) map.floor = world.floors.reduce((a, f) => Math.abs(f - camFloor) < Math.abs(a - camFloor) ? f : a);
+  else if (!cam && !map.pin && world.box.area === 'dotonbori') map.floor = STREET_FLOOR;  // a Shinsaibashi start has no point; the streets have one floor  // a start on 3F and up: the nearest floor with corridors and a button
   // A walker in a zone with no corridors stands at the label point of its building, when the outlines have one.
   const home = ui.layout === 'plan', zone = home ? ui.from?.node : roam.zone;  // on the home screen the walker is the start
   const spot = cam ? null : world.outlines.find(b => b.label && b.name === world.zones?.zones.find(z => z.id === zone)?.facility)?.label ?? null;
@@ -2630,7 +2636,8 @@ function buildPlaces(data) {
     const level = s.floor === here ? '' : `它在 ${floorName(s.floor)}，比這裡${s.floor < here ? '低' : '高'}一層，上下樓的路還沒收錄。`;
     return s.off_path_m > NEAR_M ? `通道只畫到這裡。「${s.name.ja}」還在約 ${s.off_path_m} 公尺外。${level}` : `到了，「${s.name.ja}」在這附近。${level}`;
   };
-  const stations = setLabels(data.nodes.filter(n => n.name.ja).map(n => ({ type: 'station', node: n.id, name: n.name.ja, base: n.name.ja, floor: n.height_order, first: true })), false);
+  const stations = setLabels(data.nodes.filter(n => n.name.ja).map(n => ({ type: 'station', node: n.id, name: n.name.ja, base: n.name.ja, floor: n.height_order, first: true,
+    ...onStreet(n.id) && { cat: /橋$/.test(n.name.ja) ? '橋' : '街道', aka: Object.hasOwn(ALIASES, n.name.ja) ? ALIASES[n.name.ja] : undefined } })), false);  // a Dotonbori street or bridge: its row says which
   const exits = setLabels(data.exits.map(x => ({ type: 'exit', node: x.nearest_node, name: x.name.ja, base: x.name.ja, floor: 0, exit: x, first: true,
     at: { ...x.draw, floor: 0 }, near: () => `從這裡往上走，就是「${x.name.ja}」，出去是地面。` })), false);
   // A shop inside a building floor that routes can reach is a place in that zone, not at the corridor node nearest to it.
@@ -2802,8 +2809,8 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
   check(!world.zones || [...zoneRows].every(([f, zs]) => { const rows = matchRows(world.places, null, f).rows; return rows.some(q => zs.includes(q)) || rows.length === MAX_ROWS && rows.every(q => q.type === 'zone'); }),
     'typing a mall\'s or building\'s name finds its zone ahead of the shops inside it');
   // Value: protects=typing a name a visitor knows (大丸) finds the building that holds it; fails_when=a facility in ALIASES is renamed in the zones file or matchRows stops reading aka; skipped when the zone file did not load; seam=none
-  const akaList = world.starts.filter(p => p.aka && p.type === 'zone');  // the aliased zones alone (a landmark also has a kind word): the 30-row cap must not fail these checks when a data refresh adds other matches
-  check(!world.zones || Object.values(ALIASES).every(names => akaList.some(p => p.aka === names)) && matchRows(akaList, null, '大丸').rows.some(p => p.name.startsWith('サウスゲートビルディング')), 'every alias names a building on the start list, and 大丸 finds サウスゲートビルディング');
+  const akaList = world.starts.filter(p => p.aka && p.type === 'zone'), akaStreet = world.places.filter(p => p.aka && onStreet(p.node));  // the streets' aliases come with the street file  // the aliased zones alone (a landmark also has a kind word): the 30-row cap must not fail these checks when a data refresh adds other matches
+  check(!world.zones || Object.values(ALIASES).every(names => akaList.some(p => p.aka === names) || akaStreet.some(p => p.aka === names) || !world.boxes[1]) && matchRows(akaList, null, '大丸').rows.some(p => p.name.startsWith('サウスゲートビルディング')), 'every alias names a building on the start list, and 大丸 finds サウスゲートビルディング');
   // Value: protects=names from the 2026-12-15 popular-places check find their building (LINKS UMEDA is ヨドバシ梅田タワー, 阪急メンズ大阪 is HEP NAVIO); fails_when=an alias or landmark aka is dropped or renamed; the HEP NAVIO part is skipped without the landmark file, the rest skipped when the zone file did not load; seam=none
   check(!world.zones || ['リンクス梅田', 'LINKS UMEDA'].every(q => matchRows(world.places, null, q).rows.some(p => p.name.startsWith('ヨドバシ梅田タワー'))) && matchRows(world.places, null, 'バルチカ03').rows.some(p => p.name.startsWith('イノゲート大阪'))
     && (!world.landmarks.length || matchRows(world.places, null, '阪急メンズ大阪').rows.some(p => p.name === 'HEP NAVIO')), 'リンクス梅田 and LINKS UMEDA find ヨドバシ梅田タワー, バルチカ03 finds イノゲート大阪, 阪急メンズ大阪 finds HEP NAVIO');

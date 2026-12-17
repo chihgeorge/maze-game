@@ -373,7 +373,7 @@ USER FLOWS
 - [x] T2 (P1) `--street` mode of the extractor and `data/dotonbori-streets.json`. Files: tools/extract_corridor.py, data/.
 - [x] T3 (P1) Load, merge, per-area box, GPS area switch, no-route text. File: index.html.
 - [x] T4 (P1) Exit joins from the street file into `zone_nodes`; floor check rule. File: index.html.
-- [ ] T5 (P2) Aliases for bridges and streets; `sw.js` and `tools/deploy.sh` file lists; LICENCE row.
+- [x] T5 (P2) Aliases for bridges and streets; `sw.js` and `tools/deploy.sh` file lists; LICENCE row.
 - [ ] T6 (P2) First-person prototype on 心斎橋筋 for the owner's look decision.
 
 Sequential implementation: T1 first (it guards the before/after snapshot), then T2 → T3 → T4 → T5; T6 after T3.
