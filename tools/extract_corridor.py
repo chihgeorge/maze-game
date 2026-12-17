@@ -501,7 +501,7 @@ def streets(src, dst, umeda_path, zones_path):
     assert all(p["nearest_node"] in ids for p in shops + exits), "place points at a missing node"
     assert all(j["node"] in ids for js in joins.values() for j in js), "a join points at a missing node"
     assert not {x["entrance"] for x in exits} & {int(j["source"].split()[-1]) for js in joins.values() for j in js}, "an entrance is both a street exit and a join"
-    checks = {"pieces": len(pieces), "left_out_nodes_in_small_pieces": len(adjacency) - len(network),
+    checks = {"reachable_shops": sum(p["kind"] != "toilets" for p in shops), "pieces": len(pieces), "left_out_nodes_in_small_pieces": len(adjacency) - len(network),
               "named_nodes": len(named), "left_out_exits": dict(left)}
     out = {
         "area": "心斎橋〜道頓堀〜なんば 地上",

@@ -593,7 +593,7 @@ const norm = s => s.normalize('NFKC').toLowerCase();
 const nameKey = s => norm(s).replace(/\s/g, '');  // one shop written with or without spaces (GINZA Global Style / GINZA GlobalStyle)
 // Search treats the Japanese, Traditional and Simplified forms of a character as one (551蓬萊 finds 551蓬莱, 纪伊国屋 finds 紀伊國屋書店).
 // Pairs of (form, the form it counts as), written by tools/char_form.mjs from the OpenCC character tables (https://github.com/BYVoid/OpenCC, Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0; copies in tools/opencc/); do not edit by hand.
-const CHAR_FORM_PAIRS = '㭴樫㳽弥专専业業东東丝糸两両丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亚亜亞亜产産仅僅从従仓倉价価优優伞傘伦倫來来侧側侭尽俯頫俱倶價価儘尽儿児兒児內内兩両兰蘭关関兴興养養冈岡农農冰氷况況冻凍创創删刪剧劇务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁压圧厕厠厦廈厨廚县県參参变変响響單単噹当团団园園围囲图図圆円圈圏國国圍囲圓円圖図團団圣聖场場塩䀋壓圧壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵宫宮宽寛實実寫写寬寛寶宝对対导導將将專専對対层層屬属岚嵐岛島嶽岳巢巣师師带帯帶帯并並广広庆慶库庫应応廁厠廣広廳庁开開异異张張彌弥录録彥彦彻徹從従德徳总総惊驚應応戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸托託护護报報拔抜损損换換捨舎捲巻揭掲搖揺携攜摇揺擔担擧挙收収教敎斋斎无無时時显顕晄晃晓暁晝昼暂暫曉暁曾曽會会机機杂雑权権构構查査标標栋棟栏欄树樹样様档檔桥橋條条梦夢检検榮栄槟檳槪概樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢测測浏瀏浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滬沪滿満潛潜澀渋澁渋澤沢濾沪瀧滝瀰弥灣湾烟煙烧焼烩燴热熱燈灯燒焼營営爐炉爭争爲為爷爺狀状狮獅猪豬玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矶磯硏研祿禄禦御禪禅禮礼离離积積稅税稱称稻稲竝並笼籠类類糖醣絕絶絲糸經経綠緑緣縁縣県總総繩縄繼継續続纔才红紅约約级級纪紀纯純纲綱纳納纸紙纹紋纺紡线線练練组組细細终終绍紹经経绒絨结結络絡绝絶绢絹继継续続绳縄维維绿緑缐線缘縁缩縮网網罗羅联連聯連肴餚脑脳脸臉腦脳臺台與与舉挙舊旧舍舎舗舖艺芸芜蕪苹蘋茑蔦荘庄荞蕎荣栄药薬莊庄莲蓮菸煙萊莱营営萨薩萬万蓝藍蔘参蔥葱蕓芸藏蔵藝芸藥薬蘆芦處処號号虾蝦衞衛袜襪裝装裤褲覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証讀読變変计計认認讬託议議记記设設证証诃訶诊診试試诗詩诘詰话話详詳语語误誤诱誘说説请請读読调調谈談谚諺谜謎谨謹豐豊豫予賣売贝貝贡貢财財货貨质質贩販购購贯貫贴貼贵貴贷貸费費贺賀贼賊輕軽轉転车車轩軒转転轮輪轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣酱醤醉酔醫医醬醤鋪舖錄録鐵鉄鑪炉钓釣铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋键鍵镜鏡长長閱閲關関门門闭閉闲閒间間闻聞阁閣阅閲阳陽阵陣阶階际際陆陸险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧韩韓顏顔顯顕页頁顺順顽頑顿頓颂頌领領颜顔额額颱台风風飒颯餠餅饨飩饭飯饮飲饰飾饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲜鮮鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹽䀋麥麦麪麺麵麺麸麩黑黒點点黨党齋斎齒歯齿歯龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉';
+const CHAR_FORM_PAIRS = '㭴樫㳽弥专専业業东東丝糸两両丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亚亜亞亜产産亲親仅僅从従仓倉价価优優伞傘传伝伦倫來来侧側侭尽俯頫俱倶假仮储儲傳伝價価儘尽儿児兒児內内兩両兰蘭关関兴興养養冈岡军軍农農冰氷况況冻凍凑湊凤鳳创創删刪剑剣剧劇劍剣务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁压圧厕厠厦廈厨廚县県參参变変员員响響單単噹当团団园園围囲图図圆円圈圏國国圍囲圓円圖図團団圣聖场場塩䀋壓圧壶壺壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵宫宮宽寛實実寫写寬寛寶宝对対导導將将專専對対层層屃屓屬属岁歳岚嵐岛島嶽岳巢巣师師带帯帶帯并並庆慶库庫应応廁厠廣広廳庁开開异異张張彌弥录録彥彦彻徹從従德徳总総惊驚應応戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸托託护護报報拔抜损損换換捨舎捲巻揭掲搖揺携攜摇揺擔担擧挙收収教敎斋斎无無时時显顕晄晃晓暁晝昼暂暫曉暁曾曽會会机機杂雑权権构構查査标標栉櫛栋棟栏欄树樹样様档檔桥橋條条梦夢检検榮栄槟檳槪概樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩歲歳殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢测測浏瀏浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滨浜滬沪滿満潛潜澀渋澁渋澤沢濱浜濾沪瀧滝瀰弥灣湾烟煙烧焼烩燴热熱燈灯燒焼營営爐炉爭争爱愛爲為爷爺狀状狮獅猪豬獻献玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矶磯硏研祿禄禦御禪禅禮礼离離积積稅税稱称稻稲穗穂竝並笼籠类類粹粋糖醣絕絶絲糸經経綠緑緣縁縣県總総繐穂繩縄繼継續続纔才红紅约約级級纪紀纯純纲綱纳納纸紙纹紋纺紡线線练練组組细細终終绍紹经経绒絨结結络絡绝絶绢絹继継续続绳縄维維绿緑缐線缘縁缩縮网網罗羅联連聯連肴餚胧朧脑脳脸臉腦脳臺台與与舉挙舊旧舍舎舗舖艺芸芜蕪苍蒼苹蘋茑蔦荘庄荞蕎荣栄药薬莊庄莲蓮菸煙萊莱营営萨薩萬万蓝藍蔘参蔥葱蕓芸藏蔵藝芸藥薬蘆芦處処號号虾蝦蚁蟻衞衛袜襪裝装裤褲覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証讀読變変计計认認讬託议議记記设設证証诃訶诊診试試诗詩诘詰诚誠话話详詳语語误誤诱誘说説请請读読调調谈談谚諺谜謎谨謹豐豊豫予賣売贝貝贡貢财財货貨质質贩販购購贯貫贴貼贵貴贷貸费費贺賀贼賊赑贔輕軽轉転车車轩軒转転轮輪轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣酱醤醉酔醫医醬醤鋪舖錄録錢銭鐵鉄鑪炉钓釣钱銭铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋锦錦键鍵镜鏡长長閱閲關関门門闭閉闲閒间間闻聞阁閣阅閲阳陽阵陣阶階际際陆陸险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧韩韓顏顔顯顕页頁顺順顽頑顿頓颂頌领領颜顔额額颱台风風飒颯飞飛餠餅饨飩饭飯饮飲饰飾饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲁魯鲜鮮鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹽䀋麥麦麪麺麵麺麸麩黑黒點点黨党齋斎齒歯齿歯龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉𰬸穂';
 const CHAR_FORM = new Map(Array.from(CHAR_FORM_PAIRS).flatMap((c, i, a) => i % 2 ? [] : [[c, a[i + 1]]]));
 const charForm = s => Array.from(s, c => CHAR_FORM.get(c) ?? c).join('');
 // The form search compares: norm, then charForm. Search only: nameKey (which merges a guide shop into the OpenStreetMap one) stays on norm.
@@ -1487,7 +1487,12 @@ function tokenImage([color, icon]) {
 const FLOOR_H = 4, HALF = 3, NEAR = 0.4, SEE = 90, TOP_NEAR = 45, SPEED = 7, SIGN_M = 3, LOOK_MAX = Math.PI / 3;
 const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, steps: [], marked: 0, speed: 7 };
 const ui = { layout: 'plan', view: 'top', chip: null, text: '', fromText: '', from: null, to: null, route: 'none', panel: null, lastSpoken: '', parts: [], card: null, now: null, exit: null };  // exit: the nearest exit named on the arrival panel and outlined in the walk view; card: the shop tapped on either flat map, shown on the shop card; now: a fixed Date for the open-now badges (checks and QA), else the clock
-const world = { info: null, alsoOf: {}, street: [], edges: [], roamEdges: [], marks: [], outlines: [], box: { x0: 0, y0: 0, x1: 1, y1: 1 }, joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, exitNext: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), fronts: { of: new Map(), on: new Map() } };
+// The area of a node or zone id: dt- is the Dotonbori streets, sb- the Shinsaibashi underground zones, anything else Umeda.
+const onStreet = id => String(id ?? '').startsWith('dt-');
+const boxGap = (b, x, y) => Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.y0 - y, 0, y - b.y1)) || 0;  // 0 inside, and for a camera with no position yet
+const world = { info: null, alsoOf: {}, street: [], edges: [], roamEdges: [], marks: [], outlines: [], joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, exitNext: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), fronts: { of: new Map(), on: new Map() }, boxes: [{ area: 'umeda', x0: 0, y0: 0, x1: 1, y1: 1 }], underAnchors: null };
+// The map box of the area the camera is in: the box nearest the map's centre (Umeda first on a tie).
+Object.defineProperty(world, 'box', { get: () => world.boxes.reduce((a, b) => boxGap(b, map.cx, map.cy) < boxGap(a, map.cx, map.cy) ? b : a) });
 const roam = { at: null, zone: null, ang: 0, note: '', exits: [], put: null, arrows: [], scrub: null, held: false };  // arrows: where the floor arrows were last drawn; scrub: a drag forward in progress; held: stopped between two nodes, the route kept  // free walking: on a corridor node (at), or in a zone with no corridors drawn (zone)
 // The flat map of free walking. pin: the player chose the floor, so it no longer follows the walker. follow: the centre follows the walker.
 const map = { cx: 0, cy: 0, span: HOME_SPAN, floor: -1, follow: true, pin: false, fix: null, heading: null };  // fix: the last position { x, y, acc }; heading: compass degrees
@@ -2059,12 +2064,14 @@ function setLayout(layout) {
 // Shinsaibashi zones carry ids starting sb- (docs/designs/shinsaibashi.md); no connector joins them to Umeda, so a start in one area never reaches the other.
 const inShinsaibashi = p => String(p?.node ?? '').startsWith('sb-');
 function noRouteText(from = ui.from, to = ui.to) {
-  if (from && to && inShinsaibashi(from) !== inShinsaibashi(to)) return inShinsaibashi(to) ? '起點在梅田，目的地在心齋橋，中間要搭地鐵。請把起點改成心齋橋的車站或出口。' : '起點在心齋橋，目的地在梅田，中間要搭地鐵。請把起點改成梅田的車站或出口。';
+  const south = p => inShinsaibashi(p) || onStreet(p?.node), where = world.boxes.length > 1 ? '心齋橋或道頓堀' : '心齋橋';  // Shinsaibashi and Dotonbori are joined; Umeda is a metro ride away
+  if (from && to && south(from) !== south(to)) return south(to) ? `起點在梅田，目的地在${where}，中間要搭地鐵。請把起點改成${where}的車站或出口。` : `起點在${where}，目的地在梅田，中間要搭地鐵。請把起點改成梅田的車站或出口。`;
   return '沒有符合條件的路線。';
 }
 function routeFor(w, from, to, ban = []) {
   const route = (base, anchors) => findRoute(base, from, to, ban) ?? (w.zones ? findRoute([...base, ...zoneEdges(w.zones, anchors, from, to)], from, to, ban) : null);
-  const under = route(w.data.edges, w.anchors), links = under?.filter(s => s.edge.link) ?? [];
+  const sb = w.underAnchors && String(from).startsWith('sb-') && String(to).startsWith('sb-');  // two Shinsaibashi places: underground before the streets
+  const under = (sb ? route(w.data.edges, w.underAnchors) : null) ?? route(w.data.edges, w.anchors), links = under?.filter(s => s.edge.link) ?? [];
   // A route whose last link comes back to the zone its first link left is a ride round other floors between two doors of one floor: the 1F and 2F corridors are tried before it.
   const round = links.length && links[0].edge.zoneFrom === links.at(-1).edge.zoneTo;
   return ban.length || (under && !round) ? under : route(w.roamEdges, w.roamAnchors) ?? under;
@@ -2490,6 +2497,8 @@ function startAt(node, text) {
   plan(); gpsSay(text);
 }
 let gpsPress = 0; const GPS_WAIT = '定位中…位置只在這台裝置上使用，不會送出。';  // a new press, or a change of screen, makes a reading still on its way stale
+const STREET_FLOOR = 0;  // the Dotonbori streets: 1F
+const outsideText = () => world.boxes.length > 1 ? '你不在地圖範圍內（梅田、道頓堀）。' : '你不在梅田的地圖範圍內。';
 function findMe() {
   const layout = ui.layout, from = ui.from, picks = fromPicks, byHand = () => layout === 'plan' && (ui.from !== from || fromPicks !== picks);  // the start was set by hand while the reading was on its way (picking the same start again too)
   if (layout === 'roam' && (walk.playing || roam.scrub || roam.held)) return;
@@ -2498,17 +2507,18 @@ function findMe() {
   gpsSay(GPS_WAIT);
   navigator.geolocation.getCurrentPosition(pos => {
     if (!live() || layout === 'walk') return;  // a reading must not touch the walk's route; pressed again, or the player changed screens (開始走 then 改 too) while the reading was on its way: it must not touch the route
-    const at = drawAt(world.origin, pos.coords.latitude, pos.coords.longitude), acc = pos.coords.accuracy, f = map.floor;
+    const at = drawAt(world.origin, pos.coords.latitude, pos.coords.longitude), acc = pos.coords.accuracy;
+    const box = world.boxes.find(b => boxGap(b, at.x, at.y) === 0) ?? world.boxes[0], f = box.area === 'dotonbori' ? STREET_FLOOR : map.floor;  // a fix on the streets is at street level, whatever floor the map shows
     const nodes = Object.keys(world.N).filter(id => world.nodeById[id].height_order === f).map(id => ({ id, ...world.N[id] }));
-    const r = placeFromFix(at, acc, nodes, world.box);
+    const r = placeFromFix(at, acc, nodes, box);
     map.fix = r.type === 'outside' ? null : { ...at, acc };
     if (byHand()) return render();  // only the dot is drawn, the map and the note stay
-    if (r.type === 'outside') return gpsSay('你不在梅田的地圖範圍內。');
+    if (r.type === 'outside') return gpsSay(outsideText());
     if (layout === 'plan' && r.type === 'moved') {
       map.floor = f; return startAt(r.node, `出發地已改到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以地圖上選的為準。`); }
     if (layout === 'roam' && (walk.playing || roam.scrub || roam.held)) return render();  // the walker set off, or stands held on its route, while the reading was on its way: only the dot is drawn
     if (r.type === 'moved') { Object.assign(map, { follow: true, floor: f }); return roamPut(r.node, null, `已移到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。樓層以你選的為準。`); }
-    Object.assign(map, { cx: at.x, cy: at.y, follow: false });
+    Object.assign(map, { cx: at.x, cy: at.y, follow: false, floor: f });
     gpsSay(r.type === 'poor' ? `定位不準（約 ${r.acc} 公尺），請在地圖上點你的位置。` : `附近 ${GPS_NEAR_M} 公尺內沒有收錄的通道（定位誤差約 ${r.acc} 公尺）。`);
     render();
   }, err => live() && !byHand() && gpsSay(err.code === 1 ? '沒有定位的權限。其他功能照常可用。' : err.code === 3 ? '定位逾時，請再按一次。' : '現在定位不到。'),
@@ -2660,11 +2670,18 @@ function buildPlaces(data) {
   world.reach = new Set(shops.filter(p => p.reach).map(p => p.shop));
 }
 
-function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
+function begin(data, zones, anchors, buildings, outlines, info, landmarks, streets) {
+  // The Dotonbori streets (docs/designs/dotonbori.md) join the corridor data: routes try them first, as the corridors. Without the file the page is as before.
+  if (streets) data = { ...data, checks: { ...data.checks, reachable_shops: data.checks.reachable_shops + streets.checks.reachable_shops }, nodes: [...data.nodes, ...streets.nodes], edges: [...data.edges, ...streets.edges], shops: [...data.shops, ...streets.shops], exits: [...data.exits, ...streets.exits] };
   world.data = data;
   world.landmarks = landmarks?.landmarks ?? [];  // without the file search has no landmarks, as before
   // Keywords and opening hours of the most-sought shops; without the file there are no chips and no badges, and search is as before.
   world.info = info && { ...info, kw: Object.fromEntries(info.shops.flatMap(s => s.at.map(k => [k, s]))) };
+  // A brand's Chinese name reaches its Dotonbori branches too, by the name rule its entry already uses for Umeda branches (name or match, not not).
+  if (world.info && streets) for (const shop of streets.shops) {
+    const k = nameKey(shop.name.ja), hit = world.info.shops.find(b => b.zh_name && [b.name, ...b.match ?? []].some(n => k.startsWith(nameKey(n))) && !(b.not ?? []).some(n => k.startsWith(nameKey(n))));
+    if (hit) world.info.kw[shop.source] ??= hit;
+  }
   // Building shapes for the flat map. An older saved file, or none: the map draws without them.
   const nameOf = Object.fromEntries((buildings?.buildings ?? []).map(b => [b.source, b.name]));  // the buildings file renames a repeated name; its name is the one the zones use
   world.outlines = (outlines?.buildings ?? []).filter(b => b.outline?.length).map(b => {
@@ -2699,8 +2716,9 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
   world.roamEdges = [...world.edges, ...joinEdges(upper.joins.filter(([a]) => world.joins[a]))];
   // Success criterion 4 of the map design: the walk from the start to the 1F join of ノースゲートビルディング (one-way escalator, then the join).
   if (world.nodeById['up-9014035679'] && world.nodeById['midosuji-umeda-south']) check(!!findRoute(world.roamEdges, 'midosuji-umeda-south', 'up-9014035679'), 'free walking: no corridor path from the start node to the 1F join up-9014035679');
-  const xs = nodes.map(n => n.draw.x), ys = nodes.map(n => n.draw.y);
-  world.box = { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
+  // One map box per area, 2 km apart: the map shows the box nearest its centre, so a pan never crosses the empty land between them.
+  const boxOf = (area, ns) => { const xs = ns.map(n => n.draw.x), ys = ns.map(n => n.draw.y); return { area, x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) }; };
+  world.boxes = [boxOf('umeda', nodes.filter(n => !onStreet(n.id))), ...(streets ? [boxOf('dotonbori', streets.nodes)] : [])];
   world.floors = [...new Set(nodes.map(n => n.height_order))].sort((a, b) => b - a);
   $('floors').replaceChildren(...world.floors.map(f => {  // one button for each floor the data has
     const b = el('button', { type: 'button', textContent: floorName(f) });
@@ -2708,7 +2726,11 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
     return b;
   }));
   if (anchors) {
+    // A Shinsaibashi exit zone joins the street node at its OSM entrance. A route between two Shinsaibashi places tries the anchors without these joins first (routeFor).
+    const under = streets && zones ? zoneNodeSets(anchors.zone_nodes, world.nodeById).route : null;
+    if (under) for (const [z, js] of Object.entries(streets.joins ?? {})) anchors.zone_nodes[z] = [...(anchors.zone_nodes[z] ?? []), ...js.map(j => j.node)];
     const all = Object.values(anchors.zone_nodes).flat(), sets = zoneNodeSets(anchors.zone_nodes, world.nodeById);
+    world.underAnchors = under && { ...anchors, zone_nodes: under };
     // not a failed check: the page still works, those floors show a card until the newer file arrives
     if (!all.every(id => world.nodeById[id])) console.error('a zone lists corridor nodes that are not in the corridor data (the data files are out of step); those are dropped');
     anchors.zone_nodes = sets.route;
@@ -2726,7 +2748,8 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
   if (world.zones) {
     check(zones.connectors.every(c => LINK_TYPE[c.type] || c.type === '館內上下'), 'a connector has a type the route search does not know; it would be routed as unsure');
     // A floor label floorNum cannot read counts as no floor, so it fails here and is not taken for 1F. Zone nodes come from the anchors file and from building outlines.
-    const floorOf = Object.fromEntries(zones.zones.filter(z => /^(B\d+|\d+F)$/.test(z.floor)).map(z => [z.id, floorNum(z.floor)]));
+    // A Shinsaibashi exit zone (its floor is an exit label) joins the streets, so it counts as street level, 1F.
+    const floorOf = Object.fromEntries(zones.zones.filter(z => /^(B\d+|\d+F)$/.test(z.floor) || z.id.startsWith('sb-exit-')).map(z => [z.id, z.id.startsWith('sb-exit-') ? 0 : floorNum(z.floor)]));
     const ends = [...Object.entries(world.roamAnchors.zone_nodes).flatMap(([z, ids]) => ids.map(id => [z, id])), ...Object.values(anchors.connector_nodes).flatMap(c => Object.entries(c))];
     check(ends.every(([z, id]) => world.nodeById[id]?.height_order === floorOf[z]), 'a zone or a connector end sits on a corridor node of another floor');
   }
@@ -3099,6 +3122,21 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
       && noRouteText(umeda, rows[0]).startsWith('起點在梅田') && noRouteText(rows[0], umeda).startsWith('起點在心齋橋') && noRouteText(umeda, umeda) === '沒有符合條件的路線。',
       `Shinsaibashi: search finds its zones and shops, a shop row names its zone, a Crysta row puts its grey name on a second line, the bar says 樓層未確認 for a floor with no level number, and a start in the other area gets the metro note (not found: ${found.join(' / ') || 'none'})`);
   }
+  // Value: protects=the Dotonbori streets (docs/designs/dotonbori.md Checks 1, 2, 4, 6, 7): every street exit and named bridge is reached from 心斎橋駅 exit 5, no edge joins the streets to Umeda, a joined Shinsaibashi exit is drawn on its street node, no street exit is a joined entrance, 心斎橋駅 reaches 戎橋 up an exit, and the no-route note names the metro only between Umeda and the south;
+  //   fails_when=the merge, the joins, placePoint, routeFor or noRouteText change; why_new=the area is new; seam=none; no_claim=that OSM matches the street on site
+  const bridgeId = streets?.nodes.find(n => n.name.ja === '戎橋')?.id;  // also read by the 定位我 check below
+  if (streets && world.zones) {
+    const ends = [...new Set([...streets.exits.map(x => x.nearest_node), ...streets.nodes.filter(n => /橋$/.test(n.name.ja)).map(n => n.id)])];
+    const lost = ends.filter(id => !routeFor(world, 'sb-exit-shinsaibashi-5', id)), mixed = world.data.edges.filter(e => onStreet(e.from) !== onStreet(e.to)).length;
+    const joinAt = Object.fromEntries(Object.entries(streets.joins ?? {}).map(([z, js]) => [z, js.map(j => world.N[j.node])]));
+    const shown = world.places.filter(p => joinAt[p.node]), off = shown.filter(p => { const q = placePoint(p); return !q || !joinAt[p.node].some(n => n.x === q.x && n.y === q.y); }).map(p => p.label);
+    const taken = new Set(Object.values(streets.joins ?? {}).flat().map(j => j.source)), twice = streets.exits.filter(x => taken.has(`OpenStreetMap node ${x.entrance}`)).length;
+    const up = routeFor(world, 'sb-shinsaibashi-north-gate-out', bridgeId) ?? [];
+    const umeda = world.places.find(q => !inShinsaibashi(q) && !onStreet(q.node)), dt = world.places.find(q => q.node === bridgeId), sbq = world.places.find(inShinsaibashi);
+    check(!lost.length && !mixed && shown.length && !off.length && !twice && up.some(s => onStreet(s.node)) && up.at(-1)?.node === bridgeId
+      && noRouteText(umeda, dt).startsWith('起點在梅田，目的地在心齋橋或道頓堀') && noRouteText(dt, umeda).startsWith('起點在心齋橋或道頓堀') && noRouteText(sbq, dt) === '沒有符合條件的路線。' && world.boxes.length === 2,
+      `Dotonbori: exits and bridges reached from 心斎橋駅 exit 5 (unreached: ${lost.join(' ') || 'none'}), ${mixed} edges join the streets to Umeda, joined exits drawn on their street node (off: ${off.join(' / ') || 'none'}), ${twice} street exits are joined entrances, 心斎橋駅 to 戎橋 ${up.length} steps, and the metro note only between Umeda and the south`);
+  }
   // Value: protects=a route from a zone start (ホワイティうめだ B1, QA C8) begins at the start's own dot, and a route of zone links only still runs from the start to the destination; fails_when=routeRuns drops the start when it lies away from the first corridor, or gives no runs for a links-only route (nothing drawn, fitRoute fits nothing); why_new=the zone-link check starts on a corridor node, where the start is never added; seam=none; no_claim=the dashed look of the lead-in
   const zs = bare[0], home = world.starts.find(p => p.name === START_NAME);
   if (zs && home) {
@@ -3204,7 +3242,7 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
       return ops;
     };
     const near = q => world.places.filter(o => o.shop && o.at && o.shop.floor === q.shop.floor && Math.hypot(o.at.x - q.at.x, o.at.y - q.at.y) < 60).length;
-    const crowd = world.places.filter(q => q.shop && q.at && world.floors.includes(q.shop.floor)).map(q => [near(q), q]).sort((a, b) => b[0] - a[0]).slice(0, 6).map(x => x[1]);
+    const crowd = world.places.filter(q => q.shop && q.at && world.floors.includes(q.shop.floor) && onStreet(q.node) === onStreet(keepFrom.node)).map(q => [near(q), q]).sort((a, b) => b[0] - a[0]).slice(0, 6).map(x => x[1]);
     const thrice = HOME_SPAN / 1.5 / 1.5 / 1.5, seen = [];
     for (const q of crowd) {
       Object.assign(ui, { from: keepFrom, to: q }); plan(); if (ui.route !== 'ok') continue;
@@ -3488,7 +3526,7 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
     let pos = null, poor = false, out = false, timeout = false, hand = false, handErr = false, before = null; geo.getCurrentPosition = (ok, err) => { before?.(); pos ? ok(pos) : err({ code: 3 }); };  // each reading answers at once
     try {
       pos = { coords: { ...readingAt(fixAt).coords, accuracy: 100 } }; findMe(); poor = ui.from === keepFrom && $('planNote').textContent.startsWith('定位不準');
-      pos = readingAt(null); findMe(); out = ui.from === keepFrom && $('planNote').textContent === '你不在梅田的地圖範圍內。' && map.fix === null;  // no node: a reading far outside the map
+      pos = readingAt(null); findMe(); out = ui.from === keepFrom && $('planNote').textContent === outsideText() && map.fix === null;  // no node: a reading far outside the map
       pos = null; findMe(); timeout = ui.from === keepFrom && $('planNote').textContent === '定位逾時，請再按一次。';  // extended: an error with the start untouched says so in the panel
       let mine = null; const view = { cx: map.cx, cy: map.cy };
       before = () => { ui.from = mine = { ...keepFrom }; gpsSay('出發地改成你點的位置。'); };  // a new start each press, as a tap makes  // the start is set by hand while the reading is on its way
@@ -3497,6 +3535,19 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks) {
       pos = null; findMe(); handErr = ui.from === mine && $('planNote').textContent === '出發地改成你點的位置。';  // extended: a 定位逾時 after a hand-set start leaves its note too
     } finally { delete geo.getCurrentPosition; }
     check(poor && out && timeout && hand && handErr, `a poor or outside 定位我 reading or a timeout on the home screen leaves the start alone and says why, and a reading or an error after a hand-set start leaves the map and its note (poor ${poor}, outside ${out}, timeout ${timeout}, hand ${hand}, error ${handErr}, note「${$('planNote').textContent}」)`);
+    Object.assign(map, mapAt); ui.from = keepFrom; plan();
+  }
+  // Value: protects=a 定位我 reading on the Dotonbori streets (docs/designs/dotonbori.md Check 5) puts the start on the street at 1F even with the map on an Umeda basement, and turns the map to the Dotonbori box; a reading between the areas says the outside note; fails_when=findMe keeps map.floor or the box of the camera; why_new=GPS covered Umeda only; seam=none; no_claim=a real phone's GPS on the street
+  if (fixAt && bridgeId) {
+    const low = Math.min(...world.floors); let onBridge = false, between = false;
+    Object.assign(map, mapAt, { floor: low }); Object.assign(ui, { from: keepFrom, to: null }); plan();
+    let pos = readingAt(bridgeId); geo.getCurrentPosition = ok => ok(pos);
+    try {
+      findMe(); onBridge = map.floor === STREET_FLOOR && ui.from?.node === bridgeId && world.box.area === 'dotonbori';
+      const o = world.origin, b = world.boxes[1]; pos = { coords: { latitude: o.lat - (b.y0 - 1000) / 111320, longitude: o.lon + b.x0 / (111320 * Math.cos(o.lat * Math.PI / 180)), accuracy: 10 } };  // 1 km north of the streets, 1 km short of Umeda
+      findMe(); between = $('planNote').textContent === outsideText() && outsideText().includes('道頓堀');
+    } finally { delete geo.getCurrentPosition; }
+    check(onBridge && between, `定位我 on 戎橋 with the map on ${floorName(low)} starts on the bridge at 1F in the Dotonbori box, and a reading between the areas says the outside note (bridge ${onBridge}, between ${between})`);
     Object.assign(map, mapAt); ui.from = keepFrom; plan();
   }
   // Value: protects=tapping a row of the destination list picks it: the chip let go, its name in the box, the route planned; fails_when=pickTo stops clearing the chip, filling #q or calling plan(); why_new=the checks above set ui.to and call plan() directly; extended: fails_when drawMap gives a destination that is not a shop the icon head (a picture on the wide home map); seam=none; no_claim=typing in the box, row order, the pin's shape
@@ -3645,10 +3696,10 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 const firstClass = document.body.className;  // the layout the HTML opens in, read before the data arrives and setLayout sets one
 const readData = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
 const optional = name => readData(name).catch(err => { console.error(err); return null; });  // without the zone graph the page still routes over the corridors
-Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('umeda-zone-anchors'), optional('umeda-buildings'), optional('umeda-outlines'), optional('umeda-shop-info'), optional('umeda-landmarks')])
-  .then(([data, zones, anchors, buildings, outlines, info, landmarks]) => {
+Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('umeda-zone-anchors'), optional('umeda-buildings'), optional('umeda-outlines'), optional('umeda-shop-info'), optional('umeda-landmarks'), optional('dotonbori-streets')])
+  .then(([data, zones, anchors, buildings, outlines, info, landmarks, streets]) => {
     allowTakeOver();
-    try { begin(data, zones, anchors, buildings, outlines, info, landmarks); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
+    try { begin(data, zones, anchors, buildings, outlines, info, landmarks, streets); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
     credit();
     // Value: protects=the home panel carries the OpenStreetMap attribution, while body.full hides #credit on that screen; fails_when=credit() stops writing #planCredit; why_new=no check read any credit line, and begin()'s checks run before credit(); seam=none; no_claim=the canvas © OpenStreetMap line, the zone attribution, the credit line shown after a failed load
     //   extended 2026-12-08: fails_when credit() drops the mall shop-guide credit (shops_attribution in the zones file); no_claim: an old saved zones file without it

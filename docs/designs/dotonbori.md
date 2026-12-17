@@ -111,7 +111,7 @@ Approach C.
 
 1. **Connected.**
    - The Dotonbori network is one connected piece, or every stray piece is listed with a reason.
-   - Every Dotonbori exit and every bridge is reachable from the node joined to 心斎橋駅 exit 6 (心斎橋筋 / 周防町筋) by `routeFor()`.
+   - Every Dotonbori exit and every named bridge is reachable from 心斎橋駅 exit 5 by `routeFor()` (exit 6 is unsettled and has no join).
 2. **Areas apart.** No edge or connector joins a `dt-` node to an Umeda node or zone.
 3. **Umeda unchanged.** These must be identical before and after, as for Shinsaibashi:
    - the `routeFor()` result from `START_NAME` to every non-Shinsaibashi, non-Dotonbori place (6603 keys at 0749b1c). `node tools/page_check.mjs --routes <file>` writes one sorted line per route (from the home start to every place with and without the step-free switch, and between every two `sb-` places); before and after are compared with `diff`.
@@ -369,10 +369,10 @@ USER FLOWS
 
 ### Implementation tasks
 
-- [ ] T1 (P1) Binary heap in `search()`, tie-break by first insertion; Umeda snapshot identical. Files: index.html, tools/page_check.mjs.
-- [ ] T2 (P1) `--street` mode of the extractor and `data/dotonbori-streets.json`. Files: tools/extract_corridor.py, data/.
-- [ ] T3 (P1) Load, merge, per-area box, GPS area switch, no-route text. File: index.html.
-- [ ] T4 (P1) Exit joins from the street file into `zone_nodes`; floor check rule. File: index.html.
+- [x] T1 (P1) Binary heap in `search()`, tie-break by first insertion; Umeda snapshot identical. Files: index.html, tools/page_check.mjs.
+- [x] T2 (P1) `--street` mode of the extractor and `data/dotonbori-streets.json`. Files: tools/extract_corridor.py, data/.
+- [x] T3 (P1) Load, merge, per-area box, GPS area switch, no-route text. File: index.html.
+- [x] T4 (P1) Exit joins from the street file into `zone_nodes`; floor check rule. File: index.html.
 - [ ] T5 (P2) Aliases for bridges and streets; `sw.js` and `tools/deploy.sh` file lists; LICENCE row.
 - [ ] T6 (P2) First-person prototype on 心斎橋筋 for the owner's look decision.
 
