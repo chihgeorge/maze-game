@@ -375,7 +375,7 @@ def streets(src, dst, umeda_path, zones_path):
 
     def walkable(t):
         return (t.get("highway") in STREET and not negative(t.get("level", "")) and not negative(t.get("layer", ""))
-                and t.get("access") not in ("private", "no") and t.get("service") not in ("driveway", "parking_aisle")
+                and t.get("access") not in ("private", "no") and t.get("foot") not in ("private", "no") and t.get("service") not in ("driveway", "parking_aisle")
                 and t.get("indoor") != "yes")
 
     ways = [e for e in dump["elements"] if e["type"] == "way" and walkable(e.get("tags", {})) and all(n in pos for n in e["nodes"])]
