@@ -358,6 +358,7 @@ STREET = {"pedestrian", "footway", "path", "living_street", "steps", "residentia
 CRYSTA_REF = {"北": "n", "南": "s", "中": "c"}
 SB_STATIONS = {"心斎橋": "shinsaibashi", "四ツ橋": "yotsubashi"}
 STREET_BOX = (34.6635, 135.4970, 34.6760, 135.5070)  # south, west, north, east: the dump's bbox; a way that runs out of it is cut at the edge
+JOIN_GAP_M = 15  # every real join sits on a street (0 m); a farther one was joined to the wrong station
 UNSETTLED_JOINS = {"sb-exit-shinsaibashi-6"}  # OSM puts it about 140 m north of where the Osaka Metro page says; joins once settled
 
 
@@ -457,6 +458,9 @@ def streets(src, dst, umeda_path, zones_path):
             gap, near = nearest(where)
             if zone in UNSETTLED_JOINS:
                 left["Shinsaibashi exit with an unsettled position"] += 1
+            elif zone in zone_ids and gap > JOIN_GAP_M:
+                # the dump's west edge cuts off 四ツ橋 station, so its entrances pick 心斎橋 as nearest
+                left["exit too far from a street to join (likely another station)"] += 1
             elif zone in zone_ids:
                 joins[zone].append({"node": node_id(near), "source": f"OpenStreetMap node {e['id']}", "gap_m": round(gap)})
             elif zone and any(z.startswith(zone + "-") for z in zone_ids):
