@@ -257,11 +257,30 @@ function findRoute(edges, from, to, ban = []) {
   }
 }
 // Dijkstra over (node, which watched links are ridden, as a BigInt bit mask with no width limit): a watched link is ridden once at most. With nothing watched the key is the node id.
+// The open set is a binary heap of [distance, first-seen order, key]: ties go to the key seen first, as a scan of the set in insertion order would pick.
 function search(next, from, to, watch) {
-  const best = { [from]: 0 }, at = { [from]: [from, 0n] }, prev = {}, todo = new Set([from]);
-  while (todo.size) {
-    const u = [...todo].reduce((a, b) => best[a] <= best[b] ? a : b), [n, rode] = at[u];
-    todo.delete(u);
+  const best = { [from]: 0 }, at = { [from]: [from, 0n] }, prev = {}, seen = { [from]: 0 }, heap = [[0, 0, from]], done = new Set();
+  const less = (i, j) => heap[i][0] - heap[j][0] || heap[i][1] - heap[j][1];
+  const swap = (i, j) => { [heap[i], heap[j]] = [heap[j], heap[i]]; };
+  const push = item => { heap.push(item); for (let i = heap.length - 1, up; i && less(i, up = (i - 1) >> 1) < 0; i = up) swap(i, up); };
+  const pop = () => {
+    const top = heap[0], last = heap.pop();
+    if (heap.length) {
+      heap[0] = last;
+      for (let i = 0; ;) {
+        const l = 2 * i + 1, r = l + 1, m = r < heap.length && less(r, l) < 0 ? r : l;
+        if (m >= heap.length || less(m, i) >= 0) break;
+        swap(i, m); i = m;
+      }
+    }
+    return top;
+  };
+  let count = 1;
+  while (heap.length) {
+    const [d0, , u] = pop();
+    if (done.has(u) || d0 > best[u]) continue;  // an older, longer entry of a key already improved
+    done.add(u);
+    const [n, rode] = at[u];
     if (n === to) {
       const steps = [];
       for (let k = u; prev[k]; k = prev[k].key) steps.unshift(prev[k].step);
@@ -271,7 +290,7 @@ function search(next, from, to, watch) {
       const i = step.edge.link ? watch.indexOf(step.edge.link.id) : -1, bit = i < 0 ? 0n : 1n << BigInt(i);
       if (rode & bit) continue;
       const v = rode | bit ? `${step.node}\t${rode | bit}` : step.node, d = best[u] + step.edge.length_m;
-      if (d < (best[v] ?? Infinity)) { best[v] = d; at[v] = [step.node, rode | bit]; prev[v] = { step: { ...step, from: n }, key: u }; todo.add(v); }
+      if (d < (best[v] ?? Infinity)) { best[v] = d; at[v] = [step.node, rode | bit]; prev[v] = { step: { ...step, from: n }, key: u }; seen[v] ??= count++; push([d, seen[v], v]); }
     }
   }
   return null;
