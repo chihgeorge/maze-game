@@ -1572,10 +1572,11 @@ function drawToken(ctx, style, x, cy, d) {
 // With top set, the same scene is seen from above (see cameraOf): no walls or ceiling, bigger marks, a walker marker.
 function drawScene(ctx, W, H, cam, top) {
   const HZ = H * 0.45, F = Math.min(W, H * 1.4) * 0.9, BIG = top ? 1.6 : 1;
+  const out = !top && world.boxes[1] && boxGap(world.boxes[1], cam.x, cam.y) === 0;  // on the Dotonbori streets: open sky, building fronts, no ceiling
   const sky = ctx.createLinearGradient(0, 0, 0, HZ);
-  sky.addColorStop(0, '#fffdf7'); sky.addColorStop(1, '#fff6d9');
+  if (out) { sky.addColorStop(0, '#9fc8ea'); sky.addColorStop(1, '#e3f0fa'); } else { sky.addColorStop(0, '#fffdf7'); sky.addColorStop(1, '#fff6d9'); }
   ctx.fillStyle = top ? '#f8f6ef' : sky; ctx.fillRect(0, 0, W, HZ);
-  ctx.fillStyle = top ? '#f8f6ef' : '#e6e1d3'; ctx.fillRect(0, HZ, W, H - HZ);
+  ctx.fillStyle = top ? '#f8f6ef' : out ? '#d8d6d0' : '#e6e1d3'; ctx.fillRect(0, HZ, W, H - HZ);
 
   const toCam = cameraOf(cam, cam.ang + walk.look, top);
   const px = c => [W / 2 + c[0] / c[2] * F, HZ - c[1] / c[2] * F];
@@ -1630,7 +1631,8 @@ function drawScene(ctx, W, H, cam, top) {
     for (const side of off > 0 ? [-1, 1] : [1, -1]) {  // the far wall first, so a front on it does not show through the near wall
       const at = (t, h) => ({ x: a.x + ux * t - uy * side * HALF, y: a.y + uy * t + ux * side * HALF, h: a.h + h });
       const band = (lo, hi, fill, p = t0, q = t1) => fillPoly([at(p, lo), at(q, lo), at(q, hi), at(p, hi)], fill);
-      band(0, 3.2, side > 0 ? '#f8f6ef' : '#f1eee6'); band(0, 0.3, '#d9d4c5'); band(3.05, 3.2, '#e4dfd0');
+      if (out) { band(0, 9, side > 0 ? '#ece7dc' : '#e2ddd1'); band(3.2, 3.5, '#cfc8b8'); }  // a street: building fronts 9 m tall, a ledge over the shop floor
+      else { band(0, 3.2, side > 0 ? '#f8f6ef' : '#f1eee6'); band(0, 0.3, '#d9d4c5'); band(3.05, 3.2, '#e4dfd0'); }
       // Shop fronts on this wall, seen from the corridor side only: a pale panel under a band, both in the colour of the shop's kind.
       if (side * off < HALF) for (const f of world.fronts.on.get(e) ?? []) {
         if (f.side !== side || Math.hypot(f.x - cam.x, f.y - cam.y) > WALL_SEE) continue;
@@ -1639,7 +1641,7 @@ function drawScene(ctx, W, H, cam, top) {
       }
     }
   }
-  if (!top) for (const [e, a, b] of near) if (e.type === 'flat') strip(a, b, 0.25, 3.2, 'rgba(255,240,200,.9)');  // ceiling lights
+  if (!top && !out) for (const [e, a, b] of near) if (e.type === 'flat') strip(a, b, 0.25, 3.2, 'rgba(255,240,200,.9)');  // ceiling lights
 
   // Shop tokens, exit signs and the destination pin stand upright and face the camera.
   const things = [];
