@@ -3,7 +3,7 @@
 // It serves the repo on a local port, waits for begin()'s deferred screen checks (screenChecksRan), then reads
 // checkFailed, tally() and console errors.
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { chromium } from 'playwright';
 
@@ -36,6 +36,28 @@ try {
   await page.goto(url);
   await page.waitForFunction(() => typeof screenChecksRan !== 'undefined' && screenChecksRan, null, { timeout: 90000 });
   result = await page.evaluate(() => ({ checkFailed, tally: tally(), lost: keywordsLost(), formsLost: formsLost() }));
+  // --routes <file>: write one line per route (start, switch, destination, the nodes and links it walks), sorted, for a before/after diff of a change to routing or data.
+  const routesAt = process.argv.indexOf('--routes');
+  if (routesAt > 0) {
+    if (!process.argv[routesAt + 1]) throw new Error('--routes needs a file name');
+    const t0 = Date.now();
+    const lines = await page.evaluate(() => {
+      const key = p => `${p.type}|${p.node}|${p.base ?? p.name}`;
+      const walk = (a, b, ban) => {
+        try {
+          const steps = a.node === b.node ? [] : routeFor(world, a.node, b.node, ban);
+          return steps ? steps.map(s => s.node + (s.edge.link ? '~' + s.edge.link.id : '')).join(' ') : 'none';
+        } catch (e) { return 'error ' + e.message; }
+      };
+      const start = world.starts.find(p => p.name === START_NAME), out = [];
+      for (const p of world.places) for (const [n, ban] of [['any', []], ['free', STEP_FREE_BAN]]) out.push(`home ${n} ${key(p)} ${walk(start, p, ban)}`);
+      const sb = [...new Map(world.places.filter(p => String(p.node).startsWith('sb-')).map(p => [p.node, p])).values()];
+      for (const a of sb) for (const b of sb) out.push(`sb ${a.node} > ${b.node} ${walk(a, b, [])}`);
+      return out.sort();
+    });
+    await writeFile(process.argv[routesAt + 1], lines.join('\n') + '\n');
+    console.log(`routes: ${lines.length} lines in ${Date.now() - t0} ms`);
+  }
   // The first-person home (docs/designs/home-versions.md): with it stored, the same load still runs every screen check, then opens free walking in first person.
   await page.evaluate(() => localStorage.setItem('umeda.home.v1', 'first'));
   await page.reload();

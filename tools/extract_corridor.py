@@ -1,9 +1,12 @@
 """Extract the connected underground walking network around Umeda from an OSM dump, and the 1F and 2F corridors as separate pieces.
+With --street, extract the street-level network of Shinsaibashi to Dotonbori and Namba instead (docs/designs/dotonbori.md).
 
 Get the dump (public data, ODbL):
   curl "https://api.openstreetmap.org/api/0.6/map.json?bbox=135.4890,34.6960,135.5065,34.7070" -o osm.json
+  Dotonbori: bbox=135.4970,34.6635,135.5070,34.6760
 Run:
   python3 tools/extract_corridor.py osm.json data/umeda-underground.json
+  python3 tools/extract_corridor.py --street osm.json data/dotonbori-streets.json data/umeda-underground.json data/umeda-zones.json
 """
 import collections, datetime, heapq, json, math, sys, unicodedata
 
@@ -120,10 +123,10 @@ def main(src, dst):
                     length += dist(pos[cur], pos[step[0]])
                     prev_n, cur = cur, step[0]
                     walked.append(cur)
-                key = (min(start, cur), max(start, cur), w["id"], round(length))
-                if key in seen or start == cur:
+                seen_id = (min(start, cur), max(start, cur), w["id"], round(length))
+                if seen_id in seen or start == cur:
                     continue
-                seen.add(key)
+                seen.add(seen_id)
                 pieces += [(pos[u], pos[v], start, cur) for u, v in zip(walked, walked[1:])]
                 tags, kind = w["tags"], edge_type(w["tags"])
                 a, b = start, cur
@@ -349,5 +352,180 @@ def main(src, dst):
     print("checks:", out["checks"])
 
 
+STREET = {"pedestrian", "footway", "path", "living_street", "steps", "residential", "unclassified", "service"}
+# An entrance of the Shinsaibashi underground is a zone of data/umeda-zones.json already: it joins the street there and is no
+# street exit. Crysta refs are 北N, 南N, 中N; a 心斎橋 or 四ツ橋 station exit is its number.
+CRYSTA_REF = {"北": "n", "南": "s", "中": "c"}
+SB_STATIONS = {"心斎橋": "shinsaibashi", "四ツ橋": "yotsubashi"}
+STREET_BOX = (34.6635, 135.4970, 34.6760, 135.5070)  # south, west, north, east: the dump's bbox; a way that runs out of it is cut at the edge
+JOIN_GAP_M = 15  # every real join sits on a street (0 m); a farther one was joined to the wrong station
+UNSETTLED_JOINS = {"sb-exit-shinsaibashi-6"}  # OSM puts it about 140 m north of where the Osaka Metro page says; joins once settled
+
+
+def streets(src, dst, umeda_path, zones_path):
+    dump = json.load(open(src))
+    pos = {e["id"]: (e["lat"], e["lon"]) for e in dump["elements"] if e["type"] == "node"}
+    node_tags = {e["id"]: e["tags"] for e in dump["elements"] if e["type"] == "node" and "tags" in e}
+    today = datetime.date.today().isoformat()
+    # The page draws every area from one origin: the Umeda node at draw (0, 0).
+    o = next(n for n in json.load(open(umeda_path))["nodes"] if n["draw"] == {"x": 0, "y": 0})
+    origin, lat0 = (o["lat"], o["lon"]), math.radians(o["lat"])
+
+    def draw_at(p):
+        return {"x": round((p[1] - origin[1]) * 111320 * math.cos(lat0)), "y": round((origin[0] - p[0]) * 111320)}
+
+    def walkable(t):
+        return (t.get("highway") in STREET and not negative(t.get("level", "")) and not negative(t.get("layer", ""))
+                and t.get("access") not in ("private", "no") and t.get("foot") not in ("private", "no") and t.get("service") not in ("driveway", "parking_aisle")
+                and t.get("indoor") != "yes")
+
+    ways = [e for e in dump["elements"] if e["type"] == "way" and walkable(e.get("tags", {})) and all(n in pos for n in e["nodes"])]
+    inside_box = lambda n: STREET_BOX[0] <= pos[n][0] <= STREET_BOX[2] and STREET_BOX[1] <= pos[n][1] <= STREET_BOX[3]
+    adjacency = collections.defaultdict(list)
+    for w in ways:
+        for a, b in zip(w["nodes"], w["nodes"][1:]):
+            if not (inside_box(a) and inside_box(b)):
+                continue
+            adjacency[a].append((b, w))
+            adjacency[b].append((a, w))
+    pieces, placed = [], set()
+    for n in sorted(adjacency):
+        if n in placed:
+            continue
+        comp, todo = {n}, [n]
+        while todo:
+            for v, _ in adjacency[todo.pop()]:
+                if v not in comp:
+                    comp.add(v)
+                    todo.append(v)
+        placed |= comp
+        pieces.append(comp)
+    pieces.sort(key=len, reverse=True)
+    network = pieces[0]  # the small pieces are footways cut off in the data (a plaza, a car park path), not reachable on foot from the rest
+
+    def keep(n):
+        return len(adjacency[n]) != 2 or adjacency[n][0][1]["id"] != adjacency[n][1][1]["id"]
+
+    kept = {n for n in network if keep(n)}
+    node_id = lambda n: f"dt-osm-{n}"
+    edges, seen, segs = [], set(), []
+    for start in sorted(kept):
+        for nxt, w in adjacency[start]:
+            prev_n, cur, length, walked = start, nxt, dist(pos[start], pos[nxt]), [start, nxt]
+            while cur not in kept:
+                step = next(x for x in adjacency[cur] if x[0] != prev_n)
+                length += dist(pos[cur], pos[step[0]])
+                prev_n, cur = cur, step[0]
+                walked.append(cur)
+            seen_id = (min(start, cur), max(start, cur), w["id"], round(length))
+            if seen_id in seen or start == cur:
+                continue
+            seen.add(seen_id)
+            segs += [(pos[u], pos[v], start, cur) for u, v in zip(walked, walked[1:])]
+            kind = edge_type(w["tags"])
+            assert kind != "escalator", f"an escalator on the street (way {w['id']}): give it a direction as main() does"
+            edges.append({"from": node_id(start), "to": node_id(cur), "direction": "both", "type": kind,
+                          "length_m": max(1, round(length)), "source": f"OpenStreetMap way {w['id']}"})
+
+    def seg_dist(p, a, b):  # metres from p to the segment a-b, flat over a few hundred metres
+        k = math.cos(math.radians(p[0])) * 111320
+        px, py, ax, ay, bx, by = p[1] * k, p[0] * 111320, a[1] * k, a[0] * 111320, b[1] * k, b[0] * 111320
+        vx, vy = bx - ax, by - ay
+        t = max(0, min(1, ((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy or 1)))
+        return math.hypot(ax + vx * t - px, ay + vy * t - py)
+
+    def nearest(where):  # (metres to the street, the nearer kept end of that stretch)
+        gap, _, a, b = min((seg_dist(where, p, q), i, u, v) for i, (p, q, u, v) in enumerate(segs))
+        return gap, min((a, b), key=lambda n: dist(pos[n], where))
+
+    stations = [(e["tags"]["name"], (e["lat"], e["lon"])) for e in dump["elements"]
+                if e["type"] == "node" and e.get("tags", {}).get("railway") == "station" and e["tags"].get("name")]
+    zone_ids = {z["id"] for z in json.load(open(zones_path))["zones"]}
+    shops, exits, joins, left = [], [], collections.defaultdict(list), collections.Counter()
+    for e in dump["elements"]:
+        tags = e.get("tags", {})
+        if e["type"] != "node":
+            continue
+        where = (e["lat"], e["lon"])
+        if tags.get("railway") == "subway_entrance":
+            ref = tags.get("ref", "")
+            if not ref or "閉鎖" in tags.get("name", ""):
+                left["exit without a ref, or closed"] += 1
+                continue
+            station = min(stations, key=lambda s: dist(s[1], where))[0]
+            zone = (f"sb-exit-crysta-{CRYSTA_REF[ref[0]]}{ref[1:]}" if ref[0] in CRYSTA_REF
+                    else f"sb-exit-{SB_STATIONS[station]}-{ref.lower()}" if station in SB_STATIONS else None)
+            gap, near = nearest(where)
+            if zone in UNSETTLED_JOINS:
+                left["Shinsaibashi exit with an unsettled position"] += 1
+            elif zone in zone_ids and gap > JOIN_GAP_M:
+                # the dump's west edge cuts off 四ツ橋 station, so its entrances pick 心斎橋 as nearest
+                left["exit too far from a street to join (likely another station)"] += 1
+            elif zone in zone_ids:
+                joins[zone].append({"node": node_id(near), "source": f"OpenStreetMap node {e['id']}", "gap_m": round(gap)})
+            elif zone and any(z.startswith(zone + "-") for z in zone_ids):
+                left["Shinsaibashi exit that matches two zones (e.g. 4-a and 4-b)"] += 1
+            elif gap <= PLACE_RADIUS_M:
+                exits.append({"name": {"ja": clean(f"{station} 出口{ref}"), "zh-Hant": ""}, "floor": 0, "nearest_node": node_id(near),
+                              "lat": where[0], "lon": where[1], "draw": draw_at(where), "entrance": e["id"],
+                              "source": f"OpenStreetMap node {e['id']}"})
+            continue
+        if not tags.get("name") or negative(tags.get("level", "")) or tags.get("shop") == "mall" or not (
+                "shop" in tags or tags.get("amenity") in AMENITIES):
+            continue
+        gap, near = nearest(where)
+        if gap > PLACE_RADIUS_M:
+            continue
+        shops.append({"name": {"ja": clean(tags["name"]), "zh-Hant": ""}, "kind": tags.get("shop") or tags["amenity"], "floor": 0,
+                      "off_path_m": round(gap), "nearest_node": node_id(near), "lat": where[0], "lon": where[1],
+                      "draw": draw_at(where), "source": f"OpenStreetMap node {e['id']}"})
+
+    # Streets and bridges are searched by name: one node of each named pedestrian street or bridge carries the name.
+    names = collections.defaultdict(list)
+    for w in ways:
+        t = w["tags"]
+        if t.get("name") and (t.get("bridge") == "yes" or t["highway"] == "pedestrian"):
+            names[clean(t["name"])] += [n for n in w["nodes"] if n in kept]
+    named = {}
+    for name, ns in names.items():
+        if ns:
+            mid = (sum(pos[n][0] for n in ns) / len(ns), sum(pos[n][1] for n in ns) / len(ns))
+            named.setdefault(min(ns, key=lambda n: dist(pos[n], mid)), name)
+    labels = [(p["name"]["ja"], (p["lat"], p["lon"])) for p in shops]
+
+    def landmark(n):
+        near = sorted((dist(pos[n], p), name) for name, p in labels if abs(p[0] - pos[n][0]) < 0.0003 and dist(pos[n], p) <= LANDMARK_RADIUS_M)
+        return "・".join(dict.fromkeys(name for _, name in near[:2]))
+
+    nodes = [{"id": node_id(n), "name": {"ja": named.get(n, ""), "zh-Hant": ""}, "landmark": {"ja": landmark(n), "zh-Hant": ""},
+              "height_order": 0, "draw": draw_at(pos[n]), "lat": pos[n][0], "lon": pos[n][1]}
+             for n in sorted(kept, key=lambda n: dist(pos[n], origin))]
+    ids = {n["id"] for n in nodes}
+    assert all(e["from"] in ids and e["to"] in ids for e in edges), "edge points at a missing node"
+    assert all(p["nearest_node"] in ids for p in shops + exits), "place points at a missing node"
+    assert all(j["node"] in ids for js in joins.values() for j in js), "a join points at a missing node"
+    assert not {x["entrance"] for x in exits} & {int(j["source"].split()[-1]) for js in joins.values() for j in js}, "an entrance is both a street exit and a join"
+    checks = {"reachable_shops": sum(p["kind"] != "toilets" for p in shops), "pieces": len(pieces), "left_out_nodes_in_small_pieces": len(adjacency) - len(network),
+              "named_nodes": len(named), "left_out_exits": dict(left)}
+    out = {
+        "area": "心斎橋〜道頓堀〜なんば 地上",
+        "licence": {"data": "ODbL 1.0 (derived from OpenStreetMap)",
+                    "openstreetmap": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+                    "source_date": today},
+        "checks": checks,
+        "nodes": nodes, "edges": edges, "shops": shops, "exits": exits,
+        # [Shinsaibashi exit zone, the street node nearest its OSM entrance]: the page adds these to the zone anchors when this file loads.
+        "joins": {z: js for z, js in sorted(joins.items())},
+    }
+    json.dump(out, open(dst, "w"), ensure_ascii=False, separators=(",", ":"))
+    print(f"nodes {len(nodes)}, edges {len(edges)}, shops {len(shops)}, exits {len(exits)}, joined zones {len(joins)}")
+    print("edge types:", dict(collections.Counter(e["type"] for e in edges)), "| network m:", sum(e["length_m"] for e in edges))
+    print("checks:", checks)
+    print("named:", sorted(named.values()))
+
+
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    if sys.argv[1] == "--street":
+        streets(*sys.argv[2:6])
+    else:
+        main(sys.argv[1], sys.argv[2])
