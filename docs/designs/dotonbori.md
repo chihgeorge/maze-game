@@ -64,8 +64,8 @@ Approach C.
 - Node ids are prefixed `dt-` (e.g. `dt-osm-123456`). The area of any node, place or route end is therefore read from its id, as `sb-` is for Shinsaibashi zones.
 - Coordinates use the existing `world.origin`: the node with draw (0, 0) in `data/umeda-underground.json`, near 34.7021 N, 135.4981 E. The page converts with the same `drawAt()`. The street extractor reads that node's lat/lon from `data/umeda-underground.json` and does not compute an origin of its own. 戎橋 (about 34.669 N) lands about 3.7 km south of the origin. 長堀通 (about 34.675 N) is about 3.0 km south and the なんば exits (about 34.665 N) about 4.1 km south. The gap between the south edge of the Umeda network (about 34.695 N) and 長堀通 is about 2.2 km. The flat-earth error of `drawAt()` there is about 4e-4 of the east-west distance, under 0.5 m over the area's 1 km width. The page's existing position self-check also covers `dt-` nodes.
 - Shops: OSM nodes with `shop` or the amenities the Umeda extractor already keeps, with a name, no negative `level`, and within `PLACE_RADIUS_M` (40 m) of a kept way. The dump has 1,452 named shops within 40 m; about 90 are tagged underground (なんばウォーク, out of scope) and are dropped. Each keeps its OSM node id as its source. Official shopping-street lists may add a Japanese name or a category for a shop that OSM has. They never add a position.
-- Exits: an OSM `railway=subway_entrance` node in the area becomes a `dt` exit only when no `sb-exit-...` zone already stands for that entrance (in practice the なんば exits and any exit the Shinsaibashi data lacks). An entrance that has an `sb-exit-...` zone stays that zone only. A load-time check fails when a `dt` exit and an `sb-exit-...` zone stand for the same entrance, compared by OSM entrance node id: no `dt` exit may use an entrance node id that `zone_node_sources` lists for a join. Today's Umeda exit list already has one repeated name (出口6-71 twice in `data/umeda-underground.json`), so the check covers only the `dt` exits against the `sb-exit-...` zones and leaves Umeda as it is.
-- Joins to Shinsaibashi: the page ties a zone to a corridor node through `zone_nodes` in `data/umeda-zone-anchors.json`. `zoneEdges()` then links the zone and the node at no cost. Each `sb-exit-...` zone that has an OSM entrance node gets one `zone_nodes` entry naming the `dt-` street node nearest that entrance. Its citation is the OSM entrance node id plus the Osaka Metro or クリスタ長堀 exit page that names the exit. It goes in a new key `zone_node_sources` of the same file, one entry per join. No new connectors are added.
+- Exits: an OSM `railway=subway_entrance` node in the area becomes a `dt` exit only when no `sb-exit-...` zone already stands for that entrance (in practice the なんば exits and any exit the Shinsaibashi data lacks). An entrance that has an `sb-exit-...` zone stays that zone only. A load-time check fails when a `dt` exit and an `sb-exit-...` zone stand for the same entrance, compared by OSM entrance node id: no `dt` exit may use an entrance node id that a join lists as its source. Today's Umeda exit list already has one repeated name (出口6-71 twice in `data/umeda-underground.json`), so the check covers only the `dt` exits against the `sb-exit-...` zones and leaves Umeda as it is.
+- Joins to Shinsaibashi: the page ties a zone to a corridor node through `zone_nodes` (`data/umeda-zone-anchors.json`), and `zoneEdges()` links the zone and the node at no cost. The extractor writes the joins into `dotonbori-streets.json` itself, as `joins`: for each `sb-exit-...` zone, the `dt-` street node nearest each OSM entrance of that exit, with the entrance node id as its source. The page adds them to `zone_nodes` only when the street file loads, so the anchors file holds no `dt-` id and a missing street file changes nothing. An entrance is matched to its zone by its ref: Crysta refs 北N, 南N, 中N are `sb-exit-crysta-nN`, `-sN`, `-cN`; a ref at 心斎橋 or 四ツ橋 is `sb-exit-shinsaibashi-<ref>` or `sb-exit-yotsubashi-<ref>`. A ref that matches two zones (exit 4 is 4-a and 4-b) and exit 6 (unsettled) get no join and are counted in `checks`. No new connectors are added.
 - Floor of a joined exit: the begin() check 'a zone or a connector end sits on a corridor node of another floor' reads a zone's floor from its `floor` field, which for `sb-exit-...` zones is an exit label (e.g. 1番出口), not a level. For that check, an `sb-exit-...` zone counts as street level (height order 0), the level of every `dt-` node. A joined exit on a node of any other level still fails it.
 - Map point of a joined exit: `placePoint()` already falls back to the first `zone_nodes` node of a zone, so a joined `sb-exit-...` place gets a map dot on its Dotonbori street node, and free walking starts there. This is intended: the exit is where the street begins. For the map, the area of a place is the area of the node it is drawn on, so a joined exit is a Dotonbori place on the map while its routing area stays Shinsaibashi (its `sb-` id). Shinsaibashi places that are not joined exits still have no map position.
 - An exit with no OSM entrance node gets no join and is listed in `unplaced` of `data/umeda-zones.json`.
@@ -74,7 +74,7 @@ Approach C.
 
 - **Load.**
   - `dotonbori-streets` loads through `optional()`, like every data file except `umeda-underground`.
-  - A missing or broken file leaves the page exactly as today: Umeda and Shinsaibashi routes, the GPS message and the map all unchanged. The `dt-` joins in `zone_nodes` are then skipped silently: `dt-` ids are left out of the 'a zone lists corridor nodes that are not in the corridor data' console error.
+  - A missing or broken file leaves the page exactly as today: Umeda and Shinsaibashi routes, the GPS message and the map all unchanged. The joins come from the street file, so without it there are none and nothing is logged.
   - Its nodes and exits are merged into `world` (`world.N`, the exit list). Its edges join `world.data.edges`, the primary set that `routeFor()` tries first. Its shops join the shop list. That edge set is also the one read by the step-free and no-stairs bans and by the nearest-exit walk (`world.exitNext`). Dotonbori edges are not put in `roamEdges`, the unchecked 1F/2F fallback.
   - `sw.js` `FILES` and `tools/deploy.sh` get the new file.
 - **Areas.** Every place, node and zone has one routing area, read from its id (it decides the no-route text and the underground-first rule). The map area of a place is the area of the node it is drawn on; the two differ only for joined `sb-exit-...` places, which route as Shinsaibashi and are drawn in Dotonbori:
@@ -126,10 +126,10 @@ Approach C.
    - A fix midway between the areas says the new outside message.
    - The Umeda map clamp is unchanged for an Umeda camera.
    - With `dotonbori-streets` missing, the page passes every existing check.
-6. **Exits.** No `dt` exit uses an OSM entrance node id that `zone_node_sources` lists for a join.
+6. **Exits.** No `dt` exit uses an OSM entrance node id that a join lists as its source.
 7. **No-route text.** Each area pair gets its message. Checked with a step-free switch on a Dotonbori → Shinsaibashi route that only has stair exits, and with an Umeda start and a Dotonbori destination.
 8. **Size and speed.**
-   - `dotonbori-streets.json` is at most 600 KB as written (Vercel serves it compressed). Over that, the shop fields are trimmed first.
+   - `dotonbori-streets.json` is at most 150 KB gzip-compressed, the size a phone downloads (Vercel compresses JSON). The extract of 2026-12-17 is 957 KB as written, 119 KB gzip: about 1,700 nodes, 2,150 edges and 1,390 shops, because OSM maps both sidewalks of most streets.
    - A route from 心斎橋駅 to the farthest なんば exit takes under 50 ms in `tools/page_check.mjs` (desktop Chromium; phone about 4 times that).
    - The size and the load time are written in the PR.
 
@@ -321,10 +321,10 @@ Reviewed by /plan-eng-review with the OSM dump counts above and an outside revie
 | E3 | Architecture | medium | The car-road-with-hint rule was untestable; the dump shows 御堂筋 and 堺筋 sidewalks are separate footways. | Car roads are left out; no hint field (Data). |
 | E4 | Architecture | medium | `service where it is a public lane` had no tag rule; 13 connected pieces. | Tag rule written; only the largest piece is kept, stray count in `checks` (Data). |
 | E5 | Code quality | medium | About 90 OSM shops in the area are tagged underground (なんばウォーク, out of scope). | Shops need no negative `level` and lie within `PLACE_RADIUS_M` (Data). |
-| E6 | Code quality | minor (R3-2) | A missing street file logs a console error each load. | `dt-` ids are left out of that log (Page > Load). |
+| E6 | Code quality | minor (R3-2) | A missing street file logs a console error each load. | The joins live in the street file, so the anchors file has no `dt-` id (Data, Page > Load). |
 | E7 | Tests | minor (R3-3) | The 6603-key comparison had no script. | `tools/page_check.mjs --routes` (Check 3). |
 | E8 | Tests | minor (R3-8) | The exit check compared names of two formats. | Compare OSM entrance node ids (Data, Check 6). |
-| E9 | Tests | minor (R3-4) | No size limit. | 600 KB file limit and 50 ms route limit (Check 8). |
+| E9 | Tests | minor (R3-4) | No size limit. | 150 KB gzip limit and 50 ms route limit (Check 8). |
 | E10 | Docs | minor (R3-1, R3-5, R3-6, R3-7) | Check numbering, chat narration, an on-site assignment after the trip, two area rules. | Renumbered 1-8; narration removed; assignment done at home with the on-site walk left to community players; Page > Areas names both areas. |
 
 ### Coverage of the planned changes
@@ -372,7 +372,7 @@ USER FLOWS
 - [ ] T1 (P1) Binary heap in `search()`, tie-break by first insertion; Umeda snapshot identical. Files: index.html, tools/page_check.mjs.
 - [ ] T2 (P1) `--street` mode of the extractor and `data/dotonbori-streets.json`. Files: tools/extract_corridor.py, data/.
 - [ ] T3 (P1) Load, merge, per-area box, GPS area switch, no-route text. File: index.html.
-- [ ] T4 (P1) Exit joins with `zone_node_sources`; floor check rule. Files: data/umeda-zone-anchors.json, index.html.
+- [ ] T4 (P1) Exit joins from the street file into `zone_nodes`; floor check rule. File: index.html.
 - [ ] T5 (P2) Aliases for bridges and streets; `sw.js` and `tools/deploy.sh` file lists; LICENCE row.
 - [ ] T6 (P2) First-person prototype on 心斎橋筋 for the owner's look decision.
 
