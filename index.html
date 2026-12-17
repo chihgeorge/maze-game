@@ -1731,7 +1731,8 @@ function paintTools() {
   if (!near.hidden) near.style.bottom = `${$('planUi').offsetHeight + 28}px`;  // over the home panel's top edge (which moves with its content), clear of the map's © OpenStreetMap line
   $('viewMode').hidden = ui.layout === 'plan' && walk.pts.length < 2 && ui.view === 'top';  // first person needs a route to stand on; shown in first person so the way back is there
   $('viewMode').textContent = ui.view === 'top' ? '第一人稱' : ui.layout === 'walk' ? '俯視' : '地圖';  // the home screen and free walking open the flat map
-  for (const b of $('floors').children) b.setAttribute('aria-pressed', String(+b.dataset.floor === map.floor));
+  for (const b of $('floors').children) if (b.dataset.floor) b.setAttribute('aria-pressed', String(+b.dataset.floor === map.floor));
+  if ($('area')) $('area').textContent = world.box.area === 'dotonbori' ? '去梅田' : '去道頓堀';
 }
 // An edge between two floors (stairs, an escalator) belongs to both.
 const onFloor = (e, f) => world.nodeById[e.from].height_order === f || world.nodeById[e.to].height_order === f;
@@ -2733,7 +2734,11 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
     const b = el('button', { type: 'button', textContent: floorName(f) });
     b.dataset.floor = f; b.addEventListener('click', () => { Object.assign(map, { floor: f, pin: true }); render(); });
     return b;
-  }));
+  }), ...world.boxes[1] ? [el('button', { type: 'button', id: 'area' })] : []);  // the other area: Umeda and Dotonbori are 3 km apart
+  $('area')?.addEventListener('click', () => {  // the map moves to the middle of the other area, on its main floor
+    const b = world.boxes.find(x => x !== world.box), street = b.area === 'dotonbori';
+    Object.assign(map, { cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2, floor: street ? STREET_FLOOR : world.floors.includes(-1) ? -1 : world.floors.at(-1), follow: false, pin: true }); render();
+  });
   if (anchors) {
     // A Shinsaibashi exit zone joins the street node at its OSM entrance. A route between two Shinsaibashi places tries the anchors without these joins first (routeFor).
     const under = streets && zones ? zoneNodeSets(anchors.zone_nodes, world.nodeById).route : null;
@@ -3145,6 +3150,14 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
     check(!lost.length && !mixed && shown.length && !off.length && !twice && up.some(s => onStreet(s.node)) && up.at(-1)?.node === bridgeId
       && noRouteText(umeda, dt).startsWith('起點在梅田，目的地在心齋橋或道頓堀') && noRouteText(dt, umeda).startsWith('起點在心齋橋或道頓堀') && noRouteText(sbq, dt) === '沒有符合條件的路線。' && world.boxes.length === 2,
       `Dotonbori: exits and bridges reached from 心斎橋駅 exit 5 (unreached: ${lost.join(' ') || 'none'}), ${mixed} edges join the streets to Umeda, joined exits drawn on their street node (off: ${off.join(' / ') || 'none'}), ${twice} street exits are joined entrances, 心斎橋駅 to 戎橋 ${up.length} steps, and the metro note only between Umeda and the south`);
+  }
+  // Value: protects=the area button moves the map to the other area and back, on its main floor; fails_when=the button stops reading world.box or sets no floor; why_new=the button is new; seam=none
+  if ($('area')) {
+    const was = { cx: map.cx, cy: map.cy, floor: map.floor, follow: map.follow, pin: map.pin }; let there = false, back = false;
+    try { $('area').click(); there = world.box.area === 'dotonbori' && map.floor === STREET_FLOOR && $('area').textContent === '去梅田'; paintTools();
+      there &&= $('area').textContent === '去梅田'; $('area').click(); paintTools(); back = world.box.area === 'umeda' && map.floor !== STREET_FLOOR && $('area').textContent === '去道頓堀'; }
+    finally { Object.assign(map, was); }
+    check(there && back, `去道頓堀 moves the map to Dotonbori at 1F and 去梅田 brings it back (there ${there}, back ${back})`);
   }
   // Value: protects=a route from a zone start (ホワイティうめだ B1, QA C8) begins at the start's own dot, and a route of zone links only still runs from the start to the destination; fails_when=routeRuns drops the start when it lies away from the first corridor, or gives no runs for a links-only route (nothing drawn, fitRoute fits nothing); why_new=the zone-link check starts on a corridor node, where the start is never added; seam=none; no_claim=the dashed look of the lead-in
   const zs = bare[0], home = world.starts.find(p => p.name === START_NAME);
