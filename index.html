@@ -593,7 +593,7 @@ const norm = s => s.normalize('NFKC').toLowerCase();
 const nameKey = s => norm(s).replace(/\s/g, '');  // one shop written with or without spaces (GINZA Global Style / GINZA GlobalStyle)
 // Search treats the Japanese, Traditional and Simplified forms of a character as one (551蓬萊 finds 551蓬莱, 纪伊国屋 finds 紀伊國屋書店).
 // Pairs of (form, the form it counts as), written by tools/char_form.mjs from the OpenCC character tables (https://github.com/BYVoid/OpenCC, Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0; copies in tools/opencc/); do not edit by hand.
-const CHAR_FORM_PAIRS = '㭴樫㳽弥专専业業东東丝糸两両丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亚亜亞亜产産亲親仅僅从従仓倉价価优優伞傘传伝伦倫來来侧側侭尽俯頫俱倶假仮储儲傳伝價価儘尽儿児兒児內内兩両兰蘭关関兴興养養冈岡军軍农農冰氷况況冻凍凑湊凤鳳创創删刪剑剣剧劇劍剣务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁压圧厕厠厦廈厨廚县県參参变変员員响響單単噹当团団园園围囲图図圆円圈圏國国圍囲圓円圖図團団圣聖场場塩䀋壓圧壶壺壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵宫宮宽寛實実寫写寬寛寶宝对対导導將将專専對対层層屃屓屬属岁歳岚嵐岛島嶽岳巢巣师師带帯帶帯并並庆慶库庫应応廁厠廣広廳庁开開异異张張彌弥录録彥彦彻徹從従德徳总総惊驚應応戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸托託护護报報拔抜损損换換捨舎捲巻揭掲搖揺携攜摇揺擔担擧挙收収教敎斋斎无無时時显顕晄晃晓暁晝昼暂暫曉暁曾曽會会机機杂雑权権构構查査标標栉櫛栋棟栏欄树樹样様档檔桥橋條条梦夢检検榮栄槟檳槪概樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩歲歳殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢测測浏瀏浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滨浜滬沪滿満潛潜澀渋澁渋澤沢濱浜濾沪瀧滝瀰弥灣湾烟煙烧焼烩燴热熱燈灯燒焼營営爐炉爭争爱愛爲為爷爺狀状狮獅猪豬獻献玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矶磯硏研祿禄禦御禪禅禮礼离離积積稅税稱称稻稲穗穂竝並笼籠类類粹粋糖醣絕絶絲糸經経綠緑緣縁縣県總総繐穂繩縄繼継續続纔才红紅约約级級纪紀纯純纲綱纳納纸紙纹紋纺紡线線练練组組细細终終绍紹经経绒絨结結络絡绝絶绢絹继継续続绳縄维維绿緑缐線缘縁缩縮网網罗羅联連聯連肴餚胧朧脑脳脸臉腦脳臺台與与舉挙舊旧舍舎舗舖艺芸芜蕪苍蒼苹蘋茑蔦荘庄荞蕎荣栄药薬莊庄莲蓮菸煙萊莱营営萨薩萬万蓝藍蔘参蔥葱蕓芸藏蔵藝芸藥薬蘆芦處処號号虾蝦蚁蟻衞衛袜襪裝装裤褲覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証讀読變変计計认認讬託议議记記设設证証诃訶诊診试試诗詩诘詰诚誠话話详詳语語误誤诱誘说説请請读読调調谈談谚諺谜謎谨謹豐豊豫予賣売贝貝贡貢财財货貨质質贩販购購贯貫贴貼贵貴贷貸费費贺賀贼賊赑贔輕軽轉転车車轩軒转転轮輪轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣酱醤醉酔醫医醬醤鋪舖錄録錢銭鐵鉄鑪炉钓釣钱銭铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋锦錦键鍵镜鏡长長閱閲關関门門闭閉闲閒间間闻聞阁閣阅閲阳陽阵陣阶階际際陆陸险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧韩韓顏顔顯顕页頁顺順顽頑顿頓颂頌领領颜顔额額颱台风風飒颯飞飛餠餅饨飩饭飯饮飲饰飾饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲁魯鲜鮮鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹽䀋麥麦麪麺麵麺麸麩黑黒點点黨党齋斎齒歯齿歯龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉𰬸穂';
+const CHAR_FORM_PAIRS = '㭴樫㳽弥䌷紬专専业業东東丝糸两両丧喪丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亚亜亞亜产産亲親仅僅从従仓倉价価优優伞傘传伝伦倫佛仏來来侧側侭尽俯頫俱倶倂併假仮储儲傳伝價価儘尽儿児兒児內内兩両兰蘭关関兴興养養冈岡军軍农農冰氷况況冻凍凑湊凤鳳创創删刪剑剣剧劇劍剣务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁压圧厕厠厦廈厨廚县県參参变変吕呂听聴吳呉吴呉员員响響單単噹当团団园園围囲图図圆円圈圏國国圍囲圓円圖図團団圣聖场場塩䀋壓圧壶壺壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵宫宮宽寛寢寝實実寫写寬寛寶宝对対导導將将專専對対层層屃屓屬属岁歳岚嵐岛島嶽岳巢巣师師带帯帶帯庆慶库庫应応廁厠廣広廳庁开開异異张張彌弥录録彥彦彻徹彿仏從従德徳总総悅悦惊驚惠恵應応戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸托託护護报報拔抜损損换換捨舎捲巻揭掲搖揺携攜摇揺擔担擧挙收収敍叙敘叙教敎斋斎无無时時显顕晄晃晓暁晝昼暂暫曉暁曾曽會会机機杂雑权権构構查査标標栉櫛栋棟栏欄树樹样様档檔桥橋條条梦夢检検榮栄槟檳槪概樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩歲歳殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢测測浏瀏浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滨浜滬沪滿満潛潜澀渋澁渋澤沢濱浜濾沪瀧滝瀰弥灣湾烟煙烧焼烩燴热熱燈灯燒焼營営爐炉爭争爱愛爲為爷爺狀状狮獅猪豬獻献玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矶磯硏研祿禄禦御禪禅禮礼离離积積稅税稱称稻稲穗穂竝並笔筆笼籠类類粹粋糖醣絕絶絲糸經経綠緑緣縁縣県總総繐穂繩縄繪絵繼継續続纔才红紅约約级級纪紀纯純纲綱纳納纸紙纹紋纺紡线線练練组組绅紳细細织織终終绍紹经経绒絨结結绘絵络絡绝絶绢絹继継续続绳縄维維绿緑缐線缔締缘縁缩縮罐缶网網罗羅羣群职職联連聯連聽聴肴餚胧朧脑脳脸臉腦脳臺台與与舉挙舊旧舍舎舗舖艺芸节節芜蕪苍蒼苹蘋茑蔦荘庄荞蕎荣栄药薬莊庄莲蓮菸煙萊莱营営萨薩萬万蓝藍蔘参蔥葱蕓芸藏蔵藝芸藥薬蘆芦處処號号虾蝦蚁蟻衞衛补補袜襪裝装裤褲覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証譽誉讀読變変计計认認讬託议議记記设設访訪证証诃訶诊診试試诗詩诘詰诚誠话話详詳语語误誤诱誘说説请請读読调調谈談谚諺谜謎谨謹豐豊豫予賣売贝貝贡貢财財货貨质質贩販购購贯貫贴貼贵貴贷貸费費贺賀贼賊赑贔赘贅赠贈輕軽轉転车車轩軒转転轮輪轴軸轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣酱醤醉酔醫医醬醤鋪舖錄録錢銭鐵鉄鑪炉钓釣钱銭铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋锦錦键鍵镜鏡长長閱閲關関门門闭閉问問闲閒间間闻聞阁閣阅閲阳陽阵陣阶階际際陆陸险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧韩韓顏顔顯顕页頁顺順顽頑顿頓颂頌领領颜顔额額颱台风風飒颯飞飛餠餅饨飩饭飯饮飲饰飾饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲁魯鲆鮃鲑鮭鲜鮮鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹽䀋麥麦麪麺麵麺麸麩黑黒點点黨党齋斎齒歯齿歯龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉𰬸穂';
 const CHAR_FORM = new Map(Array.from(CHAR_FORM_PAIRS).flatMap((c, i, a) => i % 2 ? [] : [[c, a[i + 1]]]));
 const charForm = s => Array.from(s, c => CHAR_FORM.get(c) ?? c).join('');
 // The form search compares: norm, then charForm. Search only: nameKey (which merges a guide shop into the OpenStreetMap one) stays on norm.
@@ -626,7 +626,7 @@ const KIND_ZH = {
 };
 // Other names visitors type for a building or station, keyed by its zone facility name. Search words only: the row shows the real name and the first of these.
 // Sources: osakastationcity.com/guide/ (大丸梅田店 in South Gate, ルクア in North Gate, the name JR大阪駅); post.japanpost.jp/enjoy/realestate/01.html (KITTE大阪 in JPタワー大阪);
-// hanshin.co.jp/company/press/pdf/20190527umeda.pdf (阪神梅田本店 in ツインタワーズ・サウス); hankyu.co.jp/files/upload/pdf/2019-07-30.pdf and hankyu-hanshin.co.jp/upload/irInfo/886.pdf (both 梅田 stations renamed 大阪梅田, 2019-10-01);
+// hanshin.co.jp/company/press/pdf/20190527umeda.pdf (阪神梅田本店 in ツインタワーズ・サウス); hanshin.co.jp/company/press/pdf/20180409ume3.pdf p.1 (梅田阪急ビル, home of 阪急うめだ本店, renamed ツインタワーズ・ノース); hankyu.co.jp/files/upload/pdf/2019-07-30.pdf and hankyu-hanshin.co.jp/upload/irInfo/886.pdf (both 梅田 stations renamed 大阪梅田, 2019-10-01);
 // osaka-info.jp/spot/yodobashi-umeda/ (LINKS UMEDA in ヨドバシ梅田タワー); osakastationcity.com/guide/ (バルチカ03 under INNOGATE OSAKA).
 // crystaweb.jp (CRYSTA NAGAHORI on the mall's own site); daimaru.co.jp/shinsaibashi/ (the store's name 大丸心斎橋店).
 // The Dotonbori bridges and streets: name:en and name:ja-Latn of the same OpenStreetMap ways (data/dotonbori-streets.json); the nickname ひっかけ橋 waits for a source.
@@ -635,6 +635,7 @@ const ALIASES = {
   'ノースゲートビルディング': ['ルクア大阪', 'ルクア イーレ', 'LUCUA'],
   'JPタワー大阪': ['KITTE大阪'],
   '大阪梅田ツインタワーズ・サウス': ['阪神梅田本店', '阪神百貨店'],
+  '大阪梅田ツインタワーズ・ノース': ['阪急うめだ本店', '阪急百貨店'],
   '大阪梅田': ['阪急大阪梅田駅', '阪急梅田駅'],
   '阪神大阪梅田駅 東口': ['阪神梅田駅'],
   '大阪駅': ['JR大阪駅'],
@@ -2687,8 +2688,8 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
   world.landmarks = landmarks?.landmarks ?? [];  // without the file search has no landmarks, as before
   // Keywords and opening hours of the most-sought shops; without the file there are no chips and no badges, and search is as before.
   world.info = info && { ...info, kw: Object.fromEntries(info.shops.flatMap(s => s.at.map(k => [k, s]))) };
-  // A brand's Chinese name reaches its Dotonbori branches too, by the name rule its entry already uses for Umeda branches (name or match, not not).
-  if (world.info && streets) for (const shop of streets.shops) {
+  // A brand's Chinese name reaches its Dotonbori and department store branches too, by the name rule its entry already uses for Umeda branches (name or match, not not).
+  if (world.info) for (const shop of [...streets?.shops ?? [], ...(zones?.zones ?? []).flatMap(z => z.shops ?? [])]) {
     const k = nameKey(shop.name.ja), hit = world.info.shops.find(b => b.zh_name && [b.name, ...b.match ?? []].some(n => k.startsWith(nameKey(n))) && !(b.not ?? []).some(n => k.startsWith(nameKey(n))));
     if (hit) world.info.kw[shop.source] ??= hit;
   }

@@ -57,11 +57,11 @@ if (noSteps.length) { console.error(`zone_reach: not on a step-free route by sou
 // Value: protects=阪神梅田本店 7F and 9F, 大阪梅田 2F and ヨドバシ梅田タワー 2F are routed from the default start and carry their building shops; fails_when=a zone's facility or floor stops matching the building data (the shops then land on a generated floor the sourced lifts do not reach), or the floor is cut off;
 //   why_new=the sourced-only list cannot hold them (their way in is a corridor node from the building outline) and zone_routes.js does not read the building shops; seam=none; no_claim=that x01 to x13 are the links used (a dropped link is replaced by a guessed 館內上下 link here; zone_routes.js rides them), sourced-only or step-free reach
 // bld:…ノース:-1 holds the 阪急うめだ本店 B1 floor-guide shops: without a route they are found by search but not reached
-const mustReachGuess = ['twin-south-7f', 'twin-south-9f', 'hankyu-st-2f', 'yodobashi-2f', 'bld:大阪梅田ツインタワーズ・ノース:-1'].filter(z => !guesses.routed.includes(z) || !guesses.shopsOn(z));
+const mustReachGuess = ['twin-south-7f', 'twin-south-9f', 'hankyu-st-2f', 'yodobashi-2f', 'twin-north-b1'].filter(z => !guesses.routed.includes(z) || !guesses.shopsOn(z));
 if (mustReachGuess.length) { console.error(`zone_reach: not routed with guesses, or no shop on it: ${mustReachGuess.join(' ')}`); process.exit(1); }
 // self-check: the 142 rows of the 阪急うめだ本店 B1 floor guide (read 2026-12-09) stay on that floor; the 2 OpenStreetMap shops alone pass the check above. Lower 142 only with a new read of the guide
-const hankyuB1 = guesses.shopsOn('bld:大阪梅田ツインタワーズ・ノース:-1');
-if (hankyuB1 < 142) { console.error(`zone_reach: bld:大阪梅田ツインタワーズ・ノース:-1 has ${hankyuB1} shops, fewer than the 142 of its floor guide`); process.exit(1); }
+const hankyuB1 = guesses.shopsOn('twin-north-b1');
+if (hankyuB1 < 142) { console.error(`zone_reach: twin-north-b1 has ${hankyuB1} shops, fewer than the 142 of its floor guide`); process.exit(1); }
 // self-check: taking links away can never add a zone
 if (!sourced.routed.every(z => guesses.routed.includes(z))) { console.error('zone_reach: a zone is routed with sourced links only but not with guesses'); process.exit(1); }
 if (process.argv.includes('--json')) console.log(JSON.stringify({ start, guesses: { ...guesses, shopsOn: undefined }, sourced: { ...sourced, shopsOn: undefined } }));
