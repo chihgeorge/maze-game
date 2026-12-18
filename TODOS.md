@@ -308,4 +308,5 @@ All P1. Research stops on 2026-12-10.
 - No source found for: 大丸心斎橋店 南館 underground, 北改札 to 南改札 outside the gates, level numbers of the station floors (labels like 北改札外 stand in for them).
 - 心斎橋 exit 6 escalator is out of service 2027-01-08 to 2027-03-19 (planned); 四ツ橋 exit 6 closes from 2027-01-13. Recorded in `unplaced`; revisit after the trip.
 - 心斎橋PARCO B2F–14F shops: its site answered HTTP 504 (maintenance) four times on 2026-12-18; retry, and add its stated joins to 大丸心斎橋店 本館 (the Daimaru floor diagram draws a connecting passage on 2F–10F). 大丸心斎橋店 南館 still needs a source for its join to 本館.
+- The page check got about 17% slower with the LUCUA and 阪急メンズ大阪 rows (62 s against 52 s on one machine; the route check 47 s against 41 s), and a slow CI runner took 152 s for one run, so the test's limit went from 150 s to 300 s on 2026-12-18. The cost is the load-time checks that walk every guide shop; sample them when it grows again.
 - 阪急メンズ大阪 shop names are read from floor-map images: 3 names on 5F and 1F may be two shops each or misread; 142 of 154 rows have no category. A HEP NAVIO B1 link to the underground has no source yet, so routes end at exit J-3.
