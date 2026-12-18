@@ -5081,18 +5081,6 @@
     },
     {
      "name": {
-      "ja": "トイレ（ルクア B1）",
-      "zh-Hant": ""
-     },
-     "kind": "toilets",
-     "category": "トイレ",
-     "accessible": false,
-     "area": "ルクア",
-     "source": "https://www.lucua.jp/service/#northgate-b1-toilet-ルクア",
-     "source_date": "2026-12-18"
-    },
-    {
-     "name": {
       "ja": "ジーユー",
       "zh-Hant": ""
      },
@@ -5111,18 +5099,6 @@
      "category": "雑貨 / 日用雑貨・キッチン用品",
      "area": "ルクア イーレ",
      "source": "https://www.lucua.jp/data/shop-list.json#northgate-b1-lucua1100-shop-2",
-     "source_date": "2026-12-18"
-    },
-    {
-     "name": {
-      "ja": "トイレ（ルクア イーレ B1）",
-      "zh-Hant": ""
-     },
-     "kind": "toilets",
-     "category": "トイレ",
-     "accessible": true,
-     "area": "ルクア イーレ",
-     "source": "https://www.lucua.jp/service/#northgate-b1-toilet-ルクア イーレ",
      "source_date": "2026-12-18"
     }
    ]
@@ -6947,18 +6923,6 @@
     },
     {
      "name": {
-      "ja": "トイレ（ルクア B2）",
-      "zh-Hant": ""
-     },
-     "kind": "toilets",
-     "category": "トイレ",
-     "accessible": true,
-     "area": "ルクア",
-     "source": "https://www.lucua.jp/service/#northgate-b2-toilet-ルクア",
-     "source_date": "2026-12-18"
-    },
-    {
-     "name": {
       "ja": "キッチン&マーケット",
       "zh-Hant": ""
      },
@@ -7109,18 +7073,6 @@
      "category": "飲食・食品 / フード・スイーツ",
      "area": "ルクアフードホール",
      "source": "https://www.lucua.jp/data/shop-list.json#northgate-b2-lucua1100-shop-15",
-     "source_date": "2026-12-18"
-    },
-    {
-     "name": {
-      "ja": "トイレ（ルクア イーレ B2）",
-      "zh-Hant": ""
-     },
-     "kind": "toilets",
-     "category": "トイレ",
-     "accessible": false,
-     "area": "ルクア イーレ",
-     "source": "https://www.lucua.jp/service/#northgate-b2-toilet-ルクア イーレ",
      "source_date": "2026-12-18"
     }
    ]
@@ -37710,7 +37662,7 @@
    "from": "whity-b1",
    "to": "hepnavio-1f",
    "type": "通道",
-   "name": "出口J-3 上到地面，走到阪急メンズ大阪 1F（地面約 25 m，路線未畫）",
+   "name": "出口J-3 上到地面，走到阪急メンズ大阪 1F（地面約 23 m，路線未畫）",
    "direction": "both",
    "step_free": "unknown",
    "hours": "unknown",

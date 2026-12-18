@@ -25,7 +25,9 @@ The owner asked why ルクア has no shops, and asked to add every LUCUA floor a
 
 ## Data
 
-- `data/umeda-zones.json`: 692 shops (ルクア 243, ルクア イーレ 226, ルクア サウス 69, 阪急メンズ大阪 154) and 33 toilet rows. New zones: `northgate-4f`, `northgate-6f`, `southgate-10f` … `southgate-16f`, `hepnavio-b1` … `hepnavio-5f`. Each shop source is the list URL with a `#<zone>-<store>-shop-<n>` fragment, because two stores share a zone. New connector `mens-j3` and sources `hankyu-mens-floor`, `umeda-osm-hepnavio`.
+- `data/umeda-zones.json`: 692 shops (ルクア 243, ルクア イーレ 226, ルクア サウス 69, 阪急メンズ大阪 154) and 29 toilet rows. New zones: `northgate-4f`, `northgate-6f`, `southgate-10f` … `southgate-16f`, `hepnavio-b1` … `hepnavio-5f`. Each shop source is the list URL with a `#<zone>-<store>-shop-<n>` fragment, because two stores share a zone. New connector `mens-j3` and sources `hankyu-mens-floor`, `umeda-osm-hepnavio`.
+- Toilets: one row per store and floor from lucua.jp/service/, except LUCUA B1 and B2, which already have the floor-map toilet rows of 2026-12-15 (the service page rows would repeat them under another name).
+- Floor rows: a floor whose guide shops all share one mall section shows that section as its grey word, so サウスゲートビルディング 10F–16F read ルクア サウス and B1–3F still read 大丸梅田店 (`zoneAka` in index.html).
 - `data/umeda-zone-anchors.json`: `mens-j3` attaches to corridor node osm-9320739978 (exit J-3) on `whity-b1`.
 - `index.html`: the aliases above, and a load-time check that the names find their buildings, a ルクア サウス and a 阪急メンズ大阪 shop are found with their area, and routes reach ルクア サウス 16F, 阪急メンズ大阪 5F and ノースゲートビルディング 6F.
 - The research files and the one-off build script stay in the session scratchpad (local only, not committed). Access date of all sources: 2026-12-18.
