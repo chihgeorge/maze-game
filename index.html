@@ -2829,11 +2829,11 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
   //   on its floor with its area, and a route reaches ルクア サウス 16F and 阪急メンズ大阪 5F; fails_when=an alias is dropped, the zones lose their shops or area, or the join at exit J-3 or the floor chain is cut; seam=none
   if (world.zones?.zones.some(z => z.id === 'hepnavio-5f')) {
     const shopOn = (z, area) => world.places.find(q => q.type === 'shop' && q.node === z && q.note?.includes(area));
-    const names = [['ルクア サウス', 'サウスゲートビルディング'], ['LUCUA 1100', 'ノースゲートビルディング'], ['ルクア', 'ノースゲートビルディング'], ['阪急メンズ大阪', 'HEP NAVIO']]
+    const names = [['ルクア サウス', 'サウスゲートビルディング'], ['LUCUA SOUTH', 'サウスゲートビルディング'], ['LUCUA 1100', 'ノースゲートビルディング'], ['ルクア', 'ノースゲートビルディング'], ['阪急メンズ大阪', 'HEP NAVIO']]
       .filter(([t, b]) => !matchRows(world.places, null, t).rows.some(p => p.type === 'zone' && p.name.startsWith(b))).map(([t]) => t);
     const south = shopOn('southgate-16f', 'ルクア サウス'), mens = shopOn('hepnavio-5f', '阪急メンズ大阪'), found = [south, mens].filter(p => p && matchRows(world.places, null, p.name).rows.includes(p)).length;
-    const lost = ['southgate-16f', 'hepnavio-5f', 'northgate-6f'].filter(z => !routeFor(world, 'northgate-b1', z));
-    check(!names.length && found === 2 && !lost.length, `LUCUA and 阪急メンズ大阪: names find their building, a guide shop is found with its area, and routes reach their top floors (names not found: ${names.join(' / ') || 'none'}; shops found ${found} of 2; unreached: ${lost.join(' ') || 'none'})`);
+    const lost = ['southgate-16f', 'hepnavio-5f', 'hepnavio-b1', 'northgate-6f'].filter(z => !routeFor(world, 'northgate-b1', z));
+    check(!names.length && found === 2 && !lost.length, `LUCUA and 阪急メンズ大阪: names find their building, a guide shop is found with its area, and routes reach their top floors and HEP NAVIO B1 (names not found: ${names.join(' / ') || 'none'}; shops found ${found} of 2; unreached: ${lost.join(' ') || 'none'})`);
   }
   // Value: protects=the row for an alias hit shows the real name, the first alias and the floor, so the visitor sees why it matched; fails_when=paintRows drops the aka span, shows another alias or prints undefined;
   // why_new=no check reads a row's cat span; the row-tap check taps an exit row, which has neither cat nor aka; seam=none; no_claim=layout, wrapping or contrast of the span on a phone screen

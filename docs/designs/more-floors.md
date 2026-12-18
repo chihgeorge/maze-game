@@ -18,7 +18,7 @@ The owner asked why ルクア has no shops, and asked to add every LUCUA floor a
 ## What it does not do
 
 - No position inside a floor, no escalator or lift stops (as PR #41).
-- 阪急メンズ大阪 shop rows have no category (the floor maps have none), so their kind word is 百貨公司. A few names may be misread from the images.
+- Most 阪急メンズ大阪 shop rows have no category: the floor maps label only a few areas (bags, cafés, a watch shop, cosmetics; 12 of 154 rows), so the rest get the kind word 百貨公司. A few names may be misread from the images.
 - 心斎橋PARCO is still only 16 rows: its site answered HTTP 504 (maintenance) four times on 2026-12-18. 大丸心斎橋店 南館 is still out: no page states how it joins 本館.
 - The 7 promotion spaces in the LUCUA list (category イベントスペース) are left out. Where OSM or an earlier guide already has a shop of the same name on that floor, the new row is not added.
 - Opening hours are not added.
