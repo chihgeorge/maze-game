@@ -22,7 +22,7 @@ function run(inject = '', drop = '') {
       assert.ok(html.includes('</body>'));
       writeFileSync(join(dir, 'index.html'), html.replace('</body>', `<script>${inject}</script>\n</body>`));
     }
-    const r = spawnSync(process.execPath, [script], { cwd: dir, encoding: 'utf8', timeout: 150000 });
+    const r = spawnSync(process.execPath, [script], { cwd: dir, encoding: 'utf8', timeout: 300000 });  // a slow CI runner took 152 s for one run on 2026-12-18 (77 s on main the same day)
     return { code: r.status, out: r.stdout, err: r.stderr };
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }

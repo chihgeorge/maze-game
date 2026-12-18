@@ -593,7 +593,7 @@ const norm = s => s.normalize('NFKC').toLowerCase();
 const nameKey = s => norm(s).replace(/\s/g, '');  // one shop written with or without spaces (GINZA Global Style / GINZA GlobalStyle)
 // Search treats the Japanese, Traditional and Simplified forms of a character as one (551蓬萊 finds 551蓬莱, 纪伊国屋 finds 紀伊國屋書店).
 // Pairs of (form, the form it counts as), written by tools/char_form.mjs from the OpenCC character tables (https://github.com/BYVoid/OpenCC, Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0; copies in tools/opencc/); do not edit by hand.
-const CHAR_FORM_PAIRS = '㭴樫㳽弥䌷紬专専业業东東丝糸两両丧喪丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亚亜亞亜产産亲親仅僅从従仓倉价価优優伞傘传伝伦倫佛仏來来侧側侭尽俯頫俱倶倂併假仮储儲傳伝價価儘尽儿児兒児內内兩両兰蘭关関兴興养養冈岡军軍农農冰氷况況冻凍凑湊凤鳳创創删刪剑剣剧劇劍剣务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁压圧厕厠厦廈厨廚县県參参变変吕呂听聴吳呉吴呉员員响響單単噹当团団园園围囲图図圆円圈圏國国圍囲圓円圖図團団圣聖场場塩䀋壓圧壶壺壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵宫宮宽寛寢寝實実寫写寬寛寶宝对対导導將将專専對対层層屃屓屬属岁歳岚嵐岛島嶽岳巢巣师師带帯帶帯庆慶库庫应応廁厠廣広廳庁开開异異张張彌弥录録彥彦彻徹彿仏從従德徳总総悅悦惊驚惠恵應応戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸托託护護报報拔抜损損换換捨舎捲巻揭掲搖揺携攜摇揺擔担擧挙收収敍叙敘叙教敎斋斎无無时時显顕晄晃晓暁晝昼暂暫曉暁曾曽會会机機杂雑权権构構查査标標栉櫛栋棟栏欄树樹样様档檔桥橋條条梦夢检検榮栄槟檳槪概樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩歲歳殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢测測浏瀏浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滨浜滬沪滿満潛潜澀渋澁渋澤沢濱浜濾沪瀧滝瀰弥灣湾烟煙烧焼烩燴热熱燈灯燒焼營営爐炉爭争爱愛爲為爷爺狀状狮獅猪豬獻献玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矶磯硏研祿禄禦御禪禅禮礼离離积積稅税稱称稻稲穗穂竝並笔筆笼籠类類粹粋糖醣絕絶絲糸經経綠緑緣縁縣県總総繐穂繩縄繪絵繼継續続纔才红紅约約级級纪紀纯純纲綱纳納纸紙纹紋纺紡线線练練组組绅紳细細织織终終绍紹经経绒絨结結绘絵络絡绝絶绢絹继継续続绳縄维維绿緑缐線缔締缘縁缩縮罐缶网網罗羅羣群职職联連聯連聽聴肴餚胧朧脑脳脸臉腦脳臺台與与舉挙舊旧舍舎舗舖艺芸节節芜蕪苍蒼苹蘋茑蔦荘庄荞蕎荣栄药薬莊庄莲蓮菸煙萊莱营営萨薩萬万蓝藍蔘参蔥葱蕓芸藏蔵藝芸藥薬蘆芦處処號号虾蝦蚁蟻衞衛补補袜襪裝装裤褲覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証譽誉讀読變変计計认認讬託议議记記设設访訪证証诃訶诊診试試诗詩诘詰诚誠话話详詳语語误誤诱誘说説请請读読调調谈談谚諺谜謎谨謹豐豊豫予賣売贝貝贡貢财財货貨质質贩販购購贯貫贴貼贵貴贷貸费費贺賀贼賊赑贔赘贅赠贈輕軽轉転车車轩軒转転轮輪轴軸轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣酱醤醉酔醫医醬醤鋪舖錄録錢銭鐵鉄鑪炉钓釣钱銭铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋锦錦键鍵镜鏡长長閱閲關関门門闭閉问問闲閒间間闻聞阁閣阅閲阳陽阵陣阶階际際陆陸险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧韩韓顏顔顯顕页頁顺順顽頑顿頓颂頌领領颜顔额額颱台风風飒颯飞飛餠餅饨飩饭飯饮飲饰飾饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲁魯鲆鮃鲑鮭鲜鮮鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹽䀋麥麦麪麺麵麺麸麩黑黒點点黨党齋斎齒歯齿歯龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉𰬸穂';
+const CHAR_FORM_PAIRS = '㭴樫㳽弥䌷紬专専业業东東丝糸两両丧喪丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亂乱亚亜亞亜产産亲親仅僅从従仓倉价価优優伞傘传伝伦倫佛仏來来侧側侭尽俯頫俱倶倂併假仮储儲傳伝價価儘尽儿児兒児內内兩両兰蘭关関兴興养養冈岡军軍农農冰氷况況冻凍凑湊凤鳳创創删刪剑剣剧劇劍剣务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁压圧厕厠厦廈厨廚县県參参变変吕呂听聴吳呉吴呉员員响響單単噹当团団园園围囲图図圆円圈圏國国圍囲圓円圖図團団圣聖场場塩䀋壓圧壶壺壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵宫宮宽寛寢寝實実寫写寬寛寶宝对対导導將将專専對対层層屃屓屬属岁歳岚嵐岛島峯峰嶽岳巢巣师師带帯帶帯庆慶库庫应応廁厠廣広廳庁开開异異张張彌弥录録彥彦彻徹彿仏從従德徳总総悅悦惊驚惠恵應応戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸托託护護报報拔抜损損换換捨舎捲巻揭掲搖揺携攜摄摂摇揺擔担擧挙攝摂收収敍叙敘叙教敎斋斎无無时時显顕晄晃晓暁晝昼暂暫曉暁曲麹曾曽會会机機杂雑权権构構查査标標栉櫛栋棟栏欄树樹样様档檔桥橋條条梦夢检検榮栄槟檳槪概樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩歲歳殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢测測浏瀏浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滨浜滬沪滿満潛潜澀渋澁渋澤沢濱浜濾沪瀧滝瀰弥灣湾灿燦烟煙烧焼烩燴热熱燈灯燒焼營営爐炉爭争爱愛爲為爷爺狀状狮獅猪豬獻献玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矶磯硏研硷鹸碱鹸祿禄禦御禪禅禮礼离離积積稅税稱称稻稲穗穂竝並笔筆笼籠类類粹粋糖醣絕絶絲糸經経綠緑緣縁縣県總総繐穂繩縄繪絵繼継續続纔才红紅约約级級纪紀纯純纲綱纳納纸紙纹紋纺紡线線练練组組绅紳细細织織终終绍紹经経绒絨结結绘絵络絡绝絶绢絹继継续続绳縄维維绿緑缐線缔締缘縁缩縮罐缶网網罗羅羣群职職联連聯連聽聴肴餚胧朧脑脳脸臉腦脳臺台與与舉挙舊旧舍舎舗舖艺芸节節芜蕪苍蒼苹蘋茑蔦荘庄荞蕎荣栄药薬莊庄莲蓮菸煙萊莱营営萨薩萬万蓝藍蔘参蔥葱蕓芸藏蔵藝芸藥薬蘆芦處処號号虾蝦蚁蟻衞衛补補袜襪裝装裤褲覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証譽誉讀読變変计計认認讬託议議记記设設访訪证証诃訶诊診试試诗詩诘詰诚誠话話详詳语語误誤诱誘说説请請读読调調谈談谚諺谜謎谨謹豐豊豫予賣売贝貝贡貢财財货貨质質贩販购購贯貫贴貼贵貴贷貸费費贺賀贼賊赑贔赘贅赠贈輕軽轉転车車轩軒转転轮輪轴軸轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣酱醤酿醸醉酔醫医醬醤釀醸鋪舖錄録錢銭鐵鉄鑪炉钓釣钱銭铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋锦錦键鍵镜鏡长長閱閲關関门門闭閉问問闲閒间間闻聞阁閣阅閲阳陽阵陣阶階际際陆陸陈陳险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧韩韓顏顔顯顕页頁顶頂顺順顽頑顿頓颂頌领領颜顔额額颱台风風飒颯飞飛餠餅饨飩饭飯饮飲饰飾饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲁魯鲆鮃鲑鮭鲜鮮鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹼鹸鹽䀋麥麦麪麺麴麹麵麺麸麩黑黒點点黨党齋斎齒歯齿歯龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉𰬸穂';
 const CHAR_FORM = new Map(Array.from(CHAR_FORM_PAIRS).flatMap((c, i, a) => i % 2 ? [] : [[c, a[i + 1]]]));
 const charForm = s => Array.from(s, c => CHAR_FORM.get(c) ?? c).join('');
 // The form search compares: norm, then charForm. Search only: nameKey (which merges a guide shop into the OpenStreetMap one) stays on norm.
@@ -628,11 +628,14 @@ const KIND_ZH = {
 // Sources: osakastationcity.com/guide/ (大丸梅田店 in South Gate, ルクア in North Gate, the name JR大阪駅); post.japanpost.jp/enjoy/realestate/01.html (KITTE大阪 in JPタワー大阪);
 // hanshin.co.jp/company/press/pdf/20190527umeda.pdf (阪神梅田本店 in ツインタワーズ・サウス); hanshin.co.jp/company/press/pdf/20180409ume3.pdf p.1 (梅田阪急ビル, home of 阪急うめだ本店, renamed ツインタワーズ・ノース); hankyu.co.jp/files/upload/pdf/2019-07-30.pdf and hankyu-hanshin.co.jp/upload/irInfo/886.pdf (both 梅田 stations renamed 大阪梅田, 2019-10-01);
 // osaka-info.jp/spot/yodobashi-umeda/ (LINKS UMEDA in ヨドバシ梅田タワー); osakastationcity.com/guide/ (バルチカ03 under INNOGATE OSAKA).
+// lucua.jp/about/ (東館 LUCUA, 西館 LUCUA 1100, 南館 LUCUA SOUTH); lucua.jp/special/south-open/ (ルクア サウス: サウスゲートビルディング 大丸梅田店の上階);
+// OpenStreetMap node 5052411587 (阪急メンズ大阪) inside way 174789734 (HEP NAVIO).
 // crystaweb.jp (CRYSTA NAGAHORI on the mall's own site); daimaru.co.jp/shinsaibashi/ (the store's name 大丸心斎橋店).
 // The Dotonbori bridges and streets: name:en and name:ja-Latn of the same OpenStreetMap ways (data/dotonbori-streets.json); the nickname ひっかけ橋 waits for a source.
 const ALIASES = {
-  'サウスゲートビルディング': ['大丸梅田店'],
-  'ノースゲートビルディング': ['ルクア大阪', 'ルクア イーレ', 'LUCUA'],
+  'サウスゲートビルディング': ['大丸梅田店', 'ルクア サウス', 'LUCUA SOUTH'],
+  'ノースゲートビルディング': ['ルクア大阪', 'ルクア イーレ', 'LUCUA', 'ルクア', 'LUCUA 1100'],
+  'HEP NAVIO': ['阪急メンズ大阪'],
   'JPタワー大阪': ['KITTE大阪'],
   '大阪梅田ツインタワーズ・サウス': ['阪神梅田本店', '阪神百貨店'],
   '大阪梅田ツインタワーズ・ノース': ['阪急うめだ本店', '阪急百貨店'],
@@ -1919,6 +1922,12 @@ function paintHud(cam) {
   $('hudArrow').textContent = arrow; $('hudText').textContent = text;
 }
 
+// A floor's other name: the building's aliases, led by the one mall section all its guide shops share (ルクア サウス on サウスゲートビルディング 10F–16F, lucua.jp/special/south-open/).
+function zoneAka(z) {
+  const aka = Object.hasOwn(ALIASES, z.facility) ? ALIASES[z.facility] : undefined, areas = new Set((z.shops ?? []).map(s => s.area).filter(Boolean));
+  const [only] = areas;
+  return aka && areas.size === 1 && aka.includes(only) && aka[0] !== only ? [only, ...aka.filter(a => a !== only)] : aka;  // the same list when the order holds: checks match a building's list by identity
+}
 function paintRows(box, list, chip, text, onPick) {
   box.textContent = '';
   if (!chip && !text.trim()) return;
@@ -2669,7 +2678,7 @@ function buildPlaces(data) {
     base: `${s.name.ja}（${world.zoneName[z]}）`, cat: kindZh(s), mark: '', floor: s.floor, shop: s, reach: false, note: inside(z) + (s.area ? `，商場分區：${s.area}` : ''), first: false })))], true);
   // A zone is offered only when a route can reach it: it has corridor nodes or a connector that routing uses.
   const usable = new Set(world.zones ? [...Object.keys(world.anchors.zone_nodes), ...world.zones.connectors.filter(c => !c.conflict && !world.anchors.in_osm.includes(c.id)).flatMap(c => [c.from, c.to])] : []);
-  const zones = setLabels((world.zones?.zones ?? []).filter(z => usable.has(z.id)).map(z => ({ type: 'zone', node: z.id, name: world.zoneName[z.id], base: world.zoneName[z.id], floor: floorNum(z.floor), first: false, aka: Object.hasOwn(ALIASES, z.facility) ? ALIASES[z.facility] : undefined })), false);
+  const zones = setLabels((world.zones?.zones ?? []).filter(z => usable.has(z.id)).map(z => ({ type: 'zone', node: z.id, name: world.zoneName[z.id], base: world.zoneName[z.id], floor: floorNum(z.floor), first: false, aka: zoneAka(z) })), false);
   // Landmarks above ground (data/umeda-landmarks.json): a route goes to the station exit nearest to each; the walk above ground is not drawn.
   const marks = setLabels((world.landmarks ?? []).map(l => ({ type: 'landmark', node: l.exit_node, name: l.name.ja, base: l.name.ja, cat: l.kind, floor: 0, first: true, landmark: l,
     aka: l.name.aka.length ? l.name.aka : undefined, zh: l.name.zh.length ? l.name.zh : undefined, at: { ...l.draw, floor: 0 }, note: `最近的出口：${l.exit}，直線約 ${l.exit_m} 公尺`,
@@ -2822,11 +2831,22 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
   // Value: protects=names from the 2026-12-15 popular-places check find their building (LINKS UMEDA is ヨドバシ梅田タワー, 阪急メンズ大阪 is HEP NAVIO); fails_when=an alias or landmark aka is dropped or renamed; the HEP NAVIO part is skipped without the landmark file, the rest skipped when the zone file did not load; seam=none
   check(!world.zones || ['リンクス梅田', 'LINKS UMEDA'].every(q => matchRows(world.places, null, q).rows.some(p => p.name.startsWith('ヨドバシ梅田タワー'))) && matchRows(world.places, null, 'バルチカ03').rows.some(p => p.name.startsWith('イノゲート大阪'))
     && (!world.landmarks.length || matchRows(world.places, null, '阪急メンズ大阪').rows.some(p => p.name === 'HEP NAVIO')), 'リンクス梅田 and LINKS UMEDA find ヨドバシ梅田タワー, バルチカ03 finds イノゲート大阪, 阪急メンズ大阪 finds HEP NAVIO');
+  // Value: protects=the LUCUA and 阪急メンズ大阪 floors (docs/designs/more-floors.md): their names find the building floors, a guide shop of ルクア サウス and of 阪急メンズ大阪 is found
+  //   on its floor with its area, and a route reaches ルクア サウス 16F and 阪急メンズ大阪 5F; fails_when=an alias is dropped, the zones lose their shops or area, or the join at exit J-3 or the floor chain is cut; seam=none
+  if (world.zones?.zones.some(z => z.id === 'hepnavio-5f')) {
+    const shopOn = (z, area) => world.places.find(q => q.type === 'shop' && q.node === z && q.note?.includes(area));
+    const names = [['ルクア サウス', 'サウスゲートビルディング'], ['LUCUA SOUTH', 'サウスゲートビルディング'], ['LUCUA 1100', 'ノースゲートビルディング'], ['ルクア', 'ノースゲートビルディング'], ['阪急メンズ大阪', 'HEP NAVIO']]
+      .filter(([t, b]) => !matchRows(world.places, null, t).rows.some(p => p.type === 'zone' && p.name.startsWith(b))).map(([t]) => t);
+    const south = shopOn('southgate-16f', 'ルクア サウス'), mens = shopOn('hepnavio-5f', '阪急メンズ大阪'), found = [south, mens].filter(p => p && matchRows(world.places, null, p.name).rows.includes(p)).length;
+    const lost = ['southgate-16f', 'hepnavio-5f', 'hepnavio-b1', 'northgate-6f'].filter(z => !routeFor(world, 'northgate-b1', z));
+    check(!names.length && found === 2 && !lost.length, `LUCUA and 阪急メンズ大阪: names find their building, a guide shop is found with its area, and routes reach their top floors and HEP NAVIO B1 (names not found: ${names.join(' / ') || 'none'}; shops found ${found} of 2; unreached: ${lost.join(' ') || 'none'})`);
+  }
   // Value: protects=the row for an alias hit shows the real name, the first alias and the floor, so the visitor sees why it matched; fails_when=paintRows drops the aka span, shows another alias or prints undefined;
   // why_new=no check reads a row's cat span; the row-tap check taps an exit row, which has neither cat nor aka; seam=none; no_claim=layout, wrapping or contrast of the span on a phone screen
   const akaBox = el('div');  // detached: the live lists are not touched. Painted only when LUCUA has a row, so paintRows cannot reach its 找不到 line, which speaks. LUCUA is the building's third alias: the row must show the first.
   if (matchRows(akaList, null, 'LUCUA').rows.length) paintRows(akaBox, akaList, null, 'LUCUA', () => {});
   check(!world.zones || [...akaBox.children].some(r => r.querySelector('span')?.textContent.startsWith('ノースゲートビルディング') && r.querySelector('.cat')?.textContent === ALIASES['ノースゲートビルディング'][0] && r.querySelector('.floor')), 'the row LUCUA finds shows ノースゲートビルディング, its first alias and a floor');
+  check(!world.zones?.zones.some(z => z.id === 'southgate-16f') || (zoneAka(world.zones.zones.find(z => z.id === 'southgate-16f'))?.[0] === 'ルクア サウス' && zoneAka(world.zones.zones.find(z => z.id === 'southgate-b1') ?? {})?.[0] === '大丸梅田店'), 'サウスゲートビルディング 16F reads ルクア サウス and B1 reads 大丸梅田店');
   // Value: protects=a place whose alias list is empty gets no blank grey word; fails_when=paintRows tests p.aka instead of its first name; why_new=no place carries an empty list; seam=none; no_claim=an empty list written in ALIASES itself
   const bareBox = el('div');
   if (akaList[0]) paintRows(bareBox, [{ ...akaList[0], aka: [] }], null, akaList[0].label, () => {});

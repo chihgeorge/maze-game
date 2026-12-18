@@ -1,6 +1,6 @@
 {
  "licence": "ODbL: this file refers to OpenStreetMap node ids. © OpenStreetMap contributors",
- "note": "Hand-made on 2026-12-03 by comparing the OSM corridor network with the Osaka city barrier-free map. Not checked on site. 2026-12-06: daimaru-front-passage-b1 added the same way (map 05-3, photo 1: the single corridor from the round plaza of ディアモール north-west to the station; node at exit D-13). 2026-12-08: zone_points added: a map point (not a route node) for a zone that has no corridor node and no building outline, so the home map can draw its 你在這裡. Routing does not read it.",
+ "note": "Hand-made on 2026-12-03 by comparing the OSM corridor network with the Osaka city barrier-free map. Not checked on site. 2026-12-06: daimaru-front-passage-b1 added the same way (map 05-3, photo 1: the single corridor from the round plaza of ディアモール north-west to the station; node at exit D-13). 2026-12-08: zone_points added: a map point (not a route node) for a zone that has no corridor node and no building outline, so the home map can draw its 你在這裡. Routing does not read it. 2026-12-18: mens-j3 added: exit J-3 (corridor node osm-9320739978) for 阪急メンズ大阪 in HEP NAVIO; the walk above ground is not drawn.",
  "zone_nodes": {
   "kitashinchi-b1": [
    "osm-9320740012",
@@ -69,6 +69,9 @@
   },
   "g06": {
    "nishi-umeda-b1": "osm-12215302936"
+  },
+  "mens-j3": {
+   "whity-b1": "osm-9320739978"
   }
  },
  "in_osm": [
