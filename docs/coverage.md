@@ -1442,7 +1442,7 @@ Google 地圖連結只是用我們自己的名稱組成的搜尋網址，資料�
 - [大阪駅前第4ビル](https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E9%A7%85%E5%89%8D%E7%AC%AC4%E3%83%93%E3%83%AB%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) ↔ ディアモール大阪・東梅田駅：第4ビルは両方の接続ビルに挙がっている。階は書かれていない（`osaka-city-taisaku`）
 - [NU茶屋町・ギャザ阪急・梅田楽天地ビル・堂島アーバンライフ・EXCEL UMEDA・ACTⅢ・GUILDビル・阪急芝田町ビル](https://www.google.com/maps/search/?api=1&query=NU%E8%8C%B6%E5%B1%8B%E7%94%BA%E3%83%BB%E3%82%AE%E3%83%A3%E3%82%B6%E9%98%AA%E6%80%A5%E3%83%BB%E6%A2%85%E7%94%B0%E6%A5%BD%E5%A4%A9%E5%9C%B0%E3%83%93%E3%83%AB%E3%83%BB%E5%A0%82%E5%B3%B6%E3%82%A2%E3%83%BC%E3%83%90%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%95%E3%83%BBEXCEL%20UMEDA%E3%83%BBACT%E2%85%A2%E3%83%BBGUILD%E3%83%93%E3%83%AB%E3%83%BB%E9%98%AA%E6%80%A5%E8%8A%9D%E7%94%B0%E7%94%BA%E3%83%93%E3%83%AB%20%E5%A4%A7%E9%98%AA%20%E6%A2%85%E7%94%B0) ↔ 梅田の地下街・駅：市の接続ビル一覧（55棟）にもホワイティの接続施設（19）にも載っていない。「つながっていない」と書いた資料はない（`osaka-city-taisaku`）
 
-### C　接不到地下通道網的區塊（1 個；其中完全沒有連接器 0 個）
+### C　接不到地下通道網的區塊（1 個；其中完全沒有連接器 21 個）
 
 判斷法：頁面自己的找路程式（`tools/zone_reach.js`，推測的連接和建物外框推出的落點也算）從地下通道固定起點 `midosuji-umeda-south` 排不到路線。
 
