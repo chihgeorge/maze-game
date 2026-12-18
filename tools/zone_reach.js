@@ -56,8 +56,9 @@ if (noSteps.length) { console.error(`zone_reach: not on a step-free route by sou
 // self-check: the floors this graph gained on 2026-12-07 stay routed from the start as the page builds the graph, and the building shops still land on them
 // Value: protects=阪神梅田本店 7F and 9F, 大阪梅田 2F and ヨドバシ梅田タワー 2F are routed from the default start and carry their building shops; fails_when=a zone's facility or floor stops matching the building data (the shops then land on a generated floor the sourced lifts do not reach), or the floor is cut off;
 //   why_new=the sourced-only list cannot hold them (their way in is a corridor node from the building outline) and zone_routes.js does not read the building shops; seam=none; no_claim=that x01 to x13 are the links used (a dropped link is replaced by a guessed 館內上下 link here; zone_routes.js rides them), sourced-only or step-free reach
+// twin-north-13f and southgate-8f are the top store floors of 阪急 and 大丸梅田 (2026-12-17), reached by the guessed 館內上下 chain.
 // twin-north-b1 (before 2026-12-17 the generated bld:…ノース:-1) holds the 阪急うめだ本店 B1 floor-guide shops: without a route they are found by search but not reached
-const mustReachGuess = ['twin-south-7f', 'twin-south-9f', 'hankyu-st-2f', 'yodobashi-2f', 'twin-north-b1'].filter(z => !guesses.routed.includes(z) || !guesses.shopsOn(z));
+const mustReachGuess = ['twin-south-7f', 'twin-south-9f', 'hankyu-st-2f', 'yodobashi-2f', 'twin-north-b1', 'twin-north-13f', 'southgate-8f'].filter(z => !guesses.routed.includes(z) || !guesses.shopsOn(z));
 if (mustReachGuess.length) { console.error(`zone_reach: not routed with guesses, or no shop on it: ${mustReachGuess.join(' ')}`); process.exit(1); }
 // self-check: the 142 rows of the 阪急うめだ本店 B1 floor guide (read 2026-12-09) stay on that floor; the 2 OpenStreetMap shops alone pass the check above. Lower 142 only with a new read of the guide
 const hankyuB1 = guesses.shopsOn('twin-north-b1');

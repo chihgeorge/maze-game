@@ -3439,6 +3439,9 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
     //   drops the encoding, the @lat,lon,19z point or 梅田, or takes a shop missing lon as one with coordinates; why_new=the home check compares the link with mapsLink itself; seam=none; no_claim=what Google finds
     const s = { name: { ja: 'A&B 店' } }, fall = 'https://www.google.com/maps/search/?api=1&query=A%26B%20%E5%BA%97%20%E6%A2%85%E7%94%B0', links = [mapsLink(s), mapsLink({ ...s, lat: 34.7, lon: null }), mapsLink({ ...s, lat: 34.7, lon: 135.5 })];
     check(links[0] === fall && links[1] === fall && links[2] === 'https://www.google.com/maps/search/A%26B%20%E5%BA%97/@34.7,135.5,19z', `the Google Maps link searches the shop's name at its point, or its name and 梅田 without one (${links.join(' / ')})`);
+    // a Shinsaibashi guide shop (大丸心斎橋店) has no point, so its link names 心斎橋, not 梅田
+    const sb = Object.keys(world.zoneShops ?? {}).filter(z => z.startsWith('sb-')).flatMap(z => world.zoneShops[z]).find(x => !Number.isFinite(x.lat));
+    check(!world.zones || !buildings || sb && mapsLink(sb).endsWith(encodeURIComponent(`${sb.name.ja} 心斎橋`)), `a Shinsaibashi shop with no point searches its name and 心斎橋 (${sb && mapsLink(sb)})`);
   }
   // Value: protects=a shop tapped on the free-walking map opens its card in the free-walking panel, and 帶我去 there goes to the home screen with a route from where the walker stands to that shop;
   //   fails_when=mapTap stops opening the card for a shop, goShop stops calling roamFrom in free walking (the route keeps the old start), or pickTo stops planning; why_new=the picked-shop check sets
