@@ -85,7 +85,7 @@ sec = plan.split("## Research round before the checks", 1)[1].split("\n## ", 1)[
 plan_rows = [re.split(r"\s*\|\s*", r.strip().strip("|")) for r in sec.splitlines() if re.match(r"\|\s*\d+\s*\|", r)]
 unplaced = Z["unplaced"]
 dead_zones = [q for q in Z["zones"] if q["id"] not in reach]
-no_conn = [q for q in Z["zones"] if q["id"] not in touched]
+no_conn = [q for q in dead_zones if q["id"] not in touched]  # "其中" in the heading: only unreachable zones; store floors join by generated links, not data connectors
 
 CAND = [  # well-known Umeda facilities, checked against our own files only
     ("阪急三番街", "地下商場"), ("阪急うめだ本店", "百貨店"), ("阪神梅田本店", "百貨店"), ("大丸梅田店", "百貨店"),
