@@ -2846,7 +2846,7 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
   const akaBox = el('div');  // detached: the live lists are not touched. Painted only when LUCUA has a row, so paintRows cannot reach its 找不到 line, which speaks. LUCUA is the building's third alias: the row must show the first.
   if (matchRows(akaList, null, 'LUCUA').rows.length) paintRows(akaBox, akaList, null, 'LUCUA', () => {});
   check(!world.zones || [...akaBox.children].some(r => r.querySelector('span')?.textContent.startsWith('ノースゲートビルディング') && r.querySelector('.cat')?.textContent === ALIASES['ノースゲートビルディング'][0] && r.querySelector('.floor')), 'the row LUCUA finds shows ノースゲートビルディング, its first alias and a floor');
-  check(!world.zones?.zones.some(z => z.id === 'southgate-16f') || (zoneAka(world.zones.zones.find(z => z.id === 'southgate-16f'))[0] === 'ルクア サウス' && zoneAka(world.zones.zones.find(z => z.id === 'southgate-b1'))[0] === '大丸梅田店'), 'サウスゲートビルディング 16F reads ルクア サウス and B1 reads 大丸梅田店');
+  check(!world.zones?.zones.some(z => z.id === 'southgate-16f') || (zoneAka(world.zones.zones.find(z => z.id === 'southgate-16f'))?.[0] === 'ルクア サウス' && zoneAka(world.zones.zones.find(z => z.id === 'southgate-b1') ?? {})?.[0] === '大丸梅田店'), 'サウスゲートビルディング 16F reads ルクア サウス and B1 reads 大丸梅田店');
   // Value: protects=a place whose alias list is empty gets no blank grey word; fails_when=paintRows tests p.aka instead of its first name; why_new=no place carries an empty list; seam=none; no_claim=an empty list written in ALIASES itself
   const bareBox = el('div');
   if (akaList[0]) paintRows(bareBox, [{ ...akaList[0], aka: [] }], null, akaList[0].label, () => {});
