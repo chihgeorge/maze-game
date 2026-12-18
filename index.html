@@ -2316,7 +2316,7 @@ const shopZone = shop => shop.source && Object.keys(world.zoneShops ?? {}).find(
 // The search is centred on the shop's own point at street zoom, so a chain with many Umeda branches lists the nearest one first (name + 梅田 listed 9 FamilyMarts;
 // name + coordinates in api=1's query found nothing, 2026-12-10). shortcut: this /search/<text>/@lat,lon,zoom form is the one Google redirects api=1 to, not the documented one; if it stops working, fall back to api=1 with the name only.
 const mapsLink = shop => Number.isFinite(shop.lat) && Number.isFinite(shop.lon) ? `https://www.google.com/maps/search/${encodeURIComponent(shop.name.ja)}/@${shop.lat},${shop.lon},19z`
-  : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name.ja} 梅田`)}`;
+  : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name.ja} ${shopZone(shop)?.startsWith('sb-') ? '心斎橋' : '梅田'}`)}`;  // a Shinsaibashi guide shop has no point: name its area, not 梅田
 // 帶我去: the shop becomes the destination and the home screen draws the route. In free walking the route starts where the walker stands.
 function goShop(shop) { const p = shopPlace(shop); if (!p) return; if (ui.layout === 'roam') roamFrom(); pickTo(p); }  // pickTo plans, and plan closes the card
 function openCard(shop) {

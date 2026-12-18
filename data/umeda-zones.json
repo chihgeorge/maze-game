@@ -3601,7 +3601,7 @@
       "ja": "柿安ダイニング",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "deli",
      "category": "東：惣菜・弁当・寿司・生花",
      "area": "大丸梅田店",
      "source": "https://www.daimaru.co.jp/umedamise/floor/b1f.html#southgate-b1-shop-8",
@@ -3711,7 +3711,7 @@
       "ja": "スターバックスリザーブ®️カフェ",
       "zh-Hant": ""
      },
-     "kind": "cafe",
+     "kind": "deli",
      "category": "東：惣菜・弁当・寿司・生花",
      "area": "大丸梅田店",
      "source": "https://www.daimaru.co.jp/umedamise/floor/b1f.html#southgate-b1-shop-18",
@@ -3832,7 +3832,7 @@
       "ja": "ル・パン神戸北野",
       "zh-Hant": ""
      },
-     "kind": "bakery",
+     "kind": "deli",
      "category": "東：惣菜・弁当・寿司・生花",
      "area": "大丸梅田店",
      "source": "https://www.daimaru.co.jp/umedamise/floor/b1f.html#southgate-b1-shop-29",
@@ -4602,7 +4602,7 @@
       "ja": "パンドラ",
       "zh-Hant": ""
      },
-     "kind": "bakery",
+     "kind": "jewelry",
      "category": "インターナショナルブティック／アクセサリー／宝飾",
      "area": "大丸梅田店",
      "source": "https://www.daimaru.co.jp/umedamise/floor/3f.html#southgate-3f-shop-22",
@@ -5508,7 +5508,7 @@
       "ja": "レストラン「シェイクシャック」",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "department_store",
      "category": "サウステラス",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor1f.html#twin-south-1f-shop-19",
@@ -5538,7 +5538,7 @@
       "ja": "アガット",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-1",
@@ -5549,7 +5549,7 @@
       "ja": "アヤミ ジュエリー",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-2",
@@ -5560,7 +5560,7 @@
       "ja": "ウィスプ",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-3",
@@ -5571,7 +5571,7 @@
       "ja": "ヴァンドーム青山",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-4",
@@ -5582,7 +5582,7 @@
       "ja": "ヴァンドームブティック",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-5",
@@ -5593,7 +5593,7 @@
       "ja": "カナル4°C",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-6",
@@ -5604,7 +5604,7 @@
       "ja": "ココシュニック",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-7",
@@ -5615,7 +5615,7 @@
       "ja": "コ・スターリング",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-8",
@@ -5626,7 +5626,7 @@
       "ja": "コトモノマルシェ",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-9",
@@ -5637,7 +5637,7 @@
       "ja": "ジュエッテ",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-10",
@@ -5648,7 +5648,7 @@
       "ja": "ストーリーラボ",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-11",
@@ -5659,7 +5659,7 @@
       "ja": "スワロフスキー",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-12",
@@ -5670,7 +5670,7 @@
       "ja": "ドラマ アッシュ・ぺー・フランス",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-13",
@@ -5681,7 +5681,7 @@
       "ja": "パーセルジュエリー",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-14",
@@ -5692,7 +5692,7 @@
       "ja": "ビスポークサロン",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-15",
@@ -5703,7 +5703,7 @@
       "ja": "ミミカザリ",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-16",
@@ -5714,7 +5714,7 @@
       "ja": "モイメメ",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-17",
@@ -5725,7 +5725,7 @@
       "ja": "ワンスアポンアタイム",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-18",
@@ -5736,7 +5736,7 @@
       "ja": "時計",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "アクセサリー・時計・雑貨 / アクセサリー",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-19",
@@ -5747,7 +5747,7 @@
       "ja": "エコアルフ",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "variety_store",
      "category": "アクセサリー・時計・雑貨 / 婦人雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-20",
@@ -5758,7 +5758,7 @@
       "ja": "金子眼鏡店",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "variety_store",
      "category": "アクセサリー・時計・雑貨 / 婦人雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-21",
@@ -5769,7 +5769,7 @@
       "ja": "コンプレックス ビズ",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "variety_store",
      "category": "アクセサリー・時計・雑貨 / 婦人雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-22",
@@ -5780,7 +5780,7 @@
       "ja": "ソックスショップ",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "variety_store",
      "category": "アクセサリー・時計・雑貨 / 婦人雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-23",
@@ -5791,7 +5791,7 @@
       "ja": "中川政七商店",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "variety_store",
      "category": "アクセサリー・時計・雑貨 / 婦人雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-24",
@@ -5802,7 +5802,7 @@
       "ja": "フランス ラックス",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "variety_store",
      "category": "アクセサリー・時計・雑貨 / 婦人雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-25",
@@ -5813,7 +5813,7 @@
       "ja": "シーズン・ギフト雑貨",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "variety_store",
      "category": "アクセサリー・時計・雑貨 / 婦人雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-26",
@@ -5824,7 +5824,7 @@
       "ja": "帽子",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "variety_store",
      "category": "アクセサリー・時計・雑貨 / 婦人雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor2f.html#twin-south-2f-shop-27",
@@ -6470,7 +6470,7 @@
       "ja": "ADMJ",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-38",
@@ -6481,7 +6481,7 @@
       "ja": "イアクッチ",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-39",
@@ -6492,7 +6492,7 @@
       "ja": "ヴィオラドーロ",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-40",
@@ -6503,7 +6503,7 @@
       "ja": "エルベシャプリエ",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-41",
@@ -6514,7 +6514,7 @@
       "ja": "キタムラ",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-42",
@@ -6525,7 +6525,7 @@
       "ja": "ゲラルディーニ",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-43",
@@ -6536,7 +6536,7 @@
       "ja": "ゲンテン",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-44",
@@ -6547,7 +6547,7 @@
       "ja": "コーチ",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-45",
@@ -6558,7 +6558,7 @@
       "ja": "ハンティングワールド",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-46",
@@ -6569,7 +6569,7 @@
       "ja": "ヒロコハヤシ",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-47",
@@ -6580,7 +6580,7 @@
       "ja": "フルラ",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-48",
@@ -6591,7 +6591,7 @@
       "ja": "マザーハウス",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-50",
@@ -6602,7 +6602,7 @@
       "ja": "ラシット",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-51",
@@ -6613,7 +6613,7 @@
       "ja": "レスポートサック",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-52",
@@ -6624,7 +6624,7 @@
       "ja": "レン",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-53",
@@ -6635,7 +6635,7 @@
       "ja": "バッグ・財布",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "bag",
      "category": "シューズ・バッグ / 婦人バッグ・革小物",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-54",
@@ -6646,7 +6646,7 @@
       "ja": "エミ",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "clothes",
      "category": "シューズ・バッグ / レディースファッション",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-55",
@@ -6657,7 +6657,7 @@
       "ja": "サニー",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "clothes",
      "category": "シューズ・バッグ / レディースファッション",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-56",
@@ -6668,7 +6668,7 @@
       "ja": "スピティファーロ",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "clothes",
      "category": "シューズ・バッグ / レディースファッション",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-57",
@@ -6833,7 +6833,7 @@
       "ja": "【リラクシア】 アナスタシア ミアレ",
       "zh-Hant": ""
      },
-     "kind": "cosmetics",
+     "kind": "beauty",
      "category": "ウェルネスコスメ / ビューティーサロン",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-74",
@@ -6844,7 +6844,7 @@
       "ja": "ケサランパサラン",
       "zh-Hant": ""
      },
-     "kind": "cosmetics",
+     "kind": "beauty",
      "category": "ウェルネスコスメ / ビューティーサロン",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-75",
@@ -6855,7 +6855,7 @@
       "ja": "ティヨール",
       "zh-Hant": ""
      },
-     "kind": "cosmetics",
+     "kind": "beauty",
      "category": "ウェルネスコスメ / ビューティーサロン",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-76",
@@ -6866,7 +6866,7 @@
       "ja": "ネイルズユニークUS",
       "zh-Hant": ""
      },
-     "kind": "cosmetics",
+     "kind": "beauty",
      "category": "ウェルネスコスメ / ビューティーサロン",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor3f.html#twin-south-3f-shop-77",
@@ -7523,7 +7523,7 @@
       "ja": "レディースアートネイチャー 阪神梅田サロン(※営業時間:午前10時~午後6時)",
       "zh-Hant": ""
      },
-     "kind": "art",
+     "kind": "department_store",
      "category": "専門店",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor4f.html#twin-south-4f-shop-62",
@@ -7839,7 +7839,7 @@
       "ja": "アニエスベーボヤージュ(バッグ)",
       "zh-Hant": ""
      },
-     "kind": "bag",
+     "kind": "clothes",
      "category": "レディースファッション / 婦人服・紳士服",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-27",
@@ -7905,7 +7905,7 @@
       "ja": "エミネント(パンツ)",
       "zh-Hant": ""
      },
-     "kind": "bakery",
+     "kind": "clothes",
      "category": "メンズファッション / 紳士服",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-33",
@@ -7960,7 +7960,7 @@
       "ja": "フォックスファイヤー(アウトドア)",
       "zh-Hant": ""
      },
-     "kind": "outdoor",
+     "kind": "clothes",
      "category": "メンズファッション / 紳士服",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-38",
@@ -8004,7 +8004,7 @@
       "ja": "サムソナイト",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "メンズファッション / 紳士洋品雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-42",
@@ -8015,7 +8015,7 @@
       "ja": "トゥミ",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "メンズファッション / 紳士洋品雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-43",
@@ -8026,7 +8026,7 @@
       "ja": "トラヤ(帽子・ステッキ)",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "メンズファッション / 紳士洋品雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-44",
@@ -8037,7 +8037,7 @@
       "ja": "ポーター",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "メンズファッション / 紳士洋品雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-45",
@@ -8048,7 +8048,7 @@
       "ja": "革小物",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "メンズファッション / 紳士洋品雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-46",
@@ -8059,7 +8059,7 @@
       "ja": "バッグ",
       "zh-Hant": ""
      },
-     "kind": "bag",
+     "kind": "variety_store",
      "category": "メンズファッション / 紳士洋品雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-47",
@@ -8070,7 +8070,7 @@
       "ja": "ベルト",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "メンズファッション / 紳士洋品雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-48",
@@ -8081,7 +8081,7 @@
       "ja": "シャツ",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "メンズファッション / 紳士洋品雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-49",
@@ -8092,7 +8092,7 @@
       "ja": "靴下",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "variety_store",
      "category": "メンズファッション / 紳士洋品雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-50",
@@ -8103,7 +8103,7 @@
       "ja": "肌着",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "メンズファッション / 紳士洋品雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-51",
@@ -8114,7 +8114,7 @@
       "ja": "ナイトウエア",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "メンズファッション / 紳士洋品雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-52",
@@ -8125,7 +8125,7 @@
       "ja": "ネクタイ",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "メンズファッション / 紳士洋品雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-53",
@@ -8136,7 +8136,7 @@
       "ja": "ハンカチ",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "メンズファッション / 紳士洋品雑貨",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor5f.html#twin-south-5f-shop-54",
@@ -8526,7 +8526,7 @@
       "ja": "ティーポンド(紅茶専門店)",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "houseware",
      "category": "リビング",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor7f.html#twin-south-7f-shop-13",
@@ -8570,7 +8570,7 @@
       "ja": "ビートゥーエル(スリッパ・バストイレタリー)",
       "zh-Hant": ""
      },
-     "kind": "toilets",
+     "kind": "houseware",
      "category": "リビング",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor7f.html#twin-south-7f-shop-17",
@@ -8886,7 +8886,7 @@
       "ja": "スペシャルティコーヒーストア スターバックスコーヒー",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "cafe",
      "category": "フードホール / カフェ",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor9f.html#twin-south-9f-shop-16",
@@ -9968,7 +9968,7 @@
       "ja": "アンリ・シャルパンティエ",
       "zh-Hant": ""
      },
-     "kind": "bakery",
+     "kind": "confectionery",
      "category": "菓子",
      "area": "大丸心斎橋店",
      "source": "https://www.daimaru.co.jp/shinsaibashi/floor/b1f.html#sb-daimaru-honkan-b1-shop-3",
@@ -10320,7 +10320,7 @@
       "ja": "柿安ダイニング",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "deli",
      "category": "惣菜",
      "area": "大丸心斎橋店",
      "source": "https://www.daimaru.co.jp/shinsaibashi/floor/b1f.html#sb-daimaru-honkan-b1-shop-35",
@@ -11122,7 +11122,7 @@
       "ja": "馬渡はちみつ",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-21",
@@ -11133,7 +11133,7 @@
       "ja": "オスヤ",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-22",
@@ -11144,7 +11144,7 @@
       "ja": "柿安",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-23",
@@ -11155,7 +11155,7 @@
       "ja": "広布屋",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-24",
@@ -11166,7 +11166,7 @@
       "ja": "山川茶木",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-25",
@@ -11177,7 +11177,7 @@
       "ja": "山本海苔",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-26",
@@ -11188,7 +11188,7 @@
       "ja": "山本山",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-27",
@@ -11199,7 +11199,7 @@
       "ja": "小倉屋山本",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-28",
@@ -11210,7 +11210,7 @@
       "ja": "森半",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-29",
@@ -11221,7 +11221,7 @@
       "ja": "西友",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-30",
@@ -11232,7 +11232,7 @@
       "ja": "丹波屋",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-31",
@@ -11243,7 +11243,7 @@
       "ja": "佃の佃煮",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-32",
@@ -11254,7 +11254,7 @@
       "ja": "富澤商店",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-33",
@@ -11265,7 +11265,7 @@
       "ja": "不室屋",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-34",
@@ -11276,7 +11276,7 @@
       "ja": "一保堂",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮 / 「日本の味」・「京のれん」",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-36",
@@ -11287,7 +11287,7 @@
       "ja": "加島屋",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮 / 「日本の味」・「京のれん」",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-37",
@@ -11298,7 +11298,7 @@
       "ja": "長池昆布",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮 / 「日本の味」・「京のれん」",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-38",
@@ -11309,7 +11309,7 @@
       "ja": "永田屋昆布本店",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮 / 「日本の味」・「京のれん」",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-39",
@@ -11320,7 +11320,7 @@
       "ja": "花錦戸",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮 / 「日本の味」・「京のれん」",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-40",
@@ -11331,7 +11331,7 @@
       "ja": "はれま",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮 / 「日本の味」・「京のれん」",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-41",
@@ -11342,7 +11342,7 @@
       "ja": "森嘉",
       "zh-Hant": ""
      },
-     "kind": "tea",
+     "kind": "fine_food",
      "category": "銘品・銘茶・佃煮 / 「日本の味」・「京のれん」",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-42",
@@ -11906,7 +11906,7 @@
       "ja": "スウォッチ",
       "zh-Hant": ""
      },
-     "kind": "watches",
+     "kind": "fashion_accessories",
      "category": "婦人服飾雑貨 / アクセサリー",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor1f.html#twin-north-1f-shop-21",
@@ -11983,7 +11983,7 @@
       "ja": "ロンハーマン ジュエリー",
       "zh-Hant": ""
      },
-     "kind": "jewelry",
+     "kind": "fashion_accessories",
      "category": "婦人服飾雑貨 / アクセサリー",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor1f.html#twin-north-1f-shop-28",
@@ -13648,7 +13648,7 @@
       "ja": "メゾン マルジェラ フレグランス",
       "zh-Hant": ""
      },
-     "kind": "perfumery",
+     "kind": "clothes",
      "category": "婦人服（モード）",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor3f.html#twin-north-3f-shop-40",
@@ -15369,7 +15369,7 @@
       "ja": "トム フォード ウィメンズ",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "boutique",
      "category": "HANKYU LUXURY / インターナショナ",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor5f.html#twin-north-5f-shop-11",
@@ -15861,7 +15861,7 @@
       "ja": "ブランパン",
       "zh-Hant": ""
      },
-     "kind": "bakery",
+     "kind": "watches",
      "category": "HANKYU LUXURY / ウォッチギャラリ",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor6f.html#twin-north-6f-shop-26",
@@ -16375,7 +16375,7 @@
       "ja": "ポール・スチュアート",
       "zh-Hant": ""
      },
-     "kind": "art",
+     "kind": "clothes",
      "category": "婦人服（プレミアム）",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-26",
@@ -16650,7 +16650,7 @@
       "ja": "婦人靴下",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "clothes",
      "category": "婦人服飾雑貨",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-51",
@@ -16782,7 +16782,7 @@
       "ja": "Sghr スガハラ",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-63",
@@ -16793,7 +16793,7 @@
       "ja": "ガルニエ・ティエボー",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-64",
@@ -16804,7 +16804,7 @@
       "ja": "ツェラミカ",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-65",
@@ -16815,7 +16815,7 @@
       "ja": "箸・兵左衛門",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-66",
@@ -16826,7 +16826,7 @@
       "ja": "バルミューダ",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-67",
@@ -16837,7 +16837,7 @@
       "ja": "ユミコイイホシ ポーセリン",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-68",
@@ -16848,7 +16848,7 @@
       "ja": "リーデル ブティック",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-69",
@@ -16859,7 +16859,7 @@
       "ja": "ル・クルーゼ",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-70",
@@ -16870,7 +16870,7 @@
       "ja": "能作",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-71",
@@ -16881,7 +16881,7 @@
       "ja": "アリタポーセリンラボ",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-72",
@@ -16892,7 +16892,7 @@
       "ja": "松栄堂",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-73",
@@ -16903,7 +16903,7 @@
       "ja": "山田平安堂",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-74",
@@ -16914,7 +16914,7 @@
       "ja": "楽只苑",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-75",
@@ -16925,7 +16925,7 @@
       "ja": "キッチン用品",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-76",
@@ -16936,7 +16936,7 @@
       "ja": "和食器",
       "zh-Hant": ""
      },
-     "kind": "restaurant",
+     "kind": "houseware",
      "category": "リビング用品 / キッチン＆ダイニング",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor7f.html#twin-north-7f-shop-77",
@@ -17065,7 +17065,7 @@
       "ja": "カジュアルバッグ",
       "zh-Hant": ""
      },
-     "kind": "bag",
+     "kind": "variety_store",
      "category": "紳士服洋品／トラベル / 紳士洋品雑貨",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor8f.html#twin-north-8f-shop-7",
@@ -17076,7 +17076,7 @@
       "ja": "シーズン雑貨",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "紳士服洋品／トラベル / 紳士洋品雑貨",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor8f.html#twin-north-8f-shop-8",
@@ -17087,7 +17087,7 @@
       "ja": "ハンカチ",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "紳士服洋品／トラベル / 紳士洋品雑貨",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor8f.html#twin-north-8f-shop-9",
@@ -17098,7 +17098,7 @@
       "ja": "傘",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "紳士服洋品／トラベル / 紳士洋品雑貨",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor8f.html#twin-north-8f-shop-10",
@@ -17109,7 +17109,7 @@
       "ja": "リラクシングウェア",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "紳士服洋品／トラベル / 紳士洋品雑貨",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor8f.html#twin-north-8f-shop-11",
@@ -17120,7 +17120,7 @@
       "ja": "靴下",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "variety_store",
      "category": "紳士服洋品／トラベル / 紳士洋品雑貨",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor8f.html#twin-north-8f-shop-12",
@@ -17131,7 +17131,7 @@
       "ja": "肌着",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "紳士服洋品／トラベル / 紳士洋品雑貨",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor8f.html#twin-north-8f-shop-13",
@@ -17142,7 +17142,7 @@
       "ja": "ポールスミス",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "紳士服洋品／トラベル / 紳士洋品雑貨",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor8f.html#twin-north-8f-shop-14",
@@ -17153,7 +17153,7 @@
       "ja": "ポロラルフローレン雑貨",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "variety_store",
      "category": "紳士服洋品／トラベル / 紳士洋品雑貨",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor8f.html#twin-north-8f-shop-15",
@@ -17725,7 +17725,7 @@
       "ja": "コスメキッチン",
       "zh-Hant": ""
      },
-     "kind": "cosmetics",
+     "kind": "department_store",
      "category": "自然と共生する暮らし「GREEN AGE」 / ",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor8f.html#twin-north-8f-shop-67",
@@ -18121,7 +18121,7 @@
       "ja": "バス用品・トイレタリー",
       "zh-Hant": ""
      },
-     "kind": "toilets",
+     "kind": "houseware",
      "category": "リビング用品 / タオル・バス用品",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor8f.html#twin-north-8f-shop-104",
@@ -19597,7 +19597,7 @@
       "ja": "アトリエニキティキ",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "toys",
      "category": "ベビー・こども服 / 知育玩具",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor11f.html#twin-north-11f-shop-60",
@@ -19608,7 +19608,7 @@
       "ja": "ボーネルンド ブレイニーストア",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "toys",
      "category": "ベビー・こども服 / 知育玩具",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor11f.html#twin-north-11f-shop-61",
@@ -19619,7 +19619,7 @@
       "ja": "こども靴",
       "zh-Hant": ""
      },
-     "kind": "shoes",
+     "kind": "toys",
      "category": "ベビー・こども服 / 知育玩具",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor11f.html#twin-north-11f-shop-62",
@@ -19630,7 +19630,7 @@
       "ja": "ランドセル",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "toys",
      "category": "ベビー・こども服 / 知育玩具",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor11f.html#twin-north-11f-shop-63",
@@ -19641,7 +19641,7 @@
       "ja": "こどもメガネ アンファン/オグラ眼鏡店",
       "zh-Hant": ""
      },
-     "kind": "optician",
+     "kind": "toys",
      "category": "ベビー・こども服 / 知育玩具",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor11f.html#twin-north-11f-shop-64",
@@ -19663,7 +19663,7 @@
       "ja": "神田胡蝶(はきもの・バッグ)",
       "zh-Hant": ""
      },
-     "kind": "bag",
+     "kind": "clothes",
      "category": "きもの／結納用品",
      "area": "阪急うめだ本店",
      "source": "https://www.hankyu-dept.co.jp/honten/floor/floor11f.html#twin-north-11f-shop-66",
@@ -20608,7 +20608,7 @@
       "ja": "せぇーの買取 買取サロン プロデュースド バイ 岡崎屋質店 (※営業時間:午前10時~午後6時)",
       "zh-Hant": ""
      },
-     "kind": "beauty",
+     "kind": "department_store",
      "category": "専門店",
      "area": "阪神梅田本店",
      "source": "https://www.hanshin-dept.jp/hshonten/floor/floor8f.html#twin-south-8f-shop-22",
@@ -23632,7 +23632,7 @@
       "ja": "キプリス",
       "zh-Hant": ""
      },
-     "kind": "clothes",
+     "kind": "bag",
      "category": "メンズ雑貨、革小物、財布、ベルト、紳士カバン",
      "area": "大丸心斎橋店",
      "source": "https://www.daimaru.co.jp/shinsaibashi/shop/json/brand.json#sb-daimaru-honkan-6f-shop-9",
@@ -23676,7 +23676,7 @@
       "ja": "サムソナイト・ブラックレーベル",
       "zh-Hant": ""
      },
-     "kind": "department_store",
+     "kind": "bag",
      "category": "旅行かばん、紳士カバン",
      "area": "大丸心斎橋店",
      "source": "https://www.daimaru.co.jp/shinsaibashi/shop/json/brand.json#sb-daimaru-honkan-6f-shop-13",
@@ -23797,7 +23797,7 @@
       "ja": "トゥミ 大丸心斎橋店",
       "zh-Hant": ""
      },
-     "kind": "department_store",
+     "kind": "bag",
      "category": "紳士カバン、旅行かばん、ハンドバック、財布、革小",
      "area": "大丸心斎橋店",
      "source": "https://www.daimaru.co.jp/shinsaibashi/shop/json/brand.json#sb-daimaru-honkan-6f-shop-24",
@@ -24690,7 +24690,7 @@
       "ja": "カービィカフェ ザ・ストア OSAKA",
       "zh-Hant": ""
      },
-     "kind": "cafe",
+     "kind": "toys",
      "category": "キャラクター雑貨",
      "area": "大丸心斎橋店",
      "source": "https://www.daimaru.co.jp/shinsaibashi/shop/json/brand.json#sb-daimaru-honkan-9f-shop-2",
@@ -24701,7 +24701,7 @@
       "ja": "サムソナイト",
       "zh-Hant": ""
      },
-     "kind": "department_store",
+     "kind": "bag",
      "category": "旅行かばん、旅行用品、紳士カバン",
      "area": "大丸心斎橋店",
      "source": "https://www.daimaru.co.jp/shinsaibashi/shop/json/brand.json#sb-daimaru-honkan-9f-shop-3",

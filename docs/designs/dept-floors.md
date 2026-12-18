@@ -26,6 +26,6 @@ The owner asked to add the department store floors in Umeda and Shinsaibashi. Be
 
 ## Data
 
-- `data/umeda-zones.json`: 1,728 shops and 44 toilet rows added on 47 floors: 33 new zones (one, whose shops OSM already has, holds none) and 15 existing ones. Rows under そのほか, イベントスペース, 催場 and 屋上広場 (counters and event spaces) and 7 阪急 B2 rows that name goods (日本酒, 焼魚 and others) are left out, as the 阪急 B1 entry of 2026-12-09 did. Each shop source is the floor page URL with a `#<zone>-shop-<n>` fragment, so every source is unique. The page keys places by source.
+- `data/umeda-zones.json`: 1,730 shops and 44 toilet rows added on 47 floors: 33 new zones (one, whose shops OSM already has, holds none) and 15 existing ones. Rows under そのほか, イベントスペース, 催場 and 屋上広場 (counters and event spaces) and 7 阪急 B2 rows that name goods (日本酒, 焼魚 and others) are left out, as the 阪急 B1 entry of 2026-12-09 did. Each shop source is the floor page URL with a `#<zone>-shop-<n>` fragment, so every source is unique. The page keys places by source.
 - The research files and the one-off build script stay in the session scratchpad and are not committed. Every shop row carries its own source.
 - Access date of all sources: 2026-12-17.
