@@ -87,7 +87,12 @@
    "kw_seen": "2026-12-11",
    "at": [
     "OpenStreetMap node 12157787194"
-   ]
+   ],
+   "zh_name": [
+    "任天堂"
+   ],
+   "zh_name_url": "https://www.nintendo.com/tw/",
+   "zh_name_seen": "2026-12-19"
   },
   {
    "name": "ちいかわベーカリー",
@@ -251,7 +256,13 @@
    "kw_seen": "2026-12-11",
    "at": [
     "OpenStreetMap node 6991502502"
-   ]
+   ],
+   "zh_name": [
+    "友都八喜"
+   ],
+   "zh_name_url": "https://www.yodobashi.com/ec/unite/globalcn.html",
+   "zh_name_seen": "2026-12-19",
+   "match": []
   },
   {
    "name": "エキドンキ",
@@ -511,7 +522,20 @@
     "OpenStreetMap node 4972962721",
     "OpenStreetMap node 14022063025",
     "OpenStreetMap node 14330885749",
-    "OpenStreetMap node 12287786460"
+    "OpenStreetMap node 12287786460",
+    "OpenStreetMap node 2312809265",
+    "OpenStreetMap node 2320427549",
+    "OpenStreetMap node 4824476122",
+    "OpenStreetMap node 6206933986",
+    "https://nambaparks.com/shopresearch/736#sb-nb-parks-1f"
+   ],
+   "zh_name": [
+    "大創"
+   ],
+   "zh_name_url": "https://www.daiso.com.tw/info/news",
+   "zh_name_seen": "2026-12-19",
+   "match": [
+    "DAISO"
    ]
   },
   {
@@ -689,7 +713,23 @@
    "kw_url": "https://www.lucua.jp/shopguide/id468.html",
    "kw_seen": "2026-12-11",
    "at": [
-    "OpenStreetMap node 14320699179"
+    "OpenStreetMap node 14320699179",
+    "OpenStreetMap node 2326885936",
+    "OpenStreetMap node 2345160507",
+    "https://www.lucua.jp/data/shop-list.json#northgate-1f-lucua1100-shop-3",
+    "https://www.hepfive.jp/shop_list/detail/130#hep5-4f",
+    "https://www.hankyu-dept.co.jp/honten/floor/floor11f.html#twin-north-11f-shop-15",
+    "https://www.lucua.jp/data/shop-list.json#northgate-6f-lucua-shop-7",
+    "https://www.lucua.jp/data/shop-list.json#southgate-11f-lucuasouth-shop-4",
+    "https://www.takashimaya.co.jp/osaka/floor/building_01/floor_06.html?brand_code=B000002040&brand_category=22#sb-nb-takashimaya-6f"
+   ],
+   "zh_name": [
+    "三麗鷗"
+   ],
+   "zh_name_url": "https://www.sanrio.com.tw/",
+   "zh_name_seen": "2026-12-19",
+   "match": [
+    "Sanrio"
    ]
   },
   {
@@ -710,7 +750,17 @@
    "kw_url": "https://www.animate.co.jp/shop/umeda/",
    "kw_seen": "2026-12-11",
    "at": [
-    "OpenStreetMap node 14091699600"
+    "OpenStreetMap node 14091699600",
+    "https://nu-chayamachi.com/shop/animate/#nu-3f",
+    "https://nu-chayamachi.com/shop/animatecafeGratte/#nu-3f"
+   ],
+   "zh_name": [
+    "安利美特"
+   ],
+   "zh_name_url": "http://animate.tw/",
+   "zh_name_seen": "2026-12-19",
+   "match": [
+    "animate"
    ]
   },
   {
@@ -881,8 +931,17 @@
    "kw_url": "https://douraku.co.jp/",
    "kw_seen": "2026-12-11",
    "at": [
-    "OpenStreetMap node 2293430748"
-   ]
+    "OpenStreetMap node 2293430748",
+    "OpenStreetMap node 1671341600",
+    "OpenStreetMap node 2326956816",
+    "OpenStreetMap node 2604109619"
+   ],
+   "zh_name": [
+    "蟹道乐"
+   ],
+   "zh_name_url": "https://douraku.co.jp/cn/",
+   "zh_name_seen": "2026-12-19",
+   "match": []
   },
   {
    "name": "牛たん焼き仙台辺見",
@@ -1494,8 +1553,18 @@
    "kw_seen": "2026-12-11",
    "at": [
     "OpenStreetMap node 3678410015",
-    "OpenStreetMap node 3678410016"
-   ]
+    "OpenStreetMap node 3678410016",
+    "OpenStreetMap node 2125111284",
+    "OpenStreetMap node 2276775322",
+    "OpenStreetMap node 2312808923",
+    "OpenStreetMap node 14379725427"
+   ],
+   "zh_name": [
+    "餃子的王將"
+   ],
+   "zh_name_url": "https://www.ohsho.co.jp/t-chinese/",
+   "zh_name_seen": "2026-12-19",
+   "match": []
   },
   {
    "name": "丸亀製麺",
@@ -1517,7 +1586,13 @@
    "at": [
     "OpenStreetMap node 14026329285",
     "OpenStreetMap node 11393132976"
-   ]
+   ],
+   "zh_name": [
+    "丸亀製麵"
+   ],
+   "zh_name_url": "https://www.toridoll.com.tw/marugame/tw",
+   "zh_name_seen": "2026-12-19",
+   "match": []
   },
   {
    "name": "CoCo壱番屋",
@@ -1624,7 +1699,16 @@
    "kw_url": "https://www.kurasushi.co.jp/",
    "kw_seen": "2026-12-11",
    "at": [
-    "OpenStreetMap node 8882820911"
+    "OpenStreetMap node 8882820911",
+    "OpenStreetMap node 13991613795"
+   ],
+   "zh_name": [
+    "藏壽司"
+   ],
+   "zh_name_url": "https://www.kurasushi.tw/",
+   "zh_name_seen": "2026-12-19",
+   "match": [
+    "無添くら寿司"
    ]
   },
   {
@@ -1669,7 +1753,20 @@
     "OpenStreetMap node 5085862322",
     "OpenStreetMap node 14433432246",
     "OpenStreetMap node 8074503817",
-    "OpenStreetMap node 2728677122"
+    "OpenStreetMap node 2728677122",
+    "OpenStreetMap node 1738357006",
+    "OpenStreetMap node 1821034915",
+    "OpenStreetMap node 2189479485",
+    "OpenStreetMap node 5044592551",
+    "https://osaka.ekimaru.com/shopguide/detail/66#osaka-st-b1"
+   ],
+   "zh_name": [
+    "麥當勞"
+   ],
+   "zh_name_url": "https://www.mcdonalds.com/tw/zh-tw.html",
+   "zh_name_seen": "2026-12-19",
+   "match": [
+    "McDonald's"
    ]
   },
   {
@@ -1690,7 +1787,18 @@
    "kw_seen": "2026-12-11",
    "at": [
     "OpenStreetMap node 3469254238",
-    "https://whity.osaka-chikagai.jp/shopguide/260"
+    "https://whity.osaka-chikagai.jp/shopguide/260",
+    "OpenStreetMap node 2604114551",
+    "OpenStreetMap node 9053278467",
+    "OpenStreetMap node 14379714000"
+   ],
+   "zh_name": [
+    "摩斯漢堡"
+   ],
+   "zh_name_url": "https://www.mos.com.tw/index.aspx",
+   "zh_name_seen": "2026-12-19",
+   "match": [
+    "MOS BURGER"
    ]
   },
   {
@@ -3995,6 +4103,123 @@
    "kw_seen": "2026-12-14",
    "at": [
     "https://whity.osaka-chikagai.jp/shopguide/228"
+   ]
+  },
+  {
+   "name": "ドン・キホーテ",
+   "match": [
+    "ドンキホーテ",
+    "MEGAドン・キホーテ",
+    "Don Quijote"
+   ],
+   "zh_name": [
+    "唐吉訶德"
+   ],
+   "zh_name_url": "https://www.donki-global.com/zhtw/",
+   "zh_name_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 5040222982",
+    "OpenStreetMap node 5291247951",
+    "OpenStreetMap node 6412039689"
+   ]
+  },
+  {
+   "name": "エディオン",
+   "match": [
+    "EDION"
+   ],
+   "zh_name": [
+    "愛電王",
+    "爱电王"
+   ],
+   "zh_name_url": "https://www.edion.com/ito/contents/special/lp/edion_inbound/taxfree/",
+   "zh_name_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 2741737259",
+    "OpenStreetMap node 5604173661"
+   ]
+  },
+  {
+   "name": "すみっコぐらし",
+   "zh_name": [
+    "角落小夥伴",
+    "角落小伙伴"
+   ],
+   "zh_name_url": "https://www.san-x.co.jp/zh-TW/characters/sumikkogurashi/",
+   "zh_name_seen": "2026-12-19",
+   "at": [
+    "https://shinsaibashi.parco.jp/shop/detail/?cd=028834#sb-parco-6f"
+   ]
+  },
+  {
+   "name": "オニツカタイガー",
+   "match": [
+    "Onitsuka Tiger"
+   ],
+   "zh_name": [
+    "鬼塚虎"
+   ],
+   "zh_name_url": "https://www.onitsukatiger.com.tw/",
+   "zh_name_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 6895585686",
+    "OpenStreetMap node 7572186457",
+    "https://www.hankyu-dept.co.jp/honten/floor/floor8f.html#twin-north-8f-shop-50",
+    "https://www.takashimaya.co.jp/osaka/floor/building_01/floor_02.html?brand_code=B000000796&brand_category=1#sb-nb-takashimaya-2f",
+    "https://nambacity.com/shopresearch/332#sb-nb-city-main-b1",
+    "https://nu-chayamachi.com/shop/onitsukatiger/#nu-1f"
+   ]
+  },
+  {
+   "name": "ハンズ",
+   "match": [
+    "HANDS"
+   ],
+   "zh_name": [
+    "HANDS 台隆手創館"
+   ],
+   "zh_name_url": "https://shopping.hands.com.tw/",
+   "zh_name_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 13164858194",
+    "https://shinsaibashi.parco.jp/shop/detail/?cd=026370#sb-parco-9f",
+    "https://shinsaibashi.parco.jp/shop/detail/?cd=026481#sb-parco-10f",
+    "https://shinsaibashi.parco.jp/shop/detail/?cd=026482#sb-parco-11f",
+    "https://nambacity.com/shopresearch/274#sb-nb-city-south-2f"
+   ]
+  },
+  {
+   "name": "ザ・ノース・フェイス",
+   "match": [
+    "THE NORTH FACE"
+   ],
+   "zh_name": [
+    "北面",
+    "北臉"
+   ],
+   "zh_name_url": "https://www.thenorthface.com.tw/",
+   "zh_name_seen": "2026-12-19",
+   "at": [
+    "https://www.grandfront-osaka.jp/shop/search/#thenorthface",
+    "https://www.lucua.jp/data/shop-list.json#northgate-8f-lucua1100-shop-13",
+    "https://www.hanshin-dept.jp/hshonten/floor/floor6f.html#twin-south-6f-shop-12",
+    "https://www.hankyu-dept.co.jp/honten/floor/floor8f.html#twin-north-8f-shop-30",
+    "https://www.hankyu-dept.co.jp/honten/floor/floor11f.html#twin-north-11f-shop-14",
+    "https://shinsaibashi.parco.jp/shop/detail/?cd=030958#sb-parco-3f",
+    "https://www.takashimaya.co.jp/osaka/floor/building_01/floor_06.html?brand_code=B000001002&brand_category=39#sb-nb-takashimaya-6f"
+   ]
+  },
+  {
+   "name": "叙々苑",
+   "zh_name": [
+    "叙叙苑"
+   ],
+   "zh_name_url": "https://www.jojoen.co.jp/cn/",
+   "zh_name_seen": "2026-12-19",
+   "at": [
+    "https://www.lucua.jp/data/shop-list.json#northgate-10f-lucua-shop-17",
+    "https://www.daimaru.co.jp/shinsaibashi/floor/b1f.html#sb-daimaru-honkan-b1-shop-39",
+    "https://www.daimaru.co.jp/shinsaibashi/restaurant/floor.json#sb-daimaru-honkan-10f-shop-12"
    ]
   }
  ],
