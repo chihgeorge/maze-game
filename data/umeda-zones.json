@@ -1,6 +1,6 @@
 {
  "attribution": "大阪市 梅田地区バリアフリーマップ、CC BY 4.0、加工あり；心斎橋：クリスタ長堀、Osaka Metro、大丸心斎橋店、OSAKA-INFO 的官方頁面（只記事實）",
- "shops_attribution": "商場店家取自各商場官方的店舖指南，只記店名、類別和分區，每間店附來源網頁；百貨店（阪急うめだ本店、阪神梅田本店、大丸梅田店、大丸心斎橋店、阪急メンズ大阪）取自各店官方的樓層指南，同樣只記店名、類別和樓層；阪急メンズ大阪的店名讀自官方樓層圖",
+ "shops_attribution": "商場店家取自各商場官方的店舖指南，只記店名、類別和分區，每間店附來源網頁（グランフロント大阪的店只有官方檢索頁的館別、樓層和大分類）；百貨店（阪急うめだ本店、阪神梅田本店、大丸梅田店、大丸心斎橋店、阪急メンズ大阪）取自各店官方的樓層指南，同樣只記店名、類別和樓層；阪急メンズ大阪的店名讀自官方樓層圖",
  "note": "Facts only: which zones connect and by what. No OSM node ids here (see docs/designs/umeda-connectivity-graph.md). verified 'desk' = two independent sources state it; 'none' = one source; 'guess' = no source states this connector; it is inferred and waits for a player to confirm or deny it on site. step_free 'yes' on a lift = a written source says it is step-free, or the official floor maps of both floors draw a lift of the same name; the second case is one source, so it stays verified 'none' until a player rides it. shops on a zone: a mall's own shop guide, one entry per shop page (source = that page, source_date = the day it was read). Only the name, the guide's category word (category) and the guide's section of the mall (area) are kept; kind is our match of the category to a kind of the page. The shop has no point: it is in the zone, on the zone's floor. An entry may repeat a shop that OpenStreetMap also holds with a point (data/umeda-underground.json); the data keeps both, and the page shows only the OSM row when OSM has one of the same name on the same floor of the zone (one OSM shop for one entry). Toilets on a zone (kind toilets, 2026-12-15): from the facility's official floor map or Osaka City's バリアフリートイレマップ (umeda03, 2026-06, CC BY 4.0); source is that page with #toilet-N so each entry has its own key; area says, in Chinese, whether a station toilet is inside the fare gates and whether it has an accessible room; accessible = the source marks an accessible (多機能/多目的) room.",
  "sources": {
   "osaka-bf-transfer-2": "大阪市 交通バリアフリーマップ 梅田 各鉄道駅間の乗り換え経路 2 (umeda04-2, 2026-06)",
@@ -76,7 +76,9 @@
   "sb-osm": "OpenStreetMap via Overpass API (railway=subway_entrance nodes with ref, bbox around 長堀通 34.670-34.679N 135.493-135.512E), https://www.openstreetmap.org/, seen 2026-12-16",
   "daimaru-shinsaibashi-floor": "大丸心斎橋店 フロアガイド (daimaru.co.jp/shinsaibashi/floor/)。2026-12-17 閲覧。本館 B2F〜10F と 心斎橋パルコ B2F〜14F を一つの店の階として案内している。館内の上下の手段と位置は書かれていない",
   "hankyu-mens-floor": "阪急メンズ大阪 フロアガイド (website.hankyu-dept.co.jp/mens/h/o_floor/)。2026-12-18 閲覧。B1〜5F の平面図。店名は図から読んだ。1F に出入口 3・5・6・7・8・10、B1 に出入口 1・2 の番号があり、行き先は書かれていない",
-  "umeda-osm-hepnavio": "OpenStreetMap (ODbL): node 8878597300 (出口J-3), way 174789734 (HEP NAVIO), node 5052411587 (阪急メンズ大阪, shop=department_store), from the project OSM dump of 2026-12-04, https://www.openstreetmap.org/copyright"
+  "umeda-osm-hepnavio": "OpenStreetMap (ODbL): node 8878597300 (出口J-3), way 174789734 (HEP NAVIO), node 5052411587 (阪急メンズ大阪, shop=department_store), from the project OSM dump of 2026-12-04, https://www.openstreetmap.org/copyright",
+  "gfo-shop-search": "グランフロント大阪 ショップ検索 (grandfront-osaka.jp/shop/search/、全 306 件)。2026-12-19 閲覧。店名と館・階のみ記録。業種は検索の大分類（レストラン、フード、ナレッジキャピタル、ショップ＆サービス）だけ。ホテルの 10 件は階が書かれていないので入れていない",
+  "kitte-osaka-shops": "KITTE大阪 ショップガイド (osaka.jp-kitte.jp/shop/) とフロアガイド (osaka.jp-kitte.jp/shop/floor/floor.jsp)。2026-12-19 閲覧。店名、業種、階、各階のトイレの有無のみ記録"
  },
  "zones": [
   {
@@ -3509,12 +3511,226 @@
   {
    "id": "jptower-1f",
    "facility": "JPタワー大阪",
-   "floor": "1F"
+   "floor": "1F",
+   "shops": [
+    {
+     "name": {
+      "ja": "エミレーツ航空ストア - 大阪",
+      "zh-Hant": ""
+     },
+     "kind": "travel_agency",
+     "category": "航空券・付帯サービスの予約・販売",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=110710",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "カカオティエゴカン",
+      "zh-Hant": ""
+     },
+     "kind": "pastry",
+     "category": "チョコレート・デザート",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=110200",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "THE CORNER Pizzeria&Café",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "ピッツェリア・カフェ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=110100",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "TOBI SHOP",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "角打ち・コーヒースタンド",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=110300",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "HARNEY & SONS Tea Salon",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "ティーサロン",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=110800",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "HILLS AVENUE",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "レディースシューズ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=110720",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ファレットフルール",
+      "zh-Hant": ""
+     },
+     "kind": "florist",
+     "category": "フラワーショップ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=110400",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "FOXEY",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "婦人服（ラグジュアリー）",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=110500",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ミキモト",
+      "zh-Hant": ""
+     },
+     "kind": "jewelry",
+     "category": "宝飾品",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=110600",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "La Pâtisserie TEISHABA",
+      "zh-Hant": ""
+     },
+     "kind": "pastry",
+     "category": "ケーキ・焼菓子",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=110900",
+     "source_date": "2026-12-19"
+    }
+   ]
   },
   {
    "id": "jptower-2f",
    "facility": "JPタワー大阪",
-   "floor": "2F"
+   "floor": "2F",
+   "shops": [
+    {
+     "name": {
+      "ja": "IZUMO SHIMENAWAYA(出雲しめなわや)",
+      "zh-Hant": ""
+     },
+     "kind": "gift",
+     "category": "山陰アンテナショップ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=121500",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "エポスカードセンター",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "エポスカード",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=120920",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "京今日/KYOTO あのん CAFE",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "京都スタイル ショップ・カフェ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=121710",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Giftpad space ~日本の魅力をつむぐ~",
+      "zh-Hant": ""
+     },
+     "kind": "gift",
+     "category": "全国の名産品が月ごとに入れ替わるアンテナショップ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=121600",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "珈琲所 コメダ珈琲店",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "喫茶店",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=121800",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "SUPER LOCAL SHOP とさとさ",
+      "zh-Hant": ""
+     },
+     "kind": "gift",
+     "category": "高知県アンテナショップ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=122100",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "富山・石川・福井情報発信拠点 「HOKURIKU+」(ホクリクプラス)",
+      "zh-Hant": ""
+     },
+     "kind": "gift",
+     "category": "北陸三県アンテナショップ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=121100",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "兵庫県おみあげ発掘屋",
+      "zh-Hant": ""
+     },
+     "kind": "gift",
+     "category": "兵庫県アンテナショップ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=121400",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "トイレ（KITTE大阪 2F）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/floor/floor.jsp#jptower-2f-toilet",
+     "source_date": "2026-12-19",
+     "accessible": true
+    }
+   ]
   },
   {
    "id": "southgate-b1",
@@ -4748,7 +4964,185 @@
   {
    "id": "gfo-south-2f",
    "facility": "グランフロント大阪 南館",
-   "floor": "2F"
+   "floor": "2F",
+   "shops": [
+    {
+     "name": {
+      "ja": "AP STUDIO",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#ap-studio",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Apple",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#apple",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "COACH",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#coach",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "DESIGNWORKS",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#designworks",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Edition",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#edition",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "GALERIE VIE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#galerie-vie",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "GALLARDAGALANTE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#gallardagalante",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "MOLTON BROWN",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#moltonbrown",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "MONOLITH",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#monolith",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "NOSE SHOP",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#NOSESHOP39",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "PAÑPURI",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#panpuri",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "PLAIN PEOPLE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#plain-people",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Plage",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#plage",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "TEA ROOM KIKI 紅茶&スコーン専門店",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#tearoomkiki",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "THE STORE by C’",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#the_store_by_c",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "journal standard luxe",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#jsluxe",
+     "source_date": "2026-12-19"
+    }
+   ]
   },
   {
    "id": "fukoku-b2",
@@ -4776,7 +5170,152 @@
   {
    "id": "gfo-north-2f",
    "facility": "グランフロント大阪 北館",
-   "floor": "2F"
+   "floor": "2F",
+   "shops": [
+    {
+     "name": {
+      "ja": "Ray-Ban Store グランフロント大阪店",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#ray-ban-japan-store.com",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "SENSE OF PLACE by URBAN RESEARCH",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#sense-of-place",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "SUNTORY WHISKY HOUSE Whisky Dining WWW.W",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#suntory",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Samsonite BLACK LABEL",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#samsonite",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "SpringX",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#springx",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "The Lab.(ACTIVE Lab/ACTIVE Studio.)",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#active-lab",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Zoff",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#zoff",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "au Style OSAKA",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#kddi",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "サブウェイ野菜ラボ グランフロント大阪店",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#subway",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "セイコーブティック",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#seiko_boutique",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ソフトバンク ワイモバイル グランフロント大阪",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#softbank",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "伊織",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#iori",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "無印良品",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#muji_2f",
+     "source_date": "2026-12-19"
+    }
+   ]
   },
   {
    "id": "gfo-south-b1",
@@ -4806,6 +5345,369 @@
      "accessible": true,
      "source": "https://www.gfo-sc.jp/themes/default/img/floormap/6aa78911c66f8.jpg#toilet-51",
      "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "24/7 cafe apartment",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#cafe-apartment",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "BAR & GELATERIA RAFFINATO",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#raffinato",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "CRÊPERIE Le Beurre Noisette",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#le-beurre-noisette",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "DEAN & DELUCA",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#dean-deluca",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Dr.stretch",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#Drstretch",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "FamilyMart",
+      "zh-Hant": ""
+     },
+     "kind": "convenience",
+     "category": "フード",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#familymart",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "KEYUCA",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#keyuca",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "PIENO di PASTA",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#pieno-di-pasta",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "THE CITY BAKERY",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#the-citybakery",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "TILLEUL",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#TILLEUL",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "TULLY’S COFFEE &TEA",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#tullys-tea",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Umi&Yama Kitchen",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#umi_yama_kitchen",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "fiveran osaka coffee BASE",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#fiveran",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "mango tree kitchen \"khao man gai\"",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#mango-tree",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "❛OHANABATAKE",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#ohanabatake",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "おかゆと麺 粥餐庁",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#kayusanchin",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "おにぎりこんが",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#onigirikonga",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "みずほ銀行",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#mizuho-bank",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "りくろーおじさんの店",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#rikuro",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "りそな銀行(南館)",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#resona-south",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "パティスリー GIN NO MORI",
+      "zh-Hant": ""
+     },
+     "kind": "fine_food",
+     "category": "フード",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#patisserie_GINNOMORI",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "マルモキッチン",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#marumokitchen",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "メーカーズシャツ鎌倉",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#shirt-kamakura",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ヨネックス大阪ショールーム",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#yonex_osaka_showroom",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ワインショップ・エノテカ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#enoteca",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "三菱UFJ銀行(南館)",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#ufj-south",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "堀内果実園",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#horiuchi-friut-farm",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "大阪泉佐野港 活鮨",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#katsusushi",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "春水堂",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#chunshuitang",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "河内鴨 蕎麦 スタンド 藤乃",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#fujino",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "治一郎",
+      "zh-Hant": ""
+     },
+     "kind": "fine_food",
+     "category": "フード",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#jiichiro",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "芋屋金次郎",
+      "zh-Hant": ""
+     },
+     "kind": "fine_food",
+     "category": "フード",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#imokin",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "茅乃舎",
+      "zh-Hant": ""
+     },
+     "kind": "fine_food",
+     "category": "フード",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#kayanoya",
+     "source_date": "2026-12-19"
     }
    ]
   },
@@ -6435,33 +7337,1418 @@
      "accessible": true,
      "source": "https://www.gfo-sc.jp/themes/default/img/floormap/6b1606bde7fb0.jpg#toilet-52",
      "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "BEAMS GOLF",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#beams-golf",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Buco di Muro",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#bucodimuro",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "CHROME HEARTS",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#chrome-hearts",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Chaos",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#chaos",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "DRAWER",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#drawer",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Deuxième Classe",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#deuxieme-classe",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ESTNATION",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#estnation",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Edit united arrows",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#editua",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "GARIGUETTE",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "うめきた広場",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#gariguette",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "GATE2 FIELDER’S CHOICE",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#gate2",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Hirotaka",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#hirotaka",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "JawDim",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#JawDim",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Nicolai Bergmann Flowers & Design",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#nicolaibergmann",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "PYRENEX",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#PYRENEX--",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "STUNNING LURE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#stunning-lure",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "UNITED ARROWS",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#UNITEDARROWS",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "and wander",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#andwander",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ebure",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#ebure",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "martinique",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#martinique",
+     "source_date": "2026-12-19"
     }
    ]
   },
   {
    "id": "gfo-south-3f",
    "facility": "グランフロント大阪 南館",
-   "floor": "3F"
+   "floor": "3F",
+   "shops": [
+    {
+     "name": {
+      "ja": "ANEMONE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#anemone",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "AUX PARADIS",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#aux_paradis",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Afternoon Tea TEAROOM",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#afternoon-tea",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "BAG'n'NOUN",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#bagnnoun",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "BEAUTY&YOUTH UNITED ARROWS",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#beauty-youth",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "BIZOUX",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#bizoux",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "BRIEFING",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#briefing",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Bshop",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#bshop",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "CANAL JEAN",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#canaljean",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "MHL.",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#MHL",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "OVERRIDE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#override",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "PORTER",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#porter",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "SAINT JAMES",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#SAINTJAMES",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "SLOW authentic goods store",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#slow",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Steven Alan",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#steven-alan",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Tax-free Counter",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#Tax-freeCounter",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "UNITED ARROWS green label relaxing",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#united-arrows",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "WASHIN OPTICAL",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#washin",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "WHITEHOUSE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#whitehouse",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "mizuiro ind",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#mizuiroind",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "かぐれ",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#kagure",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "金子眼鏡店",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#kaneko-optical",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "靴下屋 UPDATE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#tabio",
+     "source_date": "2026-12-19"
+    }
+   ]
   },
   {
    "id": "gfo-south-4f",
    "facility": "グランフロント大阪 南館",
-   "floor": "4F"
+   "floor": "4F",
+   "shops": [
+    {
+     "name": {
+      "ja": "( Epoi )",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#epoi",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "+phenix",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#plusphenix",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "AMPHI",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#amphi",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ARC'TERYX",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#ARCTERYX",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Allbirds",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#allbirds",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "BEST VINTAGE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#bestvintage",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "BIRKENSTOCK",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#birkenstock",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "BRITISH MADE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#britishmade",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Classico",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#classico",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Columbia/MOUNTAIN HARDWEAR",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#Columbia_MOUNTAIN_HARDWEAR",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "DIFFERENCE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#difference",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "KEY TIMEZ",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#keytimez",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "LACOSTE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#lacoste",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "LAVENHAM",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#lavenham",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "MAMMUT",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#MAMMUT",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Marimekko",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#Marimekko",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "PATRICK LABO",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#patrick-labo",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "SAVE THE DUCK",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#SAVE-THE-DUCK",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "TiCTAC",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#tictac",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "VICTORINOX",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#victorinox_",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "YANUK",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#yanuk",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "arena",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#arena",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "evam eva",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#evameva",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "nest Robe/nest Robe CONFECT",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#nest-robe",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ウビクエ",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#ubique",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "パラスパレス",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#pallaspalace",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ホワイトエッセンス梅田大阪矯正歯科",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#WHITEESSENCE",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "観音屋",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#KANNONYA",
+     "source_date": "2026-12-19"
+    }
+   ]
   },
   {
    "id": "gfo-south-5f",
    "facility": "グランフロント大阪 南館",
-   "floor": "5F"
+   "floor": "5F",
+   "shops": [
+    {
+     "name": {
+      "ja": "CANTERBURY OSAKA",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#canterbury",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "CHUMS",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#chums",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Cotopaxi OSAKA",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#cotopaxiosaka",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "DESCENTE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#descenteblanc",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "DESCENTE(期間限定店舗)",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#DESCENTE",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "GREGORY",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#gregory",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "KATOJI",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#katoji",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "La Bless Smart Salon",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#LaBlessSmartSalon",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "MARKEY'S",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#MARKEYS",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "MOL MARKEY'S",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#MOL_MARKEYS",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "New Balance",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#newbalance",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "OAKLEY STORE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#oakley-store",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Re.Ra.Ku",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#reraku",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "TENERITA",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#tenerita",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "THE NORTH FACE +",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#thenorthface",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "UNDER ARMOUR BRAND HOUSE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#under-armour",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "a.depeche",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#adepeche",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "じぶんまくら",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#jibunmakura",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ウィルソン大阪 ストア",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#WilsonOsaka_Store",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "カリモク60",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#karimoku60",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "心斎橋リフォーム",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#shinsaibashi-reform",
+     "source_date": "2026-12-19"
+    }
+   ]
   },
   {
    "id": "gfo-south-6f",
    "facility": "グランフロント大阪 南館",
-   "floor": "6F"
+   "floor": "6F",
+   "shops": [
+    {
+     "name": {
+      "ja": "HIS アバンティ&オアシス",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#his_avantioasis",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "PARIS MIKI",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#parismiki",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "PARTS CLUB",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#partsclub",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "STARBUCKS COFFEE",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#starbucks",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "beauty garden e:s",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#beautygarden",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "伊東屋",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#itoya",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "土屋鞄製造所 童具店",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#doguten",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "@aroma",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#ataroma",
+     "source_date": "2026-12-19"
+    }
+   ]
   },
   {
    "id": "gfo-south-7f",
    "facility": "グランフロント大阪 南館",
-   "floor": "7F"
+   "floor": "7F",
+   "shops": [
+    {
+     "name": {
+      "ja": "Bar Español LA BODEGA",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#la-bodega",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "GRAN ALEGRIA",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#granalegria",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Indian Tandori Bindu",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#bindu",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Italian Bar PIENO festa",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#pieno-festa",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Rojiura Curry SAMURAI.",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#rojiuracurrysamurai",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "THE CITY BAKERY BRASSERIE RUBIN",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#brasserie-rubin",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Tana La Terrazza",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#tana",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "おぼん食堂 16",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#obonshokudo16",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ぬる燗佐藤 大坂",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#nurukan-sato",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ひつまぶし名古屋 備長",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#hitsumabushi-bintyo",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "やきとり・かまめし・ワイン 鳥勘助",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#tori-kansuke",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "グリル大宮",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#grill-omiya",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "三喰撰酒 三重人",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#sansyokusensyumiejin",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "函館 函太郎",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#kantaro",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "博多漁家 磯貝",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#isogai",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "味の牛たん 喜助",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#kisuke",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "和食 たちばな",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#tatibana",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "大坂おでん 焼とん 久",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#kyu",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "宮崎料理 万作",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#mansaku",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "心斎橋 にし家",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#nishiya",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "手打ちそば 石月",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#ishizuki",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "担担麺の掟を破る者",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#Tantanmennookitewoyaburumono",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "揚八",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#ageha",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "福太郎",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#hukutaro",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "赤坂うまや",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#akasakaumaya",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "鶴橋 お好み焼き オモニ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#omoni",
+     "source_date": "2026-12-19"
+    }
+   ]
   },
   {
    "id": "gfo-north-b1",
@@ -6479,6 +8766,105 @@
      "accessible": true,
      "source": "https://www.gfo-sc.jp/themes/default/img/floormap/6a0f9ba1077b9.jpg#toilet-53",
      "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "LaBless ONE / LaLaBless",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#LaBlessONE",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "THE JACKSON GARDEN BRIDAL SALON",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#THE_JACKSON_GARDEN",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "The Lab.(EVENT Lab.)",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#eventlab",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "eyecity",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#eyecity",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "iCure鍼灸接骨院",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#icure",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "オリックスレンタカー",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#orix",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "三井住友銀行(北館)",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#mitsui-north",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "梅北眼科",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#umekitaganka",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "白洋舍クリーニング",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#hakuyosya",
+     "source_date": "2026-12-19"
     }
    ]
   },
@@ -6498,33 +8884,659 @@
      "accessible": true,
      "source": "https://www.gfo-sc.jp/themes/default/img/floormap/6ab469d172171.jpg#toilet-54",
      "source_date": "2026-12-15"
+    },
+    {
+     "name": {
+      "ja": "4°C SHOWCASE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#4-bridal",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ACTUS",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#actus",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "G-SHOCK STORE",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#g-shock-store",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "GINZA Global Style",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#GINZAGlobalStyle",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "PELLE MORBIDA",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#PELLEMORBIDA",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "SOHOLM CAFE+DINING",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#soholm",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "STARBUCKS",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#STARBUCKS_kitakanten",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "TSUCHIYA KABAN",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#tsuchiya-kaban",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "TULLY'S COFFEE",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#tullys",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "The Lab.(CAFE Lab.)",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#cafe-lab",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "イタリアン&カフェバー NOOM",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#noom",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "テスラ",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#ja_JP",
+     "source_date": "2026-12-19"
     }
    ]
   },
   {
    "id": "gfo-north-3f",
    "facility": "グランフロント大阪 北館",
-   "floor": "3F"
+   "floor": "3F",
+   "shops": [
+    {
+     "name": {
+      "ja": "ASICS GRAND FRONT OSAKA",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#asics",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "GOLFTEC by GDO グランフロント大阪店",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#golftec.golfdigest.co.jp",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "KASHIWA OSAKA",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#osaka",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "エナレッジ・mineo 大阪",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#index.html",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ニトリ ビジネス&リフォーム",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#business",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ボーネルンドあそびのせかい",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#bornelund",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "マルホン 大阪ショールーム",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#sr-osaka",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "池田屋 梅田店",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#ikedaya",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "無印良品",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#muji_3f",
+     "source_date": "2026-12-19"
+    }
+   ]
   },
   {
    "id": "gfo-north-4f",
    "facility": "グランフロント大阪 北館",
-   "floor": "4F"
+   "floor": "4F",
+   "shops": [
+    {
+     "name": {
+      "ja": "Café&Meal MUJI",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#muji-cafe",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "HIDA",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#hida",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "SHIMANO SQUARE",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#shimano",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ダイキン ソリューションプラザ「フーハ大阪」",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#daikin",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ナレッジシアター",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#theater",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "無印良品",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#muji",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "無印良品の家 無印良品のリノベーション",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#muji-home",
+     "source_date": "2026-12-19"
+    }
+   ]
   },
   {
    "id": "gfo-north-5f",
    "facility": "グランフロント大阪 北館",
-   "floor": "5F"
+   "floor": "5F",
+   "shops": [
+    {
+     "name": {
+      "ja": "BestLife",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#BestLife",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "HDC大阪ウッドワンプラザ大阪",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#hdc",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "iCracked Store",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#iCracked-Store",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "保険テラス",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#hoken-terrace",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "島村楽器クラシック",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#shimamura-gakki",
+     "source_date": "2026-12-19"
+    }
+   ]
   },
   {
    "id": "gfo-north-6f",
    "facility": "グランフロント大阪 北館",
-   "floor": "6F"
+   "floor": "6F",
+   "shops": [
+    {
+     "name": {
+      "ja": "BAK",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#BAK",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "BANG BANG BANG",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#BANG_BANG_BANG",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "FIDIA the works",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#fidia",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "GRAVITY RESEARCH UMEDA",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#gravity_research_umeda",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "La Cazuela -roja-",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#la-cazuela",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "MEAT LAB.8129",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#meat_lab_8129",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "NORTH tRunk",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#northtrunk",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "SUSHIBAR 華美",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#sushibarhanabi",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "UMEKITA FLOOR",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#umekitafloor",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "muse umekita winebar & grill",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#muse",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "お好み焼 清十郎",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#OkonomiyakiSeijuro",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "コイズミライティングラボ大阪",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#koizumi",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "中華サワキチ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#sawakichi",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "串カツ・生ハム&ワイン AGEHA",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#KUSHIKATSU_PROSCIUTTO_WINE_AGEHA",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "地酒蔵大阪",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#jizakekuraosaka",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "日本酒バル さわら",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#sawara",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "桜十字グランフロント大阪クリニック",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ナレッジキャピタル",
+     "area": "ナレッジキャピタル",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#sakurajyuji",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "楽韓堂",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#rakkandou",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "近大卒の魚と紀州の恵み 近畿大学水産研究所",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#kinki",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "麹と炭火焼鳥 発酵おでん 一献三菜",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#koujitosumibiyakitorihakkouodenikkonsannsai",
+     "source_date": "2026-12-19"
+    }
+   ]
   },
   {
    "id": "gfo-north-9f",
    "facility": "グランフロント大阪 北館",
-   "floor": "9F"
+   "floor": "9F",
+   "shops": [
+    {
+     "name": {
+      "ja": "TULLY'S COFFEE",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "レストラン",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#tullys-9f",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "セブン-イレブン フロアナイン店",
+      "zh-Hant": ""
+     },
+     "kind": "convenience",
+     "category": "フード",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#7eleven-9f",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "医療法人錦秀会インフュージョンクリニック",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "ショップ＆サービス",
+     "area": "グランフロント大阪 北館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#www.kic-clinic.jp",
+     "source_date": "2026-12-19"
+    }
+   ]
   },
   {
    "id": "ekimae1-1f",
@@ -33015,6 +36027,1226 @@
      "area": "阪急メンズ大阪",
      "source": "https://global.hankyu-hanshin-dept.co.jp/ja/store/mensosaka/service/#hepnavio-5f-toilet-阪急メンズ大阪",
      "source_date": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "gfo-south-8f",
+   "facility": "グランフロント大阪 南館",
+   "floor": "8F",
+   "shops": [
+    {
+     "name": {
+      "ja": "BALILax THE GARDEN Umeda",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#balilaxthegardenumeda",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "JOE'S SHANGHAI, New York",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#joes-shanghai",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "PIZZERIA e TRATTORIA DA BOCCIANO!",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#bocciano",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "チェサピーク",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#chesapeake",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "寿し あや瀬",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#sushiayase",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "神戸牛ステーキ 村かみ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#kobebeef-steak-murakami",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "魚匠 銀平",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#ginpei",
+     "source_date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "gfo-south-9f",
+   "facility": "グランフロント大阪 南館",
+   "floor": "9F",
+   "shops": [
+    {
+     "name": {
+      "ja": "THE COSMOPOLITAN GRILL|BAR|TERRACE",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "レストラン",
+     "area": "グランフロント大阪 南館",
+     "source": "https://www.grandfront-osaka.jp/shop/search/#the-cosmopolitan",
+     "source_date": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "jptower-3f",
+   "facility": "JPタワー大阪",
+   "floor": "3F",
+   "shops": [
+    {
+     "name": {
+      "ja": "天埜真珠",
+      "zh-Hant": ""
+     },
+     "kind": "jewelry",
+     "category": "真珠専門店",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=130710",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "今治浴巾",
+      "zh-Hant": ""
+     },
+     "kind": "houseware",
+     "category": "今治タオル専門店",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=130800",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "石見銀山 群言堂 暮らしの旅へ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ライフスタイル・アパレル・雑貨・インテリア",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=131400",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "OJICO",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "アパレル・雑貨",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=130500",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "カスタムオーダー腕時計 ルノータス",
+      "zh-Hant": ""
+     },
+     "kind": "watches",
+     "category": "腕時計・その他アクセサリー商品（ベルト等）",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=130200",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "革財布のお店mic",
+      "zh-Hant": ""
+     },
+     "kind": "bag",
+     "category": "革財布・革小物",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=130400",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "garage OSAKA",
+      "zh-Hant": ""
+     },
+     "kind": "florist",
+     "category": "グリーン・インテリア",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=131600",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "GINZAグローバルスタイル PREMIUM",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "オーダースーツ専門店",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=131200",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "QNOWA",
+      "zh-Hant": ""
+     },
+     "kind": "houseware",
+     "category": "お香専門店",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=130720",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "JIKAN STYLE",
+      "zh-Hant": ""
+     },
+     "kind": "houseware",
+     "category": "手ぬぐい専門店",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=131010",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "杉養蜂園",
+      "zh-Hant": ""
+     },
+     "kind": "honey",
+     "category": "蜂蜜関連商品",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=132100",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "SWANS STORE",
+      "zh-Hant": ""
+     },
+     "kind": "optician",
+     "category": "スポーツアイウェア・サングラス",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=130920",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ちいかわベーカリー OSAKA【事前予約制】",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=132301",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "devirock",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "子ども服",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=131300",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "豊岡鞄",
+      "zh-Hant": ""
+     },
+     "kind": "bag",
+     "category": "鞄・財布・小物・オーダー鞄",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=130910",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "にほんのくつ",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "ハンドメイドスニーカー",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=131100",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ハグオール 買取窓口",
+      "zh-Hant": ""
+     },
+     "kind": "second_hand",
+     "category": "ブランド買取",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=131020",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "パラマウントベッド 眠りギャラリー",
+      "zh-Hant": ""
+     },
+     "kind": "houseware",
+     "category": "ベッド・寝具",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=131500",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Blue Trick",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "岡山デニム・服飾雑貨",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=130100",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "帽子工房イフティアート",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "帽子・服飾雑貨",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=130300",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "MASUNAGA1905",
+      "zh-Hant": ""
+     },
+     "kind": "optician",
+     "category": "アイウェア",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=130600",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "養庄園",
+      "zh-Hant": ""
+     },
+     "kind": "florist",
+     "category": "盆栽・多肉植物・テラリウム",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=132000",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "トイレ（KITTE大阪 3F）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/floor/floor.jsp#jptower-3f-toilet",
+     "source_date": "2026-12-19",
+     "accessible": true
+    }
+   ]
+  },
+  {
+   "id": "jptower-4f",
+   "facility": "JPタワー大阪",
+   "floor": "4F",
+   "shops": [
+    {
+     "name": {
+      "ja": "うなぎ川はら",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "炭火焼うなぎ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=140500",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "お好み焼ゆかり",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "お好み焼き、鉄板焼き",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=140600",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "カプリチョーザ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "カジュアルイタリアン",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=141200",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "CURRY HOUSE CoCo ICHIBANYA WORLD",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "カレーライス",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=142000",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "まだん",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "韓国料理",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=140101",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "九州酒場九国",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "九州料理",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=141801",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "キリンシティ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "ビアレストラン",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=141400",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "串揚げ 咲くら",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "串揚げ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=141700",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "串かつだるま",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "串かつ専門店",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=140800",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "黒毛和牛焼肉 ABURIYA arata",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "黒毛和牛焼肉",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=140400",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "小麦の麺神",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "ラーメン",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=141900",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "蛸之徹",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "和食・鉄板焼き（たこ焼・お好み焼）",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=141100",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "鳥や わだち",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "焼鳥・炭焼き・日本酒",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=142100",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "新潟カツ丼タレカツ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "新潟カツ丼",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=140300",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "日本橋三代目たいめいけん",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "洋食",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=141000",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ブラッスリー 赤白 Kōhaku",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "ブラッスリー（カジュアルフレンチ）",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=141600",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "明神丸",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "藁焼き鰹たたき",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=141300",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "méli mélo 06",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "北海道カジュアルフレンチ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=140200",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "めん処つるはん",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "うどん・天婦羅",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=140900",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "和カフェTsumugi",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "和カフェ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=140700",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "和食時々酒 ときのとき",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "和食・酒",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=141500",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "トイレ（KITTE大阪 4F）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/floor/floor.jsp#jptower-4f-toilet",
+     "source_date": "2026-12-19",
+     "accessible": true
+    }
+   ]
+  },
+  {
+   "id": "jptower-5f",
+   "facility": "JPタワー大阪",
+   "floor": "5F",
+   "shops": [
+    {
+     "name": {
+      "ja": "IN DISH",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "生パスタ・イタリアン",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=150700",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "うなぎ 旬菜 庵室 大阪 竹葉亭",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "うなぎ・日本料理",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=151000",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "オイスターハウス",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "オイスター",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=151600",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "金沢かつぞう",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "能登豚とんかつ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=151800",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "グルメ回転寿司 函太郎",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "寿司",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=151400",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "すき焼 しゃぶしゃぶつかだ",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "すき焼・しゃぶしゃぶ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=150100",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ディップガーデンテラス",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "インド料理・タイ料理",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=151700",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "東寶(ドン・バオ)",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "中華（シンガポール・マレーシア）",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=150300",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "日本料理 加賀屋",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "会席・加賀料理・寿司",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=150400",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "博多もつ鍋おおやま",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "博多もつ鍋専門店",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=150800",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "飛騨牛一頭家 馬喰一代",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "焼肉・しゃぶしゃぶ・すき焼き",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=150600",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ベンジャミン ステーキハウス",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "ニューヨークステーキハウス",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=151100",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "泡蒸酒房",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "蒸し料理・シャンパンワインバー",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=151300",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ワンランク上の世界の山ちゃん 山",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "「幻の手羽先」・和食・創作居酒屋",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=150200",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "トイレ（KITTE大阪 5F）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/floor/floor.jsp#jptower-5f-toilet",
+     "source_date": "2026-12-19",
+     "accessible": true
+    }
+   ]
+  },
+  {
+   "id": "jptower-6f",
+   "facility": "JPタワー大阪",
+   "floor": "6F",
+   "shops": [
+    {
+     "name": {
+      "ja": "ICLクリニック",
+      "zh-Hant": ""
+     },
+     "kind": "doctors",
+     "category": "ICL屈折矯正手術専門クリニック",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=160300",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "アシヤカフェ",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ・ティーラウンジ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=161900",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "GiGO Arcade Café",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "アミューズメント・カフェ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=160900",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "SHERIE CLINIC",
+      "zh-Hant": ""
+     },
+     "kind": "doctors",
+     "category": "美容皮膚科・美容外科",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=160600",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "乗馬倶楽部銀座",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "スタジオ型乗馬クラブ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=161400",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "スターバックス",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "スペシャルティ コーヒーストア",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=161500",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "DRESSY CAFE",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ・ショップ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=161700",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "BOX cafe&space 1号店/2号店",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "テーマカフェ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=160100",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ポネレクリニック大阪",
+      "zh-Hant": ""
+     },
+     "kind": "doctors",
+     "category": "内科・婦人科・消化器内科・美容内科・美容皮膚科",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=161800",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "トイレ（KITTE大阪 6F）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/floor/floor.jsp#jptower-6f-toilet",
+     "source_date": "2026-12-19",
+     "accessible": true
+    }
+   ]
+  },
+  {
+   "id": "jptower-b1",
+   "facility": "JPタワー大阪",
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "absinthe org.Salad&Grill",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "サラダ・グリル・地中海オールデイダイニング",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=101900",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "壱岐島",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "和食居酒屋",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=100300",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "大旦那",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "立ち呑み・創作料理・日本酒",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=100500",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "角打ち 小野の離れ",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "立ち飲み・和食（炭火焼・炉端焼き・九州料理）",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=100100",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "川北商店",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "焼鳥",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=101300",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "串カツ・発酵おばんざい揚八",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "串カツ・発酵おばんざい",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=101700",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "CRISP SALAD WORKS",
+      "zh-Hant": ""
+     },
+     "kind": "deli",
+     "category": "カスタムサラダ専門店・デリ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=102100",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "GRACO Apéro Stand",
+      "zh-Hant": ""
+     },
+     "kind": "bar",
+     "category": "フレンチバル",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=101501",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "コロッセオ バル",
+      "zh-Hant": ""
+     },
+     "kind": "bar",
+     "category": "イタリアンバル",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=100200",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "舎鈴",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "らーめん・つけめん",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=101100",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "スギ薬局",
+      "zh-Hant": ""
+     },
+     "kind": "chemist",
+     "category": "ドラッグストア",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=102800",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "すし酒場さしす",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "すし酒場",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=101000",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "仙台牛たん串 きぐし",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "牛たん専門店",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=100900",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "たこ焼き発祥の店 大阪玉出 会津屋",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "たこ焼き・焼きそば・ネギ焼き",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=100700",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "タリーズコーヒー",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "スペシャルティコーヒーショップ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=102700",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "中華バルサワダ",
+      "zh-Hant": ""
+     },
+     "kind": "bar",
+     "category": "中華バル",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=101600",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "デリカキッチン",
+      "zh-Hant": ""
+     },
+     "kind": "deli",
+     "category": "惣菜テイクアウト",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=102300",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ニカイノオアシス",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "肴・天ぷら",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=101200",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "肉と魚がうまい酒場ニューツルマツ",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "居酒屋・鮮魚・ホルモン焼き",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=101400",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ファミリーマート",
+      "zh-Hant": ""
+     },
+     "kind": "convenience",
+     "category": "コンビニエンスストア",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=102400",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "フレッシュネスバーガー",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "バーガーカフェ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=101800",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "BLARNEY IRISH PUB & CAFÉ",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "アイリッシュパブ・カフェ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=100800",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ポーたま",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "ポークたまごおにぎり専門店",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=102000",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "水炊きおでん ヤマニ",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "居酒屋・おでん",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=100400",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "ミルク&パフェ よつ葉ホワイトコージ",
+      "zh-Hant": ""
+     },
+     "kind": "pastry",
+     "category": "パフェ・ソフトクリーム・パンケーキ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=102500",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "MILK DO dore iku?",
+      "zh-Hant": ""
+     },
+     "kind": "pastry",
+     "category": "ドーナツ・菓子・ソフトクリーム",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=102200",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "Luv.Fish?大阪",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "海鮮酒場",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/index.jsp?bf=1&fmt=6&shopid=100600",
+     "source_date": "2026-12-19"
+    },
+    {
+     "name": {
+      "ja": "トイレ（KITTE大阪 B1）",
+      "zh-Hant": ""
+     },
+     "kind": "toilets",
+     "category": "トイレ",
+     "area": "KITTE大阪",
+     "source": "https://osaka.jp-kitte.jp/shop/floor/floor.jsp#jptower-b1-toilet",
+     "source_date": "2026-12-19",
+     "accessible": true
     }
    ]
   }
