@@ -2733,6 +2733,8 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
   // Shops outside every named building (data/umeda-buildings.json street): shown on the flat map only. An older saved file has none.
   // shortcut: no route to them and the map has floors B2 to 2F only, so the few on 3F and up are not shown; upgrade when streets get corridors.
   world.street = world.origin ? (buildings?.street ?? []).map(s => ({ ...s, floor: s.level, street: true, draw: drawAt(world.origin, s.lat, s.lon) })) : [];
+  // Rows added by hand from official addresses (they carry `address`); a rerun of the street extractor would drop them.
+  check(!streets || streets.shops.filter(s => s.address).length >= 13 && streets.shops.every(s => !s.address || /^https?:/.test(s.source) && s.position && s.seen), 'street shops from official addresses: all there, each with its source, how it was placed and the date');
   check(world.street.every(s => s.name?.ja && Number.isFinite(s.draw.x + s.draw.y) && Number.isInteger(s.floor)), 'street shops: each has a name, a floor and a place on the map');
   if (world.origin) check(nodes.every(n => typeof n.lat !== 'number' || Math.hypot(drawAt(world.origin, n.lat, n.lon).x - n.draw.x, drawAt(world.origin, n.lat, n.lon).y - n.draw.y) < 1), 'position: the page and the data file disagree on where a node is');
   world.N = Object.fromEntries(nodes.map(n => [n.id, { x: n.draw.x, y: n.draw.y, h: n.height_order * FLOOR_H }]));

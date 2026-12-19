@@ -1,6 +1,6 @@
 {
  "note": "Keywords and opening hours of the shops visitors look for most, official Chinese names of brands (zh_name, each from the brand's own Chinese-language page), and mall and store-floor hours. Every record names its official source page and the date it was read. Hours are Japan time; a close after midnight is written past 24:00 and belongs to the day it opened. week lists Sunday first. Not checked on site. nick lists names Taiwanese travel writers use for a shop (read from public pages on nick_seen); nick_match lists the name starts whose shops get them; they are not official names and the pages are not cited.",
- "attribution": "營業時間與關鍵字取自各店與商場的官方網頁（2026-12 讀取），實際以現場為準",
+ "attribution": "營業時間與關鍵字取自各店與商場的官方網頁（2026-12 讀取）；部分路面店的位置依官方地址換算（出典：国土地理院）或 OpenStreetMap，實際以現場為準",
  "use_until": "2027-03-31",
  "shops": [
   {
@@ -4623,6 +4623,170 @@
     "OpenStreetMap node 2345152019",
     "https://www.hepfive.jp/shop_list/detail/129#hep5-4f",
     "https://www.lucua.jp/data/shop-list.json#northgate-5f-lucua1100-shop-21"
+   ]
+  },
+  {
+   "name": "青木松風庵",
+   "nick": [
+    "月化妝"
+   ],
+   "nick_match": [
+    "青木松風庵",
+    "月化粧"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "https://shop.shofuan.co.jp/detail/41/#gsi-大阪市中央区難波3215",
+    "https://shop.shofuan.co.jp/大阪府/大阪市/#sb-nb-takashimaya-b1"
+   ]
+  },
+  {
+   "name": "なにわ名物いちびり庵",
+   "nick": [
+    "Ichibiri庵",
+    "食倒太郎布丁",
+    "埴輪布丁"
+   ],
+   "nick_match": [
+    "なにわ名物いちびり庵",
+    "いちびり庵"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 2287851537",
+    "https://nakaza-cuidaore.com/shop/ichibirian/#osm-way-175002340"
+   ]
+  },
+  {
+   "name": "自由軒",
+   "nick": [
+    "自由軒咖哩"
+   ],
+   "nick_match": [
+    "自由軒"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "https://www.jiyuken.co.jp/shop/sennichimae.html#osm-way-180244991"
+   ]
+  },
+  {
+   "name": "たこ焼道楽わなか",
+   "nick": [
+    "Wanaka章魚燒"
+   ],
+   "nick_match": [
+    "たこ焼道楽わなか",
+    "わなか"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 2321863222",
+    "https://takoyaki-wanaka.com/tenpo-sennichimae.html#osm-way-180244952",
+    "https://takoyaki-wanaka.com/tenpo-dotonbori.html#gsi-市中央区道頓堀1丁目67",
+    "https://takoyaki-wanaka.com/tenpo-amemura.html#osm-way-242241461"
+   ]
+  },
+  {
+   "name": "古着屋JAM",
+   "nick": [
+    "JAM古著"
+   ],
+   "nick_match": [
+    "古着屋JAM",
+    "LOWECO",
+    "Elulu by JAM"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 13154865874",
+    "https://jamtrading.jp/f/shop-list/shop-11#gsi-8心斎橋Mマンション1階",
+    "https://jamtrading.jp/f/shop-list/shop-05#gsi-ビッグステップサウスM1",
+    "https://jamtrading.jp/f/shop-list/shop-13#gsi-JAM心斎橋店と同フロア",
+    "https://www.hepfive.jp/shop_list/detail/119#hep5-6f"
+   ]
+  },
+  {
+   "name": "福八",
+   "nick": [
+    "福八鯛魚燒"
+   ],
+   "nick_match": [
+    "福八"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "https://fukuhachi.com/#gsi-市中央区西心斎橋1101"
+   ]
+  },
+  {
+   "name": "北極のアイスキャンデー",
+   "nick": [
+    "北極冰棒"
+   ],
+   "nick_match": [
+    "北極のアイスキャンデー"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "https://hokkyoku.jp/company/#osm-node-2312781415"
+   ]
+  },
+  {
+   "name": "ドラッグストアコスモス",
+   "nick": [
+    "COSMOS科摩思"
+   ],
+   "nick_match": [
+    "ドラッグストアコスモス"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "https://www.cosmospc.co.jp/shop/kansai/osaka/13741.html#gsi-目４２２クロードビル１階"
+   ]
+  },
+  {
+   "name": "オーエスドラッグ",
+   "nick": [
+    "OS DRUG",
+    "OSドラッグ"
+   ],
+   "nick_match": [
+    "オーエスドラッグ"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 1738322300",
+    "OpenStreetMap node 14112212037",
+    "OpenStreetMap node 12079442300"
+   ]
+  },
+  {
+   "name": "ネクストシカク",
+   "nick": [
+    "NEXT シカク",
+    "next shikaku"
+   ],
+   "nick_match": [
+    "ネクストシカク"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 13431179801"
+   ]
+  },
+  {
+   "name": "コナモン ミュージアム",
+   "nick": [
+    "道頓堀麵粉博物館",
+    "コナモンミュージアム"
+   ],
+   "nick_match": [
+    "コナモン ミュージアム"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 2326941132"
    ]
   }
  ],
