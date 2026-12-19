@@ -1,6 +1,6 @@
 {
  "licence": "ODbL 1.0 (derived from OpenStreetMap). © OpenStreetMap contributors. https://www.openstreetmap.org/copyright",
- "note": "Shops by building and floor. level is the OSM level: 0 is the ground floor (1F), -1 is B1. inside_below lists every underground shop that sits inside a named building, so the page can tell a shop in a building from a shop on a public passage. corridor_nodes: nodes of umeda-underground.json that lie inside the building's outline, by floor; this comes from the shapes in OSM, not from a statement that the floor and the corridor are joined. street: shops with one OSM level that lie outside every named building and are not on the underground passages, with their position. A shop with url is not from OSM: it comes from the store's official floor guide (url; seen is the date it was read; category is the guide's own heading). Facts only, and no position: it is on that floor, not on a spot. tools/extract_buildings.py keeps these shops on a new run.",
+ "note": "Shops by building and floor. level is the OSM level: 0 is the ground floor (1F), -1 is B1. inside_below lists every underground shop that sits inside a named building, so the page can tell a shop in a building from a shop on a public passage. corridor_nodes: nodes of umeda-underground.json that lie inside the building's outline, by floor; this comes from the shapes in OSM, not from a statement that the floor and the corridor are joined. street: shops with one OSM level that lie outside every named building and are not on the underground passages, with their position. A shop with url is not from OSM: it comes from the store's official floor guide (url; seen is the date it was read; category is the guide's own heading). Facts only, and no position: it is on that floor, not on a spot. tools/extract_buildings.py keeps these shops on a new run. street rows with level_assumed (added 2026-12-19 from an OSM dump of that day; the rest of the file is from source_date) have no level tag in OSM: level 0 is assumed.",
  "source_date": "2026-12-04",
  "buildings": [
   {
@@ -14009,6 +14009,30 @@
  "street": [
   {
    "name": {
+    "ja": "大阪屋",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 10102805217",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.703727,
+   "lon": 135.4977656
+  },
+  {
+   "name": {
+    "ja": "Rock Stakk Records",
+    "zh-Hant": ""
+   },
+   "kind": "music",
+   "source": "OpenStreetMap node 10600405643",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7022896,
+   "lon": 135.5024389
+  },
+  {
+   "name": {
     "ja": "CoCo壱番屋",
     "zh-Hant": ""
    },
@@ -14017,6 +14041,54 @@
    "level": 0,
    "lat": 34.7020406,
    "lon": 135.5030349
+  },
+  {
+   "name": {
+    "ja": "とり藤",
+    "zh-Hant": ""
+   },
+   "kind": "confectionery",
+   "source": "OpenStreetMap node 10959644157",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6996454,
+   "lon": 135.5005218
+  },
+  {
+   "name": {
+    "ja": "ゆうきクリニック",
+    "zh-Hant": ""
+   },
+   "kind": "beauty",
+   "source": "OpenStreetMap node 11001711552",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7060353,
+   "lon": 135.5004875
+  },
+  {
+   "name": {
+    "ja": "ざべちゃん",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11009364507",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.706678,
+   "lon": 135.506161
+  },
+  {
+   "name": {
+    "ja": "せー坊",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11009364511",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7069641,
+   "lon": 135.505989
   },
   {
    "name": {
@@ -14039,6 +14111,66 @@
    "level": 0,
    "lat": 34.6995177,
    "lon": 135.5025547
+  },
+  {
+   "name": {
+    "ja": "たけまる",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11235598708",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6995343,
+   "lon": 135.5026227
+  },
+  {
+   "name": {
+    "ja": "といとい",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 11235598709",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6994239,
+   "lon": 135.5025637
+  },
+  {
+   "name": {
+    "ja": "壱庵",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 11235629757",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6996923,
+   "lon": 135.5025162
+  },
+  {
+   "name": {
+    "ja": "八華",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 11235633162",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6996489,
+   "lon": 135.5008727
+  },
+  {
+   "name": {
+    "ja": "焼肉 力丸",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 11235633163",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6996481,
+   "lon": 135.5010089
   },
   {
    "name": {
@@ -14072,6 +14204,246 @@
    "level": 1,
    "lat": 34.7034965,
    "lon": 135.5006414
+  },
+  {
+   "name": {
+    "ja": "喰人",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11395528448",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7025348,
+   "lon": 135.5011701
+  },
+  {
+   "name": {
+    "ja": "ちゃーちゃん",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11395528451",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7025315,
+   "lon": 135.5009401
+  },
+  {
+   "name": {
+    "ja": "たこ焼き 鍛次郎",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 11395858620",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.702795,
+   "lon": 135.5015885
+  },
+  {
+   "name": {
+    "ja": "炉ばた焼き 網場",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11395858621",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7031602,
+   "lon": 135.5013769
+  },
+  {
+   "name": {
+    "ja": "大衆寿し酒場 すさび湯",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11395858622",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.703134,
+   "lon": 135.5015288
+  },
+  {
+   "name": {
+    "ja": "口八丁",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11396024381",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7021935,
+   "lon": 135.5012995
+  },
+  {
+   "name": {
+    "ja": "レイク",
+    "zh-Hant": ""
+   },
+   "kind": "money_lender",
+   "source": "OpenStreetMap node 11396024382",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7021963,
+   "lon": 135.5013712
+  },
+  {
+   "name": {
+    "ja": "ジャポニカセカンド",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11396024383",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.702215,
+   "lon": 135.5014805
+  },
+  {
+   "name": {
+    "ja": "マサムネ",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11396097415",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7003578,
+   "lon": 135.5004808
+  },
+  {
+   "name": {
+    "ja": "たぬきや",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11396097416",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7006709,
+   "lon": 135.5005538
+  },
+  {
+   "name": {
+    "ja": "松屋",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11396097417",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7009565,
+   "lon": 135.5003658
+  },
+  {
+   "name": {
+    "ja": "ポポンペット",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11396097420",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7011004,
+   "lon": 135.5004667
+  },
+  {
+   "name": {
+    "ja": "ploom station",
+    "zh-Hant": ""
+   },
+   "kind": "tobacco",
+   "source": "OpenStreetMap node 11396097421",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7011312,
+   "lon": 135.5004613
+  },
+  {
+   "name": {
+    "ja": "本とん平",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 11396097422",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7010447,
+   "lon": 135.5003547
+  },
+  {
+   "name": {
+    "ja": "ローソン",
+    "zh-Hant": ""
+   },
+   "kind": "convenience",
+   "source": "OpenStreetMap node 11396097423",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7014703,
+   "lon": 135.5004157
+  },
+  {
+   "name": {
+    "ja": "乾杯屋",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11396172541",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6997376,
+   "lon": 135.5005049
+  },
+  {
+   "name": {
+    "ja": "昭和大衆ホルモン",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11396172542",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6997403,
+   "lon": 135.5006323
+  },
+  {
+   "name": {
+    "ja": "五福",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 11396172545",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6999934,
+   "lon": 135.5004968
+  },
+  {
+   "name": {
+    "ja": "堂島サンボア",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 11414943707",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.696073,
+   "lon": 135.4970831
+  },
+  {
+   "name": {
+    "ja": "菊池",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 11414943708",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6960229,
+   "lon": 135.4971032
   },
   {
    "name": {
@@ -14130,6 +14502,18 @@
   },
   {
    "name": {
+    "ja": "Cafe Tipo 8",
+    "zh-Hant": ""
+   },
+   "kind": "coffee",
+   "source": "OpenStreetMap node 11693207369",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7054239,
+   "lon": 135.4913519
+  },
+  {
+   "name": {
     "ja": "スーパーマック",
     "zh-Hant": ""
    },
@@ -14171,6 +14555,18 @@
    "level": 0,
    "lat": 34.6968314,
    "lon": 135.4916489
+  },
+  {
+   "name": {
+    "ja": "Fuku",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 11873812038",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6983077,
+   "lon": 135.5023554
   },
   {
    "name": {
@@ -14262,6 +14658,126 @@
   },
   {
    "name": {
+    "ja": "たか鳥",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12025468475",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6995149,
+   "lon": 135.5015795
+  },
+  {
+   "name": {
+    "ja": "きた寿司",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12037306147",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6995023,
+   "lon": 135.5015175
+  },
+  {
+   "name": {
+    "ja": "アイトピア",
+    "zh-Hant": ""
+   },
+   "kind": "optician",
+   "source": "OpenStreetMap node 12037307537",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6998628,
+   "lon": 135.500218
+  },
+  {
+   "name": {
+    "ja": "フジイロック",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12037307538",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.699803,
+   "lon": 135.5002111
+  },
+  {
+   "name": {
+    "ja": "Bar曽根崎 心空",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 12037307539",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6998113,
+   "lon": 135.5002369
+  },
+  {
+   "name": {
+    "ja": "SHIPPO",
+    "zh-Hant": ""
+   },
+   "kind": "jewelry",
+   "source": "OpenStreetMap node 12037307540",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6997571,
+   "lon": 135.5002353
+  },
+  {
+   "name": {
+    "ja": "Apiuz hair",
+    "zh-Hant": ""
+   },
+   "kind": "beauty",
+   "source": "OpenStreetMap node 12037307541",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6997622,
+   "lon": 135.5002623
+  },
+  {
+   "name": {
+    "ja": "KOHT",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12037348895",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.699519,
+   "lon": 135.5014502
+  },
+  {
+   "name": {
+    "ja": "HUB",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12153325696",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7062108,
+   "lon": 135.4989107
+  },
+  {
+   "name": {
+    "ja": "SALOWIN",
+    "zh-Hant": ""
+   },
+   "kind": "hairdresser",
+   "source": "OpenStreetMap node 12153325698",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.706736,
+   "lon": 135.4991067
+  },
+  {
+   "name": {
     "ja": "焼肉ふうふう亭",
     "zh-Hant": ""
    },
@@ -14270,6 +14786,30 @@
    "level": 7,
    "lat": 34.7061998,
    "lon": 135.4990104
+  },
+  {
+   "name": {
+    "ja": "Menicon Miru",
+    "zh-Hant": ""
+   },
+   "kind": "optician",
+   "source": "OpenStreetMap node 12153384717",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7065976,
+   "lon": 135.4997533
+  },
+  {
+   "name": {
+    "ja": "COO&RIKU",
+    "zh-Hant": ""
+   },
+   "kind": "pet",
+   "source": "OpenStreetMap node 12153384718",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7065266,
+   "lon": 135.499461
   },
   {
    "name": {
@@ -14295,6 +14835,90 @@
   },
   {
    "name": {
+    "ja": "大松",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12153650956",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7057845,
+   "lon": 135.4975347
+  },
+  {
+   "name": {
+    "ja": "乾杯屋",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12153650973",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.705901,
+   "lon": 135.4974406
+  },
+  {
+   "name": {
+    "ja": "仙酢",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12153650974",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7060161,
+   "lon": 135.4974138
+  },
+  {
+   "name": {
+    "ja": "牡蠣小屋キヨリト",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12153650975",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7061497,
+   "lon": 135.4974163
+  },
+  {
+   "name": {
+    "ja": "鬼に金棒",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12153650976",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7061287,
+   "lon": 135.4974413
+  },
+  {
+   "name": {
+    "ja": "濱屋",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12153650977",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7061494,
+   "lon": 135.4974628
+  },
+  {
+   "name": {
+    "ja": "九州",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12153650978",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7061495,
+   "lon": 135.4974919
+  },
+  {
+   "name": {
     "ja": "お好み焼きメロディ",
     "zh-Hant": ""
    },
@@ -14317,6 +14941,78 @@
   },
   {
    "name": {
+    "ja": "たこ伊焼",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12153650983",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.706165,
+   "lon": 135.497524
+  },
+  {
+   "name": {
+    "ja": "勝男",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12153650984",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7062724,
+   "lon": 135.4975884
+  },
+  {
+   "name": {
+    "ja": "しんぱち食堂",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12153650985",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.70634,
+   "lon": 135.4976011
+  },
+  {
+   "name": {
+    "ja": "CUE’S BAR",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 12156931587",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7059148,
+   "lon": 135.5005185
+  },
+  {
+   "name": {
+    "ja": "アロッタ",
+    "zh-Hant": ""
+   },
+   "kind": "cosmetics",
+   "source": "OpenStreetMap node 12156931589",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7061118,
+   "lon": 135.4997222
+  },
+  {
+   "name": {
+    "ja": "農絆卓恵",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12156931591",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7060929,
+   "lon": 135.4994203
+  },
+  {
+   "name": {
     "ja": "Frill",
     "zh-Hant": ""
    },
@@ -14325,6 +15021,54 @@
    "level": 3,
    "lat": 34.7065256,
    "lon": 135.4995651
+  },
+  {
+   "name": {
+    "ja": "Top to Top",
+    "zh-Hant": ""
+   },
+   "kind": "shoe_repair",
+   "source": "OpenStreetMap node 12156973608",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7064176,
+   "lon": 135.4996693
+  },
+  {
+   "name": {
+    "ja": "Akanece",
+    "zh-Hant": ""
+   },
+   "kind": "jewelry",
+   "source": "OpenStreetMap node 12156973610",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7063019,
+   "lon": 135.4998088
+  },
+  {
+   "name": {
+    "ja": "Chillpple",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 12161382721",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7037134,
+   "lon": 135.4916337
+  },
+  {
+   "name": {
+    "ja": "THE JACKSON GARDEN",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12161386223",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7039544,
+   "lon": 135.4917186
   },
   {
    "name": {
@@ -14339,6 +15083,18 @@
   },
   {
    "name": {
+    "ja": "SIK eatery",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12167192902",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7035265,
+   "lon": 135.4914893
+  },
+  {
+   "name": {
     "ja": "はなたれ",
     "zh-Hant": ""
    },
@@ -14347,6 +15103,30 @@
    "level": 0,
    "lat": 34.6992714,
    "lon": 135.5033316
+  },
+  {
+   "name": {
+    "ja": "いわさき",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12185726797",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6993586,
+   "lon": 135.5033726
+  },
+  {
+   "name": {
+    "ja": "リッチドールパートⅡ",
+    "zh-Hant": ""
+   },
+   "kind": "erotic",
+   "source": "OpenStreetMap node 12185739566",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6992857,
+   "lon": 135.502878
   },
   {
    "name": {
@@ -14383,6 +15163,42 @@
   },
   {
    "name": {
+    "ja": "キヨミズホール",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12461876925",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7036975,
+   "lon": 135.4910026
+  },
+  {
+   "name": {
+    "ja": "boo boo boo",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12463424781",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7058307,
+   "lon": 135.4924737
+  },
+  {
+   "name": {
+    "ja": "東西新風堂",
+    "zh-Hant": ""
+   },
+   "kind": "furniture",
+   "source": "OpenStreetMap node 12463425601",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7026054,
+   "lon": 135.490575
+  },
+  {
+   "name": {
     "ja": "グリーンピース",
     "zh-Hant": ""
    },
@@ -14405,6 +15221,18 @@
   },
   {
    "name": {
+    "ja": "ローソン",
+    "zh-Hant": ""
+   },
+   "kind": "convenience",
+   "source": "OpenStreetMap node 12511863821",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7054418,
+   "lon": 135.5007887
+  },
+  {
+   "name": {
     "ja": "BRIO",
     "zh-Hant": ""
    },
@@ -14416,6 +15244,18 @@
   },
   {
    "name": {
+    "ja": "土佐清水ワールド",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12517882019",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6996953,
+   "lon": 135.501113
+  },
+  {
+   "name": {
     "ja": "チャンアン",
     "zh-Hant": ""
    },
@@ -14424,6 +15264,18 @@
    "level": 0,
    "lat": 34.7033796,
    "lon": 135.4991643
+  },
+  {
+   "name": {
+    "ja": "十八麦",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 12543232214",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7036508,
+   "lon": 135.5003485
   },
   {
    "name": {
@@ -14504,6 +15356,18 @@
   },
   {
    "name": {
+    "ja": "Classico",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12761938786",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7008668,
+   "lon": 135.5013587
+  },
+  {
+   "name": {
     "ja": "一国一城",
     "zh-Hant": ""
    },
@@ -14512,6 +15376,54 @@
    "level": -1,
    "lat": 34.7008607,
    "lon": 135.5014183
+  },
+  {
+   "name": {
+    "ja": "串あれ",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12761938788",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7008848,
+   "lon": 135.5014359
+  },
+  {
+   "name": {
+    "ja": "どうらく",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12761938789",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7008999,
+   "lon": 135.5013134
+  },
+  {
+   "name": {
+    "ja": "旬彩家 山治",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12761938790",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7007626,
+   "lon": 135.5012187
+  },
+  {
+   "name": {
+    "ja": "名代なかの食鶏",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12761938792",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7008713,
+   "lon": 135.5002723
   },
   {
    "name": {
@@ -14537,6 +15449,78 @@
   },
   {
    "name": {
+    "ja": "Hyoutei Soba",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12796434901",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6989948,
+   "lon": 135.5014137
+  },
+  {
+   "name": {
+    "ja": "北サンボア",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 12848854401",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6992632,
+   "lon": 135.5015291
+  },
+  {
+   "name": {
+    "ja": "Ishi-usubiki Nihachi Soba Sobashiki LUCUA Osaka",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12860663337",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7006185,
+   "lon": 135.4947617
+  },
+  {
+   "name": {
+    "ja": "TimeOut",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 12876705901",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7028077,
+   "lon": 135.4920993
+  },
+  {
+   "name": {
+    "ja": "大阪北郵便局",
+    "zh-Hant": ""
+   },
+   "kind": "post_office",
+   "source": "OpenStreetMap node 12913840619",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.706607,
+   "lon": 135.4901559
+  },
+  {
+   "name": {
+    "ja": "Timeout",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12923751202",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7025519,
+   "lon": 135.4920111
+  },
+  {
+   "name": {
     "ja": "チカチキン",
     "zh-Hant": ""
    },
@@ -14545,6 +15529,66 @@
    "level": 1,
    "lat": 34.7040323,
    "lon": 135.5046366
+  },
+  {
+   "name": {
+    "ja": "Bar Bota",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 12987769403",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6960389,
+   "lon": 135.4934269
+  },
+  {
+   "name": {
+    "ja": "大安",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12989874771",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6988629,
+   "lon": 135.5042462
+  },
+  {
+   "name": {
+    "ja": "maggy",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12995736197",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6989864,
+   "lon": 135.5047109
+  },
+  {
+   "name": {
+    "ja": "のぐち",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 12995759347",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6988577,
+   "lon": 135.5040535
+  },
+  {
+   "name": {
+    "ja": "タイヤタイ",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 12995759348",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6989817,
+   "lon": 135.5039723
   },
   {
    "name": {
@@ -14559,6 +15603,18 @@
   },
   {
    "name": {
+    "ja": "LOHE",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 13042664999",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7051726,
+   "lon": 135.4933459
+  },
+  {
+   "name": {
     "ja": "かつ丼吉兵衛",
     "zh-Hant": ""
    },
@@ -14567,6 +15623,30 @@
    "level": 0,
    "lat": 34.7047359,
    "lon": 135.5023211
+  },
+  {
+   "name": {
+    "ja": "めん屋こがね",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 13384642501",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7037906,
+   "lon": 135.5045293
+  },
+  {
+   "name": {
+    "ja": "ニューすしセンター",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 13429805982",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7032059,
+   "lon": 135.5020299
   },
   {
    "name": {
@@ -14589,6 +15669,42 @@
    "level": 0,
    "lat": 34.7052624,
    "lon": 135.4959586
+  },
+  {
+   "name": {
+    "ja": "ゲームバーPicoty 大阪梅田",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 13516134201",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.704698,
+   "lon": 135.5028026
+  },
+  {
+   "name": {
+    "ja": "食膳軒",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 13516823501",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7037876,
+   "lon": 135.5048048
+  },
+  {
+   "name": {
+    "ja": "filo",
+    "zh-Hant": ""
+   },
+   "kind": "beauty",
+   "source": "OpenStreetMap node 13516918765",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7051968,
+   "lon": 135.495633
   },
   {
    "name": {
@@ -14636,6 +15752,30 @@
   },
   {
    "name": {
+    "ja": "播鳥",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 13531564760",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.697324,
+   "lon": 135.4981995
+  },
+  {
+   "name": {
+    "ja": "七つ家",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 13821024266",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7002483,
+   "lon": 135.5010741
+  },
+  {
+   "name": {
     "ja": "J's Bar",
     "zh-Hant": ""
    },
@@ -14644,6 +15784,114 @@
    "level": 0,
    "lat": 34.700331,
    "lon": 135.5009633
+  },
+  {
+   "name": {
+    "ja": "KIRIN KELLER yamato",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 13882067069",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7010572,
+   "lon": 135.5000208
+  },
+  {
+   "name": {
+    "ja": "匠",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 13882067070",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7009534,
+   "lon": 135.5001773
+  },
+  {
+   "name": {
+    "ja": "FUJI",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 13882067071",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7009637,
+   "lon": 135.5001325
+  },
+  {
+   "name": {
+    "ja": "酒庫",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 13882067072",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7010518,
+   "lon": 135.5001694
+  },
+  {
+   "name": {
+    "ja": "笠松",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 13882067073",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7010365,
+   "lon": 135.5001866
+  },
+  {
+   "name": {
+    "ja": "飛鳥座",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 13882067074",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7010392,
+   "lon": 135.5002205
+  },
+  {
+   "name": {
+    "ja": "誉",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 13882067075",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7009661,
+   "lon": 135.5002272
+  },
+  {
+   "name": {
+    "ja": "なかの食鶏",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 13882067076",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7009704,
+   "lon": 135.50027
+  },
+  {
+   "name": {
+    "ja": "アレグロペッシェ",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 13882067077",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7010412,
+   "lon": 135.5002752
   },
   {
    "name": {
@@ -14669,6 +15917,18 @@
   },
   {
    "name": {
+    "ja": "雅",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 13882124016",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7008889,
+   "lon": 135.5001626
+  },
+  {
+   "name": {
     "ja": "Bar Marin",
     "zh-Hant": ""
    },
@@ -14677,6 +15937,30 @@
    "level": 1,
    "lat": 34.700867,
    "lon": 135.5002454
+  },
+  {
+   "name": {
+    "ja": "ニューミュンヘン",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 13882570723",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7012433,
+   "lon": 135.5003572
+  },
+  {
+   "name": {
+    "ja": "FrenZ-FrenZY Rainbow Haven",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 13971050501",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7030392,
+   "lon": 135.5050211
   },
   {
    "name": {
@@ -14889,6 +16173,18 @@
   },
   {
    "name": {
+    "ja": "太陽ノ塔洋菓子店",
+    "zh-Hant": ""
+   },
+   "kind": "pastry",
+   "source": "OpenStreetMap node 14155808302",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7065576,
+   "lon": 135.5059541
+  },
+  {
+   "name": {
     "ja": "ラボオオサカ鍼灸整骨院",
     "zh-Hant": ""
    },
@@ -14897,6 +16193,18 @@
    "level": 0,
    "lat": 34.6963517,
    "lon": 135.4899524
+  },
+  {
+   "name": {
+    "ja": "BAR VIVANT",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 14188461318",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6979972,
+   "lon": 135.4967964
   },
   {
    "name": {
@@ -15296,6 +16604,18 @@
   },
   {
    "name": {
+    "ja": "馬春楼",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 14243076692",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6968057,
+   "lon": 135.4985138
+  },
+  {
+   "name": {
     "ja": "とり甚",
     "zh-Hant": ""
    },
@@ -15425,6 +16745,18 @@
    "level": 0,
    "lat": 34.6962612,
    "lon": 135.4901599
+  },
+  {
+   "name": {
+    "ja": "HAIR BEAUTY SALON hulu",
+    "zh-Hant": ""
+   },
+   "kind": "hairdresser",
+   "source": "OpenStreetMap node 14272920146",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.696215,
+   "lon": 135.4901629
   },
   {
    "name": {
@@ -15670,6 +17002,18 @@
   },
   {
    "name": {
+    "ja": "grenier Umeda branch",
+    "zh-Hant": ""
+   },
+   "kind": "pastry",
+   "source": "OpenStreetMap node 14385113001",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7036101,
+   "lon": 135.499165
+  },
+  {
+   "name": {
     "ja": "セブン-イレブン",
     "zh-Hant": ""
    },
@@ -15689,6 +17033,18 @@
    "level": 0,
    "lat": 34.7021742,
    "lon": 135.5053499
+  },
+  {
+   "name": {
+    "ja": "AOI NAPOLI OMBRA",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 14401062198",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7047381,
+   "lon": 135.4925269
   },
   {
    "name": {
@@ -15714,6 +17070,30 @@
   },
   {
    "name": {
+    "ja": "AOI NAPOLI OMBRA",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 14401453954",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7048062,
+   "lon": 135.4922619
+  },
+  {
+   "name": {
+    "ja": "餃子 立山",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 14406125836",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7038143,
+   "lon": 135.4898287
+  },
+  {
+   "name": {
     "ja": "ほっかほっか亭",
     "zh-Hant": ""
    },
@@ -15722,6 +17102,18 @@
    "level": 0,
    "lat": 34.7038843,
    "lon": 135.4905455
+  },
+  {
+   "name": {
+    "ja": "浪速割烹 昇",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 14407244468",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7038507,
+   "lon": 135.4903668
   },
   {
    "name": {
@@ -15736,6 +17128,30 @@
   },
   {
    "name": {
+    "ja": "COMMA,梅田店",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 14459471032",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7046475,
+   "lon": 135.5028095
+  },
+  {
+   "name": {
+    "ja": "南海部品",
+    "zh-Hant": ""
+   },
+   "kind": "motorcycle",
+   "source": "OpenStreetMap node 14492249928",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.697575,
+   "lon": 135.49321
+  },
+  {
+   "name": {
     "ja": "天下一品",
     "zh-Hant": ""
    },
@@ -15744,6 +17160,30 @@
    "level": 0,
    "lat": 34.6980388,
    "lon": 135.4988637
+  },
+  {
+   "name": {
+    "ja": "鶏えん",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 1854480558",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7026503,
+   "lon": 135.5011508
+  },
+  {
+   "name": {
+    "ja": "ローソン",
+    "zh-Hant": ""
+   },
+   "kind": "convenience",
+   "source": "OpenStreetMap node 1854481679",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7060692,
+   "lon": 135.4993148
   },
   {
    "name": {
@@ -15762,10 +17202,34 @@
     "zh-Hant": ""
    },
    "kind": "convenience",
+   "source": "OpenStreetMap node 1914913814",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.702485,
+   "lon": 135.5047317
+  },
+  {
+   "name": {
+    "ja": "ローソン",
+    "zh-Hant": ""
+   },
+   "kind": "convenience",
    "source": "OpenStreetMap node 1915002184",
    "level": 0,
    "lat": 34.7015282,
    "lon": 135.5035911
+  },
+  {
+   "name": {
+    "ja": "居酒屋本陣",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 1915002186",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7007368,
+   "lon": 135.5008115
   },
   {
    "name": {
@@ -15780,6 +17244,42 @@
   },
   {
    "name": {
+    "ja": "たよし",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 1915021510",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7003801,
+   "lon": 135.5006283
+  },
+  {
+   "name": {
+    "ja": "すし処音羽",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 1976143876",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6976139,
+   "lon": 135.4994105
+  },
+  {
+   "name": {
+    "ja": "ファミリーマート",
+    "zh-Hant": ""
+   },
+   "kind": "convenience",
+   "source": "OpenStreetMap node 1976144451",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6981186,
+   "lon": 135.4966391
+  },
+  {
+   "name": {
     "ja": "松屋",
     "zh-Hant": ""
    },
@@ -15788,6 +17288,18 @@
    "level": 0,
    "lat": 34.6980955,
    "lon": 135.4947115
+  },
+  {
+   "name": {
+    "ja": "食道園",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 1976144455",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6973032,
+   "lon": 135.4989084
   },
   {
    "name": {
@@ -15802,6 +17314,18 @@
   },
   {
    "name": {
+    "ja": "はんず",
+    "zh-Hant": ""
+   },
+   "kind": "stationery",
+   "source": "OpenStreetMap node 2293323539",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6997197,
+   "lon": 135.5062961
+  },
+  {
+   "name": {
     "ja": "天下一品",
     "zh-Hant": ""
    },
@@ -15810,6 +17334,18 @@
    "level": 0,
    "lat": 34.7021904,
    "lon": 135.506032
+  },
+  {
+   "name": {
+    "ja": "福島上等カレー",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2293323595",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7025201,
+   "lon": 135.5061583
   },
   {
    "name": {
@@ -15857,6 +17393,186 @@
   },
   {
    "name": {
+    "ja": "らーめん四天王",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 2293441066",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.700886,
+   "lon": 135.500554
+  },
+  {
+   "name": {
+    "ja": "情熱ホルモン",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2293444233",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7009068,
+   "lon": 135.5010506
+  },
+  {
+   "name": {
+    "ja": "丸まん寿司",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2293444699",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.700866,
+   "lon": 135.501262
+  },
+  {
+   "name": {
+    "ja": "牛角",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2293445117",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.70092,
+   "lon": 135.5011514
+  },
+  {
+   "name": {
+    "ja": "都そば",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 2293446945",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.700743,
+   "lon": 135.500399
+  },
+  {
+   "name": {
+    "ja": "ひだまり",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2293453107",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.699923,
+   "lon": 135.5005077
+  },
+  {
+   "name": {
+    "ja": "勝男",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2293454521",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.699782,
+   "lon": 135.500501
+  },
+  {
+   "name": {
+    "ja": "居酒屋やんちゃ",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2293456675",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.699763,
+   "lon": 135.500361
+  },
+  {
+   "name": {
+    "ja": "なにわ家",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 2293457442",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6998155,
+   "lon": 135.5002595
+  },
+  {
+   "name": {
+    "ja": "えびすちゃん",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2295841701",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7010897,
+   "lon": 135.5003513
+  },
+  {
+   "name": {
+    "ja": "晴屋",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2295850835",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.699697,
+   "lon": 135.500516
+  },
+  {
+   "name": {
+    "ja": "藤もと",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2295876991",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.699651,
+   "lon": 135.500816
+  },
+  {
+   "name": {
+    "ja": "牛次郎",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2295877597",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.699509,
+   "lon": 135.501139
+  },
+  {
+   "name": {
+    "ja": "ぼん蔵",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2295878510",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.699466,
+   "lon": 135.501302
+  },
+  {
+   "name": {
+    "ja": "てけてけ",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2295882861",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6996522,
+   "lon": 135.5009346
+  },
+  {
+   "name": {
     "ja": "蛸亭",
     "zh-Hant": ""
    },
@@ -15865,6 +17581,18 @@
    "level": 0,
    "lat": 34.6967567,
    "lon": 135.4910184
+  },
+  {
+   "name": {
+    "ja": "SABOTEN",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 2299295696",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.698112,
+   "lon": 135.494799
   },
   {
    "name": {
@@ -15901,6 +17629,102 @@
   },
   {
    "name": {
+    "ja": "炭火焼肉かんて",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2308943042",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7042997,
+   "lon": 135.5024303
+  },
+  {
+   "name": {
+    "ja": "宮本むなし",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2308943472",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.704327,
+   "lon": 135.502599
+  },
+  {
+   "name": {
+    "ja": "ポプラ",
+    "zh-Hant": ""
+   },
+   "kind": "convenience",
+   "source": "OpenStreetMap node 2308943767",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.704223,
+   "lon": 135.502458
+  },
+  {
+   "name": {
+    "ja": "だいぶつごろごろ",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2308943872",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.704272,
+   "lon": 135.50261
+  },
+  {
+   "name": {
+    "ja": "魚屋わらじ",
+    "zh-Hant": ""
+   },
+   "kind": "seafood",
+   "source": "OpenStreetMap node 2308943873",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.704111,
+   "lon": 135.502605
+  },
+  {
+   "name": {
+    "ja": "とり友",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2308943879",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.703935,
+   "lon": 135.502493
+  },
+  {
+   "name": {
+    "ja": "じゅうろく堂",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2308944193",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.703894,
+   "lon": 135.502626
+  },
+  {
+   "name": {
+    "ja": "Cassiwa",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2308945470",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.703158,
+   "lon": 135.502791
+  },
+  {
+   "name": {
     "ja": "四川餃子バル Pao2",
     "zh-Hant": ""
    },
@@ -15909,6 +17733,114 @@
    "level": 0,
    "lat": 34.7031149,
    "lon": 135.502566
+  },
+  {
+   "name": {
+    "ja": "えこ贔屓",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2308945715",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.703015,
+   "lon": 135.502595
+  },
+  {
+   "name": {
+    "ja": "にぎりののぶちゃん",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2308946466",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.702847,
+   "lon": 135.502807
+  },
+  {
+   "name": {
+    "ja": "都そば",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 2308946492",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.702824,
+   "lon": 135.502621
+  },
+  {
+   "name": {
+    "ja": "中村屋",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2308947200",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.70279,
+   "lon": 135.502383
+  },
+  {
+   "name": {
+    "ja": "弁天本店",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2308947634",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.702671,
+   "lon": 135.502423
+  },
+  {
+   "name": {
+    "ja": "なごみ家",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2308948886",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.702832,
+   "lon": 135.502313
+  },
+  {
+   "name": {
+    "ja": "ヒグチ薬局",
+    "zh-Hant": ""
+   },
+   "kind": "pharmacy",
+   "source": "OpenStreetMap node 2308951409",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.70264,
+   "lon": 135.502157
+  },
+  {
+   "name": {
+    "ja": "信長書店",
+    "zh-Hant": ""
+   },
+   "kind": "erotic",
+   "source": "OpenStreetMap node 2308952280",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.702551,
+   "lon": 135.502127
+  },
+  {
+   "name": {
+    "ja": "市場すし",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 2308952524",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7026087,
+   "lon": 135.5021153
   },
   {
    "name": {
@@ -15934,6 +17866,54 @@
   },
   {
    "name": {
+    "ja": "ダイコクドラッグ",
+    "zh-Hant": ""
+   },
+   "kind": "chemist",
+   "source": "OpenStreetMap node 2308953656",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.704413,
+   "lon": 135.501406
+  },
+  {
+   "name": {
+    "ja": "米山泰山堂薬局",
+    "zh-Hant": ""
+   },
+   "kind": "pharmacy",
+   "source": "OpenStreetMap node 2308954227",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7041171,
+   "lon": 135.502033
+  },
+  {
+   "name": {
+    "ja": "もんじゃ焼き 西屋",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2308954900",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.704286,
+   "lon": 135.502332
+  },
+  {
+   "name": {
+    "ja": "お魚くわえたどら猫",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2308955214",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7044783,
+   "lon": 135.5026
+  },
+  {
+   "name": {
     "ja": "マリンカ",
     "zh-Hant": ""
    },
@@ -15942,6 +17922,138 @@
    "level": 0,
    "lat": 34.7069968,
    "lon": 135.5025094
+  },
+  {
+   "name": {
+    "ja": "大阪信用金庫",
+    "zh-Hant": ""
+   },
+   "kind": "bank",
+   "source": "OpenStreetMap node 2310621969",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.697376,
+   "lon": 135.505929
+  },
+  {
+   "name": {
+    "ja": "梅が枝食堂",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2310636897",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.698712,
+   "lon": 135.50593
+  },
+  {
+   "name": {
+    "ja": "紀陽銀行",
+    "zh-Hant": ""
+   },
+   "kind": "bank",
+   "source": "OpenStreetMap node 2310640874",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.699177,
+   "lon": 135.506437
+  },
+  {
+   "name": {
+    "ja": "ALWAYS",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 2310653519",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.70048,
+   "lon": 135.50618
+  },
+  {
+   "name": {
+    "ja": "CielBleu",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2310663182",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.701003,
+   "lon": 135.505676
+  },
+  {
+   "name": {
+    "ja": "たらふく",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2314357310",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.697992,
+   "lon": 135.498701
+  },
+  {
+   "name": {
+    "ja": "AMANTE",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2314360447",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.697876,
+   "lon": 135.498259
+  },
+  {
+   "name": {
+    "ja": "おらんく家",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2314368016",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.697596,
+   "lon": 135.497626
+  },
+  {
+   "name": {
+    "ja": "花直",
+    "zh-Hant": ""
+   },
+   "kind": "florist",
+   "source": "OpenStreetMap node 2314368673",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.697484,
+   "lon": 135.497383
+  },
+  {
+   "name": {
+    "ja": "こてっぱん",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2314371685",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.69773,
+   "lon": 135.49707
+  },
+  {
+   "name": {
+    "ja": "逢坂",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2314373663",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6976102,
+   "lon": 135.4967473
   },
   {
    "name": {
@@ -15956,6 +18068,54 @@
   },
   {
    "name": {
+    "ja": "木曽路",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2314375574",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6976812,
+   "lon": 135.4964444
+  },
+  {
+   "name": {
+    "ja": "割烹松本",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2314376627",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.697844,
+   "lon": 135.496578
+  },
+  {
+   "name": {
+    "ja": "焼肉鶴兆",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2314382038",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6978868,
+   "lon": 135.4967885
+  },
+  {
+   "name": {
+    "ja": "ダイコクドラッグ",
+    "zh-Hant": ""
+   },
+   "kind": "pharmacy",
+   "source": "OpenStreetMap node 2314384909",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6980413,
+   "lon": 135.4969904
+  },
+  {
+   "name": {
     "ja": "寺尾",
     "zh-Hant": ""
    },
@@ -15964,6 +18124,54 @@
    "level": 0,
    "lat": 34.698475,
    "lon": 135.494363
+  },
+  {
+   "name": {
+    "ja": "田舎そば",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 2327858884",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.706738,
+   "lon": 135.4992042
+  },
+  {
+   "name": {
+    "ja": "赤とんぼ",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2330455775",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7023794,
+   "lon": 135.5006461
+  },
+  {
+   "name": {
+    "ja": "美舟",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 2330457467",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7025314,
+   "lon": 135.5008803
+  },
+  {
+   "name": {
+    "ja": "珍竹林",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2330458130",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.70266,
+   "lon": 135.500989
   },
   {
    "name": {
@@ -15997,6 +18205,150 @@
    "level": 2,
    "lat": 34.7027863,
    "lon": 135.5012639
+  },
+  {
+   "name": {
+    "ja": "都そば",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 2330458749",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7027011,
+   "lon": 135.5016023
+  },
+  {
+   "name": {
+    "ja": "白寿",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 2330461233",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7029525,
+   "lon": 135.5015707
+  },
+  {
+   "name": {
+    "ja": "横綱ガーデン",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2330462014",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7031147,
+   "lon": 135.501393
+  },
+  {
+   "name": {
+    "ja": "口福ノ美味イ鶏",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2330462539",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.70332,
+   "lon": 135.501486
+  },
+  {
+   "name": {
+    "ja": "男流散髪屋",
+    "zh-Hant": ""
+   },
+   "kind": "hairdresser",
+   "source": "OpenStreetMap node 2330462639",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.703363,
+   "lon": 135.501502
+  },
+  {
+   "name": {
+    "ja": "八銭",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2330463357",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.703423,
+   "lon": 135.501447
+  },
+  {
+   "name": {
+    "ja": "ローソン",
+    "zh-Hant": ""
+   },
+   "kind": "convenience",
+   "source": "OpenStreetMap node 2364082293",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.698276,
+   "lon": 135.490453
+  },
+  {
+   "name": {
+    "ja": "いきる亭",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2569657981",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6976446,
+   "lon": 135.5059167
+  },
+  {
+   "name": {
+    "ja": "わいわい",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 2569658028",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6983037,
+   "lon": 135.5023995
+  },
+  {
+   "name": {
+    "ja": "千鳥屋",
+    "zh-Hant": ""
+   },
+   "kind": "confectionery",
+   "source": "OpenStreetMap node 2569658398",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6976119,
+   "lon": 135.5059469
+  },
+  {
+   "name": {
+    "ja": "船場カリー",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2569658451",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6976474,
+   "lon": 135.5058711
+  },
+  {
+   "name": {
+    "ja": "吉野家",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 2715291529",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7023062,
+   "lon": 135.5023998
   },
   {
    "name": {
@@ -16055,6 +18407,42 @@
   },
   {
    "name": {
+    "ja": "車",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 2964536575",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7035811,
+   "lon": 135.5005858
+  },
+  {
+   "name": {
+    "ja": "魚心本店 (Uoshin Honten)",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3039098546",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7027789,
+   "lon": 135.5023208
+  },
+  {
+   "name": {
+    "ja": "縄寿司 (Nawazushi)",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3039098547",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7009203,
+   "lon": 135.5016436
+  },
+  {
+   "name": {
     "ja": "揚子江ラーメン林記",
     "zh-Hant": ""
    },
@@ -16063,6 +18451,78 @@
    "level": 0,
    "lat": 34.7007979,
    "lon": 135.5015919
+  },
+  {
+   "name": {
+    "ja": "common cafe",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 3175868861",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.706981,
+   "lon": 135.504931
+  },
+  {
+   "name": {
+    "ja": "げん気",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3306960261",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7058014,
+   "lon": 135.4953866
+  },
+  {
+   "name": {
+    "ja": "MARCIERO",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 3324724961",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.703488,
+   "lon": 135.50285
+  },
+  {
+   "name": {
+    "ja": "ベーグルベーグル",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 3540524993",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.702463,
+   "lon": 135.490102
+  },
+  {
+   "name": {
+    "ja": "ドトールコーヒーショップ",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 3664051926",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7030198,
+   "lon": 135.4995713
+  },
+  {
+   "name": {
+    "ja": "カレー Shop MINGUS",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3668400358",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7012895,
+   "lon": 135.4964801
   },
   {
    "name": {
@@ -16088,6 +18548,30 @@
   },
   {
    "name": {
+    "ja": "湯木",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3910191957",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6961543,
+   "lon": 135.4970743
+  },
+  {
+   "name": {
+    "ja": "甚五郎",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3910226267",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.697946,
+   "lon": 135.4961501
+  },
+  {
+   "name": {
     "ja": "白寿 8910",
     "zh-Hant": ""
    },
@@ -16096,6 +18580,18 @@
    "level": 0,
    "lat": 34.697808,
    "lon": 135.4967139
+  },
+  {
+   "name": {
+    "ja": "Pound",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3910226589",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6979051,
+   "lon": 135.4967349
   },
   {
    "name": {
@@ -16110,6 +18606,18 @@
   },
   {
    "name": {
+    "ja": "高岡然屋らーめん",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3910229313",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6980495,
+   "lon": 135.4974702
+  },
+  {
+   "name": {
     "ja": "Volta",
     "zh-Hant": ""
    },
@@ -16118,6 +18626,66 @@
    "level": 0,
    "lat": 34.6977541,
    "lon": 135.4959704
+  },
+  {
+   "name": {
+    "ja": "玉五郎",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3910229945",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6977805,
+   "lon": 135.4968823
+  },
+  {
+   "name": {
+    "ja": "おくとさん小紫",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3910231261",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6977465,
+   "lon": 135.4970125
+  },
+  {
+   "name": {
+    "ja": "プロカンジャンケジャン",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3910234595",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6979138,
+   "lon": 135.4975714
+  },
+  {
+   "name": {
+    "ja": "The party",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3910234763",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6965963,
+   "lon": 135.4987575
+  },
+  {
+   "name": {
+    "ja": "Party Park",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3910235068",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6977695,
+   "lon": 135.4957906
   },
   {
    "name": {
@@ -16132,6 +18700,66 @@
   },
   {
    "name": {
+    "ja": "旬喰 桔梗",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3910244816",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6974503,
+   "lon": 135.4999564
+  },
+  {
+   "name": {
+    "ja": "ISTANBUL NazaR 北新地店",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 3910245894",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6974459,
+   "lon": 135.5000208
+  },
+  {
+   "name": {
+    "ja": "EXPLOSION",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 4086591642",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7035745,
+   "lon": 135.5033812
+  },
+  {
+   "name": {
+    "ja": "ドルチェ楽器 大阪店",
+    "zh-Hant": ""
+   },
+   "kind": "musical_instrument",
+   "source": "OpenStreetMap node 4162902984",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7048486,
+   "lon": 135.5010839
+  },
+  {
+   "name": {
+    "ja": "epais",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 4314437390",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6975657,
+   "lon": 135.4995674
+  },
+  {
+   "name": {
     "ja": "らしんばん",
     "zh-Hant": ""
    },
@@ -16140,6 +18768,66 @@
    "level": -1,
    "lat": 34.7056893,
    "lon": 135.5017285
+  },
+  {
+   "name": {
+    "ja": "Captain Kangaroo",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 4338037589",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6980072,
+   "lon": 135.4971395
+  },
+  {
+   "name": {
+    "ja": "とんかつKYK",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 4407624689",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7041883,
+   "lon": 135.4990659
+  },
+  {
+   "name": {
+    "ja": "武田自動車",
+    "zh-Hant": ""
+   },
+   "kind": "car_repair",
+   "source": "OpenStreetMap node 4428983355",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7065432,
+   "lon": 135.505287
+  },
+  {
+   "name": {
+    "ja": "癒やし空間亭",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 4498262789",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7069945,
+   "lon": 135.5042269
+  },
+  {
+   "name": {
+    "ja": "ファミリーマート",
+    "zh-Hant": ""
+   },
+   "kind": "convenience",
+   "source": "OpenStreetMap node 4502061390",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6963747,
+   "lon": 135.5060064
   },
   {
    "name": {
@@ -16154,6 +18842,18 @@
   },
   {
    "name": {
+    "ja": "じゃんぼ総本舗",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 4502182090",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6995075,
+   "lon": 135.5022372
+  },
+  {
+   "name": {
     "ja": "滝見小路",
     "zh-Hant": ""
    },
@@ -16162,6 +18862,30 @@
    "level": -1,
    "lat": 34.7045485,
    "lon": 135.4906374
+  },
+  {
+   "name": {
+    "ja": "雪ノ下 梅田",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 4555493331",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7030844,
+   "lon": 135.5023893
+  },
+  {
+   "name": {
+    "ja": "きじ本店",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 4574423289",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7035124,
+   "lon": 135.4979148
   },
   {
    "name": {
@@ -16176,6 +18900,18 @@
   },
   {
    "name": {
+    "ja": "womb",
+    "zh-Hant": ""
+   },
+   "kind": "clothes",
+   "source": "OpenStreetMap node 4590754969",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7052273,
+   "lon": 135.5005635
+  },
+  {
+   "name": {
     "ja": "三田製麺所",
     "zh-Hant": ""
    },
@@ -16184,6 +18920,42 @@
    "level": 0,
    "lat": 34.6974222,
    "lon": 135.5005749
+  },
+  {
+   "name": {
+    "ja": "セブン-イレブン",
+    "zh-Hant": ""
+   },
+   "kind": "convenience",
+   "source": "OpenStreetMap node 4690468790",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7056492,
+   "lon": 135.4915083
+  },
+  {
+   "name": {
+    "ja": "亀すし 総本店",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 4806275721",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7008962,
+   "lon": 135.5015659
+  },
+  {
+   "name": {
+    "ja": "カハラ",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 4927025621",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6975634,
+   "lon": 135.4996987
   },
   {
    "name": {
@@ -16217,6 +18989,30 @@
    "level": 0,
    "lat": 34.6960189,
    "lon": 135.4976829
+  },
+  {
+   "name": {
+    "ja": "森のくじら",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 5028087122",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.699985,
+   "lon": 135.489726
+  },
+  {
+   "name": {
+    "ja": "名代 串揚が 松葉",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 5051788822",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.70253,
+   "lon": 135.4978131
   },
   {
    "name": {
@@ -16330,6 +19126,30 @@
   },
   {
    "name": {
+    "ja": "大阪現代画廊",
+    "zh-Hant": ""
+   },
+   "kind": "art",
+   "source": "OpenStreetMap node 5289805728",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6965588,
+   "lon": 135.5052397
+  },
+  {
+   "name": {
+    "ja": "現代クラフトギャラリー",
+    "zh-Hant": ""
+   },
+   "kind": "art",
+   "source": "OpenStreetMap node 5289805729",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6965731,
+   "lon": 135.5051961
+  },
+  {
+   "name": {
     "ja": "ism",
     "zh-Hant": ""
    },
@@ -16360,6 +19180,18 @@
    "level": 0,
    "lat": 34.7032337,
    "lon": 135.4980676
+  },
+  {
+   "name": {
+    "ja": "もりやま屋",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 5619249921",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6960956,
+   "lon": 135.5029576
   },
   {
    "name": {
@@ -16440,6 +19272,42 @@
   },
   {
    "name": {
+    "ja": "炉とマタギ",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 5689422523",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6968972,
+   "lon": 135.4916252
+  },
+  {
+   "name": {
+    "ja": "井津長",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 5689433721",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6969318,
+   "lon": 135.4916127
+  },
+  {
+   "name": {
+    "ja": "田の家",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 5700899122",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6961772,
+   "lon": 135.4904553
+  },
+  {
+   "name": {
     "ja": "あまでお",
     "zh-Hant": ""
    },
@@ -16484,6 +19352,18 @@
   },
   {
    "name": {
+    "ja": "西梅田らんぷ",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 5759651820",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7001531,
+   "lon": 135.4897238
+  },
+  {
+   "name": {
     "ja": "はなだこ",
     "zh-Hant": ""
    },
@@ -16506,6 +19386,66 @@
   },
   {
    "name": {
+    "ja": "衣笠",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 5791488753",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6970942,
+   "lon": 135.5039045
+  },
+  {
+   "name": {
+    "ja": "地鶏 専門店 マルエ",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 5797424161",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6970679,
+   "lon": 135.5019882
+  },
+  {
+   "name": {
+    "ja": "のぞみ 薬局",
+    "zh-Hant": ""
+   },
+   "kind": "pharmacy",
+   "source": "OpenStreetMap node 5833911411",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.702507,
+   "lon": 135.506028
+  },
+  {
+   "name": {
+    "ja": "シンフォニー・シフォン",
+    "zh-Hant": ""
+   },
+   "kind": "confectionery",
+   "source": "OpenStreetMap node 5835612258",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.696303,
+   "lon": 135.4953219
+  },
+  {
+   "name": {
+    "ja": "T&C WineSalon",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 5835790585",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6972991,
+   "lon": 135.4945104
+  },
+  {
+   "name": {
     "ja": "梅田コーヒー院",
     "zh-Hant": ""
    },
@@ -16514,6 +19454,42 @@
    "level": 0,
    "lat": 34.6992183,
    "lon": 135.4946249
+  },
+  {
+   "name": {
+    "ja": "Butter",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 5846147415",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.706301,
+   "lon": 135.4995239
+  },
+  {
+   "name": {
+    "ja": "幸せのパンケーキ",
+    "zh-Hant": ""
+   },
+   "kind": "pastry",
+   "source": "OpenStreetMap node 5846148790",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7023223,
+   "lon": 135.5021565
+  },
+  {
+   "name": {
+    "ja": "いきなり！ステーキ",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 5854247588",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7043463,
+   "lon": 135.5014023
   },
   {
    "name": {
@@ -16558,6 +19534,30 @@
    "level": 0,
    "lat": 34.7010283,
    "lon": 135.505641
+  },
+  {
+   "name": {
+    "ja": "瓦そば すずめ",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 5864532123",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7015365,
+   "lon": 135.5052154
+  },
+  {
+   "name": {
+    "ja": "Sweet's",
+    "zh-Hant": ""
+   },
+   "kind": "pastry",
+   "source": "OpenStreetMap node 5865318498",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7034481,
+   "lon": 135.4991698
   },
   {
    "name": {
@@ -16627,6 +19627,30 @@
   },
   {
    "name": {
+    "ja": "サッカーショップKAMO",
+    "zh-Hant": ""
+   },
+   "kind": "sports",
+   "source": "OpenStreetMap node 5916068783",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7063264,
+   "lon": 135.4988527
+  },
+  {
+   "name": {
+    "ja": "BIJOUPIKO",
+    "zh-Hant": ""
+   },
+   "kind": "jewelry",
+   "source": "OpenStreetMap node 5916069636",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7067492,
+   "lon": 135.4992986
+  },
+  {
+   "name": {
     "ja": "Dunlop",
     "zh-Hant": ""
    },
@@ -16646,6 +19670,18 @@
    "level": -1,
    "lat": 34.7042577,
    "lon": 135.5014133
+  },
+  {
+   "name": {
+    "ja": "大阪商工信用金庫",
+    "zh-Hant": ""
+   },
+   "kind": "bank",
+   "source": "OpenStreetMap node 5994978585",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.697679,
+   "lon": 135.4895635
   },
   {
    "name": {
@@ -16693,6 +19729,18 @@
   },
   {
    "name": {
+    "ja": "オハツ商店",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 6027152590",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7006109,
+   "lon": 135.5005683
+  },
+  {
+   "name": {
     "ja": "すき家",
     "zh-Hant": ""
    },
@@ -16701,6 +19749,18 @@
    "level": 0,
    "lat": 34.7020193,
    "lon": 135.5029034
+  },
+  {
+   "name": {
+    "ja": "Elulu by JAM",
+    "zh-Hant": ""
+   },
+   "kind": "clothes",
+   "source": "OpenStreetMap node 6133913485",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7069414,
+   "lon": 135.501591
   },
   {
    "name": {
@@ -16726,6 +19786,18 @@
   },
   {
    "name": {
+    "ja": "cafe太陽ノ塔 GREEN WEST",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 6256372785",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.70682,
+   "lon": 135.5020634
+  },
+  {
+   "name": {
     "ja": "スエヒロ",
     "zh-Hant": ""
    },
@@ -16734,6 +19806,66 @@
    "level": 0,
    "lat": 34.7038037,
    "lon": 135.4979505
+  },
+  {
+   "name": {
+    "ja": "igu_m_art",
+    "zh-Hant": ""
+   },
+   "kind": "art",
+   "source": "OpenStreetMap node 6351754136",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6969877,
+   "lon": 135.5052031
+  },
+  {
+   "name": {
+    "ja": "くろがね堂",
+    "zh-Hant": ""
+   },
+   "kind": "stationery",
+   "source": "OpenStreetMap node 6501246436",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6978002,
+   "lon": 135.4950629
+  },
+  {
+   "name": {
+    "ja": "丘",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 6512230685",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6977127,
+   "lon": 135.4943863
+  },
+  {
+   "name": {
+    "ja": "Blanc Chouette",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 6512232685",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6976841,
+   "lon": 135.4943923
+  },
+  {
+   "name": {
+    "ja": "まん馬",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 6512232686",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6976939,
+   "lon": 135.4943416
   },
   {
    "name": {
@@ -16759,6 +19891,30 @@
   },
   {
    "name": {
+    "ja": "Di PUNTO",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 6593394775",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6989597,
+   "lon": 135.4948588
+  },
+  {
+   "name": {
+    "ja": "グリル光陽",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 6630720781",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6987924,
+   "lon": 135.5063183
+  },
+  {
+   "name": {
     "ja": "理容YUI",
     "zh-Hant": ""
    },
@@ -16767,6 +19923,30 @@
    "level": 0,
    "lat": 34.6967247,
    "lon": 135.5038248
+  },
+  {
+   "name": {
+    "ja": "老松",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 6645661585",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6971392,
+   "lon": 135.5038006
+  },
+  {
+   "name": {
+    "ja": "心たけ",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 6741779485",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6973679,
+   "lon": 135.5032579
   },
   {
    "name": {
@@ -16792,6 +19972,42 @@
   },
   {
    "name": {
+    "ja": "サッチェズカリー",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 6976304385",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7040731,
+   "lon": 135.5060842
+  },
+  {
+   "name": {
+    "ja": "くま食堂",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 6991502504",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7038804,
+   "lon": 135.4990843
+  },
+  {
+   "name": {
+    "ja": "くまBAR",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 6991502505",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7038247,
+   "lon": 135.4991162
+  },
+  {
+   "name": {
     "ja": "あらうま堂",
     "zh-Hant": ""
    },
@@ -16803,6 +20019,102 @@
   },
   {
    "name": {
+    "ja": "ざんまい屋",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 6991502507",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7039504,
+   "lon": 135.4991564
+  },
+  {
+   "name": {
+    "ja": "あらうま道",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 6991502508",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7040056,
+   "lon": 135.4990954
+  },
+  {
+   "name": {
+    "ja": "君と薩摩猛者",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 7021302689",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7049274,
+   "lon": 135.5018329
+  },
+  {
+   "name": {
+    "ja": "網衆",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 7021302690",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7049709,
+   "lon": 135.5019338
+  },
+  {
+   "name": {
+    "ja": "HAIR MAKE B2C",
+    "zh-Hant": ""
+   },
+   "kind": "hairdresser",
+   "source": "OpenStreetMap node 7021302691",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7049905,
+   "lon": 135.5021241
+  },
+  {
+   "name": {
+    "ja": "きゅうろく",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 7021302892",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.704914,
+   "lon": 135.5021687
+  },
+  {
+   "name": {
+    "ja": "ちゅらり",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 7146225185",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6984738,
+   "lon": 135.5042862
+  },
+  {
+   "name": {
+    "ja": "ファミリーマート",
+    "zh-Hant": ""
+   },
+   "kind": "convenience",
+   "source": "OpenStreetMap node 7176781287",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7040141,
+   "lon": 135.5052248
+  },
+  {
+   "name": {
     "ja": "Malaysia boleh",
     "zh-Hant": ""
    },
@@ -16811,6 +20123,30 @@
    "level": 0,
    "lat": 34.7037568,
    "lon": 135.4899224
+  },
+  {
+   "name": {
+    "ja": "潮屋",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 7215803389",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7038022,
+   "lon": 135.4980997
+  },
+  {
+   "name": {
+    "ja": "たこランラン",
+    "zh-Hant": ""
+   },
+   "kind": "fast_food",
+   "source": "OpenStreetMap node 7216740531",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7036268,
+   "lon": 135.497932
   },
   {
    "name": {
@@ -16833,6 +20169,66 @@
    "level": 0,
    "lat": 34.7032722,
    "lon": 135.4981405
+  },
+  {
+   "name": {
+    "ja": "伊々",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 7448041031",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6962335,
+   "lon": 135.5029202
+  },
+  {
+   "name": {
+    "ja": "ミツバチ堂",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 7561200085",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6963604,
+   "lon": 135.502533
+  },
+  {
+   "name": {
+    "ja": "洋食 泉",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 7704284485",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6971379,
+   "lon": 135.5037744
+  },
+  {
+   "name": {
+    "ja": "セブン-イレブン",
+    "zh-Hant": ""
+   },
+   "kind": "convenience",
+   "source": "OpenStreetMap node 7746787688",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7044752,
+   "lon": 135.5045973
+  },
+  {
+   "name": {
+    "ja": "貝介",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 7912991385",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6972836,
+   "lon": 135.5063999
   },
   {
    "name": {
@@ -16869,6 +20265,102 @@
   },
   {
    "name": {
+    "ja": "BAK",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 8050052287",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6974571,
+   "lon": 135.4935316
+  },
+  {
+   "name": {
+    "ja": "和 花みずき",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 8062263586",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7032103,
+   "lon": 135.5020842
+  },
+  {
+   "name": {
+    "ja": "ゆずの小町",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 8062263587",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7031591,
+   "lon": 135.5020378
+  },
+  {
+   "name": {
+    "ja": "andhoney",
+    "zh-Hant": ""
+   },
+   "kind": "confectionery",
+   "source": "OpenStreetMap node 8700919317",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7062776,
+   "lon": 135.4891206
+  },
+  {
+   "name": {
+    "ja": "KAFFE BAR NELLIE",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 8727671217",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7025749,
+   "lon": 135.4904556
+  },
+  {
+   "name": {
+    "ja": "ちゃぶ台バルAggi",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 8767370917",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7029808,
+   "lon": 135.490184
+  },
+  {
+   "name": {
+    "ja": "CRAFT BEER BASE",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 8767375417",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7034371,
+   "lon": 135.4903289
+  },
+  {
+   "name": {
+    "ja": "フルリール",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 8767381217",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7037984,
+   "lon": 135.4900629
+  },
+  {
+   "name": {
     "ja": "おたからや",
     "zh-Hant": ""
    },
@@ -16877,6 +20369,18 @@
    "level": 0,
    "lat": 34.7061808,
    "lon": 135.4989003
+  },
+  {
+   "name": {
+    "ja": "新田ふとん店",
+    "zh-Hant": ""
+   },
+   "kind": "yes",
+   "source": "OpenStreetMap node 8864616024",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.703995,
+   "lon": 135.5048059
   },
   {
    "name": {
@@ -16902,6 +20406,30 @@
   },
   {
    "name": {
+    "ja": "亀すし",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 8956440713",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7007839,
+   "lon": 135.5015201
+  },
+  {
+   "name": {
+    "ja": "立ち飲み じんべえ",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 8956456531",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7009395,
+   "lon": 135.500941
+  },
+  {
+   "name": {
     "ja": "天麩ら そば切り なか川",
     "zh-Hant": ""
    },
@@ -16910,6 +20438,66 @@
    "level": 0,
    "lat": 34.7003971,
    "lon": 135.5011516
+  },
+  {
+   "name": {
+    "ja": "かに道楽",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 9126093253",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6973455,
+   "lon": 135.4987521
+  },
+  {
+   "name": {
+    "ja": "Trek",
+    "zh-Hant": ""
+   },
+   "kind": "bicycle",
+   "source": "OpenStreetMap node 9175634517",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.697677,
+   "lon": 135.505251
+  },
+  {
+   "name": {
+    "ja": "鳥よし茶屋",
+    "zh-Hant": ""
+   },
+   "kind": "pub",
+   "source": "OpenStreetMap node 9186131063",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6986721,
+   "lon": 135.5016445
+  },
+  {
+   "name": {
+    "ja": "画廊喫茶イーゼル",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 9468408292",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6961138,
+   "lon": 135.50489
+  },
+  {
+   "name": {
+    "ja": "セブン-イレブン",
+    "zh-Hant": ""
+   },
+   "kind": "convenience",
+   "source": "OpenStreetMap node 9489762456",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7036792,
+   "lon": 135.502981
   },
   {
    "name": {
@@ -16924,6 +20512,54 @@
   },
   {
    "name": {
+    "ja": "覚王山フルーツ大福弁財天",
+    "zh-Hant": ""
+   },
+   "kind": "confectionery",
+   "source": "OpenStreetMap node 9555915711",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6965578,
+   "lon": 135.4905297
+  },
+  {
+   "name": {
+    "ja": "サンカクストア",
+    "zh-Hant": ""
+   },
+   "kind": "variety_store",
+   "source": "OpenStreetMap node 9555915712",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6963473,
+   "lon": 135.4898728
+  },
+  {
+   "name": {
+    "ja": "東北だべさ",
+    "zh-Hant": ""
+   },
+   "kind": "bar",
+   "source": "OpenStreetMap node 9593805817",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7028749,
+   "lon": 135.5027987
+  },
+  {
+   "name": {
+    "ja": "みなと銀行",
+    "zh-Hant": ""
+   },
+   "kind": "bank",
+   "source": "OpenStreetMap node 9604630702",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6990802,
+   "lon": 135.5059006
+  },
+  {
+   "name": {
     "ja": "マチュール",
     "zh-Hant": ""
    },
@@ -16935,6 +20571,18 @@
   },
   {
    "name": {
+    "ja": "老松喜多川",
+    "zh-Hant": ""
+   },
+   "kind": "restaurant",
+   "source": "OpenStreetMap node 9610688283",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6963327,
+   "lon": 135.505296
+  },
+  {
+   "name": {
     "ja": "荒凡夫",
     "zh-Hant": ""
    },
@@ -16943,6 +20591,30 @@
    "level": 0,
    "lat": 34.6963702,
    "lon": 135.5053168
+  },
+  {
+   "name": {
+    "ja": "珈琲専門店 MAC",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 9631155756",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.6970268,
+   "lon": 135.5036612
+  },
+  {
+   "name": {
+    "ja": "cafenne",
+    "zh-Hant": ""
+   },
+   "kind": "cafe",
+   "source": "OpenStreetMap node 9841378732",
+   "level": 0,
+   "level_assumed": true,
+   "lat": 34.7067602,
+   "lon": 135.4961121
   },
   {
    "name": {
