@@ -356,7 +356,7 @@ STREET = {"pedestrian", "footway", "path", "living_street", "steps", "residentia
 # An entrance of the Shinsaibashi underground is a zone of data/umeda-zones.json already: it joins the street there and is no
 # street exit. Crysta refs are 北N, 南N, 中N; a 心斎橋 or 四ツ橋 station exit is its number.
 CRYSTA_REF = {"北": "n", "南": "s", "中": "c"}
-SB_STATIONS = {"心斎橋": "shinsaibashi", "四ツ橋": "yotsubashi"}
+SB_STATIONS = {"心斎橋": "shinsaibashi", "四ツ橋": "yotsubashi", "なんば": "namba"}  # なんば: only an exit that is a zone joins (sb-exit-namba-e2, the way to 高島屋大阪店)
 STREET_BOX = (34.6635, 135.4970, 34.6760, 135.5070)  # south, west, north, east: the dump's bbox; a way that runs out of it is cut at the edge
 JOIN_GAP_M = 15  # every real join sits on a street (0 m); a farther one was joined to the wrong station
 UNSETTLED_JOINS = {"sb-exit-shinsaibashi-6"}  # OSM puts it about 140 m north of where the Osaka Metro page says; joins once settled
