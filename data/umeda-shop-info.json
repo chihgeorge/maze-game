@@ -1,5 +1,5 @@
 {
- "note": "Keywords and opening hours of the shops visitors look for most, official Chinese names of brands (zh_name, each from the brand's own Chinese-language page), and mall and store-floor hours. Every record names its official source page and the date it was read. Hours are Japan time; a close after midnight is written past 24:00 and belongs to the day it opened. week lists Sunday first. Not checked on site.",
+ "note": "Keywords and opening hours of the shops visitors look for most, official Chinese names of brands (zh_name, each from the brand's own Chinese-language page), and mall and store-floor hours. Every record names its official source page and the date it was read. Hours are Japan time; a close after midnight is written past 24:00 and belongs to the day it opened. week lists Sunday first. Not checked on site. nick lists names Taiwanese travel writers use for a shop (read from public pages on nick_seen); nick_match lists the name starts whose shops get them; they are not official names and the pages are not cited.",
  "attribution": "營業時間與關鍵字取自各店與商場的官方網頁（2026-12 讀取），實際以現場為準",
  "use_until": "2027-03-31",
  "shops": [
@@ -92,7 +92,14 @@
     "任天堂"
    ],
    "zh_name_url": "https://www.nintendo.com/tw/",
-   "zh_name_seen": "2026-12-19"
+   "zh_name_seen": "2026-12-19",
+   "nick": [
+    "任天堂商店"
+   ],
+   "nick_match": [
+    "ニンテンドーオオサカ"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "ちいかわベーカリー",
@@ -133,7 +140,14 @@
    "kw_seen": "2026-12-11",
    "at": [
     "OpenStreetMap node 14404999702"
-   ]
+   ],
+   "nick": [
+    "老爺爺起司蛋糕"
+   ],
+   "nick_match": [
+    "りくろーおじさん"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "モンシェール",
@@ -282,7 +296,14 @@
    "kw_seen": "2026-12-11",
    "at": [
     "OpenStreetMap node 9598562182"
-   ]
+   ],
+   "nick": [
+    "唐吉軻德"
+   ],
+   "nick_match": [
+    "エキドンキ"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "ユニクロ",
@@ -346,7 +367,14 @@
    "kw_seen": "2026-12-11",
    "at": [
     "OpenStreetMap node 4927025822"
-   ]
+   ],
+   "nick": [
+    "一蘭拉麵"
+   ],
+   "nick_match": [
+    "一蘭"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "大阪新世界元祖串かつ だるま",
@@ -370,7 +398,16 @@
     "OpenStreetMap node 11716551807",
     "https://whity.osaka-chikagai.jp/shopguide/245",
     "OpenStreetMap node 4927025027"
-   ]
+   ],
+   "nick": [
+    "達摩串炸"
+   ],
+   "nick_match": [
+    "串カツだるま",
+    "大阪新世界元祖串かつ だるま",
+    "串かつだるま"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "ジャンプショップ",
@@ -582,7 +619,14 @@
     "OpenStreetMap node 5121995204",
     "OpenStreetMap node 2314389968",
     "OpenStreetMap node 12153650987"
-   ]
+   ],
+   "nick": [
+    "大國藥妝"
+   ],
+   "nick_match": [
+    "ダイコクドラッグ"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "スギ薬局",
@@ -606,7 +650,14 @@
     "OpenStreetMap node 5874473726",
     "OpenStreetMap node 7987126916",
     "OpenStreetMap node 12600682015"
-   ]
+   ],
+   "nick": [
+    "SUGI藥局"
+   ],
+   "nick_match": [
+    "スギ薬局"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "コクミン",
@@ -633,7 +684,14 @@
     "https://whity.osaka-chikagai.jp/shopguide/142",
     "https://whity.osaka-chikagai.jp/shopguide/207",
     "https://whity.osaka-chikagai.jp/shopguide/113"
-   ]
+   ],
+   "nick": [
+    "國民藥妝"
+   ],
+   "nick_match": [
+    "コクミン"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "Kirby's Pupupu Market Umeda",
@@ -843,7 +901,14 @@
    "kw_seen": "2026-12-11",
    "at": [
     "OpenStreetMap node 4358381492"
-   ]
+   ],
+   "nick": [
+    "神座拉麵"
+   ],
+   "nick_match": [
+    "どうとんぼり神座"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "道頓堀くくる",
@@ -865,7 +930,16 @@
    "at": [
     "OpenStreetMap node 12698866799",
     "OpenStreetMap node 12543247037"
-   ]
+   ],
+   "nick": [
+    "KUKURU章魚燒"
+   ],
+   "nick_match": [
+    "くくる",
+    "道頓堀くくる",
+    "たこ家道頓堀くくる"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "鶴橋風月",
@@ -941,7 +1015,14 @@
    ],
    "zh_name_url": "https://douraku.co.jp/cn/",
    "zh_name_seen": "2026-12-19",
-   "match": []
+   "match": [],
+   "nick": [
+    "螃蟹道樂"
+   ],
+   "nick_match": [
+    "かに道楽"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "牛たん焼き仙台辺見",
@@ -2700,7 +2781,14 @@
    "kw_seen": "2026-12-14",
    "at": [
     "阪急うめだ本店 公式フロアガイド B1 シュガーバターの木"
-   ]
+   ],
+   "nick": [
+    "砂糖奶油樹"
+   ],
+   "nick_match": [
+    "シュガーバターの木"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "フォション",
@@ -2882,7 +2970,14 @@
    "kw_seen": "2026-12-14",
    "at": [
     "阪神梅田本店 公式フロアガイド B1 あみだ池大黒"
-   ]
+   ],
+   "nick": [
+    "阿彌陀池大黑"
+   ],
+   "nick_match": [
+    "あみだ池大黒"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "千鳥屋宗家",
@@ -3528,7 +3623,14 @@
    "kw_seen": "2026-12-14",
    "at": [
     "OpenStreetMap node 14251860275"
-   ]
+   ],
+   "nick": [
+    "章魚八"
+   ],
+   "nick_match": [
+    "たこ八"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "AINZ & TULPE",
@@ -4121,7 +4223,16 @@
     "OpenStreetMap node 5040222982",
     "OpenStreetMap node 5291247951",
     "OpenStreetMap node 6412039689"
-   ]
+   ],
+   "nick": [
+    "唐吉軻德",
+    "驚安殿堂"
+   ],
+   "nick_match": [
+    "ドン・キホーテ",
+    "MEGAドン・キホーテ"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "エディオン",
@@ -4149,7 +4260,14 @@
    "zh_name_seen": "2026-12-19",
    "at": [
     "https://shinsaibashi.parco.jp/shop/detail/?cd=028834#sb-parco-6f"
-   ]
+   ],
+   "nick": [
+    "角落生物"
+   ],
+   "nick_match": [
+    "すみっコぐらし"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "オニツカタイガー",
@@ -4186,7 +4304,15 @@
     "https://shinsaibashi.parco.jp/shop/detail/?cd=026481#sb-parco-10f",
     "https://shinsaibashi.parco.jp/shop/detail/?cd=026482#sb-parco-11f",
     "https://nambacity.com/shopresearch/274#sb-nb-city-south-2f"
-   ]
+   ],
+   "nick": [
+    "東急手創館"
+   ],
+   "nick_match": [
+    "ハンズ",
+    "HANDS"
+   ],
+   "nick_seen": "2026-12-19"
   },
   {
    "name": "ザ・ノース・フェイス",
@@ -4220,6 +4346,283 @@
     "https://www.lucua.jp/data/shop-list.json#northgate-10f-lucua-shop-17",
     "https://www.daimaru.co.jp/shinsaibashi/floor/b1f.html#sb-daimaru-honkan-b1-shop-39",
     "https://www.daimaru.co.jp/shinsaibashi/restaurant/floor.json#sb-daimaru-honkan-10f-shop-12"
+   ],
+   "nick": [
+    "敘敘苑"
+   ],
+   "nick_match": [
+    "叙々苑"
+   ],
+   "nick_seen": "2026-12-19"
+  },
+  {
+   "name": "サンドラッグ",
+   "nick": [
+    "尚都樂客"
+   ],
+   "nick_match": [
+    "サンドラッグ"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 2345173445",
+    "OpenStreetMap node 9861611012",
+    "OpenStreetMap node 9867811990"
+   ]
+  },
+  {
+   "name": "金龍ラーメン",
+   "nick": [
+    "金龍拉麵"
+   ],
+   "nick_match": [
+    "金龍ラーメン"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 1906846974",
+    "OpenStreetMap node 2125083243",
+    "OpenStreetMap node 2303723988",
+    "OpenStreetMap node 2332954456"
+   ]
+  },
+  {
+   "name": "ツルハドラッグ",
+   "nick": [
+    "鶴羽藥妝"
+   ],
+   "nick_match": [
+    "ツルハドラッグ"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 2125099463",
+    "OpenStreetMap node 10613162771"
+   ]
+  },
+  {
+   "name": "夫婦善哉",
+   "nick": [
+    "夫妻善哉"
+   ],
+   "nick_match": [
+    "夫婦善哉"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 2312836108"
+   ]
+  },
+  {
+   "name": "はり重",
+   "nick": [
+    "播重"
+   ],
+   "nick_match": [
+    "はり重"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 2345132959",
+    "https://www.hanshin-dept.jp/hshonten/floor/floor9f.html#twin-south-9f-shop-6",
+    "https://www.daimaru.co.jp/shinsaibashi/restaurant/floor.json#sb-daimaru-honkan-b2-shop-15",
+    "https://www.takashimaya.co.jp/osaka/floor/building_01/floor_b1.html?brand_code=B000001013&brand_category=40#sb-nb-takashimaya-b1"
+   ]
+  },
+  {
+   "name": "道頓堀今井",
+   "match": [
+    "道頓堀 今井"
+   ],
+   "nick": [
+    "今井烏龍麵"
+   ],
+   "nick_match": [
+    "道頓堀今井",
+    "道頓堀 今井"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 3523016537",
+    "https://www.daimaru.co.jp/umedamise/floor/b1f.html#southgate-b1-shop-22",
+    "https://www.daimaru.co.jp/shinsaibashi/restaurant/floor.json#sb-daimaru-honkan-b2-shop-13",
+    "https://www.takashimaya.co.jp/osaka/floor/building_01/floor_b1.html?brand_code=B000001818&brand_category=40#sb-nb-takashimaya-b1"
+   ]
+  },
+  {
+   "name": "牛かつ もと村",
+   "match": [
+    "牛かつもと村"
+   ],
+   "nick": [
+    "炸牛排元村"
+   ],
+   "nick_match": [
+    "牛かつ もと村",
+    "牛かつもと村"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 6856221620",
+    "https://www.lucua.jp/data/shop-list.json#northgate-10f-lucua-shop-12"
+   ]
+  },
+  {
+   "name": "たこ昌",
+   "nick": [
+    "章魚昌"
+   ],
+   "nick_match": [
+    "たこ昌"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 2326974477"
+   ]
+  },
+  {
+   "name": "北極星",
+   "nick": [
+    "北極星蛋包飯"
+   ],
+   "nick_match": [
+    "北極星"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 5217319625",
+    "https://www.lucua.jp/data/shop-list.json#northgate-b2-lucua1100-shop-14",
+    "https://www.takashimaya.co.jp/osaka/floor/building_01/floor_b1.html?brand_code=B000001823&brand_category=40#sb-nb-takashimaya-b1"
+   ]
+  },
+  {
+   "name": "四天王",
+   "nick": [
+    "四天王拉麵"
+   ],
+   "nick_match": [
+    "四天王"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 2326962162"
+   ]
+  },
+  {
+   "name": "千房",
+   "nick": [
+    "千房大阪燒"
+   ],
+   "nick_match": [
+    "千房"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 2332951165",
+    "OpenStreetMap node 5258068921",
+    "https://www.hanshin-dept.jp/hshonten/floor/floor9f.html#twin-south-9f-shop-12",
+    "https://www.herbis.jp/restaurant-cafe/detail/133#herbis-plaza-b2"
+   ]
+  },
+  {
+   "name": "コム デ ギャルソン",
+   "match": [
+    "COMME des GARCONS"
+   ],
+   "nick": [
+    "川久保玲"
+   ],
+   "nick_match": [
+    "コム デ ギャルソン",
+    "COMME des GARCONS"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "https://www.hankyu-dept.co.jp/honten/floor/floor3f.html#twin-north-3f-shop-12",
+    "https://www.hankyu-dept.co.jp/honten/floor/floor3f.html#twin-north-3f-shop-13",
+    "https://www.hankyu-dept.co.jp/honten/floor/floor3f.html#twin-north-3f-shop-14",
+    "https://www.hankyu-dept.co.jp/honten/floor/floor3f.html#twin-north-3f-shop-15",
+    "https://website.hankyu-dept.co.jp/mens/h/o_floor/#hepnavio-2f-mens-shop-15",
+    "https://website.hankyu-dept.co.jp/mens/h/o_floor/#hepnavio-5f-mens-shop-28",
+    "https://nambaparks.com/shopresearch/21#sb-nb-parks-2f"
+   ]
+  },
+  {
+   "name": "クレヨンしんちゃん",
+   "nick": [
+    "蠟筆小新"
+   ],
+   "nick_match": [
+    "クレヨンしんちゃん"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "https://www.hepfive.jp/shop_list/detail/135#hep5-4f",
+    "https://shinsaibashi.parco.jp/shop/detail/?cd=026330#sb-parco-6f"
+   ]
+  },
+  {
+   "name": "吉次",
+   "nick": [
+    "牛舌吉次"
+   ],
+   "nick_match": [
+    "吉次"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 2417600628",
+    "OpenStreetMap node 8117690917"
+   ]
+  },
+  {
+   "name": "エシレ",
+   "nick": [
+    "艾許"
+   ],
+   "nick_match": [
+    "エシレ"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "https://www.hankyu-dept.co.jp/honten/floor/floorb2.html#twin-north-b2-shop-6"
+   ]
+  },
+  {
+   "name": "イッセイミヤケ",
+   "match": [
+    "ISSEY MIYAKE"
+   ],
+   "nick": [
+    "三宅一生"
+   ],
+   "nick_match": [
+    "イッセイミヤケ",
+    "ISSEY MIYAKE"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "https://www.hankyu-dept.co.jp/honten/floor/floor3f.html#twin-north-3f-shop-5",
+    "https://www.takashimaya.co.jp/osaka/floor/building_01/floor_04.html?brand_code=B000000147&brand_category=1#sb-nb-takashimaya-4f"
+   ]
+  },
+  {
+   "name": "ディズニーストア",
+   "match": [
+    "Disney Store"
+   ],
+   "nick": [
+    "迪士尼商店"
+   ],
+   "nick_match": [
+    "ディズニーストア",
+    "Disney Store"
+   ],
+   "nick_seen": "2026-12-19",
+   "at": [
+    "OpenStreetMap node 2345152019",
+    "https://www.hepfive.jp/shop_list/detail/129#hep5-4f",
+    "https://www.lucua.jp/data/shop-list.json#northgate-5f-lucua1100-shop-21"
    ]
   }
  ],

@@ -43,6 +43,10 @@ Shop lists read from each mall's own site on 2026-12-19, or from the Internet Ar
 - Not added: 44 of the 102 brands checked have no official Chinese page and 17 keep their Japanese or Latin name there, so the names writers use for them (老爺爺起司蛋糕, 金龍拉麵, 達摩串炸, 國民藥妝 and others) still find nothing. Brands whose keyword entry would take more places than the 30 rows a search shows (スターバックス, ファミリーマート, ローソン, マツモトキヨシ, ユニクロ, スギ薬局) keep the Chinese keywords they had.
 - Not on the map: 11 shops with no official page that could be read (板前焼肉一斗, 焼肉力丸, 花くじら and others), and street shops in なんば and 道頓堀 that OpenStreetMap does not name (自由軒, 北極のアイスキャンデー, 重亭, 福八, NEXT シカク). なんばウォーク and 新梅田食道街 have no zones.
 
+## Names writers use (added 2026-12-19, branch claude/writer-names)
+
+The owner decided on 2026-12-19 (「好」 to 「要不要放寬規則讓它們搜得到？」) that names Taiwanese writers use may be stored without an official source. `data/umeda-shop-info.json` holds them as `nick` on 36 entries, with `nick_match` (the name starts whose shops get them) and `nick_seen`. The page finds them like keywords, on every branch whose name starts with a `nick_match` name; a row found this way says 關鍵字. They are not shown as 中文名, and the writers' pages are not cited. Examples: 老爺爺起司蛋糕, 金龍拉麵, 達摩串炸, 國民藥妝, 大國藥妝, 一蘭拉麵, 唐吉軻德. A load-time check requires each entry's first `nick` to find a row.
+
 ## What it does not do
 
 - LINKS UMEDA: only 15 rows could be read (the shop list loads by script and is not in the archive). Left out.
