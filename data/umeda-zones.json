@@ -1,6 +1,6 @@
 {
  "attribution": "大阪市 梅田地区バリアフリーマップ、CC BY 4.0、加工あり；心斎橋：クリスタ長堀、Osaka Metro、大丸心斎橋店、OSAKA-INFO 的官方頁面（只記事實）",
- "shops_attribution": "商場店家取自各商場官方的店舖指南，只記店名、類別和分區，每間店附來源網頁（グランフロント大阪的店只有官方檢索頁的館別、樓層和大分類）；百貨店（阪急うめだ本店、阪神梅田本店、大丸梅田店、大丸心斎橋店、阪急メンズ大阪）取自各店官方的樓層指南，同樣只記店名、類別和樓層；阪急メンズ大阪的店名讀自官方樓層圖",
+ "shops_attribution": "商場店家取自各商場官方的店舖指南，只記店名、類別和分區，每間店附來源網頁（グランフロント大阪的店只有官方檢索頁的館別、樓層和大分類）；百貨店（阪急うめだ本店、阪神梅田本店、大丸梅田店、大丸心斎橋店、阪急メンズ大阪）取自各店官方的樓層指南，同樣只記店名、類別和樓層；阪急メンズ大阪的店名讀自官方樓層圖；心斎橋PARCO 的店讀自 Internet Archive 保存的官方樓層頁（2026 年 5 月至 8 月的版本）",
  "note": "Facts only: which zones connect and by what. No OSM node ids here (see docs/designs/umeda-connectivity-graph.md). verified 'desk' = two independent sources state it; 'none' = one source; 'guess' = no source states this connector; it is inferred and waits for a player to confirm or deny it on site. step_free 'yes' on a lift = a written source says it is step-free, or the official floor maps of both floors draw a lift of the same name; the second case is one source, so it stays verified 'none' until a player rides it. shops on a zone: a mall's own shop guide, one entry per shop page (source = that page, source_date = the day it was read). Only the name, the guide's category word (category) and the guide's section of the mall (area) are kept; kind is our match of the category to a kind of the page. The shop has no point: it is in the zone, on the zone's floor. An entry may repeat a shop that OpenStreetMap also holds with a point (data/umeda-underground.json); the data keeps both, and the page shows only the OSM row when OSM has one of the same name on the same floor of the zone (one OSM shop for one entry). Toilets on a zone (kind toilets, 2026-12-15): from the facility's official floor map or Osaka City's バリアフリートイレマップ (umeda03, 2026-06, CC BY 4.0); source is that page with #toilet-N so each entry has its own key; area says, in Chinese, whether a station toilet is inside the fare gates and whether it has an accessible room; accessible = the source marks an accessible (多機能/多目的) room.",
  "sources": {
   "osaka-bf-transfer-2": "大阪市 交通バリアフリーマップ 梅田 各鉄道駅間の乗り換え経路 2 (umeda04-2, 2026-06)",
@@ -78,7 +78,8 @@
   "hankyu-mens-floor": "阪急メンズ大阪 フロアガイド (website.hankyu-dept.co.jp/mens/h/o_floor/)。2026-12-18 閲覧。B1〜5F の平面図。店名は図から読んだ。1F に出入口 3・5・6・7・8・10、B1 に出入口 1・2 の番号があり、行き先は書かれていない",
   "umeda-osm-hepnavio": "OpenStreetMap (ODbL): node 8878597300 (出口J-3), way 174789734 (HEP NAVIO), node 5052411587 (阪急メンズ大阪, shop=department_store), from the project OSM dump of 2026-12-04, https://www.openstreetmap.org/copyright",
   "gfo-shop-search": "グランフロント大阪 ショップ検索 (grandfront-osaka.jp/shop/search/、全 306 件)。2026-12-19 閲覧。店名と館・階のみ記録。業種は検索の大分類（レストラン、フード、ナレッジキャピタル、ショップ＆サービス）だけ。ホテルの 10 件は階が書かれていないので入れていない",
-  "kitte-osaka-shops": "KITTE大阪 ショップガイド (osaka.jp-kitte.jp/shop/) とフロアガイド (osaka.jp-kitte.jp/shop/floor/floor.jsp)。2026-12-19 閲覧。店名、業種、階、各階のトイレの有無のみ記録"
+  "kitte-osaka-shops": "KITTE大阪 ショップガイド (osaka.jp-kitte.jp/shop/) とフロアガイド (osaka.jp-kitte.jp/shop/floor/floor.jsp)。2026-12-19 閲覧。店名、業種、階、各階のトイレの有無のみ記録",
+  "parco-shinsaibashi-floor-archive": "心斎橋PARCO フロアガイド (shinsaibashi.parco.jp/floor/detail/?f=b2f … 14f)。公式サイトが 2026-12-17 から 12-19 までメンテナンス表示だったため、Internet Archive (web.archive.org) が 2026-05-11 から 2026-08-12 に保存した各階のページを 2026-12-19 に閲覧。店名、業種、階のみ記録。2026-09-17 保存のショップ一覧 (shinsaibashi.parco.jp/shop/) に無い 3 店は入れていない。8F は大丸心斎橋店の案内 (2026-12-17) を使う"
  },
  "zones": [
   {
@@ -18089,6 +18090,138 @@
      "area": "心斎橋PARCO",
      "source": "https://www.daimaru.co.jp/shinsaibashi/floor/1f-p.html#sb-parco-1f-shop-2",
      "source_date": "2026-12-17"
+    },
+    {
+     "name": {
+      "ja": "HUMAN MADE",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ、ファッショングッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028077#sb-parco-1f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "UNDERCOVER",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ、ファッショングッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026296#sb-parco-1f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "PORTER EXCHANGE",
+      "zh-Hant": ""
+     },
+     "kind": "bag",
+     "category": "バッグ、グッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026297#sb-parco-1f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "BAO BAO ISSEY MIYAKE",
+      "zh-Hant": ""
+     },
+     "kind": "bag",
+     "category": "バッグ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026293#sb-parco-1f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "Gentle Monster",
+      "zh-Hant": ""
+     },
+     "kind": "optician",
+     "category": "アイウェア",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=031495#sb-parco-1f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "TAMBURINS",
+      "zh-Hant": ""
+     },
+     "kind": "perfumery",
+     "category": "香水",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=031026#sb-parco-1f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "THE WINDOW SHINSAIBASHI",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "POP UP SHOP",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026895#sb-parco-1f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "Tiffany & Co.",
+      "zh-Hant": ""
+     },
+     "kind": "jewelry",
+     "category": "ジュエリー、ウォッチ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026292#sb-parco-1f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "sacai",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ、ファッショングッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026302#sb-parco-1f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "DELVAUX",
+      "zh-Hant": ""
+     },
+     "kind": "bag",
+     "category": "バッグ、ファッショングッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026301#sb-parco-1f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "Maison Margiela",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ、ファッショングッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026300#sb-parco-1f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "BURBERRY",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ、ファッショングッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026299#sb-parco-1f",
+     "source_date": "2026-08-08"
     }
    ]
   },
@@ -37249,6 +37382,1347 @@
      "accessible": true
     }
    ]
+  },
+  {
+   "id": "sb-parco-b2",
+   "facility": "心斎橋PARCO",
+   "floor": "B2",
+   "shops": [
+    {
+     "name": {
+      "ja": "鉄板焼き肉バル 麦と大地",
+      "zh-Hant": ""
+     },
+     "kind": "bar",
+     "category": "鉄板焼き肉バル",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026776#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "da pai dang 105",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "焼小籠包・点心・台湾料理",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026574#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "ワインビュッフェと肉 BUTCHER & WINE",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "ワイン・肉料理・ハンバーグ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026575#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "食堂 松おか / 立ち飲み 松おか",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "くずし割烹・居酒屋・立ち飲み",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=031009#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "pasta gallery potto",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "パスタ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=027885#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "やきとり正や",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "極みのつくね・焼き鳥",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026577#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "ちいかわラーメン豚",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "ラーメン",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=029125#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "芙蓉苑",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "中華料理、手包点心、生煎饅頭",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026579#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "FARPLANE",
+      "zh-Hant": ""
+     },
+     "kind": "bar",
+     "category": "ショットバー",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026581#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "Japanese Craft Whisky Bar common",
+      "zh-Hant": ""
+     },
+     "kind": "bar",
+     "category": "バー・ウイスキー",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026582#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "YOGURT WORLD",
+      "zh-Hant": ""
+     },
+     "kind": "pastry",
+     "category": "ヨーグルトアイス専門店",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=030867#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "大衆食堂スタンドそのだ",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "定食、食堂、居酒屋",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026563#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "ニューすしセンター",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "魚屋の呑めるすし屋",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026564#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "どうとんぼり神座",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "ラーメン",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028038#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "赤 白",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "フレンチおでん・シャンパーニュ・ワイン",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026571#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "大衆中華酒場 若林",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "大衆中華酒場",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026572#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "立喰酒場 金獅子",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "立喰酒場",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026565#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "地下酒場スタンド ニューツルマツ",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "天ぷら・刺身・酒場",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026558#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "TANK酒場/喫茶",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "カルチャー酒場",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026684#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "漁師酒場 あらき",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "海鮮居酒屋",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028394#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "スペインバル massa",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "パエリア・アヒージョ・生ハム",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026570#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "旨い串カツと鉄板焼きおか長",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "旨い串カツと鉄板焼き",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028368#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "しのぶ庵",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "そば、天ぷら、酒",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026561#sb-parco-b2",
+     "source_date": "2026-07-14"
+    },
+    {
+     "name": {
+      "ja": "踊りだこ",
+      "zh-Hant": ""
+     },
+     "kind": "pub",
+     "category": "たこ焼き居酒屋、粉もん",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026562#sb-parco-b2",
+     "source_date": "2026-07-14"
+    }
+   ]
+  },
+  {
+   "id": "sb-parco-b1",
+   "facility": "心斎橋PARCO",
+   "floor": "B1",
+   "shops": [
+    {
+     "name": {
+      "ja": "BEAUTÉ de BLEUE",
+      "zh-Hant": ""
+     },
+     "kind": "cosmetics",
+     "category": "コスメ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028442#sb-parco-b1",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "Cosme Kitchen BEAUTY",
+      "zh-Hant": ""
+     },
+     "kind": "cosmetics",
+     "category": "コスメ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026280#sb-parco-b1",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "studiolab404.com",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ、アクセサリー、雑貨",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=030961#sb-parco-b1",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "MEDICOM TOY WEST",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "アートトイ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=030959#sb-parco-b1",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "STARBUCKS RESERVE®︎ Cafe",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェベーカリー",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=030954#sb-parco-b1",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "Soup Stock Tokyo",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "スープ専門店",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026375#sb-parco-b1",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "薫玉堂",
+      "zh-Hant": ""
+     },
+     "kind": "houseware",
+     "category": "お香、香りの雑貨",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026298#sb-parco-b1",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "World of Flight Osaka",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=031056#sb-parco-b1",
+     "source_date": "2026-05-14"
+    }
+   ]
+  },
+  {
+   "id": "sb-parco-2f",
+   "facility": "心斎橋PARCO",
+   "floor": "2F",
+   "shops": [
+    {
+     "name": {
+      "ja": "MYKITA",
+      "zh-Hant": ""
+     },
+     "kind": "optician",
+     "category": "アイウェア",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026313#sb-parco-2f",
+     "source_date": "2026-06-06"
+    },
+    {
+     "name": {
+      "ja": "AMBUSH® WORKSHOP SHINSAIBASHI",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ、シューズ、アクセサリー",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=031027#sb-parco-2f",
+     "source_date": "2026-06-06"
+    },
+    {
+     "name": {
+      "ja": "TOGA",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ、ユニセックス、シューズ、アクセサリー",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=031028#sb-parco-2f",
+     "source_date": "2026-06-06"
+    },
+    {
+     "name": {
+      "ja": "Ground Y",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=031031#sb-parco-2f",
+     "source_date": "2026-06-06"
+    },
+    {
+     "name": {
+      "ja": "GANNI",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、アクセサリー",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=031030#sb-parco-2f",
+     "source_date": "2026-06-06"
+    },
+    {
+     "name": {
+      "ja": "STONE ISLAND",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "メンズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026311#sb-parco-2f",
+     "source_date": "2026-06-06"
+    }
+   ]
+  },
+  {
+   "id": "sb-parco-3f",
+   "facility": "心斎橋PARCO",
+   "floor": "3F",
+   "shops": [
+    {
+     "name": {
+      "ja": "COACH",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ、バック",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026320#sb-parco-3f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "VASIC",
+      "zh-Hant": ""
+     },
+     "kind": "bag",
+     "category": "バッグ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026321#sb-parco-3f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "LAND OF TOMORROW",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ、ファッショングッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026379#sb-parco-3f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "HARBS",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026322#sb-parco-3f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "BAUM",
+      "zh-Hant": ""
+     },
+     "kind": "perfumery",
+     "category": "フレグランス、ボディケア、スキンケア",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026339#sb-parco-3f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "Whim Gazette",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026343#sb-parco-3f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "Plage",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026342#sb-parco-3f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "Dr. Vranjes Osaka",
+      "zh-Hant": ""
+     },
+     "kind": "perfumery",
+     "category": "ルームフレグランス",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026341#sb-parco-3f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "CA4LA",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "帽子",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026334#sb-parco-3f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "THE NORTH FACE UNLIMITED",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=030958#sb-parco-3f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "STUDIOUS",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026317#sb-parco-3f",
+     "source_date": "2026-05-14"
+    }
+   ]
+  },
+  {
+   "id": "sb-parco-4f",
+   "facility": "心斎橋PARCO",
+   "floor": "4F",
+   "shops": [
+    {
+     "name": {
+      "ja": "DIANA",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "シューズ、バッグ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026245#sb-parco-4f",
+     "source_date": "2026-08-12"
+    },
+    {
+     "name": {
+      "ja": "USAGI ONLINE STORE",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026270#sb-parco-4f",
+     "source_date": "2026-08-12"
+    },
+    {
+     "name": {
+      "ja": "ADAM ET ROPÉ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026246#sb-parco-4f",
+     "source_date": "2026-08-12"
+    },
+    {
+     "name": {
+      "ja": "PUBLIC TOKYO",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ、ファッショングッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026269#sb-parco-4f",
+     "source_date": "2026-08-12"
+    },
+    {
+     "name": {
+      "ja": "mimi33",
+      "zh-Hant": ""
+     },
+     "kind": "fashion_accessories",
+     "category": "アクセサリー",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026250#sb-parco-4f",
+     "source_date": "2026-08-12"
+    },
+    {
+     "name": {
+      "ja": "丸福珈琲店 Good Old & New Edition",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026345#sb-parco-4f",
+     "source_date": "2026-08-12"
+    },
+    {
+     "name": {
+      "ja": "NICE WEATHER",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディース、メンズ、ファッショングッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=031195#sb-parco-4f",
+     "source_date": "2026-08-12"
+    },
+    {
+     "name": {
+      "ja": "UNITED TOKYO",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス、メンズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026268#sb-parco-4f",
+     "source_date": "2026-08-12"
+    },
+    {
+     "name": {
+      "ja": "CONZ",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レディス・メンズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=031410#sb-parco-4f",
+     "source_date": "2026-08-12"
+    },
+    {
+     "name": {
+      "ja": "Vans Store Shinsaibashi PARCO",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "ユニセックス、シューズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=031409#sb-parco-4f",
+     "source_date": "2026-08-12"
+    },
+    {
+     "name": {
+      "ja": "PLAZA",
+      "zh-Hant": ""
+     },
+     "kind": "variety_store",
+     "category": "生活雑貨",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=030647#sb-parco-4f",
+     "source_date": "2026-08-12"
+    }
+   ]
+  },
+  {
+   "id": "sb-parco-5f",
+   "facility": "心斎橋PARCO",
+   "floor": "5F",
+   "shops": [
+    {
+     "name": {
+      "ja": "mofusand もふもふストア",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028904#sb-parco-5f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "SPINGLE",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "シューズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026256#sb-parco-5f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "RofJ BY JUMP SHOP POP UP SHOP in SHINSAIBASHI",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ、アパレル",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=031029#sb-parco-5f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "TOP TOY POPUP STORE",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "トイ、フィギュア",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=030895#sb-parco-5f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "アヤノコウジ",
+      "zh-Hant": ""
+     },
+     "kind": "houseware",
+     "category": "がま口雑貨、ファッショングッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026253#sb-parco-5f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "バンダイナムコ Cross Store",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028905#sb-parco-5f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "ナガノマーケットSHINSAIBASHI",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028878#sb-parco-5f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "キデイランド",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026328#sb-parco-5f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "RADIO EVA STORE OSAKA",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "アパレル、アクセサリー、バッグ、シューズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=030909#sb-parco-5f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "Wpc.TM",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "レイングッズ、レインウェア",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026265#sb-parco-5f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "BRUNO/TRAVEL SHOP MILESTO",
+      "zh-Hant": ""
+     },
+     "kind": "houseware",
+     "category": "インテリア、トラベルグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026267#sb-parco-5f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "STARBUCKS",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "スペシャルティ コーヒーストア",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026262#sb-parco-5f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "Zoff",
+      "zh-Hant": ""
+     },
+     "kind": "optician",
+     "category": "アイウェア",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026252#sb-parco-5f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "YEN TOWN MARKET® OSAKA",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ、ユニセックス",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=030955#sb-parco-5f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "crocs",
+      "zh-Hant": ""
+     },
+     "kind": "shoes",
+     "category": "シューズ、バッグ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=030931#sb-parco-5f",
+     "source_date": "2026-08-08"
+    }
+   ]
+  },
+  {
+   "id": "sb-parco-6f",
+   "facility": "心斎橋PARCO",
+   "floor": "6F",
+   "shops": [
+    {
+     "name": {
+      "ja": "CAPCOM STORE OSAKA",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026275#sb-parco-6f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "ウルトラマンワールドM78",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026329#sb-parco-6f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "TORCH TORCH",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "アパレル、アクセサリー",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=029122#sb-parco-6f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "AniBirth",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=027878#sb-parco-6f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "ジブリがいっぱい どんぐり共和国",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026326#sb-parco-6f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "レゴ®ストア",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "レゴブロック",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026278#sb-parco-6f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "THE GUEST CAFE BY PARCO",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "コラボレーションカフェ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026333#sb-parco-6f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "スヌーピータウンショップ",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028833#sb-parco-6f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "すみっコぐらしSHOP",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028834#sb-parco-6f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "リラックマストア",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028835#sb-parco-6f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "POP MART",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "アートトイ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028674#sb-parco-6f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "ゴジラ・ストア Osaka",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026331#sb-parco-6f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "ちいかわらんど",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028877#sb-parco-6f",
+     "source_date": "2026-05-14"
+    },
+    {
+     "name": {
+      "ja": "クレヨンしんちゃんオフィシャルショップ アクションデパート",
+      "zh-Hant": ""
+     },
+     "kind": "toys",
+     "category": "キャラクターグッズ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026330#sb-parco-6f",
+     "source_date": "2026-05-14"
+    }
+   ]
+  },
+  {
+   "id": "sb-parco-7f",
+   "facility": "心斎橋PARCO",
+   "floor": "7F",
+   "shops": [
+    {
+     "name": {
+      "ja": "無印良品",
+      "zh-Hant": ""
+     },
+     "kind": "variety_store",
+     "category": "レディス、メンズ、グッズ、インテリア、コスメ、フード",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026335#sb-parco-7f",
+     "source_date": "2026-08-08"
+    }
+   ]
+  },
+  {
+   "id": "sb-parco-9f",
+   "facility": "心斎橋PARCO",
+   "floor": "9F",
+   "shops": [
+    {
+     "name": {
+      "ja": "ハンズ",
+      "zh-Hant": ""
+     },
+     "kind": "variety_store",
+     "category": "生活雑貨",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026370#sb-parco-9f",
+     "source_date": "2026-05-11"
+    }
+   ]
+  },
+  {
+   "id": "sb-parco-10f",
+   "facility": "心斎橋PARCO",
+   "floor": "10F",
+   "shops": [
+    {
+     "name": {
+      "ja": "クリニックフォア",
+      "zh-Hant": ""
+     },
+     "kind": "doctors",
+     "category": "皮膚科・美容皮膚科・アレルギー科・内科",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=027268#sb-parco-10f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "ALBOVE/PEAK&PINE;",
+      "zh-Hant": ""
+     },
+     "kind": "clothes",
+     "category": "ヨガウェア・水着(レディース・メンズ)",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028248#sb-parco-10f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "ハンズ",
+      "zh-Hant": ""
+     },
+     "kind": "variety_store",
+     "category": "生活雑貨・コスメ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026481#sb-parco-10f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "NINE DENTAL",
+      "zh-Hant": ""
+     },
+     "kind": "doctors",
+     "category": "歯科・矯正歯科",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=027269#sb-parco-10f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "マネードクタープレミア",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "プライベートファイナンシャルサービス",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=029247#sb-parco-10f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "JFRカードカウンター(大丸松坂屋カード/PARCOカード)",
+      "zh-Hant": ""
+     },
+     "kind": "shop",
+     "category": "大丸松坂屋カード、PARCOカード",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=029281#sb-parco-10f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "レディースクリニック サンタクルス ザ シンサイバシ",
+      "zh-Hant": ""
+     },
+     "kind": "doctors",
+     "category": "産婦人科",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=028005#sb-parco-10f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "ウィーズファーマシー",
+      "zh-Hant": ""
+     },
+     "kind": "pharmacy",
+     "category": "調剤薬局",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=027270#sb-parco-10f",
+     "source_date": "2026-08-08"
+    }
+   ]
+  },
+  {
+   "id": "sb-parco-11f",
+   "facility": "心斎橋PARCO",
+   "floor": "11F",
+   "shops": [
+    {
+     "name": {
+      "ja": "ハンズ",
+      "zh-Hant": ""
+     },
+     "kind": "variety_store",
+     "category": "生活雑貨、文房具",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026482#sb-parco-11f",
+     "source_date": "2026-08-08"
+    }
+   ]
+  },
+  {
+   "id": "sb-parco-12f",
+   "facility": "心斎橋PARCO",
+   "floor": "12F",
+   "shops": [
+    {
+     "name": {
+      "ja": "シアタス心斎橋",
+      "zh-Hant": ""
+     },
+     "kind": "cinema",
+     "category": "映画館",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026779#sb-parco-12f",
+     "source_date": "2026-08-08"
+    }
+   ]
+  },
+  {
+   "id": "sb-parco-13f",
+   "facility": "心斎橋PARCO",
+   "floor": "13F",
+   "shops": [
+    {
+     "name": {
+      "ja": "三田屋本店-やすらぎの郷ー",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "ステーキ/能舞台",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026449#sb-parco-13f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "串かつ料理 活",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "串かつ料理",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026455#sb-parco-13f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "鶴橋風月 Modern",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "お好み焼き",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026453#sb-parco-13f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "カレーと洋食KARATO",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "カレー、洋食",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026505#sb-parco-13f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "心斎橋 かつ喜",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "とんかつ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026452#sb-parco-13f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "心斎橋 松屋",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "焼肉",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026457#sb-parco-13f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "うなぎ・和食 江戸川",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "うなぎ料理（うな重、おひつまぶし、セットメニュー） 和食（天ぷら定食など）",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026447#sb-parco-13f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "神乃珈琲",
+      "zh-Hant": ""
+     },
+     "kind": "cafe",
+     "category": "カフェ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026448#sb-parco-13f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "火の音水の音",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "和食ビュッフェ",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=027315#sb-parco-13f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "しゃぶ葉",
+      "zh-Hant": ""
+     },
+     "kind": "restaurant",
+     "category": "しゃぶしゃぶ食べ放題",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=030648#sb-parco-13f",
+     "source_date": "2026-08-08"
+    }
+   ]
+  },
+  {
+   "id": "sb-parco-14f",
+   "facility": "心斎橋PARCO",
+   "floor": "14F",
+   "shops": [
+    {
+     "name": {
+      "ja": "PARCO HALL ※旧PARCO GALLERY",
+      "zh-Hant": ""
+     },
+     "kind": "art",
+     "category": "ギャラリー",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026392#sb-parco-14f",
+     "source_date": "2026-08-08"
+    },
+    {
+     "name": {
+      "ja": "SPACE14",
+      "zh-Hant": ""
+     },
+     "kind": "theatre",
+     "category": "劇場",
+     "area": "心斎橋PARCO",
+     "source": "https://shinsaibashi.parco.jp/shop/detail/?cd=026391#sb-parco-14f",
+     "source_date": "2026-08-08"
+    }
+   ]
   }
  ],
  "connectors": [
@@ -41871,25 +43345,6 @@
    ]
   },
   {
-   "id": "sb-up-sb-parco-1f",
-   "from": "sb-parco-1f",
-   "to": "sb-parco-8f",
-   "type": "館內上下",
-   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
-   "direction": "both",
-   "step_free": "unknown",
-   "hours": "unknown",
-   "conflict": false,
-   "verified": "none",
-   "sources": [
-    {
-     "source": "daimaru-shinsaibashi-floor",
-     "date": "2026-12-17",
-     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
-    }
-   ]
-  },
-  {
    "id": "mens-j3",
    "from": "whity-b1",
    "to": "hepnavio-1f",
@@ -41910,6 +43365,291 @@
      "source": "umeda-osm-hepnavio",
      "date": "2026-12-18",
      "claim": "OpenStreetMap: 出口J-3 (node 8878597300) は HEP NAVIO の外形 (way 174789734) から約 23 m。阪急メンズ大阪 (node 5052411587) はその外形の中にある"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-b2",
+   "from": "sb-parco-b2",
+   "to": "sb-parco-b1",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-b1",
+   "from": "sb-parco-b1",
+   "to": "sb-parco-1f",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-1f",
+   "from": "sb-parco-1f",
+   "to": "sb-parco-2f",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-2f",
+   "from": "sb-parco-2f",
+   "to": "sb-parco-3f",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-3f",
+   "from": "sb-parco-3f",
+   "to": "sb-parco-4f",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-4f",
+   "from": "sb-parco-4f",
+   "to": "sb-parco-5f",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-5f",
+   "from": "sb-parco-5f",
+   "to": "sb-parco-6f",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-6f",
+   "from": "sb-parco-6f",
+   "to": "sb-parco-7f",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-7f",
+   "from": "sb-parco-7f",
+   "to": "sb-parco-8f",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-8f",
+   "from": "sb-parco-8f",
+   "to": "sb-parco-9f",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-9f",
+   "from": "sb-parco-9f",
+   "to": "sb-parco-10f",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-10f",
+   "from": "sb-parco-10f",
+   "to": "sb-parco-11f",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-11f",
+   "from": "sb-parco-11f",
+   "to": "sb-parco-12f",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-12f",
+   "from": "sb-parco-12f",
+   "to": "sb-parco-13f",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
+    }
+   ]
+  },
+  {
+   "id": "sb-up-sb-parco-13f",
+   "from": "sb-parco-13f",
+   "to": "sb-parco-14f",
+   "type": "館內上下",
+   "name": "心斎橋PARCO 館內的樓梯、電扶梯或電梯，位置未收錄",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "none",
+   "sources": [
+    {
+     "source": "parco-shinsaibashi-floor-archive",
+     "date": "2026-12-19",
+     "claim": "同じ館の階として案内されている。階段、エスカレーター、エレベーターのどれでどこを上下するかは書かれていない"
     }
    ]
   }
