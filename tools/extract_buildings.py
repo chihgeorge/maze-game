@@ -113,13 +113,17 @@ def main(src, dst, corridors="data/umeda-underground.json"):
         is_toilet = tags.get("amenity") == "toilets"  # kept without a name, as in extract_corridor.py
         if not (("name" in tags or is_toilet) and tags.get("shop") != "mall" and ("shop" in tags or tags.get("amenity") in AMENITIES)):
             continue
-        try:
-            level = int(tags.get("level", ""))  # one whole floor only: a department store tagged on ten floors is the building itself
-        except ValueError:
-            continue
         home = next((i for i, (_, _, rings) in enumerate(buildings) if any(inside(where, r) for r in rings)), None)
         source = f"OpenStreetMap {e['type']} {e['id']}"
         shop = {"name": {"ja": clean(tags.get("name", "")) or "トイレ", "zh-Hant": ""}, "kind": tags.get("shop") or tags["amenity"], "source": source}
+        try:
+            level = int(tags.get("level", ""))  # one whole floor only: a department store tagged on ten floors is the building itself
+        except ValueError:
+            # No floor tag, outside every named building: a shop on the street (owner, 2026-12-19: fill in the street shops). level 0 is assumed;
+            # a shop upstairs in a small unnamed building is written this way too, so the page says the floor is not tagged.
+            if "level" not in tags and home is None and source not in on_corridor and not is_toilet:
+                street.append({**shop, "level": 0, "level_assumed": True, "lat": round(where[0], 7), "lon": round(where[1], 7)})
+            continue
         if home is None:
             if source not in on_corridor:
                 street.append({**shop, "level": level, "lat": round(where[0], 7), "lon": round(where[1], 7)})
