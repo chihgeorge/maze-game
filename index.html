@@ -924,7 +924,8 @@ function placeLabels(boxes, max, taken = []) {
   return kept;
 }
 // ---- 「定位我」 and the compass. The position is used on the device only; nothing here sends it anywhere. ----
-const GPS_GOOD_M = 25, GPS_NEAR_M = 30;  // shortcut: first values, nobody has read a real fix at the exits yet; set them again after the first day on site
+const GPS_GOOD_M = 25, GPS_NEAR_M = 30, GPS_ROUGH_M = 80;  // shortcut: first values, nobody has read a real fix at the exits yet; set them again after the first day on site
+// GPS_ROUGH_M (2026-12-20, the owner on site: 定位我 did not move the start): a phone indoors or underground reads about 65 m from Wi-Fi, so 定位我 still moves on such a reading and says it is rough
 // Metres east (x) and south (y) of the origin node: the formula of draw_at() in tools/extract_corridor.py.
 const drawAt = (origin, lat, lon) => ({ x: (lon - origin.lon) * 111320 * Math.cos(origin.lat * Math.PI / 180), y: (origin.lat - lat) * 111320 });
 
@@ -980,9 +981,10 @@ const setHome = (store, v) => { try { store.setItem(HOME_KEY, v); return true; }
 // What a fix does. at: the fix in draw units; acc: its accuracy in metres; nodes: [{ id, x, y }] of the shown floor (a fix has no floor).
 function placeFromFix(at, acc, nodes, box) {
   if (at.x < box.x0 || at.x > box.x1 || at.y < box.y0 || at.y > box.y1) return { type: 'outside' };
-  if (!(acc <= GPS_GOOD_M)) return { type: 'poor', acc: Math.round(acc) };
-  const near = nodes.map(n => ({ id: n.id, m: Math.hypot(n.x - at.x, n.y - at.y) })).filter(n => n.m <= GPS_NEAR_M).sort((a, b) => a.m - b.m)[0];
-  return near ? { type: 'moved', node: near.id, m: Math.round(near.m), acc: Math.round(acc) } : { type: 'none', acc: Math.round(acc) };
+  if (!(acc <= GPS_ROUGH_M)) return { type: 'poor', acc: Math.round(acc) };
+  const reach = Math.max(GPS_NEAR_M, acc);  // a rough reading can sit its own error away from the corridor
+  const near = nodes.map(n => ({ id: n.id, m: Math.hypot(n.x - at.x, n.y - at.y) })).filter(n => n.m <= reach).sort((a, b) => a.m - b.m)[0];
+  return near ? { type: 'moved', node: near.id, m: Math.round(near.m), acc: Math.round(acc), rough: acc > GPS_GOOD_M } : { type: 'none', acc: Math.round(acc) };
 }
 // 跟著我 (docs/designs/follow-position.md): where a fix falls on the walk. pts: walk.pts ({ x, y, d, node }); t: the walker's metres
 // along it. The fix has no floor, so a segment on the floor the walker is on wins over stacked corridors; then the nearest to the
@@ -1127,8 +1129,11 @@ function mapChecks() {
     'map names: a name that would cover another is skipped, the count is capped, and a later group gives way to an earlier one');
   const o = { lat: 34.7, lon: 135.5 }, d1 = drawAt(o, 34.701, 135.501), fixBox = { x0: -100, y0: -100, x1: 100, y1: 100 }, fn = [{ id: 'p', x: 0, y: 0 }, { id: 'q', x: 40, y: 0 }];
   check(drawAt(o, o.lat, o.lon).x === 0 && near(d1.y, -111.32, 0.01) && near(d1.x, 111.32 * Math.cos(34.7 * Math.PI / 180), 0.01), 'position: north is up (smaller y), east is right, in metres');
-  check(placeFromFix({ x: 101, y: 0 }, 5, fn, fixBox).type === 'outside' && placeFromFix({ x: 30, y: 0 }, 26, fn, fixBox).type === 'poor' && placeFromFix({ x: 30, y: 0 }, NaN, fn, fixBox).type === 'poor',
-    'position: outside the map, and a fix worse than 25 m, move nothing');
+  check(placeFromFix({ x: 101, y: 0 }, 5, fn, fixBox).type === 'outside' && placeFromFix({ x: 30, y: 0 }, 81, fn, fixBox).type === 'poor' && placeFromFix({ x: 30, y: 0 }, NaN, fn, fixBox).type === 'poor',
+    'position: outside the map, and a fix worse than 80 m, move nothing');
+  const rough = placeFromFix({ x: 100, y: 0 }, 65, fn, fixBox);  // 60 m from q: past 30 m, inside the reading's own error
+  check(rough.type === 'moved' && rough.node === 'q' && rough.rough && placeFromFix({ x: 0, y: 66 }, 65, fn, fixBox).type === 'none' && !placeFromFix({ x: 28, y: 0 }, 25, fn, fixBox).rough,
+    'position: a rough fix (25 to 80 m) still moves to the nearest node within its own error, and is marked rough');
   const mv = placeFromFix({ x: 28, y: 0 }, 25, fn, fixBox);
   check(mv.type === 'moved' && mv.node === 'q' && mv.m === 12 && placeFromFix({ x: 0, y: 31 }, 10, fn, fixBox).type === 'none' && placeFromFix({ x: 0, y: 5 }, 10, [], fixBox).type === 'none',
     'position: a good fix moves the walker to the nearest node within 30 m of the shown floor, else nothing moves');
@@ -2619,18 +2624,23 @@ function findMe() {
   navigator.geolocation.getCurrentPosition(pos => {
     if (!live() || layout === 'walk') return;  // a reading must not touch the walk's route; pressed again, or the player changed screens (開始走 then 改 too) while the reading was on its way: it must not touch the route
     const at = drawAt(world.origin, pos.coords.latitude, pos.coords.longitude), acc = pos.coords.accuracy;
-    const box = world.boxes.find(b => boxGap(b, at.x, at.y) === 0) ?? world.boxes[0], f = box.area === 'dotonbori' ? STREET_FLOOR : map.floor;  // a fix on the streets is at street level, whatever floor the map shows
-    const nodes = Object.keys(world.N).filter(id => world.nodeById[id].height_order === f).map(id => ({ id, ...world.N[id] }));
-    const r = placeFromFix(at, acc, nodes, box), floorNote = box.area === 'dotonbori' ? '道頓堀只有地面一層。' : null;
+    const box = world.boxes.find(b => boxGap(b, at.x, at.y) === 0) ?? world.boxes[0]; let f = box.area === 'dotonbori' ? STREET_FLOOR : map.floor;  // a fix on the streets is at street level, whatever floor the map shows
+    const all = Object.keys(world.N).map(id => ({ id, ...world.N[id] })), onFloor = all.filter(n => world.nodeById[n.id].height_order === f);
+    let r = placeFromFix(at, acc, onFloor, box), floorNote = box.area === 'dotonbori' ? '道頓堀只有地面一層。' : null;
+    if (r.type === 'none') {  // nothing near on the shown floor (the visitor is on the street, the map on B1): the nearest corridor on any floor
+      const any = placeFromFix(at, acc, all, box);
+      if (any.type === 'moved') { r = any; f = world.nodeById[any.node].height_order; floorNote = `地圖已換到 ${floorName(f)}，這一層才有附近的通道。`; }
+    }
+    const roughNote = r.rough ? '定位不準，位置不對請在地圖上點你的位置。' : '';
     map.fix = r.type === 'outside' ? null : { ...at, acc };
     if (byHand()) return render();  // only the dot is drawn, the map and the note stay
     if (r.type === 'outside') return gpsSay(outsideText());
     if (layout === 'plan' && r.type === 'moved') {
-      map.floor = f; return startAt(r.node, `出發地已改到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。${floorNote ?? '樓層以地圖上選的為準。'}`); }
+      map.floor = f; return startAt(r.node, `出發地已改到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。${roughNote}${floorNote ?? '樓層以地圖上選的為準。'}`); }
     if (layout === 'roam' && (walk.playing || roam.scrub || roam.held)) return render();  // the walker set off, or stands held on its route, while the reading was on its way: only the dot is drawn
-    if (r.type === 'moved') { Object.assign(map, { follow: true, floor: f }); return roamPut(r.node, null, `已移到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。${floorNote ?? '樓層以你選的為準。'}`); }
+    if (r.type === 'moved') { Object.assign(map, { follow: true, floor: f }); return roamPut(r.node, null, `已移到 ${r.m} 公尺外最近的通道（定位誤差約 ${r.acc} 公尺）。${roughNote}${floorNote ?? '樓層以你選的為準。'}`); }
     Object.assign(map, { cx: at.x, cy: at.y, follow: false, floor: f }, floorNote && { pin: true });  // pinned, or the start or walker would pull the street map back to its own floor
-    gpsSay(r.type === 'poor' ? `定位不準（約 ${r.acc} 公尺），請在地圖上點你的位置。` : `附近 ${GPS_NEAR_M} 公尺內沒有收錄的通道（定位誤差約 ${r.acc} 公尺）。`);
+    gpsSay(r.type === 'poor' ? `定位不準（約 ${r.acc} 公尺），請在地圖上點你的位置。` : `附近 ${Math.max(GPS_NEAR_M, r.acc)} 公尺內沒有收錄的通道（定位誤差約 ${r.acc} 公尺）。`);
     render();
   }, err => live() && !byHand() && gpsSay(err.code === 1 ? '沒有定位的權限。其他功能照常可用。' : err.code === 3 ? '定位逾時，請再按一次。' : '現在定位不到。'),
   { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
@@ -3761,6 +3771,21 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
       pos = null; findMe(); handErr = ui.from === mine && $('planNote').textContent === '出發地改成你點的位置。';  // extended: a 定位逾時 after a hand-set start leaves its note too
     } finally { delete geo.getCurrentPosition; }
     check(poor && out && timeout && hand && handErr, `a poor or outside 定位我 reading or a timeout on the home screen leaves the start alone and says why, and a reading or an error after a hand-set start leaves the map and its note (poor ${poor}, outside ${out}, timeout ${timeout}, hand ${hand}, error ${handErr}, note「${$('planNote').textContent}」)`);
+    Object.assign(map, mapAt); ui.from = keepFrom; plan();
+  }
+  // Value: protects=a rough 定位我 reading (65 m: a phone on Wi-Fi underground) still moves the home start and says it is rough, and a reading with no corridor near on the shown floor moves the start to the nearest corridor on another floor and turns the map to that floor; fails_when=findMe refuses every reading over 25 m again, or looks only at the floor the map shows; why_new=the owner on site (2026-12-20) pressed 定位我 and the start did not move, and every other 定位我 check reads 10 m on the shown floor; seam=none; no_claim=what a real phone reads underground
+  if (fixAt) {
+    Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan();
+    const shown = Object.keys(world.N).filter(id => world.nodeById[id].height_order === mapAt.floor).map(id => world.N[id]);
+    const lone = Object.keys(world.N).find(id => world.nodeById[id].height_order !== mapAt.floor && boxGap(world.boxes[0], world.N[id].x, world.N[id].y) === 0 && hereAsStart(id, null)
+      && !shown.some(n => Math.hypot(n.x - world.N[id].x, n.y - world.N[id].y) <= GPS_NEAR_M));  // a corridor with nothing on the shown floor near it
+    let pos = { coords: { ...readingAt(fixAt).coords, accuracy: 65 } }, rough = false, other = false; geo.getCurrentPosition = ok => ok(pos);
+    try {
+      findMe(); rough = ui.from.at?.node === fixAt && $('planNote').textContent.includes('定位不準，位置不對請在地圖上點你的位置。');
+      Object.assign(map, mapAt); ui.from = keepFrom; pos = readingAt(lone); findMe();
+      other = !!lone && ui.from.at?.node === lone && map.floor === world.nodeById[lone].height_order && $('planNote').textContent.includes('地圖已換到');
+    } finally { delete geo.getCurrentPosition; }
+    check(rough && other, `a rough 定位我 reading still moves the home start and says so, and a reading with nothing near on the shown floor moves to another floor (rough ${rough}, other floor ${other}, note「${$('planNote').textContent}」)`);
     Object.assign(map, mapAt); ui.from = keepFrom; plan();
   }
   // Value: protects=a 定位我 reading on the Dotonbori streets (docs/designs/dotonbori.md Check 5) puts the start on the street at 1F even with the map on an Umeda basement, and turns the map to the Dotonbori box; a reading between the areas says the outside note; fails_when=findMe keeps map.floor or the box of the camera; why_new=GPS covered Umeda only; seam=none; no_claim=a real phone's GPS on the street
