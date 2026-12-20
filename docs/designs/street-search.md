@@ -29,3 +29,13 @@ Limits: a shop upstairs in a small unnamed building, or one in an underground ma
 - No way is shown, and the straight dashed line and its words stay, when the exit is more than 25 m or the place more than 40 m from a street, when nothing joins them, or when the way is more than 2.5 times the straight line (a sign that another exit or a crossing the data lacks is the real way). 579 of 672 places have a way.
 
 Limits: OpenStreetMap does not say where a road can be crossed, so a way may cross a wide road where there is no crossing. The exit is still the nearest one in a straight line, not the one with the shortest walk. The search row still gives the straight-line metres.
+
+## 2026-12-20: the streets on the map, decks at 2F, and an exit the streets join
+
+- `data/umeda-walk.json` now gives each edge a floor and a stairs mark (`[node, node, floor, stairs]`; a ground edge with no stairs stays `[node, node]`): 6,947 points, 8,075 edges, of them 261 on a deck or footbridge at 2F, 71 at 3F and 327 steps. OpenStreetMap's `level` is the floor (0 is the ground); a footbridge with no level takes its `layer`, a guess. A road on a bridge stays on the ground floor.
+- The flat map draws these streets under the corridors when it shows the ground floor or a floor above: the shown floor's in full, the others faint, steps dashed. On 2F the decks are the darker lines. B1 and B2 do not show them.
+- A place keeps the exit nearest in a straight line when the streets join the two within 2.5 times the straight line. If not (the exit is not at a street, nothing joins them, or it is a long way round), the place takes the exit with the shortest way along the streets, up to 900 m, and its route ends at that exit. 72 places changed exit; 670 of 672 now have a way (before: 579). The two without one are inside 大阪駅 (時空の広場, 鉄道・大阪観光案内所).
+- A place may lie 60 m from a street (before: 40 m). The search row and the card give the metres along the streets; the last step also says how many of them are on a deck at 2F.
+- The way is found with a heap when the places are built: all 672 take about 0.1 s on a desktop, so the load check reads every place again.
+
+Limits: crossings are still unknown. A deck's floor is a guess where OpenStreetMap has no level. First person does not show the streets. A route still cannot start from a street or pass along one: the streets join an exit to a place and nothing else.
