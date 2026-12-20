@@ -29,6 +29,7 @@ PICK = {  # OSM id: Chinese kind word shown in search (it is also searchable)
     "node 5197886446": "郵局", "way 162157848": "警察局", "node 2293214795": "派出所", "way 162158341": "醫院",
     "way 1067614204": "醫院", "node 5800420226": "旅客服務中心", "node 6024811142": "旅客服務中心",
     "node 13516918772": "服務台", "way 1338274273": "景點", "way 549066320": "景點",
+    "node 2088085392": "商店",  # ドン・キホーテ 梅田本店: asked for by name by the owner on 2026-12-19
 }
 # Hotels left out: love hotels, one whose OSM name puts it in another city, a second OSM entry of UMEDAHOLIC HOTEL,
 # and 新阪急ホテルアネックス, closed in January 2025.
@@ -36,7 +37,8 @@ DENY = {"way 180400833", "way 181048584", "way 181048639", "way 181037065", "way
         "way 180581972", "node 13298987201"}
 # Popular names OSM does not carry, from the place's own signs and site.
 EXTRA = {"way 482761129": ["お初天神"], "node 4325335299": ["梅田スカイビル"], "way 136809309": ["ゲートタワービル"],
-         "way 174789734": ["阪急メンズ大阪"]}  # osaka-info.jp/en/spot/hankyu-mens-hep-navio/ (Hankyu Men's Osaka, HEP Navio)
+         "way 174789734": ["阪急メンズ大阪"],
+         "node 2088085392": ["Don Quijote", "donki", "ドンキ", "ドンキホーテ", "唐吉軻德", "驚安殿堂", "驚安的殿堂", "唐吉訶德梅田", "梅田唐吉訶德", "唐吉軻德梅田", "donki umeda"]}  # osaka-info.jp/en/spot/hankyu-mens-hep-navio/ (Hankyu Men's Osaka, HEP Navio)
 MAX_EXIT_M = 600  # further than this from every exit: left out, the page could not say which way to go
 
 
@@ -61,7 +63,7 @@ def main(dump_path, network_path, out_path):
         hotel = t.get("tourism") in ("hotel", "hostel") or t.get("building") == "hotel"
         if not t.get("name") or key in DENY or not (key in PICK or hotel):
             continue
-        name = clean(t["name"])
+        name = clean(t["name"]) + (f" {clean(t['branch'])}" if key == "node 2088085392" and t.get("branch") else "")  # the brand has more shops on the map; the branch tells them apart
         where = centre(e, pos, ways)
         if not where:
             continue
