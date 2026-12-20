@@ -35,7 +35,7 @@ test('two open tabs hand over to a new deploy, and an offline open gets the new 
   const browser = await chromium.launch();
   try {
     const context = await browser.newContext();
-    const keys = p => p.evaluate(async () => (await caches.keys()).sort().join());
+    const keys = p => p.evaluate(async () => (await caches.keys()).sort().join()).catch(() => '');  // '' while the page reloads itself
     const open = async () => {
       const p = await context.newPage();
       await p.goto(url);
@@ -45,6 +45,7 @@ test('two open tabs hand over to a new deploy, and an offline open gets the new 
     deploy('aaaaaaaaaaaa');
     const tab1 = await open(), tab2 = await open();
     assert.equal(await keys(tab1), 'umeda-aaaaaaaaaaaa');
+    await tab2.keyboard.press('Shift');  // tab2 is in use; tab1 was never touched
 
     const html = join(dir, 'index.html');
     writeFileSync(html, readFileSync(html, 'utf8').replace('</body>', '<!-- deploy-2 --></body>'));  // inside body: page.content() leaves out nodes after </html>
@@ -54,6 +55,10 @@ test('two open tabs hand over to a new deploy, and an offline open gets the new 
     while ((await keys(tab1)) !== 'umeda-bbbbbbbbbbbb' && Date.now() < until) await new Promise(ok => setTimeout(ok, 200));
     assert.equal(await keys(tab1), 'umeda-bbbbbbbbbbbb', 'both tabs sent take-over, so the new set took over and the old set went');
     assert.equal(await tab2.evaluate(() => navigator.serviceWorker.controller.state), 'activated');
+    await tab1.waitForFunction(() => document.body.innerHTML.includes('deploy-2'), null, { timeout: 30000 });  // the untouched tab moved to the new page by itself
+    assert.ok(!(await tab2.content()).includes('deploy-2'), 'the tab in use keeps its page');
+    await tab2.click('#newSet');
+    await tab2.waitForFunction(() => document.body.innerHTML.includes('deploy-2'), null, { timeout: 30000 });
 
     await context.setOffline(true);
     const off = await context.newPage();
@@ -80,11 +85,11 @@ test('a page whose data failed to load lets a fixed deploy take over', { timeout
     writeFileSync(main, good); deploy('bbbbbbbbbbbb');
     await page.evaluate(async () => (await navigator.serviceWorker.getRegistration()).update());
     const until = Date.now() + 30000;
-    while (await page.evaluate(async () => (await caches.keys()).join()) !== 'umeda-bbbbbbbbbbbb' && Date.now() < until) await new Promise(ok => setTimeout(ok, 200));
-    assert.equal(await page.evaluate(async () => (await caches.keys()).join()), 'umeda-bbbbbbbbbbbb', 'the fixed set took over the failed page');
-    await page.reload();
+    const keys = () => page.evaluate(async () => (await caches.keys()).join()).catch(() => '');  // '' while the page reloads itself
+    while (await keys() !== 'umeda-bbbbbbbbbbbb' && Date.now() < until) await new Promise(ok => setTimeout(ok, 200));
+    assert.equal(await keys(), 'umeda-bbbbbbbbbbbb', 'the fixed set took over the failed page');
     await page.waitForFunction(() => typeof screenChecksRan !== 'undefined' && screenChecksRan, null, { timeout: 90000 });
-    assert.equal(await page.evaluate(() => checkFailed), false, 'and a reload opens the fixed deploy');
+    assert.equal(await page.evaluate(() => checkFailed), false, 'and the page opens the fixed deploy by itself');
   } finally {
     await browser.close();
     close();
@@ -96,7 +101,7 @@ test('a deploy whose main script throws lets a fixed deploy take over', { timeou
   const { dir, url, close } = await site();
   const sw = readFileSync(join(repo, 'sw.js'), 'utf8'), html = join(dir, 'index.html'), good = readFileSync(html, 'utf8');
   const deploy = v => writeFileSync(join(dir, 'sw.js'), sw.replace("VERSION = 'unstamped'", `VERSION = '${v}'`));
-  const keys = p => p.evaluate(async () => (await caches.keys()).join());
+  const keys = p => p.evaluate(async () => (await caches.keys()).join()).catch(() => '');  // '' while the page reloads itself
   const until = async (p, want) => { const end = Date.now() + 30000; while (await keys(p) !== want && Date.now() < end) await new Promise(ok => setTimeout(ok, 200)); };
   const browser = await chromium.launch();
   try {
