@@ -105,6 +105,10 @@
   body.full #planUi { position: fixed; z-index: 2; left: 50%; bottom: 0; transform: translateX(-50%); width: min(100%, 560px); max-height: 46vh; max-height: 46dvh; overflow-y: auto; overscroll-behavior: contain;
     background: var(--page); border-radius: 18px 18px 0 0; box-shadow: 0 -3px 12px rgba(51,64,44,.25); padding: 4px 12px 12px; }
   body.full #planUi .ask:first-of-type { margin-top: 6px; }
+  /* 收起: the panel keeps its handle, an open shop card, the search box and, with a route, its summary and 開始走; the map gets the rest */
+  #planHandle { display: none; }
+  body.full #planHandle { display: block; width: 100%; min-height: 36px; border: 0; border-radius: 0; background: var(--page); padding: 0; font-size: 13px; font-weight: 600; color: var(--small); position: sticky; top: -4px; z-index: 1; }
+  body.full #planUi[data-h="low"] > :not(#planHandle):not(#card):not(#q):not(#summary):not(#start), body.full #planUi[data-h="low"] > #start:disabled, body.full #planUi[data-h="low"] > #summary:empty { display: none; }
   #here { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; font-weight: 700; }
   #here span:nth-child(2) { flex: 1; min-width: 0; }
   #here button { flex: none; }
@@ -150,6 +154,7 @@
 <div id="live" class="sr" aria-live="polite"></div>
 
 <section id="planUi" aria-label="找路">
+  <button type="button" id="planHandle" aria-expanded="true">▾ 收起，地圖變大</button>
   <div id="card" role="group" aria-label="地圖上選到的店" hidden></div>  <!-- moves to the top of the shown panel (setLayout) -->
   <p id="here"><span class="floor" id="hereFloor"></span><span id="hereText"></span><button type="button" id="hereFind" hidden>定位我</button></p>
   <p id="planNote" class="note"></p>
@@ -606,7 +611,7 @@ const norm = s => s.normalize('NFKC').toLowerCase();
 const nameKey = s => norm(s).replace(/\s/g, '');  // one shop written with or without spaces (GINZA Global Style / GINZA GlobalStyle)
 // Search treats the Japanese, Traditional and Simplified forms of a character as one (551蓬萊 finds 551蓬莱, 纪伊国屋 finds 紀伊國屋書店).
 // Pairs of (form, the form it counts as), written by tools/char_form.mjs from the OpenCC character tables (https://github.com/BYVoid/OpenCC, Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0; copies in tools/opencc/); do not edit by hand.
-const CHAR_FORM_PAIRS = '㭴樫㳽弥䌷紬专専业業东東丝糸两両丧喪丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亂乱亚亜亞亜产産亲親仅僅从従仓倉价価优優伞傘传伝伦倫佛仏來来侧側侭尽俯頫俱倶倂併假仮储儲傳伝價価儘尽儿児兒児兔兎內内兩両兰蘭关関兴興养養冈岡军軍农農冰氷况況冻凍凑湊凛凜凤鳳创創删刪剂剤剑剣剧劇劍剣劑剤务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁压圧厕厠厦廈厨廚县県參参变変吕呂听聴吳呉吴呉员員响響單単噹当团団园園围囲图図圆円圈圏國国圍囲圓円圖図團団圣聖场場塩䀋壓圧壶壺壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵审審宫宮宽寛寢寝實実寫写寬寛寶宝对対导導將将專専對対层層屃屓屬属岁歳岚嵐岛島峯峰嶽岳巢巣师師带帯帶帯庆慶库庫应応廁厠廣広廳庁开開异異张張彌弥归帰录録彥彦彻徹彿仏從従德徳怀懐总総悅悦惊驚惠恵惯慣應応懷懐戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸扑撲托託护護报報拔抜损損换換捨舎据拠捲巻揭掲搖揺携攜摄摂摇揺擔担據拠擧挙攝摂收収敍叙敘叙教敎斋斎斷断无無时時显顕晄晃晓暁晝昼暂暫曉暁曲麹曾曽會会机機杂雑权権构構查査标標栉櫛栋棟栏欄树樹样様档檔桥橋條条梦夢检検榮栄槟檳槪概樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩歲歳歸帰殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢洒灑测測浏瀏浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滨浜滬沪滿満潛潜澀渋澁渋澤沢濑瀬濱浜濾沪瀧滝瀨瀬瀰弥灣湾灾災灿燦烟煙烧焼烩燴热熱熏薫燈灯燒焼營営爐炉爭争爱愛爲為爷爺狀状狮獅猪豬獻献玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矫矯矶磯硏研硷鹸碱鹸祕秘祿禄禦御禪禅禮礼离離积積稅税稱称稻稲穗穂窑窯竝並笔筆笺箋笼籠类類粹粋糖醣絕絶絲糸經経綠緑緣縁縣県總総繐穂繩縄繪絵繼継續続纔才红紅约約级級纪紀纯純纲綱纳納纸紙纹紋纺紡线線练練组組绅紳细細织織终終绊絆绍紹经経绒絨结結绘絵络絡绝絶绢絹继継续続绳縄维維绿緑缐線缔締缘縁缩縮罐缶网網罗羅羣群职職联連聯連聽聴肤膚肴餚肾腎胧朧脏臓脑脳脸臉腦脳臟臓臺台與与舉挙舊旧舍舎舗舖艺芸节節芜蕪苍蒼苹蘋茏蘢茑蔦荘庄荞蕎荣栄药薬莊庄莲蓮菸煙萊莱营営萨薩萬万蓝藍蔘参蔥葱蔷薔蕓芸薰薫藏蔵藝芸藥薬蘆芦處処號号虾蝦蚁蟻蛎蠣蜡蝋蠟蝋衞衛补補袜襪裝装裤褲覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証譽誉讀読變変计計认認讬託议議记記讲講许許设設访訪证証诃訶诊診试試诗詩诘詰诚誠话話诞誕详詳语語误誤诱誘说説请請读読谁誰调調谈談谚諺谜謎谨謹豐豊豫予貓猫賣売賴頼贝貝贡貢财財货貨质質贩販购購贯貫贴貼贵貴贷貸费費贺賀贼賊赁賃赑贔赖頼赘贅赠贈踊踴輕軽轉転车車轩軒转転轮輪轲軻轴軸轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣酦醗酱醤酿醸醉酔醫医醬醤醱醗釀醸鋪舖錄録錢銭鐵鉄鑪炉钓釣钱銭铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋锦錦键鍵锻鍛镜鏡长長閱閲關関门門闭閉问問闲閒间間闻聞阁閣阅閲阳陽阴陰阵陣阶階际際陆陸陈陳险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧霸覇韩韓顏顔顯顕页頁顶頂顷頃顺順顽頑顿頓颂頌领領题題颜顔额額颱台风風飒颯飞飛餠餅饨飩饭飯饮飲饰飾饴飴饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲁魯鲆鮃鲍鮑鲑鮭鲔鮪鲜鮮鲣鰹鲭鯖鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸠鳩鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹰鷹鹼鹸鹽䀋麥麦麪麺麴麹麵麺麸麩黃黄黑黒點点黨党齋斎齒歯齡齢齿歯龄齢龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉𰬸穂';
+const CHAR_FORM_PAIRS = '㭴樫㳽弥䌷紬专専业業东東丝糸两両丧喪丰豊为為丽麗举挙义義乌烏乐楽乘乗习習乡郷书書买買亂乱亚亜亞亜产産亲親仅僅从従仓倉价価优優伞傘传伝伦倫佛仏來来侧側侭尽俯頫俱倶倂併假仮储儲傳伝價価儘尽儿児兒児兔兎內内兩両兰蘭关関兴興养養冈岡军軍农農冰氷况況冻凍凑湊凛凜凤鳳创創删刪剂剤剑剣剧劇劍剣劑剤务務动動劳労势勢勞労區区华華协協单単卖売卫衛卷巻厅庁压圧厕厠厦廈厨廚县県參参变変吕呂听聴吳呉吴呉员員响響單単噹当团団园園围囲图図圆円圈圏國国圍囲圓円圖図團団圣聖场場塩䀋壓圧壶壺壹壱壽寿处処备備头頭奧奥妆粧妇婦妝粧婴嬰學学实実宠寵审審宫宮宽寛寢寝實実寫写寬寛寶宝对対寻尋导導將将專専對対层層屃屓屬属岁歳岚嵐岛島峯峰嶽岳巢巣师師带帯帶帯庆慶库庫应応廁厠廣広廳庁开開异異张張彌弥归帰录録彥彦彻徹彿仏從従德徳怀懐总総悅悦惊驚惠恵惯慣應応懷懐戀恋戏戯战戦戰戦戱戯戲戯戶戸户戸扑撲托託护護报報拔抜损損换換捨舎据拠捲巻揭掲搖揺搜捜携攜摄摂摇揺擔担據拠擧挙攝摂收収敍叙敘叙教敎斋斎斷断无無时時显顕晄晃晓暁晝昼暂暫曉暁曲麹曾曽會会机機杂雑权権构構查査标標栉櫛栋棟栏欄树樹样様档檔桥橋條条梦夢检検榮栄槟檳槪概樂楽樓楼樣様樱桜橫横檢検檯台櫻桜權権歐欧步歩歲歳歸帰殘残每毎气気氣気汉漢汤湯沒没泷滝泽沢洒灑测測浏瀏浓濃涩渋淺浅渍漬渔漁溫温满満滤沪滨浜滬沪滿満潛潜澀渋澁渋澤沢濑瀬濱浜濾沪瀧滝瀨瀬瀰弥灣湾灾災灿燦烟煙烧焼烩燴热熱熏薫燈灯燒焼營営爐炉爭争爱愛爲為爷爺狀状狮獅猪豬獻献玛瑪现現珑瓏瓣弁產産电電畫画畵画當当疗療發発盐䀋盖蓋盘盤盡尽眞真矫矯矶磯硏研硷鹸碱鹸祕秘祿禄禦御禪禅禮礼离離积積稅税稱称稻稲穗穂窑窯竝並笔筆笺箋笼籠类類粹粋糖醣絕絶絲糸經経綠緑緣縁縣県總総繐穂繩縄繪絵繼継續続纔才红紅约約级級纪紀纯純纲綱纳納纸紙纹紋纺紡线線练練组組绅紳细細织織终終绊絆绍紹经経绒絨结結绘絵络絡绝絶绢絹继継续続绳縄维維绿緑缐線缔締缘縁缩縮罐缶网網罗羅羣群职職联連聯連聽聴肤膚肴餚肾腎胧朧脏臓脑脳脸臉腦脳臟臓臺台與与舉挙舊旧舍舎舗舖艺芸节節芜蕪苍蒼苹蘋茏蘢茑蔦荘庄荞蕎荣栄药薬莊庄莲蓮菸煙萊莱营営萨薩萬万蒐捜蓝藍蔘参蔥葱蔷薔蕓芸薰薫藏蔵藝芸藥薬蘆芦處処虛虚號号虾蝦蚁蟻蛎蠣蜡蝋蠟蝋衞衛补補袜襪裝装裤褲覺覚覽覧觀観见見观観规規视視览覧觉覚說説證証譽誉讀読變変计計认認讬託议議记記讲講许許设設访訪证証诃訶诊診试試诗詩诘詰诚誠话話诞誕详詳语語误誤诱誘说説请請读読谁誰调調谈談谚諺谜謎谨謹豐豊豫予貓猫賣売賴頼贝貝贡貢财財货貨质質贩販购購贯貫贴貼贵貴贷貸费費贺賀贼賊赁賃赑贔赖頼赘贅赠贈踊踴輕軽轉転车車轩軒转転轮輪轲軻轴軸轻軽载載辉輝输輸辨弁辩弁辯弁边辺达達过過运運还還这這进進远遠连連选選逾踰遙遥邊辺邮郵邻隣郞郎鄉郷鄕郷鄰隣酦醗酱醤酿醸醉酔醫医醬醤醱醗釀醸鋪舖錄録錢銭鐵鉄鑪炉钓釣钱銭铁鉄铃鈴铭銘银銀铺舖锁鎖锅鍋锦錦键鍵锻鍛镜鏡长長閱閲關関门門闭閉问問闲閒间間闻聞阁閣阅閲阳陽阴陰阵陣阶階际際陆陸陈陳险険隐隠隨随險険隱隠难難雙双雜雑雞鶏雾霧霸覇韩韓顏顔顯顕页頁顶頂顷頃顺順顽頑顿頓颂頌领領题題颜顔额額颱台风風飒颯飞飛餠餅饨飩饭飯饮飲饰飾饴飴饺餃饼餅馒饅騷騒驗験驛駅马馬驰馳驻駐驿駅验験骚騒骤驟體体髮髪鱼魚鱿魷鲁魯鲆鮃鲍鮑鲑鮭鲔鮪鲜鮮鲣鰹鲭鯖鲷鯛鲸鯨鳗鰻鷄鶏鷗鴎鸟鳥鸠鳩鸡鶏鸣鳴鸥鴎鸭鴨鹤鶴鹰鷹鹼鹸鹽䀋麥麦麪麺麴麹麵麺麸麩黃黄黑黒點点黨党齋斎齒歯齡齢齿歯龄齢龍竜龙竜龜亀龟亀𠱞囃𢧐戦𧹒買𪠽当𫔭開𫔮閒𫖯頫𬞟蘋𬬻炉𰬸穂';
 const CHAR_FORM = new Map(Array.from(CHAR_FORM_PAIRS).flatMap((c, i, a) => i % 2 ? [] : [[c, a[i + 1]]]));
 const charForm = s => Array.from(s, c => CHAR_FORM.get(c) ?? c).join('');
 // The form search compares: norm, then charForm. Search only: nameKey (which merges a guide shop into the OpenStreetMap one) stays on norm.
@@ -1534,6 +1539,7 @@ const walk = { pts: [], total: 0, t: 0, target: 0, look: 0, playing: false, step
 const ui = { layout: 'plan', view: 'top', chip: null, text: '', fromText: '', from: null, to: null, route: 'none', panel: null, lastSpoken: '', parts: [], card: null, now: null, exit: null };  // exit: the nearest exit named on the arrival panel and outlined in the walk view; card: the shop tapped on either flat map, shown on the shop card; now: a fixed Date for the open-now badges (checks and QA), else the clock
 // The area of a node or zone id: dt- is the Dotonbori streets, sb- the Shinsaibashi underground zones, anything else Umeda.
 const onStreet = id => String(id ?? '').startsWith('dt-');
+const COMPASS = ['北', '東北', '東', '東南', '南', '西南', '西', '西北'];
 const boxGap = (b, x, y) => Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.y0 - y, 0, y - b.y1)) || 0;  // 0 inside, and for a camera with no position yet
 const world = { info: null, alsoOf: {}, street: [], edges: [], roamEdges: [], marks: [], outlines: [], joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, exitNext: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), fronts: { of: new Map(), on: new Map() }, boxes: [{ area: 'umeda', x0: 0, y0: 0, x1: 1, y1: 1 }], underAnchors: null };
 // The map box of the area the camera is in: the box nearest the map's centre (Umeda first on a tie).
@@ -2356,7 +2362,7 @@ function roamFrom() {
 // no network; only the Google Maps link needs one. One card for both screens: setLayout moves it to the top of the shown panel.
 let cardFrom = null, cardFollow = false;  // cardFrom: what had focus before the card opened, ✕ and Esc hand focus back to it; cardFollow: the card's pan turned map.follow off
 const shopToken = shop => { const pic = el('canvas', { width: 64, height: 64 }); pic.getContext('2d').drawImage(tokenImage(styleOf(shop)), 0, 0, 64, 64); return pic; };
-const shopPlace = shop => world.places.find(q => q.shop === shop);
+const shopPlace = shop => world.places.find(q => q.shop === shop) ?? (shop.street ? world.places.find(q => q.landmark?.street && q.landmark.source === shop.source) : undefined);  // a street shop: its row routes to the nearest exit
 const shopZone = shop => shop.source && Object.keys(world.zoneShops ?? {}).find(z => world.zoneShops[z].some(x => x.source === shop.source));  // the building floor whose list holds the shop, if any (the lists hold copies, so match by source)
 // The search is centred on the shop's own point at street zoom, so a chain with many Umeda branches lists the nearest one first (name + 梅田 listed 9 FamilyMarts;
 // name + coordinates in api=1's query found nothing, 2026-12-10). shortcut: this /search/<text>/@lat,lon,zoom form is the one Google redirects api=1 to, not the documented one; if it stops working, fall back to api=1 with the name only.
@@ -2396,7 +2402,8 @@ function paintCard() {
   acts.append(maps);
   box.append(x, el('div', { className: 'head' }, shopToken(s), el('div', {}, el('h2', { tabIndex: -1, textContent: s.name.ja }), sub)),
     ...(kw?.kw ? [el('p', { className: 'kws' }, ...[...kw.kw.zh.slice(0, 3), ...kw.kw.ja.slice(0, 2)].map(w => el('span', { textContent: w })))] : []),
-    ...(place ? [] : [el('p', { className: 'note', textContent: s.street ? '是路邊的店，不在已收錄的建物或地下通道裡，還沒有路線。' : '還沒有到這家店的路線。' })]), acts);
+    ...(place?.landmark ? [el('p', { className: 'note', textContent: `路邊的店：路線帶到最近的出口「${place.landmark.exit}」，出去後往${place.way || '店的方向'}直線約 ${place.landmark.exit_m} 公尺。` })] : []),
+    ...(place ? [] : [el('p', { className: 'note', textContent: s.street ? '是路邊的店，離收錄的出口都太遠，還沒有路線。' : '還沒有到這家店的路線。' })]), acts);
   paintMapsLink();
 }
 // The Google Maps link, changed in place so a focused card keeps its focus. With no network it is greyed and has no address, so no menu can open it either.
@@ -2657,6 +2664,13 @@ const viewSize = () => { const v = $('view'), h = v.clientHeight; return [v.clie
 const PANEL = ['low', 'half', 'full'], PANEL_WORD = { low: '低', half: '中', full: '高' };
 // The next height of the panel: a drag of the handle over 20 px goes one step that way, a press goes round.
 const panelNext = (h, dy) => { const i = PANEL.indexOf(h); return PANEL[Math.abs(dy) <= 20 ? (i + 1) % 3 : Math.max(0, Math.min(2, i + (dy < 0 ? 1 : -1)))]; };
+// The home panel, folded to its search box so the map has the screen, or open. Not kept between visits.
+function setPlanLow(low) {
+  const p = $('planUi'), h = $('planHandle');
+  if (low === (p.dataset.h === 'low')) return;
+  if (low) p.dataset.h = 'low'; else delete p.dataset.h;
+  p.scrollTop = 0; h.setAttribute('aria-expanded', String(!low)); h.textContent = low ? '▴ 展開搜尋和路線' : '▾ 收起，地圖變大';
+}
 function setPanel(h) {
   const p = $('roamUi'); p.dataset.h = h; p.scrollTop = 0;
   $('roamHandle').setAttribute('aria-label', `面板高度：${PANEL_WORD[h]}。按一下換高度`);
@@ -2716,9 +2730,11 @@ function buildPlaces(data) {
   const usable = new Set(world.zones ? [...Object.keys(world.anchors.zone_nodes), ...world.zones.connectors.filter(c => !c.conflict && !world.anchors.in_osm.includes(c.id)).flatMap(c => [c.from, c.to])] : []);
   const zones = setLabels((world.zones?.zones ?? []).filter(z => usable.has(z.id)).map(z => ({ type: 'zone', node: z.id, name: world.zoneName[z.id], base: world.zoneName[z.id], floor: floorNum(z.floor), first: !!z.root, aka: zoneAka(z) })), false);
   // Landmarks above ground (data/umeda-landmarks.json): a route goes to the station exit nearest to each; the walk above ground is not drawn.
+  // way: which way the place lies from its exit, as a compass word (north is up, smaller y); the straight line, not a path
+  const way = l => { const x = world.data.exits.find(e => e.nearest_node === l.exit_node && e.name.ja === l.exit); return x ? COMPASS[Math.round(Math.atan2(l.draw.x - x.draw.x, x.draw.y - l.draw.y) / (Math.PI / 4) + 8) % 8] : ''; };
   const marks = setLabels([...world.landmarks ?? [], ...world.streetMarks ?? []].map(l => ({ type: 'landmark', node: l.exit_node, name: l.name.ja, base: l.name.ja, cat: l.kind, floor: 0, first: !l.street, landmark: l,
-    aka: l.name.aka.length ? l.name.aka : undefined, zh: l.name.zh.length ? l.name.zh : undefined, at: { ...l.draw, floor: 0 }, note: `${l.street ?? ''}最近的出口：${l.exit}，直線約 ${l.exit_m} 公尺`,
-    near: () => `從這裡往上走「${l.exit}」，出去是地面。「${l.name.ja}」直線約 ${l.exit_m} 公尺，地面的路沒有畫。` })), false);
+    aka: l.name.aka.length ? l.name.aka : undefined, zh: l.name.zh.length ? l.name.zh : undefined, at: { ...l.draw, floor: 0 }, note: `${l.street ?? ''}最近的出口：${l.exit}，直線約 ${l.exit_m} 公尺`, way: way(l),
+    near() { return `從這裡往上走「${l.exit}」，出去是地面。「${l.name.ja}」在出口的${this.way ? `${this.way}方，` : ''}直線約 ${l.exit_m} 公尺。地圖上的虛線只是方向，地面的路沒有畫。`; } })), false);
   // nick: a name Taiwanese writers use for every shop whose name starts with a nick_match name; not official, found like a keyword
   const nicks = (world.info?.shops ?? []).filter(b => b.nick).map(b => ({ nick: b.nick, keys: b.nick_match.map(nameKey) }));
   for (const p of [...shops, ...marks.filter(m => m.landmark.street)]) { const k = p.shop && kwOf(p.shop); const nick = nicks.find(b => b.keys.some(n => nameKey(p.name).startsWith(n)))?.nick; if (k?.kw || nick) p.kw = [...k?.kw?.zh ?? [], ...k?.kw?.ja ?? [], ...nick ?? []]; if (k?.zh_name) p.zh = k.zh_name; }  // after the loop above: kwOf reads world.alsoOf
@@ -3028,6 +3044,8 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
   $('roamR').addEventListener('click', () => lookBy(Math.PI / 6));
   $('roamPlan').addEventListener('click', () => { roamFrom(); plan(); $('q').focus(); });
   $('roamQuit').addEventListener('click', () => plan());
+  $('planHandle').addEventListener('click', () => setPlanLow($('planUi').dataset.h !== 'low'));
+  $('q').addEventListener('focus', () => setPlanLow(false));  // typing needs the rows under the box
   let grabY = 0, grabbed = -1e9;
   const handle = $('roamHandle');
   handle.addEventListener('pointerdown', e => { grabY = e.clientY; handle.setPointerCapture(e.pointerId); });
@@ -3514,10 +3532,20 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
     if (zoned) { ui.card = zoned; paintCard(); const sub = cardEl.querySelector('.sub')?.textContent ?? '', name = world.zoneName[shopZone(zoned)]; ui.card = null; paintCard();
       check(!!name && sub.includes(name), `a shop in a known building floor shows its name on the card (${zoned.name.ja}: ${name}, card ${sub})`); }
     check(!!zoned, 'some shop belongs to a known building floor, so the card can name it');
-    const street = world.street[0];
-    if (street) {
-      ui.card = street; paintCard(); const note = cardEl.querySelector('.note')?.textContent, noGo = !cardEl.querySelector('button.main'); ui.card = null; paintCard();
-      check(note === '是路邊的店，不在已收錄的建物或地下通道裡，還沒有路線。' && noGo, `a street shop's card (${street.name.ja}) says it has no route yet and offers no 帶我去 (note ${note}, no button ${noGo})`);
+    // Value: protects=收起 folds the home panel to its search box (rows, start box and switches hidden, panel shorter) and a focus on the box opens it again; fails_when=the handle stops toggling, the low rule hides the box or shows the rows;
+    //   why_new=the handle is new; seam=none; no_claim=how much taller the map looks on a given phone
+    if (ui.layout === 'plan' && document.body.classList.contains('full')) {
+      const p = $('planUi'), tall = p.offsetHeight, shown = id => $(id).getClientRects().length > 0;
+      $('planHandle').click(); const low = p.dataset.h === 'low' && p.offsetHeight < tall && shown('q') && !shown('fromQ') && !shown('chips') && $('planHandle').getAttribute('aria-expanded') === 'false', lowH = p.offsetHeight;
+      $('q').dispatchEvent(new Event('focus')); const back = !p.dataset.h && p.offsetHeight === tall && shown('fromQ') && $('planHandle').getAttribute('aria-expanded') === 'true';
+      check(low && back, `收起 folds the home panel to its search box and a focus on the box opens it (folded ${low}, ${lowH} of ${tall} px, open again ${back})`);
+    }
+    // A street shop with a search row offers 帶我去 and names its exit, the way and the metres; one too far from every exit says it has no route.
+    for (const street of [world.street.find(x => shopPlace(x)), world.street.find(x => !shopPlace(x))].filter(Boolean)) {
+      const p = shopPlace(street);
+      ui.card = street; paintCard(); const note = cardEl.querySelector('.note')?.textContent ?? '', go = !!cardEl.querySelector('button.main'); ui.card = null; paintCard();
+      check(p ? go && note.includes(`「${p.landmark.exit}」`) && note.includes(`${p.landmark.exit_m} 公尺`) && COMPASS.includes(p.way) && p.near().includes(`${p.way}方`) : !go && note === '是路邊的店，離收錄的出口都太遠，還沒有路線。',
+        `a street shop's card (${street.name.ja}) offers 帶我去 with its exit, way and metres, or says it has no route (note ${note}, button ${go})`);
     }
     // Value: protects=a shop with hours shows its open-now badge right after the floor badge and its keyword chips (3 Chinese, 2 Japanese at most); the minute update changes the badge in place;
     //   fails_when=paintCard drops the badge or chips, or paintStates rebuilds the card (focus is lost) or misses the card's badge; why_new=the card is new to hours; seam=none;
