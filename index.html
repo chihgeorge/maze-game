@@ -3777,8 +3777,8 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
   if (fixAt) {
     Object.assign(map, mapAt); Object.assign(ui, { from: keepFrom, to: null }); plan();
     const shown = Object.keys(world.N).filter(id => world.nodeById[id].height_order === mapAt.floor).map(id => world.N[id]);
-    const lone = Object.keys(world.N).find(id => world.nodeById[id].height_order !== mapAt.floor && boxGap(world.boxes[0], world.N[id].x, world.N[id].y) === 0 && hereAsStart(id, null)
-      && !shown.some(n => Math.hypot(n.x - world.N[id].x, n.y - world.N[id].y) <= GPS_NEAR_M));  // a corridor with nothing on the shown floor near it
+    const lone = Object.keys(world.N).find(id => world.nodeById[id].height_order !== mapAt.floor && boxGap(world.boxes[0], world.N[id].x, world.N[id].y) === 0
+      && !shown.some(n => Math.hypot(n.x - world.N[id].x, n.y - world.N[id].y) <= GPS_NEAR_M) && hereAsStart(id, null));  // a corridor with nothing on the shown floor near it; hereAsStart last: it walks the corridors, slow on every node
     let pos = { coords: { ...readingAt(fixAt).coords, accuracy: 65 } }, rough = false, other = false; geo.getCurrentPosition = ok => ok(pos);
     try {
       findMe(); rough = ui.from.at?.node === fixAt && $('planNote').textContent.includes('定位不準，位置不對請在地圖上點你的位置。');
