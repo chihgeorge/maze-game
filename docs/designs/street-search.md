@@ -15,3 +15,9 @@ Limits: areas go by id prefix. Every street shop from 心斎橋 to なんば car
 - The page turns each street shop into a search row like a landmark (`world.streetMarks`, 573 rows): the route goes to the nearest station exit, and the row says 「路邊的店，樓層未標。」 or its floor, then the exit and the straight-line metres. The walk above ground is not drawn. Names writers use (`nick`) apply to these rows.
 
 Limits: a shop upstairs in a small unnamed building, or one in an underground mall that OSM maps with no level, is also written as level 0; the row says the floor is not tagged. A shop with no level tag inside a named building is still left out: its floor is unknown.
+
+## 2026-12-20: the card, the way, and a folded home panel
+
+- A street shop tapped on the map now has the same route as its search row: its card offers 帶我去 and says which exit, which way (one of eight compass words, the straight line from the exit) and how many metres. Before, the card said there was no route.
+- The last step of a route to a landmark or street shop names the way too, and says the dashed line on the map is a direction, not a path. The walk along the streets is still not drawn: Umeda has no street network in the data.
+- The home panel has a handle (收起，地圖變大). Folded, it keeps the handle, an open shop card, the search box and, with a route, the summary and 開始走: 100 px instead of 374 px on a 375 x 812 screen. A focus on the search box opens it again. The state is not kept between visits.
