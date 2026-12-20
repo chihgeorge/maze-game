@@ -2790,7 +2790,7 @@ function buildPlaces(data) {
     return { type: 'landmark', node: x?.nearest_node ?? l.exit_node, name: l.name.ja, base: l.name.ja, cat: l.kind, floor: 0, first: !l.street, landmark: { ...l, exit, exit_node: x?.nearest_node ?? l.exit_node, exit_m: m }, walk, way,
       aka: l.name.aka.length ? l.name.aka : undefined, zh: l.name.zh.length ? l.name.zh : undefined, at: { ...l.draw, floor: 0 }, note: `${l.street ?? ''}${walk ? `最近的出口：${exit}，沿路約 ${walk.m} 公尺` : `最近的出口：${exit}，直線約 ${m} 公尺`}`,
       near() { const where = `「${l.name.ja}」在出口的${way ? `${way}方，` : ''}`;
-        return `從這裡往上走「${exit}」，出去是地面。${where}${walk ? `沿地圖上的路走約 ${walk.m} 公尺${walk.deck ? `，其中約 ${walk.deck} 公尺走 2F 的天橋或步道` : ''}（直線 ${m} 公尺）。地面的路依 OpenStreetMap，尚未現場確認。` : `直線約 ${m} 公尺。地圖上的虛線只是方向，地面的路沒有畫。`}`; } };
+        return `從這裡往上走「${exit}」，出去是地面。${where}${walk ? `沿地圖上的路走約 ${walk.m} 公尺${walk.deck ? `，其中約 ${walk.deck} 公尺走 2F${walk.pts.some(q => q.floor > 1) ? '、3F' : ''} 的天橋或步道` : ''}（直線 ${m} 公尺）。地面的路依 OpenStreetMap，尚未現場確認。` : `直線約 ${m} 公尺。地圖上的虛線只是方向，沒有找到沿路的走法。`}`; } };
   }), false);
   // nick: a name Taiwanese writers use for every shop whose name starts with a nick_match name; not official, found like a keyword
   const nicks = (world.info?.shops ?? []).filter(b => b.nick).map(b => ({ nick: b.nick, keys: b.nick_match.map(nameKey) }));
