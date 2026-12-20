@@ -64,6 +64,7 @@
   body.full #view { touch-action: none; }  /* the full-screen view takes every gesture: pan, pinch and the drag forward */
   #floors, #mapTools { position: absolute; top: 60px; display: flex; flex-direction: column; gap: 6px; }
   #floors { left: 8px; } #mapTools { right: 8px; align-items: flex-end; }
+  #newSet { position: fixed; z-index: 4; top: 8px; left: 50%; transform: translateX(-50%); min-height: 48px; padding: 8px 20px; border: 0; border-radius: 24px; background: var(--ink); color: var(--page); font: inherit; white-space: nowrap; }
   #nearShops { position: fixed; z-index: 3; left: 50%; transform: translateX(-50%); min-height: 48px; padding: 8px 24px; font-size: 17px; box-shadow: 0 3px 10px rgba(51,64,44,.3); white-space: nowrap; }  /* bottom: set over the home panel's top edge (paintTools) */
   .homeRow { display: flex; gap: 6px; align-items: center; margin: 12px 0 0; font-size: 14px; }
   .homeRow button { flex: 1; font-size: 14px; }
@@ -231,6 +232,18 @@ function allowTakeOver() {
   }).catch(err => console.error(err));
 }
 addEventListener('error', allowTakeOver, { once: true });
+// A page opened from an older saved set moves to the new set when that set takes over: by itself while nobody has touched the page, else through a line the user taps
+// (a reload would drop what they typed or chose). The new set is saved in full before it takes over, so the reload needs no signal.
+// hadSet: the first set ever saved also fires controllerchange, and that page is already the newest; every later change is a newer set.
+let hadSet = !!navigator.serviceWorker?.controller;
+let touched = false;
+for (const t of ['pointerdown', 'keydown']) addEventListener(t, e => { touched ||= e.isTrusted; }, true);  // isTrusted: the load-time checks send their own clicks and keys
+navigator.serviceWorker?.addEventListener('controllerchange', () => {
+  if (!hadSet) { hadSet = true; return; }
+  if (document.getElementById('newSet')) return;
+  if (!touched) return location.reload();
+  document.body.append(Object.assign(document.createElement('button'), { id: 'newSet', type: 'button', textContent: '地圖資料有新版，點這裡更新', onclick: () => location.reload() }));
+});
 </script>
 <script>
 const $ = id => document.getElementById(id);
