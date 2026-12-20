@@ -3003,9 +3003,9 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
       && walkWay(g, { x: 0, y: -30 }, { x: 100, y: 100 }) === null && walkWay(g, { x: 0, y: 0 }, { x: 500, y: 500 }) === null && walkWay(walkGraph([{ x: 0, y: 0 }, { x: 0, y: 60 }, { x: 300, y: 0 }, { x: 300, y: 60 }], [[0, 2], [2, 3], [3, 1]]), { x: 0, y: 0 }, { x: 0, y: 60 }) === null,
       `the way above ground follows the streets and is dropped when it cannot or is a long way round (${w?.m} m, ${w?.pts.length} points)`);
     if (world.walk) {
-      const ms = world.places.filter(mark), ways = ms.map(p => [p, walkOf(p)]).filter(x => x[1]);
+      const ms = world.places.filter(mark).filter((_, i) => i % 8 === 0), ways = ms.map(p => [p, walkOf(p)]).filter(x => x[1]);  // one place in 8: all of them took 1.6 s of every page load
       check(ways.length >= ms.length * 0.8 && ways.every(([p, w]) => w.m >= p.landmark.exit_m - 1 && w.m <= WALK_ROUND * Math.max(p.landmark.exit_m, 40) + 1 && w.pts.length >= 2),
-        `most landmarks and street shops have a way above ground from their exit, none shorter than the straight line (${ways.length} of ${ms.length})`);
+        `most landmarks and street shops have a way above ground from their exit, none shorter than the straight line (${ways.length} of the ${ms.length} tried, one in 8)`);
     }
   }
   check(!world.landmarks.length || world.landmarks.every(l => world.nodeById[l.exit_node]) && world.places.filter(mark).length === world.landmarks.length + world.streetMarks.length && world.starts.filter(mark).length === world.landmarks.length + world.streetMarks.length && (!world.streetMarks.length || world.streetMarks.every(l => world.nodeById[l.exit_node]) && rowsOf(world.streetMarks[0].name.ja).some(p => p.landmark?.street))
