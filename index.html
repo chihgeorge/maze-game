@@ -2764,6 +2764,8 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
   // Shops outside every named building (data/umeda-buildings.json street): shown on the flat map only. An older saved file has none.
   // shortcut: no route to them and the map has floors B2 to 2F only, so the few on 3F and up are not shown; upgrade when streets get corridors.
   world.street = world.origin ? (buildings?.street ?? []).map(s => ({ ...s, floor: s.level, street: true, draw: drawAt(world.origin, s.lat, s.lon) })) : [];
+  // Rows added by hand from official addresses (they carry `address`); a rerun of the street extractor would drop them.
+  check(!streets || streets.shops.filter(s => s.address).length >= 13 && streets.shops.every(s => !s.address || /^https?:/.test(s.source) && s.position && s.seen), 'street shops from official addresses: all there, each with its source, how it was placed and the date');
   // A street shop is found in search as a landmark is: the route goes to the station exit nearest to it and the walk above ground is not drawn.
   // street: what the row says first (the floor, or that OpenStreetMap has no floor for it). Further than 600 m from every exit: left out, as extract_landmarks.py does.
   world.streetMarks = world.street.filter(isShop).map(s => {
