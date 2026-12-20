@@ -21,3 +21,11 @@ Limits: a shop upstairs in a small unnamed building, or one in an underground ma
 - A street shop tapped on the map now has the same route as its search row: its card offers 帶我去 and says which exit, which way (one of eight compass words, the straight line from the exit) and how many metres. Before, the card said there was no route.
 - The last step of a route to a landmark or street shop names the way too, and says the dashed line on the map is a direction, not a path. The walk along the streets is still not drawn: Umeda has no street network in the data.
 - The home panel has a handle (收起，地圖變大). Folded, it keeps the handle, an open shop card, the search box and, with a route, the summary and 開始走: 100 px instead of 374 px on a 375 x 812 screen. A focus on the search box opens it again. The state is not kept between visits.
+
+## 2026-12-20: the way along the streets
+
+- `data/umeda-walk.json` (made by `tools/extract_walk.py` from the OSM dump read 2026-12-19): 6,884 street and footway points above ground within 700 m of an Umeda exit, 8,005 edges, the largest joined piece only. Underground and indoor ways, trunk roads and motorways are left out; other roads are kept as their centre line.
+- The page joins a landmark's or street shop's exit to it along these streets (`walkWay`, worked out when the place is first chosen) and draws that as the last stretch of the route. The last step says 「沿地圖上的路走約 N 公尺（直線 M 公尺）」. It is a picture and a length: no route passes through the streets, and first person does not show them.
+- No way is shown, and the straight dashed line and its words stay, when the exit is more than 25 m or the place more than 40 m from a street, when nothing joins them, or when the way is more than 2.5 times the straight line (a sign that another exit or a crossing the data lacks is the real way). 579 of 672 places have a way.
+
+Limits: OpenStreetMap does not say where a road can be crossed, so a way may cross a wide road where there is no crossing. The exit is still the nearest one in a straight line, not the one with the shortest walk. The search row still gives the straight-line metres.

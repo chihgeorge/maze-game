@@ -1540,6 +1540,36 @@ const ui = { layout: 'plan', view: 'top', chip: null, text: '', fromText: '', fr
 // The area of a node or zone id: dt- is the Dotonbori streets, sb- the Shinsaibashi underground zones, anything else Umeda.
 const onStreet = id => String(id ?? '').startsWith('dt-');
 const COMPASS = ['北', '東北', '東', '東南', '南', '西南', '西', '西北'];
+// The streets above ground around the Umeda exits (data/umeda-walk.json): a picture of the way from an exit to a place and its length. No route passes through them.
+const WALK_EXIT_M = 25, WALK_PLACE_M = 40, WALK_ROUND = 2.5;  // how far an exit and a place may lie from a street, and how much longer than the straight line a way may be before the straight line is shown instead
+function walkGraph(pts, edges) {
+  const adj = pts.map(() => []);
+  for (const [a, b] of edges) { const d = Math.hypot(pts[a].x - pts[b].x, pts[a].y - pts[b].y); adj[a].push([b, d]); adj[b].push([a, d]); }
+  return { pts, adj };
+}
+// The shortest way along the streets from one point to another: { pts, m }, or null when an end is not at a street, no streets join them, or the way is a long way round.
+function walkWay(g, from, to) {
+  const snap = (p, max) => { let best = -1, d = max; g.pts.forEach((q, i) => { const e = Math.hypot(q.x - p.x, q.y - p.y); if (e <= d) { d = e; best = i; } }); return best < 0 ? null : { i: best, d }; };
+  const a = snap(from, WALK_EXIT_M), b = snap(to, WALK_PLACE_M), straight = Math.hypot(to.x - from.x, to.y - from.y);
+  if (!a || !b) return null;
+  const cap = WALK_ROUND * Math.max(straight, 40) - a.d - b.d, dist = new Map([[a.i, 0]]), prev = new Map(), done = new Set();
+  for (;;) {  // shortcut: the nearest open node is found by a scan, fine for the few hundred nodes inside the cap; use a heap if the cap grows
+    let n = -1, dn = Infinity; for (const [k, d] of dist) if (!done.has(k) && d < dn) { n = k; dn = d; }
+    if (n < 0 || dn > cap) return null;
+    if (n === b.i) break;
+    done.add(n);
+    for (const [k, w] of g.adj[n]) if (dn + w < (dist.get(k) ?? Infinity)) { dist.set(k, dn + w); prev.set(k, n); }
+  }
+  const pts = [to]; for (let n = b.i; n !== undefined; n = prev.get(n)) pts.push(g.pts[n]);
+  return { pts: [...pts, from].reverse().map(p => ({ x: p.x, y: p.y, floor: 0 })), m: Math.round(a.d + dist.get(b.i) + b.d) };
+}
+const walkMemo = new WeakMap();
+// The way above ground to a landmark or street shop from its exit, worked out once when it is first asked for.
+function walkOf(p) {
+  if (!p?.landmark || !p.exitAt || !world.walk) return null;
+  if (!walkMemo.has(p)) walkMemo.set(p, walkWay(world.walk, p.exitAt, p.at));
+  return walkMemo.get(p);
+}
 const boxGap = (b, x, y) => Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.y0 - y, 0, y - b.y1)) || 0;  // 0 inside, and for a camera with no position yet
 const world = { info: null, alsoOf: {}, street: [], edges: [], roamEdges: [], marks: [], outlines: [], joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, exitNext: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), fronts: { of: new Map(), on: new Map() }, boxes: [{ area: 'umeda', x0: 0, y0: 0, x1: 1, y1: 1 }], underAnchors: null };
 // The map box of the area the camera is in: the box nearest the map's centre (Umeda first on a tie).
@@ -1813,7 +1843,8 @@ function routeRuns() {
   });
   const start = placePoint(ui.from), goal = placePoint(ui.to), far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) > 15;  // closer than 15 m: the same spot
   if (start && (!runs.length || far(start, runs[0][0]))) runs.unshift([start]);
-  if (goal && (!runs.length || far(goal, runs.at(-1).at(-1)))) runs.push([goal]);
+  const way = walkOf(ui.to);  // above ground: along the streets from the exit, when they join the two
+  if (way) runs.push(way.pts); else if (goal && (!runs.length || far(goal, runs.at(-1).at(-1)))) runs.push([goal]);
   return runs;
 }
 // The flat map: north up, the shown floor in full and the other floors faint. cam is the walker (null in a zone with no corridors).
@@ -2402,7 +2433,7 @@ function paintCard() {
   acts.append(maps);
   box.append(x, el('div', { className: 'head' }, shopToken(s), el('div', {}, el('h2', { tabIndex: -1, textContent: s.name.ja }), sub)),
     ...(kw?.kw ? [el('p', { className: 'kws' }, ...[...kw.kw.zh.slice(0, 3), ...kw.kw.ja.slice(0, 2)].map(w => el('span', { textContent: w })))] : []),
-    ...(place?.landmark ? [el('p', { className: 'note', textContent: `路邊的店：路線帶到最近的出口「${place.landmark.exit}」，出去後往${place.way || '店的方向'}直線約 ${place.landmark.exit_m} 公尺。` })] : []),
+    ...(place?.landmark ? [el('p', { className: 'note', textContent: `路邊的店：路線帶到最近的出口「${place.landmark.exit}」，出去後往${place.way || '店的方向'}${walkOf(place) ? `沿路約 ${walkOf(place).m}` : `直線約 ${place.landmark.exit_m}`} 公尺。` })] : []),
     ...(place ? [] : [el('p', { className: 'note', textContent: s.street ? '是路邊的店，離收錄的出口都太遠，還沒有路線。' : '還沒有到這家店的路線。' })]), acts);
   paintMapsLink();
 }
@@ -2731,10 +2762,12 @@ function buildPlaces(data) {
   const zones = setLabels((world.zones?.zones ?? []).filter(z => usable.has(z.id)).map(z => ({ type: 'zone', node: z.id, name: world.zoneName[z.id], base: world.zoneName[z.id], floor: floorNum(z.floor), first: !!z.root, aka: zoneAka(z) })), false);
   // Landmarks above ground (data/umeda-landmarks.json): a route goes to the station exit nearest to each; the walk above ground is not drawn.
   // way: which way the place lies from its exit, as a compass word (north is up, smaller y); the straight line, not a path
-  const way = l => { const x = world.data.exits.find(e => e.nearest_node === l.exit_node && e.name.ja === l.exit); return x ? COMPASS[Math.round(Math.atan2(l.draw.x - x.draw.x, x.draw.y - l.draw.y) / (Math.PI / 4) + 8) % 8] : ''; };
+  const exitOf = l => world.data.exits.find(e => e.nearest_node === l.exit_node && e.name.ja === l.exit);
+  const way = l => { const x = exitOf(l); return x ? COMPASS[Math.round(Math.atan2(l.draw.x - x.draw.x, x.draw.y - l.draw.y) / (Math.PI / 4) + 8) % 8] : ''; };
   const marks = setLabels([...world.landmarks ?? [], ...world.streetMarks ?? []].map(l => ({ type: 'landmark', node: l.exit_node, name: l.name.ja, base: l.name.ja, cat: l.kind, floor: 0, first: !l.street, landmark: l,
-    aka: l.name.aka.length ? l.name.aka : undefined, zh: l.name.zh.length ? l.name.zh : undefined, at: { ...l.draw, floor: 0 }, note: `${l.street ?? ''}最近的出口：${l.exit}，直線約 ${l.exit_m} 公尺`, way: way(l),
-    near() { return `從這裡往上走「${l.exit}」，出去是地面。「${l.name.ja}」在出口的${this.way ? `${this.way}方，` : ''}直線約 ${l.exit_m} 公尺。地圖上的虛線只是方向，地面的路沒有畫。`; } })), false);
+    aka: l.name.aka.length ? l.name.aka : undefined, zh: l.name.zh.length ? l.name.zh : undefined, at: { ...l.draw, floor: 0 }, note: `${l.street ?? ''}最近的出口：${l.exit}，直線約 ${l.exit_m} 公尺`, way: way(l), exitAt: exitOf(l)?.draw,
+    near() { const w = walkOf(this), where = `「${l.name.ja}」在出口的${this.way ? `${this.way}方，` : ''}`;
+      return `從這裡往上走「${l.exit}」，出去是地面。${where}${w ? `沿地圖上的路走約 ${w.m} 公尺（直線 ${l.exit_m} 公尺）。地面的路依 OpenStreetMap，尚未現場確認。` : `直線約 ${l.exit_m} 公尺。地圖上的虛線只是方向，地面的路沒有畫。`}`; } })), false);
   // nick: a name Taiwanese writers use for every shop whose name starts with a nick_match name; not official, found like a keyword
   const nicks = (world.info?.shops ?? []).filter(b => b.nick).map(b => ({ nick: b.nick, keys: b.nick_match.map(nameKey) }));
   for (const p of [...shops, ...marks.filter(m => m.landmark.street)]) { const k = p.shop && kwOf(p.shop); const nick = nicks.find(b => b.keys.some(n => nameKey(p.name).startsWith(n)))?.nick; if (k?.kw || nick) p.kw = [...k?.kw?.zh ?? [], ...k?.kw?.ja ?? [], ...nick ?? []]; if (k?.zh_name) p.zh = k.zh_name; }  // after the loop above: kwOf reads world.alsoOf
@@ -2744,7 +2777,7 @@ function buildPlaces(data) {
   world.reach = new Set(shops.filter(p => p.reach).map(p => p.shop));
 }
 
-function begin(data, zones, anchors, buildings, outlines, info, landmarks, streets) {
+function begin(data, zones, anchors, buildings, outlines, info, landmarks, streets, streetWalk) {
   // The Dotonbori streets (docs/designs/dotonbori.md) join the corridor data: routes try them first, as the corridors. Without the file the page is as before.
   if (streets) data = { ...data, checks: { ...data.checks, reachable_shops: data.checks.reachable_shops + streets.checks.reachable_shops }, nodes: [...data.nodes, ...streets.nodes], edges: [...data.edges, ...streets.edges], shops: [...data.shops, ...streets.shops], exits: [...data.exits, ...streets.exits] };
   world.data = data;
@@ -2775,7 +2808,8 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
   const upper = data.upper ?? { nodes: [], edges: [], joins: [] }, nodes = [...data.nodes, ...upper.nodes];
   world.edges = [...data.edges, ...upper.edges];
   world.nodeById = Object.fromEntries(nodes.map(n => [n.id, n]));
-  world.origin = data.nodes.find(n => n.draw.x === 0 && n.draw.y === 0 && typeof n.lat === 'number') ?? null;  // draw units count from this node
+  world.origin = data.nodes.find(n => n.draw.x === 0 && n.draw.y === 0 && typeof n.lat === 'number') ?? null;
+  world.walk = streetWalk && world.origin ? walkGraph(streetWalk.nodes.map(([lat, lon]) => drawAt(world.origin, lat, lon)), streetWalk.edges) : null;  // draw units count from this node
   $('findMe').hidden = $('hereFind').hidden = !world.origin;
   // Shops outside every named building (data/umeda-buildings.json street): shown on the flat map only. An older saved file has none.
   // shortcut: no route to them and the map has floors B2 to 2F only, so the few on 3F and up are not shown; upgrade when streets get corridors.
@@ -2959,6 +2993,21 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
   // Value: protects=every landmark routes to a corridor node, can be a start, and is found by its Japanese, Chinese and English names and its kind word; fails_when=an exit_node is not in the network,
   //   buildPlaces drops the landmarks or their zh/aka/cat; why_new=the landmarks file is new; seam=none; no_claim=that the nearest exit is the best way up
   const mark = p => p.type === 'landmark';
+  // Value: protects=a way above ground follows the streets from the exit to the place, counts the two ends' own metres, and is dropped when an end is off the streets, nothing joins them or it is a long way round;
+  //   on the real data most landmarks and street shops get one, never shorter than the straight line; fails_when=walkWay cuts across blocks, ignores the cap, or the file stops loading; why_new=the street file is new;
+  //   seam=none; no_claim=that a street in OpenStreetMap can be walked or crossed where it is drawn
+  {
+    const g = walkGraph([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }, { x: 0, y: 300 }, { x: 500, y: 500 }], [[0, 1], [1, 2], [0, 3], [3, 2]]);
+    const w = walkWay(g, { x: 0, y: -10 }, { x: 110, y: 100 });
+    check(w?.m === 220 && w.pts.length === 5 && w.pts[0].y === -10 && w.pts.at(-1).x === 110 && w.pts[2].x === 100 && w.pts[2].y === 0 && w.pts.every(p => p.floor === 0)
+      && walkWay(g, { x: 0, y: -30 }, { x: 100, y: 100 }) === null && walkWay(g, { x: 0, y: 0 }, { x: 500, y: 500 }) === null && walkWay(walkGraph([{ x: 0, y: 0 }, { x: 0, y: 60 }, { x: 300, y: 0 }, { x: 300, y: 60 }], [[0, 2], [2, 3], [3, 1]]), { x: 0, y: 0 }, { x: 0, y: 60 }) === null,
+      `the way above ground follows the streets and is dropped when it cannot or is a long way round (${w?.m} m, ${w?.pts.length} points)`);
+    if (world.walk) {
+      const ms = world.places.filter(mark).filter((_, i) => i % 8 === 0), ways = ms.map(p => [p, walkOf(p)]).filter(x => x[1]);  // one place in 8: all of them took 1.6 s of every page load
+      check(ways.length >= ms.length * 0.8 && ways.every(([p, w]) => w.m >= p.landmark.exit_m - 1 && w.m <= WALK_ROUND * Math.max(p.landmark.exit_m, 40) + 1 && w.pts.length >= 2),
+        `most landmarks and street shops have a way above ground from their exit, none shorter than the straight line (${ways.length} of the ${ms.length} tried, one in 8)`);
+    }
+  }
   check(!world.landmarks.length || world.landmarks.every(l => world.nodeById[l.exit_node]) && world.places.filter(mark).length === world.landmarks.length + world.streetMarks.length && world.starts.filter(mark).length === world.landmarks.length + world.streetMarks.length && (!world.streetMarks.length || world.streetMarks.every(l => world.nodeById[l.exit_node]) && rowsOf(world.streetMarks[0].name.ja).some(p => p.landmark?.street))
     && finds('格蘭綠', named('グラングリーン大阪')) && finds('Hilton Osaka', named('ヒルトン大阪')) && finds('空中庭園', named('空中庭園展望台')) && rowsOf('飯店').some(mark),
     'landmarks: one has an exit node the network does not have, is missing from search or the start list, or is not found by its other names or kind word');
@@ -3544,7 +3593,7 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
     for (const street of [world.street.find(x => shopPlace(x)), world.street.find(x => !shopPlace(x))].filter(Boolean)) {
       const p = shopPlace(street);
       ui.card = street; paintCard(); const note = cardEl.querySelector('.note')?.textContent ?? '', go = !!cardEl.querySelector('button.main'); ui.card = null; paintCard();
-      check(p ? go && note.includes(`「${p.landmark.exit}」`) && note.includes(`${p.landmark.exit_m} 公尺`) && COMPASS.includes(p.way) && p.near().includes(`${p.way}方`) : !go && note === '是路邊的店，離收錄的出口都太遠，還沒有路線。',
+      check(p ? go && note.includes(`「${p.landmark.exit}」`) && note.includes(`${walkOf(p)?.m ?? p.landmark.exit_m} 公尺`) && COMPASS.includes(p.way) && p.near().includes(`${p.way}方`) : !go && note === '是路邊的店，離收錄的出口都太遠，還沒有路線。',
         `a street shop's card (${street.name.ja}) offers 帶我去 with its exit, way and metres, or says it has no route (note ${note}, button ${go})`);
     }
     // Value: protects=a shop with hours shows its open-now badge right after the floor badge and its keyword chips (3 Chinese, 2 Japanese at most); the minute update changes the badge in place;
@@ -3847,10 +3896,10 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 const firstClass = document.body.className;  // the layout the HTML opens in, read before the data arrives and setLayout sets one
 const readData = name => fetch(`data/${name}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
 const optional = name => readData(name).catch(err => { console.error(err); return null; });  // without the zone graph the page still routes over the corridors
-Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('umeda-zone-anchors'), optional('umeda-buildings'), optional('umeda-outlines'), optional('umeda-shop-info'), optional('umeda-landmarks'), optional('dotonbori-streets')])
-  .then(([data, zones, anchors, buildings, outlines, info, landmarks, streets]) => {
+Promise.all([readData('umeda-underground'), optional('umeda-zones'), optional('umeda-zone-anchors'), optional('umeda-buildings'), optional('umeda-outlines'), optional('umeda-shop-info'), optional('umeda-landmarks'), optional('dotonbori-streets'), optional('umeda-walk')])
+  .then(([data, zones, anchors, buildings, outlines, info, landmarks, streets, streetWalk]) => {
     allowTakeOver();
-    try { begin(data, zones, anchors, buildings, outlines, info, landmarks, streets); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
+    try { begin(data, zones, anchors, buildings, outlines, info, landmarks, streets, streetWalk); } catch (err) { checkFailed = true; console.error(err); }  // the page's own fault, not a load failure
     credit();
     // Value: protects=the home panel carries the OpenStreetMap attribution, while body.full hides #credit on that screen; fails_when=credit() stops writing #planCredit; why_new=no check read any credit line, and begin()'s checks run before credit(); seam=none; no_claim=the canvas © OpenStreetMap line, the zone attribution, the credit line shown after a failed load
     //   extended 2026-12-08: fails_when credit() drops the mall shop-guide credit (shops_attribution in the zones file); no_claim: an old saved zones file without it
