@@ -1540,36 +1540,38 @@ const ui = { layout: 'plan', view: 'top', chip: null, text: '', fromText: '', fr
 // The area of a node or zone id: dt- is the Dotonbori streets, sb- the Shinsaibashi underground zones, anything else Umeda.
 const onStreet = id => String(id ?? '').startsWith('dt-');
 const COMPASS = ['北', '東北', '東', '東南', '南', '西南', '西', '西北'];
-// The streets above ground around the Umeda exits (data/umeda-walk.json): a picture of the way from an exit to a place and its length. No route passes through them.
-const WALK_EXIT_M = 25, WALK_PLACE_M = 40, WALK_ROUND = 2.5;  // how far an exit and a place may lie from a street, and how much longer than the straight line a way may be before the straight line is shown instead
+// The streets above ground around the Umeda exits (data/umeda-walk.json): drawn on the flat map, and the way from an exit to a place with its length. No route passes through them.
+// An edge is [a, b, floor, stairs]: floor 0 is the ground, 1 a deck or footbridge at 2F; stairs 1 marks steps.
+const WALK_EXIT_M = 25, WALK_PLACE_M = 60, WALK_FAR_M = 900, WALK_ROUND = 2.5;  // how far an exit and a place may lie from a street, the longest way shown, and how much longer than the straight line the way from the nearest exit may be before another exit is tried
 function walkGraph(pts, edges) {
   const adj = pts.map(() => []);
-  for (const [a, b] of edges) { const d = Math.hypot(pts[a].x - pts[b].x, pts[a].y - pts[b].y); adj[a].push([b, d]); adj[b].push([a, d]); }
-  return { pts, adj };
+  for (const [a, b, f = 0, st = 0] of edges) { const d = Math.hypot(pts[a].x - pts[b].x, pts[a].y - pts[b].y); adj[a].push([b, d, f, st]); adj[b].push([a, d, f, st]); }
+  return { pts, adj, edges };
 }
-// The shortest way along the streets from one point to another: { pts, m }, or null when an end is not at a street, no streets join them, or the way is a long way round.
-function walkWay(g, from, to) {
-  const snap = (p, max) => { let best = -1, d = max; g.pts.forEach((q, i) => { const e = Math.hypot(q.x - p.x, q.y - p.y); if (e <= d) { d = e; best = i; } }); return best < 0 ? null : { i: best, d }; };
-  const a = snap(from, WALK_EXIT_M), b = snap(to, WALK_PLACE_M), straight = Math.hypot(to.x - from.x, to.y - from.y);
-  if (!a || !b) return null;
-  const cap = WALK_ROUND * Math.max(straight, 40) - a.d - b.d, dist = new Map([[a.i, 0]]), prev = new Map(), done = new Set();
-  for (;;) {  // shortcut: the nearest open node is found by a scan, fine for the few hundred nodes inside the cap; use a heap if the cap grows
-    let n = -1, dn = Infinity; for (const [k, d] of dist) if (!done.has(k) && d < dn) { n = k; dn = d; }
-    if (n < 0 || dn > cap) return null;
-    if (n === b.i) break;
-    done.add(n);
-    for (const [k, w] of g.adj[n]) if (dn + w < (dist.get(k) ?? Infinity)) { dist.set(k, dn + w); prev.set(k, n); }
+const walkSnap = (g, p, max) => { let best = -1, d = max; g.pts.forEach((q, i) => { const e = Math.hypot(q.x - p.x, q.y - p.y); if (e <= d) { d = e; best = i; } }); return best < 0 ? null : { i: best, d }; };
+// The exits that stand at a street, each with its street node: [{ x: the exit, i, d }].
+const walkEnds = (g, exits) => exits.flatMap(x => { const a = walkSnap(g, x.draw, WALK_EXIT_M); return a ? [{ x, ...a }] : []; });
+// The shortest way along the streets to a place from any of the exits: { x: the exit, pts, m, deck: the metres of it on decks }, or null when the place is not at a street or no exit is within WALK_FAR_M.
+function walkWay(g, ends, to) {
+  const b = walkSnap(g, to, WALK_PLACE_M);
+  if (!b) return null;
+  const endAt = new Map(); for (const e of ends) if (!(endAt.get(e.i)?.d <= e.d)) endAt.set(e.i, e);
+  const dist = new Map([[b.i, 0]]), prev = new Map(), heap = [[0, b.i]]; let best = null, m = WALK_FAR_M - b.d;
+  const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; for (let i = 0, k; (k = 2 * i + 1) < heap.length; i = k) { if (k + 1 < heap.length && heap[k + 1][0] < heap[k][0]) k++; if (heap[i][0] <= heap[k][0]) break; [heap[i], heap[k]] = [heap[k], heap[i]]; } } return top; };
+  const push = v => { heap.push(v); for (let i = heap.length - 1, k; i && heap[k = (i - 1) >> 1][0] > heap[i][0]; i = k) [heap[i], heap[k]] = [heap[k], heap[i]]; };
+  while (heap.length) {
+    const [dn, n] = pop();
+    if (dn >= m) break;  // nothing nearer is left
+    if (dn > dist.get(n)) continue;
+    const e = endAt.get(n); if (e && dn + e.d < m) { m = dn + e.d; best = e; }
+    for (const [k, w, f, st] of g.adj[n]) if (dn + w < (dist.get(k) ?? Infinity)) { dist.set(k, dn + w); prev.set(k, [n, w, f, st]); push([dn + w, k]); }
   }
-  const pts = [to]; for (let n = b.i; n !== undefined; n = prev.get(n)) pts.push(g.pts[n]);
-  return { pts: [...pts, from].reverse().map(p => ({ x: p.x, y: p.y, floor: 0 })), m: Math.round(a.d + dist.get(b.i) + b.d) };
+  if (!best) return null;
+  const pts = [{ ...best.x.draw, floor: 0 }]; let deck = 0, floor = 0;
+  for (let n = best.i; ; ) { const q = prev.get(n); pts.push({ x: g.pts[n].x, y: g.pts[n].y, floor: Math.max(floor, q?.[2] ?? 0) }); if (!q) break; floor = q[2]; if (q[2] && !q[3]) deck += q[1]; n = q[0]; }
+  return { x: best.x, pts: [...pts, { x: to.x, y: to.y, floor: 0 }], m: Math.round(m + b.d), deck: Math.round(deck) };
 }
-const walkMemo = new WeakMap();
-// The way above ground to a landmark or street shop from its exit, worked out once when it is first asked for.
-function walkOf(p) {
-  if (!p?.landmark || !p.exitAt || !world.walk) return null;
-  if (!walkMemo.has(p)) walkMemo.set(p, walkWay(world.walk, p.exitAt, p.at));
-  return walkMemo.get(p);
-}
+const walkOf = p => p?.walk ?? null;  // the way above ground to a landmark or street shop, found when the places are built
 const boxGap = (b, x, y) => Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.y0 - y, 0, y - b.y1)) || 0;  // 0 inside, and for a camera with no position yet
 const world = { info: null, alsoOf: {}, street: [], edges: [], roamEdges: [], marks: [], outlines: [], joins: {}, upZone: {}, pieces: {}, roamAnchors: null, zoneShops: {}, next: {}, exitNext: {}, links: { byNode: {}, byZone: {} }, exitsAt: {}, zones: null, anchors: null, zoneName: {}, data: null, N: {}, nodeById: {}, degree: {}, places: [], starts: [], reach: new Set(), fronts: { of: new Map(), on: new Map() }, boxes: [{ area: 'umeda', x0: 0, y0: 0, x1: 1, y1: 1 }], underAnchors: null };
 // The map box of the area the camera is in: the box nearest the map's centre (Umeda first on a tie).
@@ -1871,7 +1873,23 @@ function drawMap(ctx, W, H, cam, full) {  // H: the height the panel leaves free
     for (const r of b.outline) { for (let i = 0; i < r.length; i += 2) ctx[i ? 'lineTo' : 'moveTo'](W / 2 + (r[i] - map.cx) * k, H / 2 + (r[i + 1] - map.cy) * k); ctx.closePath(); }
     ctx.fill('evenodd'); ctx.stroke();
   }
-  ctx.lineCap = 'round'; ctx.lineWidth = wide;
+  ctx.lineCap = 'round';
+  // The streets above ground (Umeda), under the corridors, on the ground floor and up: the shown floor's in full, the others faint; steps dashed, on both floors they join.
+  if (world.walk && map.floor >= 0) {
+    const g = world.walk, sx = x => W / 2 + (x - map.cx) * k, sy = y => H / 2 + (y - map.cy) * k, lines = [[], [], [], []];  // the shown floor flat and steps, then the other floors
+    for (const [a, b, f = 0, st = 0] of g.edges) {
+      const p = g.pts[a], q = g.pts[b];
+      if (Math.max(p.x, q.x) < left || Math.min(p.x, q.x) > right || Math.max(p.y, q.y) < top || Math.min(p.y, q.y) > bottom) continue;
+      lines[(f === map.floor || st && f - 1 === map.floor ? 0 : 2) + st].push(p, q);
+    }
+    ctx.lineWidth = Math.max(1.5, wide * 0.6);
+    lines.forEach((l, i) => {
+      ctx.globalAlpha = i < 2 ? 1 : 0.3; ctx.strokeStyle = i < 2 && map.floor ? '#8f9b80' : '#cdc5ad'; ctx.setLineDash(i % 2 ? [wide * 0.6, wide] : []);  // a deck is the floor's own way, so it is darker than a street
+      ctx.beginPath(); for (let j = 0; j < l.length; j += 2) { ctx.moveTo(sx(l[j].x), sy(l[j].y)); ctx.lineTo(sx(l[j + 1].x), sy(l[j + 1].y)); } ctx.stroke();
+    });
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+  }
+  ctx.lineWidth = wide;
   for (const shown of [false, true]) {
     ctx.globalAlpha = shown ? 1 : 0.15;
     for (const e of world.edges) {
@@ -2761,13 +2779,19 @@ function buildPlaces(data) {
   const usable = new Set(world.zones ? [...Object.keys(world.anchors.zone_nodes), ...world.zones.connectors.filter(c => !c.conflict && !world.anchors.in_osm.includes(c.id)).flatMap(c => [c.from, c.to])] : []);
   const zones = setLabels((world.zones?.zones ?? []).filter(z => usable.has(z.id)).map(z => ({ type: 'zone', node: z.id, name: world.zoneName[z.id], base: world.zoneName[z.id], floor: floorNum(z.floor), first: !!z.root, aka: zoneAka(z) })), false);
   // Landmarks above ground (data/umeda-landmarks.json): a route goes to the station exit nearest to each; the walk above ground is not drawn.
-  // way: which way the place lies from its exit, as a compass word (north is up, smaller y); the straight line, not a path
-  const exitOf = l => world.data.exits.find(e => e.nearest_node === l.exit_node && e.name.ja === l.exit);
-  const way = l => { const x = exitOf(l); return x ? COMPASS[Math.round(Math.atan2(l.draw.x - x.draw.x, x.draw.y - l.draw.y) / (Math.PI / 4) + 8) % 8] : ''; };
-  const marks = setLabels([...world.landmarks ?? [], ...world.streetMarks ?? []].map(l => ({ type: 'landmark', node: l.exit_node, name: l.name.ja, base: l.name.ja, cat: l.kind, floor: 0, first: !l.street, landmark: l,
-    aka: l.name.aka.length ? l.name.aka : undefined, zh: l.name.zh.length ? l.name.zh : undefined, at: { ...l.draw, floor: 0 }, note: `${l.street ?? ''}最近的出口：${l.exit}，直線約 ${l.exit_m} 公尺`, way: way(l), exitAt: exitOf(l)?.draw,
-    near() { const w = walkOf(this), where = `「${l.name.ja}」在出口的${this.way ? `${this.way}方，` : ''}`;
-      return `從這裡往上走「${l.exit}」，出去是地面。${where}${w ? `沿地圖上的路走約 ${w.m} 公尺（直線 ${l.exit_m} 公尺）。地面的路依 OpenStreetMap，尚未現場確認。` : `直線約 ${l.exit_m} 公尺。地圖上的虛線只是方向，地面的路沒有畫。`}`; } })), false);
+  // The exit of a place: the nearest in a straight line, as the file says, unless the streets (world.walk) do not join the two or go a long way round; then the exit with the shortest way along the streets.
+  // way: which way the place lies from that exit, as a compass word (north is up, smaller y); the straight line, not a path
+  const marks = setLabels([...world.landmarks ?? [], ...world.streetMarks ?? []].map(l => {
+    const x0 = world.data.exits.find(e => e.nearest_node === l.exit_node && e.name.ja === l.exit), e0 = world.walk?.ends.find(e => e.x === x0);
+    let walk = e0 ? walkWay(world.walk, [e0], l.draw) : null;
+    if (world.walk && !(walk?.m <= WALK_ROUND * Math.max(l.exit_m, 40))) walk = walkWay(world.walk, world.walk.ends, l.draw);
+    const x = walk?.x ?? x0;
+    const exit = x?.name.ja ?? l.exit, m = x ? Math.round(Math.hypot(x.draw.x - l.draw.x, x.draw.y - l.draw.y)) : l.exit_m, way = x ? COMPASS[Math.round(Math.atan2(l.draw.x - x.draw.x, x.draw.y - l.draw.y) / (Math.PI / 4) + 8) % 8] : '';
+    return { type: 'landmark', node: x?.nearest_node ?? l.exit_node, name: l.name.ja, base: l.name.ja, cat: l.kind, floor: 0, first: !l.street, landmark: { ...l, exit, exit_node: x?.nearest_node ?? l.exit_node, exit_m: m }, walk, way,
+      aka: l.name.aka.length ? l.name.aka : undefined, zh: l.name.zh.length ? l.name.zh : undefined, at: { ...l.draw, floor: 0 }, note: `${l.street ?? ''}${walk ? `最近的出口：${exit}，沿路約 ${walk.m} 公尺` : `最近的出口：${exit}，直線約 ${m} 公尺`}`,
+      near() { const where = `「${l.name.ja}」在出口的${way ? `${way}方，` : ''}`;
+        return `從這裡往上走「${exit}」，出去是地面。${where}${walk ? `沿地圖上的路走約 ${walk.m} 公尺${walk.deck ? `，其中約 ${walk.deck} 公尺走 2F 的天橋或步道` : ''}（直線 ${m} 公尺）。地面的路依 OpenStreetMap，尚未現場確認。` : `直線約 ${m} 公尺。地圖上的虛線只是方向，地面的路沒有畫。`}`; } };
+  }), false);
   // nick: a name Taiwanese writers use for every shop whose name starts with a nick_match name; not official, found like a keyword
   const nicks = (world.info?.shops ?? []).filter(b => b.nick).map(b => ({ nick: b.nick, keys: b.nick_match.map(nameKey) }));
   for (const p of [...shops, ...marks.filter(m => m.landmark.street)]) { const k = p.shop && kwOf(p.shop); const nick = nicks.find(b => b.keys.some(n => nameKey(p.name).startsWith(n)))?.nick; if (k?.kw || nick) p.kw = [...k?.kw?.zh ?? [], ...k?.kw?.ja ?? [], ...nick ?? []]; if (k?.zh_name) p.zh = k.zh_name; }  // after the loop above: kwOf reads world.alsoOf
@@ -2810,6 +2834,7 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
   world.nodeById = Object.fromEntries(nodes.map(n => [n.id, n]));
   world.origin = data.nodes.find(n => n.draw.x === 0 && n.draw.y === 0 && typeof n.lat === 'number') ?? null;
   world.walk = streetWalk && world.origin ? walkGraph(streetWalk.nodes.map(([lat, lon]) => drawAt(world.origin, lat, lon)), streetWalk.edges) : null;  // draw units count from this node
+  if (world.walk) world.walk.ends = walkEnds(world.walk, data.exits.filter(x => !onStreet(x.nearest_node)));
   $('findMe').hidden = $('hereFind').hidden = !world.origin;
   // Shops outside every named building (data/umeda-buildings.json street): shown on the flat map only. An older saved file has none.
   // shortcut: no route to them and the map has floors B2 to 2F only, so the few on 3F and up are not shown; upgrade when streets get corridors.
@@ -2993,19 +3018,20 @@ function begin(data, zones, anchors, buildings, outlines, info, landmarks, stree
   // Value: protects=every landmark routes to a corridor node, can be a start, and is found by its Japanese, Chinese and English names and its kind word; fails_when=an exit_node is not in the network,
   //   buildPlaces drops the landmarks or their zh/aka/cat; why_new=the landmarks file is new; seam=none; no_claim=that the nearest exit is the best way up
   const mark = p => p.type === 'landmark';
-  // Value: protects=a way above ground follows the streets from the exit to the place, counts the two ends' own metres, and is dropped when an end is off the streets, nothing joins them or it is a long way round;
-  //   on the real data most landmarks and street shops get one, never shorter than the straight line; fails_when=walkWay cuts across blocks, ignores the cap, or the file stops loading; why_new=the street file is new;
-  //   seam=none; no_claim=that a street in OpenStreetMap can be walked or crossed where it is drawn
+  // Value: protects=a way above ground follows the streets to the place from the exit with the shortest way (not the nearest in a straight line), counts the two ends' own metres and the metres on a deck, gives a point on a deck its floor,
+  //   and is null when the place is off the streets, no exit joins it or the way is over WALK_FAR_M; on the real data nearly every landmark and street shop has one, never shorter than the straight line, and routes to that exit's node;
+  //   fails_when=walkWay cuts across blocks or takes the first exit it meets, or buildPlaces keeps a nearest exit the streets do not join; why_new=the street file is new; seam=none; no_claim=that a street in OpenStreetMap can be walked or crossed where it is drawn
   {
-    const g = walkGraph([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }, { x: 0, y: 300 }, { x: 500, y: 500 }], [[0, 1], [1, 2], [0, 3], [3, 2]]);
-    const w = walkWay(g, { x: 0, y: -10 }, { x: 110, y: 100 });
-    check(w?.m === 220 && w.pts.length === 5 && w.pts[0].y === -10 && w.pts.at(-1).x === 110 && w.pts[2].x === 100 && w.pts[2].y === 0 && w.pts.every(p => p.floor === 0)
-      && walkWay(g, { x: 0, y: -30 }, { x: 100, y: 100 }) === null && walkWay(g, { x: 0, y: 0 }, { x: 500, y: 500 }) === null && walkWay(walkGraph([{ x: 0, y: 0 }, { x: 0, y: 60 }, { x: 300, y: 0 }, { x: 300, y: 60 }], [[0, 2], [2, 3], [3, 1]]), { x: 0, y: 0 }, { x: 0, y: 60 }) === null,
-      `the way above ground follows the streets and is dropped when it cannot or is a long way round (${w?.m} m, ${w?.pts.length} points)`);
+    const g = walkGraph([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 100 }, { x: 0, y: 300 }, { x: 500, y: 500 }, { x: 2000, y: 0 }], [[0, 1], [1, 2, 1], [0, 3], [3, 2], [0, 5]]);
+    const A = { draw: { x: 0, y: -10 } }, B = { draw: { x: 0, y: 310 } }, ends = walkEnds(g, [A, B, { draw: { x: 300, y: 300 } }]);
+    const w = walkWay(g, ends, { x: 110, y: 100 });
+    check(ends.length === 2 && w?.x === A && w.m === 220 && w.deck === 100 && w.pts.length === 5 && w.pts[0].y === -10 && w.pts.at(-1).x === 110 && w.pts[2].x === 100 && w.pts[2].y === 0 && w.pts.map(p => p.floor).join() === '0,0,1,1,0'
+      && walkWay(g, ends, { x: 0, y: 290 })?.x === B && walkWay(g, ends, { x: 0, y: 290 }).m === 20 && walkWay(g, ends, { x: 300, y: -200 }) === null && walkWay(g, ends, { x: 500, y: 500 }) === null && walkWay(g, ends, { x: 2000, y: 0 }) === null,
+      `the way above ground follows the streets from the exit with the shortest way, and there is none off the streets or too far (${w?.m} m, ${w?.deck} m on a deck, ${w?.pts.length} points)`);
     if (world.walk) {
-      const ms = world.places.filter(mark).filter((_, i) => i % 8 === 0), ways = ms.map(p => [p, walkOf(p)]).filter(x => x[1]);  // one place in 8: all of them took 1.6 s of every page load
-      check(ways.length >= ms.length * 0.8 && ways.every(([p, w]) => w.m >= p.landmark.exit_m - 1 && w.m <= WALK_ROUND * Math.max(p.landmark.exit_m, 40) + 1 && w.pts.length >= 2),
-        `most landmarks and street shops have a way above ground from their exit, none shorter than the straight line (${ways.length} of the ${ms.length} tried, one in 8)`);
+      const ms = world.places.filter(mark), ways = ms.filter(p => p.walk);
+      check(ways.length >= ms.length * 0.95 && ways.every(p => p.walk.m >= p.landmark.exit_m - 1 && p.walk.m <= WALK_FAR_M && p.walk.pts.length >= 2 && p.node === p.walk.x.nearest_node && p.landmark.exit === p.walk.x.name.ja) && ms.every(p => world.nodeById[p.node]),
+        `nearly every landmark and street shop has a way above ground from the exit it routes to, none shorter than the straight line (${ways.length} of ${ms.length})`);
     }
   }
   check(!world.landmarks.length || world.landmarks.every(l => world.nodeById[l.exit_node]) && world.places.filter(mark).length === world.landmarks.length + world.streetMarks.length && world.starts.filter(mark).length === world.landmarks.length + world.streetMarks.length && (!world.streetMarks.length || world.streetMarks.every(l => world.nodeById[l.exit_node]) && rowsOf(world.streetMarks[0].name.ja).some(p => p.landmark?.street))

@@ -1,6 +1,6 @@
 """The streets above ground around the Umeda exits, as a small walking graph.
 
-The page joins a station exit to a place above ground along these streets (index.html, walkPath).
+The page joins a station exit to a place above ground along these streets (index.html, walkWay).
 It is a picture of the way and a length, not part of the corridor network: no route passes through it.
 
   python3 tools/extract_walk.py osm.json data/umeda-underground.json data/umeda-walk.json
@@ -13,19 +13,31 @@ WALK = {"footway", "pedestrian", "path", "steps", "living_street", "residential"
 REACH_M = 700  # the page leaves out places further than 600 m from every exit
 
 
-def walkable(tags):
+FOOT = {"footway", "pedestrian", "path", "steps", "cycleway"}
+
+
+def floor_of(tags):
+    """The floor a way is on (0 the ground, 1 the 2F decks, ...), or None when it is not a way to walk above ground.
+
+    OpenStreetMap's level counts from the ground as 0. A footbridge with no level takes its layer: a guess, said in the file's note.
+    A road on a bridge stays on the ground floor: the page draws no road decks.
+    """
     if tags.get("highway") not in WALK:
-        return False
+        return None
     if tags.get("indoor") == "yes" or tags.get("tunnel") in ("yes", "passage") or tags.get("location") == "underground":
-        return False
-    if tags.get("level", "0") not in ("0", "0;1", "1"):  # an underground passage or an upper floor inside a building
-        return False
+        return None
+    if tags.get("foot") == "no" or tags.get("access") in ("no", "private"):
+        return None
     try:
-        if float(tags.get("layer", "0")) < 0:
-            return False
+        levels = [int(x) for x in tags["level"].split(";")] if "level" in tags else None
+        layer = int(float(tags.get("layer", "0")))
     except ValueError:
-        return False
-    return tags.get("foot") != "no" and tags.get("access") not in ("no", "private")
+        return None
+    if layer < 0 or (levels and min(levels) < 0):  # an underground passage, or stairs down to one
+        return None
+    if levels:
+        return max(levels)
+    return layer if tags.get("bridge") and tags["highway"] in FOOT else 0
 
 
 def metres(a, b):
@@ -38,13 +50,15 @@ def main(src, corridors, dst, day=None):
     at = {e["id"]: (e["lat"], e["lon"]) for e in els if e["type"] == "node"}
     exits = [(x["lat"], x["lon"]) for x in json.load(open(corridors))["exits"]]
     near = lambda p: any(metres(p, x) <= REACH_M for x in exits)
-    ids, edges = {}, set()
+    ids, edges = {}, {}
     for w in els:
-        if w["type"] != "way" or not walkable(w.get("tags", {})):
+        floor = floor_of(w.get("tags", {})) if w["type"] == "way" else None
+        if floor is None:
             continue
+        kind = (floor, 1 if w["tags"]["highway"] == "steps" else 0)
         for a, b in zip(w["nodes"], w["nodes"][1:]):
             if a in at and b in at and a != b and near(at[a]) and near(at[b]):
-                edges.add(tuple(sorted((ids.setdefault(a, len(ids)), ids.setdefault(b, len(ids))))))
+                edges.setdefault(tuple(sorted((ids.setdefault(a, len(ids)), ids.setdefault(b, len(ids))))), kind)
     # keep the largest joined piece: a stretch that joins nothing gives no way to walk
     adj = [[] for _ in ids]
     for a, b in edges:
@@ -68,12 +82,12 @@ def main(src, corridors, dst, day=None):
             pos[new[n]] = [round(at[osm][0], 6), round(at[osm][1], 6)]
     out = {
         "licence": "ODbL 1.0, © OpenStreetMap contributors",
-        "note": "Streets and footways above ground within %d m of a station exit, largest joined piece only. nodes: [lat, lon]; edges: [node, node]. Roads are kept as their centre line; trunk roads and motorways are left out. Not checked on site." % REACH_M,
+        "note": "Streets and footways above ground within %d m of a station exit, largest joined piece only. nodes: [lat, lon]; edges: [node, node, floor, stairs]: floor 0 is the ground and is left out with no stairs, 1 is a deck or footbridge at 2F; stairs 1 marks steps. A footbridge with no level in OpenStreetMap takes its layer as its floor, a guess. Roads are kept as their centre line; trunk roads and motorways are left out. Not checked on site." % REACH_M,
         "source_date": day or datetime.date.today().isoformat(),
         "nodes": pos,
-        "edges": sorted([new[a], new[b]] for a, b in edges if a in new and b in new),
+        "edges": sorted([new[a], new[b], *((floor, 1) if stairs else (floor,) if floor else ())] for (a, b), (floor, stairs) in edges.items() if a in new and b in new),
     }
-    assert len(out["nodes"]) > 500 and all(a != b for a, b in out["edges"]), "too few streets: is this the right dump?"
+    assert len(out["nodes"]) > 500 and all(e[0] != e[1] for e in out["edges"]), "too few streets: is this the right dump?"
     open(dst, "w").write(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     print("%d nodes, %d edges, %d of %d street nodes in the largest piece" % (len(pos), len(out["edges"]), len(best), len(ids)))
 
