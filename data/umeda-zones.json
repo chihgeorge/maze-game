@@ -96,7 +96,12 @@
   "sanbangai-shops": "阪急三番街 ショップリスト・フロアガイド・アクセス (h-sanbangai.com)。公式サイトが 2026-12-19 に応答しなかったため、Internet Archive (web.archive.org) が 2026-08-03 から 2026-10-11 に保存したページを 2026-12-19 に閲覧、238 件。店名、業種、館・階のみ記録",
   "nu-shops": "NU茶屋町・NU茶屋町プラス フロアガイド (nu-chayamachi.com、Internet Archive が 2024-08-12 から 2026-09 に保存したページ) と運営会社の英語フロアガイド (umeda-sc.jp/en/nu-chayamachi/shops/、2026-12-19 閲覧)。72 件。店名、業種、館・階、トイレのある階のみ記録。英語ガイドに無い 1 店は入れていない。日本語のページが読めなかった 7 店は英語ガイドの表記",
   "loft-umeda": "梅田ロフト 店舗ページ (loft.co.jp/shop_list/detail.php?shop_id=143)。Internet Archive (web.archive.org) が 2026-11-20 に保存したページを 2026-12-19 に閲覧。「阪神梅田本店 6階」とある。店名と階のみ記録",
-  "tw-popular": "台湾の旅行者がよく挙げる店のうち、商場の一覧に無かった 3 件: 青木松風庵 店舗一覧 (shop.shofuan.co.jp、高島屋大阪店 B1F)、ジェイアール西日本デイリーサービスネット 店舗ページ (dailyservice.co.jp/shop/detail/4795、大阪駅 1F 改札外)、HEP FIVE TAMLO ページ (hepfive.jp/tamlo、Internet Archive 2026-07-22 保存)。2026-12-19 閲覧。店名、業種、階のみ記録"
+  "tw-popular": "台湾の旅行者がよく挙げる店のうち、商場の一覧に無かった 3 件: 青木松風庵 店舗一覧 (shop.shofuan.co.jp、高島屋大阪店 B1F)、ジェイアール西日本デイリーサービスネット 店舗ページ (dailyservice.co.jp/shop/detail/4795、大阪駅 1F 改札外)、HEP FIVE TAMLO ページ (hepfive.jp/tamlo、Internet Archive 2026-07-22 保存)。2026-12-19 閲覧。店名、業種、階のみ記録",
+  "ggo-floormaps": "グラングリーン大阪 フロアマップ画像 (umekita.com/assets/S-1F_1.png, S-2F.png, 1F.png; read 2026-12-19)",
+  "ema-floorguide-map": "E-ma フロアガイド B2F 図 と serviceguide (e-ma-bldg.com; read 2026-12-19)",
+  "herbis-floormap": "ハービス フロアマップ ENT B2F / PLAZA B2F (herbis.jp/floormap/, Internet Archive copies of 2025-07-30 and 2025-10-24)",
+  "hiltonplaza-floor-detail": "ヒルトンプラザ フロア詳細図 (hiltonplaza.com/facility/west/detail/b1f/ ほか; read 2026-12-19)",
+  "sb-nambacity-floorguide-pdf": "なんばCITY フロアガイド PDF (nambacity.com/assets/pdf/floor/city_floorguide.pdf; read 2026-12-19)"
  },
  "zones": [
   {
@@ -74271,15 +74276,20 @@
   {
    "id": "ggo-jr",
    "from": "osaka-st-1f",
-   "to": "ggo-south-1f",
+   "to": "ggo-south-2f",
    "type": "通道",
-   "name": "JR大阪駅 走到グラングリーン大阪 南館（官方只寫「JR大阪駅直結」，接哪一層、走哪個出口未收錄）",
+   "name": "JR大阪駅 經「JR大阪駅 接続ブリッジ」走到グラングリーン大阪 南館 2F（車站那一側接哪一層、哪個出口未收錄）",
    "direction": "both",
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
    "verified": "guess",
    "sources": [
+    {
+     "source": "ggo-floormaps",
+     "date": "2026-12-19",
+     "claim": "The 南館 2F map prints 「JR大阪駅 接続ブリッジ」 twice at its edge. The floor and gate on the JR side are not written. Read by eye from the official floor-map image."
+    },
     {
      "source": "ggo-shops",
      "date": "2026-12-19",
@@ -74292,13 +74302,18 @@
    "from": "ggo-south-1f",
    "to": "ggo-park-1f",
    "type": "通道",
-   "name": "グラングリーン大阪 南館 走到うめきた公園（路線未畫）",
+   "name": "グラングリーン大阪 南館 1F 東側出門就是うめきた公園（サウスパーク）",
    "direction": "both",
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "desk",
    "sources": [
+    {
+     "source": "ggo-floormaps",
+     "date": "2026-12-19",
+     "claim": "The 南館 1F map has an arrow 「うめきた公園」 at its east edge. Read by eye from the official floor-map image."
+    },
     {
      "source": "ggo-shops",
      "date": "2026-12-19",
@@ -74311,13 +74326,18 @@
    "from": "ggo-park-1f",
    "to": "ggo-north-1f",
    "type": "通道",
-   "name": "うめきた公園 走到グラングリーン大阪 北館（路線未畫）",
+   "name": "うめきた公園（ノースパーク）走到グラングリーン大阪 北館 1F 入口",
    "direction": "both",
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "desk",
    "sources": [
+    {
+     "source": "ggo-floormaps",
+     "date": "2026-12-19",
+     "claim": "The 北館 1F map marks an entrance 「うめきた公園」. Read by eye from the official floor-map image."
+    },
     {
      "source": "ggo-shops",
      "date": "2026-12-19",
@@ -74461,15 +74481,20 @@
   {
    "id": "ema-diamor",
    "from": "diamor-b1",
-   "to": "ema-b1",
+   "to": "ema-b2",
    "type": "通道",
-   "name": "ディアモール大阪 円形広場一帶走到 E-ma（官方只寫從地下街進館，接哪一層未收錄）",
+   "name": "ディアモール大阪 走到 E-ma B2（官方圖標「ディアモール直結」；地下入口只有北側）",
    "direction": "both",
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "desk",
    "sources": [
+    {
+     "source": "ema-floorguide-map",
+     "date": "2026-12-19",
+     "claim": "The B2F floor map, and no other floor, prints 「ディアモール直結」; 「※地下からの入口は北側のみとなります。」(e-ma-bldg.com/serviceguide/). Read by eye from the official floor-map image."
+    },
     {
      "source": "ema-floor",
      "date": "2026-12-19",
@@ -74501,13 +74526,18 @@
    "from": "nishi-umeda-b1",
    "to": "herbis-ent-b2",
    "type": "通道",
-   "name": "西梅田駅 經地下通路走到ハービスPLAZA ENT B2（官方只寫從地下過去「徒歩すぐ」，路線未畫）",
+   "name": "西梅田駅 北改札口 經「地下エントランス広場」走到ハービスPLAZA ENT B2",
    "direction": "both",
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "desk",
    "sources": [
+    {
+     "source": "herbis-floormap",
+     "date": "2026-12-19",
+     "claim": "The ENT B2F map prints 「地下エントランス広場」 toward 阪神大阪梅田駅 / 西梅田駅; 「Osaka Metro 四つ橋線 西梅田駅 北改札口から 徒歩 すぐ」(herbis.jp/access/train/, archive copy of 2026-06-08). Read by eye from the official floor-map image."
+    },
     {
      "source": "herbis-shops",
      "date": "2026-06-08",
@@ -74520,13 +74550,18 @@
    "from": "herbis-ent-b2",
    "to": "herbis-plaza-b2",
    "type": "通道",
-   "name": "ハービスPLAZA ENT B2 走到ハービスPLAZA B2（路線未畫）",
+   "name": "ハービスPLAZA ENT B2 經「ガーデンアベニュー（地下通路）」走到ハービスPLAZA B2",
    "direction": "both",
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "desk",
    "sources": [
+    {
+     "source": "herbis-floormap",
+     "date": "2026-12-19",
+     "claim": "The ENT B2F map prints 「ガーデンアベニュー（地下通路） / ハービスPLAZA ▶」. Read by eye from the official floor-map image."
+    },
     {
      "source": "herbis-shops",
      "date": "2026-06-08",
@@ -74539,13 +74574,18 @@
    "from": "nishi-umeda-b1",
    "to": "hilton-west-b1",
    "type": "通道",
-   "name": "西梅田駅 經地下街走到ヒルトンプラザ ウエスト B1（官方只在樓層圖的 B1F・B2F 旁標「西梅田駅 地下街」，路線未畫）",
+   "name": "西梅田駅 北改札口 經「連絡通路」走到ヒルトンプラザ ウエスト B1",
    "direction": "both",
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "desk",
    "sources": [
+    {
+     "source": "hiltonplaza-floor-detail",
+     "date": "2026-12-19",
+     "claim": "The ウエスト B1F map prints 「大阪メトロ 西梅田駅方面 連絡通路」 and 「JR大阪駅 大阪メトロ西梅田駅 阪神大阪西梅田駅 連絡通路」. Read by eye from the official floor-map image."
+    },
     {
      "source": "hiltonplaza-shops",
      "date": "2026-12-19",
@@ -75318,13 +75358,18 @@
    "from": "sb-nb-city-main-1f",
    "to": "sb-nb-city-south-1f",
    "type": "通道",
-   "name": "なんばCITY 本館 走到南館（路線未畫）",
+   "name": "なんばCITY 本館 1F 經「1F連絡通路（蔵前通り）」走到南館 1F",
    "direction": "both",
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "desk",
    "sources": [
+    {
+     "source": "sb-nambacity-floorguide-pdf",
+     "date": "2026-12-19",
+     "claim": "「本館～南館間の移動の際は、1F連絡通路(蔵前通り)をご利用ください。」 (notice for wheelchair users on each page of the floor guide PDF). Read by eye from the official floor-map image."
+    },
     {
      "source": "sb-nambacity-shops",
      "date": "2026-12-19",
@@ -75489,13 +75534,18 @@
    "from": "sb-nb-city-south-1f",
    "to": "sb-nb-parks-1f",
    "type": "通道",
-   "name": "なんばCITY 南館 經南海なんば駅一帶走到なんばパークス（兩館都寫「南海なんば駅直結」，路線未畫）",
+   "name": "なんばCITY 南館 1F 經「なんばカーニバルモール」走到なんばパークス 1F",
    "direction": "both",
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "desk",
    "sources": [
+    {
+     "source": "sb-nambacity-floorguide-pdf",
+     "date": "2026-12-19",
+     "claim": "The 南館 1F page prints 「なんばカーニバルモール / なんばパークス / なんばパークス2F」. Read by eye from the official floor-map image."
+    },
     {
      "source": "sb-parks-shops",
      "date": "2026-12-19",
@@ -75641,13 +75691,18 @@
    "from": "sanbangai-south-b2",
    "to": "sanbangai-north-b2",
    "type": "通道",
-   "name": "阪急三番街 南館 B2 經連絡通路走到北館 B2（樓層圖在 B2F 和 1F 標「連絡通路」，位置未收錄）",
+   "name": "阪急三番街 南館 B2 經「連絡通路」走到北館 B2",
    "direction": "both",
    "step_free": "unknown",
    "hours": "unknown",
    "conflict": false,
-   "verified": "guess",
+   "verified": "desk",
    "sources": [
+    {
+     "source": "sanbangai-shops",
+     "date": "2026-08-17",
+     "claim": "The floor guide lists 「連絡通路」 between 南館 and 北館 on B2F (h-sanbangai.com/floor/, Internet Archive copy of 2026-08-17)."
+    },
     {
      "source": "sanbangai-shops",
      "date": "2026-08-17",
@@ -75728,6 +75783,101 @@
      "source": "nu-shops",
      "date": "2026-09-18",
      "claim": "「阪急電車「大阪梅田駅」茶屋町口より徒歩1分」(nu-chayamachi.com/info/access/, Internet Archive copy of 2026-09-18). Two addresses: NU茶屋町 茶屋町10番12号, NU茶屋町プラス 茶屋町8番26号. No passage or bridge is mentioned; the floor the 茶屋町口 gate is on is not written there."
+    }
+   ]
+  },
+  {
+   "id": "sanbangai-wings-1f",
+   "from": "sanbangai-south-1f",
+   "to": "sanbangai-north-1f",
+   "type": "通道",
+   "name": "阪急三番街 南館 1F 經「地上階 連絡通路」走到北館 1F",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sanbangai-shops",
+     "date": "2026-08-17",
+     "claim": "The floor guide lists 「地上階 連絡通路」 (h-sanbangai.com/floor/, Internet Archive copy of 2026-08-17)."
+    }
+   ]
+  },
+  {
+   "id": "sb-nb-city-wings-b1",
+   "from": "sb-nb-city-main-b1",
+   "to": "sb-nb-city-south-b1",
+   "type": "通道",
+   "name": "なんばCITY 本館 B1 經「ムービングウォーク／サウスストリート」走到南館 B1",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-nambacity-floorguide-pdf",
+     "date": "2026-12-19",
+     "claim": "The B1F page prints 「ムービングウォーク サウスストリート」 between the two wings. Read by eye from the official floor-map image."
+    }
+   ]
+  },
+  {
+   "id": "sb-nb-city-south-parks-2f",
+   "from": "sb-nb-city-south-2f",
+   "to": "sb-nb-parks-2f",
+   "type": "通道",
+   "name": "なんばCITY 南館 2F 走到なんばパークス 2F",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "sb-nambacity-floorguide-pdf",
+     "date": "2026-12-19",
+     "claim": "The 南館 2F page prints 「なんばパークス2F / 南海なんば駅 2F 南改札口」. Read by eye from the official floor-map image."
+    }
+   ]
+  },
+  {
+   "id": "hilton-east-nishi-umeda",
+   "from": "nishi-umeda-b1",
+   "to": "hilton-east-b1",
+   "type": "通道",
+   "name": "西梅田駅 經地下街走到ヒルトンプラザ イースト B1",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "desk",
+   "sources": [
+    {
+     "source": "hiltonplaza-floor-detail",
+     "date": "2026-12-19",
+     "claim": "The イースト B1F map prints 「西梅田駅方面」「JR大阪駅・阪神大阪梅田駅方面」「ディアモール大阪方面」; the floor guide puts 「西梅田駅 地下街」 on the イースト B1F row. Read by eye from the official floor-map image."
+    }
+   ]
+  },
+  {
+   "id": "ggo-north-gfo-bridge",
+   "from": "ggo-north-2f",
+   "to": "gfo-north-2f",
+   "type": "通道",
+   "name": "グラングリーン大阪 北館 2F 經「グランフロント大阪 北接続ブリッジ」走到グランフロント大阪 北館（對面接哪一層未收錄，暫記 2F）",
+   "direction": "both",
+   "step_free": "unknown",
+   "hours": "unknown",
+   "conflict": false,
+   "verified": "guess",
+   "sources": [
+    {
+     "source": "ggo-floormaps",
+     "date": "2026-12-19",
+     "claim": "The 北館 2F map prints 「グランフロント大阪 北接続ブリッジ」. The floor on the グランフロント side is not written. Read by eye from the official floor-map image."
     }
    ]
   }
